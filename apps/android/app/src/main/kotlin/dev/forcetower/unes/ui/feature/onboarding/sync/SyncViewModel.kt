@@ -279,7 +279,7 @@ internal class SyncViewModel @Inject constructor(
 
         val extras = prioritized.drop(1)
         if (extras.isNotEmpty()) {
-            // Detached so they outlive the ViewModel — the umbrella graph owns
+            // Detached so they outlive the ViewModel — the singleton graph owns
             // the network + DAOs they touch.
             val extraIds = extras.map { it.id }
             applicationScope.launch(Dispatchers.IO) {

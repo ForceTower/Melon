@@ -1,6 +1,5 @@
 plugins {
     id("com.android.library")
-    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 kotlin {
@@ -19,9 +18,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
-    buildFeatures {
-        compose = true
-    }
     lint {
         warningsAsErrors = true
         abortOnError = true
@@ -33,5 +29,16 @@ android {
             "GradleDependency",
             "AndroidGradlePluginVersion",
         )
+    }
+}
+
+// The sqlite-bundled AAR only ships device ABIs; host unit tests need the JVM build's natives.
+val sqliteVersion = the<VersionCatalogsExtension>().named("libs").findVersion("sqlite").get().requiredVersion
+configurations.configureEach {
+    if (name.endsWith("UnitTestRuntimeClasspath")) {
+        resolutionStrategy.dependencySubstitution {
+            substitute(module("androidx.sqlite:sqlite-bundled-android"))
+                .using(module("androidx.sqlite:sqlite-bundled-jvm:$sqliteVersion"))
+        }
     }
 }

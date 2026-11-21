@@ -40,7 +40,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "SCENARIO", "false")
 
-        // API origin the UmbrellaGraph is built with. Override for a local
+        // API origin the network layer talks to. Override for a local
         // mock/proxy via `-Pmelon.apiBaseUrl=http://127.0.0.1:8787` (pair
         // with `adb reverse tcp:8787 tcp:8787` on a device/emulator).
         val apiBaseUrl = providers.gradleProperty("melon.apiBaseUrl")
@@ -187,7 +187,31 @@ dependencies {
     lintChecks(project(":apps:android:lint-checks"))
     implementation(project(":apps:android:design-system"))
     implementation(project(":apps:android:mvi"))
-    implementation(project(":packages:shared-kmp:umbrella"))
+
+    implementation(project(":apps:android:core:analytics"))
+    implementation(project(":apps:android:core:common"))
+    implementation(project(":apps:android:core:logging"))
+    implementation(project(":apps:android:core:network"))
+    implementation(project(":apps:android:core:session"))
+    implementation(project(":apps:android:core:sync"))
+    implementation(project(":apps:android:features:auth"))
+    implementation(project(":apps:android:features:calendar"))
+    implementation(project(":apps:android:features:campusevent"))
+    implementation(project(":apps:android:features:courseprogress"))
+    implementation(project(":apps:android:features:dashboard"))
+    implementation(project(":apps:android:features:disciplines"))
+    implementation(project(":apps:android:features:enrollment"))
+    implementation(project(":apps:android:features:library"))
+    implementation(project(":apps:android:features:materials"))
+    implementation(project(":apps:android:features:me"))
+    implementation(project(":apps:android:features:messages"))
+    implementation(project(":apps:android:features:notifications"))
+    implementation(project(":apps:android:features:overview"))
+    implementation(project(":apps:android:features:paradoxo"))
+    implementation(project(":apps:android:features:schedule"))
+    implementation(project(":apps:android:features:settings"))
+    implementation(project(":apps:android:features:sync"))
+    implementation(project(":apps:android:features:transit"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

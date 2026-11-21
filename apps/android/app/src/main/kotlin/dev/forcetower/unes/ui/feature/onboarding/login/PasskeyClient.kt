@@ -26,7 +26,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
 
 /**
- * Bridges shared-kmp's `PasskeyChallenge` / `PasskeyAssertion` over
+ * Bridges the auth module's `PasskeyChallenge` / `PasskeyAssertion` over
  * androidx.credentials.CredentialManager — the Android counterpart of the iOS
  * `PasskeyAuthenticator`. The platform layer already returns base64url-encoded
  * binary fields, which is exactly what the server expects, so we just forward.

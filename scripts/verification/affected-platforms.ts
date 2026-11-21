@@ -8,7 +8,6 @@ export function affectedPlatforms(paths: string[]) {
       continue;
     if (
       path.startsWith("apps/android/") ||
-      path.startsWith("packages/shared-kmp/") ||
       /^(build-logic\/|gradle\/|gradlew(?:\.bat)?$|.*\.gradle\.kts$|gradle\.properties$)/.test(path)
     ) {
       selected.android = true;
