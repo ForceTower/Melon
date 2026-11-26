@@ -18,9 +18,9 @@ private val Context.commuteLiveDataStore by preferencesDataStore(name = "commute
 @Singleton
 internal class CommuteLiveUpdateStore @Inject constructor(
     @ApplicationContext context: Context,
+    private val json: Json,
 ) {
     private val dataStore = context.commuteLiveDataStore
-    private val json = Json { ignoreUnknownKeys = true }
 
     val record: Flow<CommuteLiveRecord?> = dataStore.data.map { preferences -> preferences[recordKey]?.let(::decode) }
 

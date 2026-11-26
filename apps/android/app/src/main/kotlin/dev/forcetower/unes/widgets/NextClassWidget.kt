@@ -29,6 +29,7 @@ import dev.forcetower.unes.widgets.views.NextClassLargeContent
 import dev.forcetower.unes.widgets.views.NextClassMediumContent
 import dev.forcetower.unes.widgets.views.NextClassSmallContent
 import dev.forcetower.unes.widgets.views.WidgetCardSurface
+import kotlinx.serialization.json.Json
 
 // "Próxima aula" — one Glance widget exposed in three home-screen sizes that
 // the user can resize between. Mirrors `NextClassWidget` on iOS (Small /
@@ -41,7 +42,9 @@ import dev.forcetower.unes.widgets.views.WidgetCardSurface
 // same allocations positioned around a newer clock. The receiver schedules
 // per-minute self-updates via `AlarmManager` while the widget is bound, so
 // the countdown / progress bar tick without needing a fresh snapshot push.
-internal class NextClassWidget : GlanceAppWidget() {
+internal class NextClassWidget(
+    private val json: Json,
+) : GlanceAppWidget() {
 
     // `Exact` recomposes against the real cell size each time the user
     // resizes, instead of snapping to a fixed `Responsive` breakpoint set.
@@ -57,13 +60,13 @@ internal class NextClassWidget : GlanceAppWidget() {
         id: GlanceId,
     ) {
         provideContent {
-            NextClassWidgetContent()
+            NextClassWidgetContent(json)
         }
     }
 }
 
 @Composable
-private fun NextClassWidgetContent() {
+private fun NextClassWidgetContent(json: Json) {
     val context = LocalContext.current
     val size = LocalSize.current
 
@@ -74,7 +77,7 @@ private fun NextClassWidgetContent() {
     // pushes from the host.
     val theme = remember { resolveTheme(context) }
     val isDark = theme === MelonWidgetTheme.dark
-    val entry = remember(size, isDark) { resolveEntry(context, isDark) }
+    val entry = remember(size, isDark) { resolveEntry(context, json, isDark) }
     val background = remember(theme) { MeshBackgroundBitmap.render(theme) }
 
     val layout = chooseLayout(size)
@@ -153,8 +156,9 @@ private fun chooseLayout(size: DpSize): WidgetLayoutChoice =
 
 private fun resolveEntry(
     context: Context,
+    json: Json,
     isDark: Boolean,
-): NextClassEntry = loadCurrentEntry(context, isDark) ?: NextClassEntry.placeholder
+): NextClassEntry = loadCurrentEntry(context, json, isDark) ?: NextClassEntry.placeholder
 
 // Widgets follow the **system** appearance (not the app's theme override) per
 // the iOS handoff — read it from the host context's UI mode rather than

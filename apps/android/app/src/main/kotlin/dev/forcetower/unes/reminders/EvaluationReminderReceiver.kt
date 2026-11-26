@@ -12,15 +12,21 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import dagger.hilt.android.AndroidEntryPoint
 import dev.forcetower.unes.MainActivity
 import dev.forcetower.unes.R
+import javax.inject.Inject
+import kotlinx.serialization.json.Json
 
 // Fires the "Avaliação amanhã" notifications from the on-disk snapshot and
 // re-arms the next alarm. Also the boot/clock-change hook: RTC alarms don't
 // survive a reboot and are pinned to wall-clock time, so both paths re-anchor
-// from the snapshot. No DI on purpose — everything it needs is the snapshot
-// file and system services, same isolation the widget receiver keeps.
+// from the snapshot. It needs only the snapshot file and system services — no
+// database — same isolation the widget receiver keeps.
+@AndroidEntryPoint
 internal class EvaluationReminderReceiver : BroadcastReceiver() {
+
+    @Inject lateinit var json: Json
 
     override fun onReceive(
         context: Context,
@@ -29,17 +35,17 @@ internal class EvaluationReminderReceiver : BroadcastReceiver() {
         when (intent.action) {
             ACTION_FIRE -> {
                 postDueReminders(context)
-                EvaluationReminderAlarms.rearm(context)
+                EvaluationReminderAlarms.rearm(context, json)
             }
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
-            -> EvaluationReminderAlarms.rearm(context)
+            -> EvaluationReminderAlarms.rearm(context, json)
         }
     }
 
     private fun postDueReminders(context: Context) {
-        val snapshot = EvaluationReminderSnapshot.load(context) ?: return
+        val snapshot = EvaluationReminderSnapshot.load(context, json) ?: return
         val due = EvaluationReminderAlarms.dueEntries(snapshot, System.currentTimeMillis())
         if (due.isEmpty()) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&

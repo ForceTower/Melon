@@ -8,15 +8,22 @@ import android.content.Context
 import android.content.Intent
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import dagger.hilt.android.AndroidEntryPoint
 import java.util.Calendar
+import javax.inject.Inject
+import kotlinx.serialization.json.Json
 
 // Bridges Glance's `NextClassWidget` into the system widget host. Standard
 // `GlanceAppWidgetReceiver` plumbing — `NextClassWidget` does the rendering;
 // this class handles bind/unbind and tick scheduling so the countdown keeps
 // rolling even when no fresh snapshot landed from the host process.
+@AndroidEntryPoint
 internal class NextClassWidgetReceiver : GlanceAppWidgetReceiver() {
 
-    override val glanceAppWidget: GlanceAppWidget = NextClassWidget()
+    @Inject lateinit var json: Json
+
+    // Lazy: Hilt injects in onReceive, after construction.
+    override val glanceAppWidget: GlanceAppWidget by lazy { NextClassWidget(json) }
 
     override fun onUpdate(
         context: Context,
@@ -75,7 +82,7 @@ internal class NextClassWidgetReceiver : GlanceAppWidgetReceiver() {
     private fun scheduleNextTick(context: Context) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
         val nowMs = System.currentTimeMillis()
-        val entry = runCatching { loadCurrentEntry(context) }.getOrNull()
+        val entry = runCatching { loadCurrentEntry(context, json) }.getOrNull()
         val nextAtMs = nextTickEpochMs(entry, nowMs)
         val pi = tickPendingIntent(context)
         // Inexact alarm — AppWidget refreshes don't need to fire on the exact

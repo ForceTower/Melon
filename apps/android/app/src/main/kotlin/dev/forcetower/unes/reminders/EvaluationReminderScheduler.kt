@@ -14,8 +14,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.Json
 
-// Keeps the reminder snapshot and its alarm honest: collects the KMP
+// Keeps the reminder snapshot and its alarm honest: collects the
 // upcoming-evaluation flow gated by the Remote Config flag and the device-
 // local switch, writes the snapshot, and re-arms the next 20:00-eve alarm.
 // A gate turning off (or the last evaluation being graded) writes an empty
@@ -28,6 +29,7 @@ internal class EvaluationReminderScheduler @Inject constructor(
     private val preferences: EvaluationReminderPreferenceStore,
     private val featureFlags: FeatureFlags,
     @param:ApplicationScope private val scope: CoroutineScope,
+    private val json: Json,
     logger: Logger,
 ) {
     private val log = logger.withTag("EvaluationReminderScheduler")
@@ -56,9 +58,9 @@ internal class EvaluationReminderScheduler @Inject constructor(
                             )
                         },
                     )
-                    runCatching { EvaluationReminderSnapshot.save(context, snapshot) }
+                    runCatching { EvaluationReminderSnapshot.save(context, json, snapshot) }
                         .onFailure { log.w(it) { "reminder snapshot write failed" } }
-                    EvaluationReminderAlarms.rearm(context)
+                    EvaluationReminderAlarms.rearm(context, json)
                     log.d { "reminder snapshot published count=${snapshot.reminders.size}" }
                 }
         }

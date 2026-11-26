@@ -5,6 +5,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import java.util.Calendar
+import kotlinx.serialization.json.Json
 
 // Alarm math + arming, shared by the publisher (data changed) and the
 // receiver (fired / boot / clock change). One pending alarm at a time — the
@@ -15,9 +16,12 @@ internal object EvaluationReminderAlarms {
     // day-only upstream, so "20:00 na véspera" stands in for "before the exam".
     const val FIRE_HOUR = 20
 
-    fun rearm(context: Context) {
+    fun rearm(
+        context: Context,
+        json: Json,
+    ) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
-        val snapshot = EvaluationReminderSnapshot.load(context)
+        val snapshot = EvaluationReminderSnapshot.load(context, json)
         val nowMs = System.currentTimeMillis()
         val nextAtMs = snapshot?.let { nextFireEpochMs(it, nowMs) }
         val pi = firePendingIntent(context)
