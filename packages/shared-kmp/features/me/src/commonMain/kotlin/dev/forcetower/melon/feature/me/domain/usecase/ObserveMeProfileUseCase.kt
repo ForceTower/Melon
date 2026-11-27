@@ -164,13 +164,18 @@ class ObserveMeProfileUseCase internal constructor(
 
     // 1-based position of the active semester among enrolled semesters. When
     // the active semester has no enrollments yet (enrollment window), it
-    // still counts as the next one after the enrolled history.
+    // still counts as the next one after the enrolled history. Extra terms
+    // ("20252E") extend the regular semester before them, so they never
+    // take a position of their own.
     private fun semesterOrdinal(
         slice: ProfileSlice,
         active: SemesterEntity,
-    ): Int {
+    ): Int? {
         val enrolledIds = slice.enrollments.mapTo(mutableSetOf()) { it.semesterId }
-        return slice.semesters.count { it.id in enrolledIds && it.startDate < active.startDate } + 1
+        val previous = slice.semesters.count {
+            it.id in enrolledIds && it.startDate < active.startDate && !it.isExtraTerm()
+        }
+        return if (active.isExtraTerm()) previous.takeIf { it > 0 } else previous + 1
     }
 
     private fun buildIdentity(
@@ -287,6 +292,12 @@ private fun pickActiveSemester(
     return all.firstOrNull { it.startDate <= todayIso && todayIso <= it.endDate }
         ?: all.maxByOrNull { it.startDate }
 }
+
+// Same undergrad shapes the backend's parseTrack accepts, with the suffix required.
+private val EXTRA_TERM = Regex("""(20\d\d(\.[12])?|20\d{3})[-\s]*(F(érias)?|Extra|E)""", RegexOption.IGNORE_CASE)
+
+private fun SemesterEntity.isExtraTerm(): Boolean =
+    EXTRA_TERM.matches(code.trim()) || EXTRA_TERM.matches(description.trim())
 
 // Duplicated from ObserveDisciplinesListUseCase — a 2-function helper isn't
 // worth a dependency between feature modules. Keep in lockstep.
