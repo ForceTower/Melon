@@ -60,11 +60,16 @@ private func detailPayload(
                 id: "gt-2", studentClassId: "sc-t", name: "II Avaliação", nameShort: "AV2",
                 ordinal: 2, value: nil, date: "2026-05-19", platformId: "pg-2", weight: "2.5"
             ),
-            .init(
-                id: "gp-1", studentClassId: "sc-p", name: "Relatórios", nameShort: "LAB",
-                ordinal: distinctPracticeGrades ? 1 : 3, value: "9.0", date: nil,
-                platformId: distinctPracticeGrades ? "pg-lab" : "pg-1", weight: "5"
-            ),
+            distinctPracticeGrades
+                ? .init(
+                    id: "gp-1", studentClassId: "sc-p", name: "Relatórios", nameShort: "LAB",
+                    ordinal: 1, value: "9.0", date: nil, platformId: "pg-lab", weight: "5"
+                )
+                // AV1 replicated onto the practice group row, as upstream sends it.
+                : .init(
+                    id: "gp-1", studentClassId: "sc-p", name: "I Avaliação", nameShort: "AV1",
+                    ordinal: 1, value: "6.8", date: "2026-04-07", platformId: "pg-1", weight: "2.5"
+                ),
         ] + (withFinalExam ? [
             // Replicated across group rows like every other grade; ordinal 0
             // — the upstream shape that must not sort ahead of the AVs.
@@ -121,6 +126,25 @@ struct DisciplineDetailMappingTests {
         // AV2 is 31 days out from the pinned "today".
         #expect(detail.sections[0].grades[1].daysUntil == 31)
         #expect(detail.sections[0].grades[0].daysUntil == nil)
+    }
+
+    /// Upstream can hand a later evaluation the id of an earlier one (an AV3
+    /// the teacher created from AV2's activity).
+    @Test
+    func gradesSharingAnUpstreamIdAllShow() {
+        var snapshot = detailPayload().snapshot
+        snapshot.studentGrades.append(
+            StudentGradeRecord(
+                id: "gt-3", semesterId: "sem1", studentClassId: "sc-t", name: "II Avaliação", nameShort: "AV3",
+                ordinal: 3, value: "9.0", date: "2026-05-26", platformId: "pg-2", weight: "2.5"
+            )
+        )
+        let detail = snapshot.disciplineDetail(disciplineId: "d-fis", now: now, calendar: calendar)!
+        let summary = snapshot.disciplineSummaries(now: now, calendar: calendar)[0]
+
+        #expect(detail.grades(forGroup: nil).map(\.label) == ["AV1", "AV2", "AV3"])
+        #expect(summary.grades.map(\.label) == ["AV1", "AV2", "AV3"])
+        #expect(Set(detail.grades(forGroup: nil).map(\.id)).count == 3)
     }
 
     @Test

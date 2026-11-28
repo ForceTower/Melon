@@ -92,7 +92,7 @@ extension SemesterSnapshot {
             let grades = (gradesByStudentClass[enrollment.studentClass.id] ?? [])
                 .filter { !isFinalExamRow($0) }
                 .sorted { ($0.ordinal, $0.date ?? "", $0.id) < ($1.ordinal, $1.date ?? "", $1.id) }
-                .filter { seenGradeKeys.insert($0.platformId ?? $0.id).inserted }
+                .filter { seenGradeKeys.insert($0.gradeKey).inserted }
             guard !grades.isEmpty else { return nil }
             return DisciplineGradeSection(
                 id: enrollment.group.id,
@@ -100,7 +100,7 @@ extension SemesterSnapshot {
                 groupCode: enrollment.group.groupName,
                 grades: grades.map { grade in
                     DisciplineDetailGrade(
-                        id: grade.platformId ?? grade.id,
+                        id: grade.gradeKey,
                         label: gradeLabel(grade),
                         title: gradeTitle(grade),
                         value: grade.value.flatMap(parseDecimal),
@@ -135,7 +135,7 @@ extension SemesterSnapshot {
             }
             .map { grade in
                 DisciplineDetailGrade(
-                    id: grade.platformId ?? grade.id,
+                    id: grade.gradeKey,
                     label: String.localized(.disciplinesDetailFinalExamLabel),
                     title: gradeTitle(grade),
                     value: grade.value.flatMap(parseDecimal),

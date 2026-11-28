@@ -90,9 +90,10 @@ internal fun buildDisciplineDetail(
     // UI doesn't show N copies of every grade on multi-group disciplines.
     // `distinctBy` keeps the first occurrence, and SQL already orders by
     // (classId, evaluation.position, ordinal), so "first" lands on the
-    // alphabetically-first class's copy — arbitrary but consistent.
+    // alphabetically-first class's copy — arbitrary but consistent. Upstream
+    // can reuse one id across a discipline's evaluations, hence the ordinal.
     val dedupedGrades = grades
-        .distinctBy { it.gradePlatformId }
+        .distinctBy { it.gradePlatformId to it.ordinal }
         .sortedWith(compareBy({ it.evaluationPosition }, { it.ordinal }))
 
     // One merged section; null classId / groupName make it render across

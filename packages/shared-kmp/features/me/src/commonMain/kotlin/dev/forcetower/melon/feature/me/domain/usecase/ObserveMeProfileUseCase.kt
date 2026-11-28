@@ -266,10 +266,11 @@ class ObserveMeProfileUseCase internal constructor(
     ): Double? {
         val rows = enrollments ?: return null
         // Dedup by upstream id so multi-group disciplines (same grade set
-        // replicated per StudentClass) aren't double-weighted in CR.
+        // replicated per StudentClass) aren't double-weighted in CR. Upstream
+        // can reuse one id across a discipline's evaluations, hence the ordinal.
         val grades = rows
             .flatMap { gradesByStudentClass[it.studentClassId].orEmpty() }
-            .distinctBy { it.gradePlatformId }
+            .distinctBy { it.gradePlatformId to it.ordinal }
         return weightedAverage(grades)
     }
 

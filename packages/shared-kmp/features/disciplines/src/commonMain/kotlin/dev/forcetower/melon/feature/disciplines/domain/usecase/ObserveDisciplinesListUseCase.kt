@@ -106,10 +106,11 @@ private fun buildItem(
     // Dedup by upstream id: multi-group disciplines have the same grade set
     // replicated into every StudentClass (see `applyDiscipline`), so without
     // this the list card would show N copies and the weighted average would
-    // over-weight multi-group disciplines when rolled up into CR.
+    // over-weight multi-group disciplines when rolled up into CR. Upstream can
+    // reuse one id across a discipline's evaluations, hence the ordinal.
     val allGrades = studentClassIds
         .flatMap { gradesByStudentClass[it].orEmpty() }
-        .distinctBy { it.gradePlatformId }
+        .distinctBy { it.gradePlatformId to it.ordinal }
         .sortedBy { it.ordinal }
     val partialAverage = weightedAverage(allGrades.filterNot { isFinalExam(it.name, it.nameShort) })
 

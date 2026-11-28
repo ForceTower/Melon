@@ -49,9 +49,10 @@ internal object DisciplineListFixtures {
         nameShort: String?,
         value: String?,
         weight: String = "1.00",
+        platformId: String = "p$ordinal",
     ) = PartialGradeRow(
         gradeId = "g$ordinal",
-        gradePlatformId = "p$ordinal",
+        gradePlatformId = platformId,
         studentClassId = "sc1",
         name = name,
         nameShort = nameShort,

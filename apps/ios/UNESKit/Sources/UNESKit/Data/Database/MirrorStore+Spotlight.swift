@@ -431,8 +431,8 @@ extension SemesterSnapshot {
 extension SemesterSnapshot {
     /// One entry per scheduled, still-pending evaluation, soonest first —
     /// the calendar-shaped data. The backend replicates the discipline-level
-    /// grade set onto every group row, so rows deduplicate by the detail
-    /// screen's grade key (`platformId ?? id`). Carries the evaluation name,
+    /// grade set onto every group row, so rows deduplicate by upstream grade
+    /// id (`platformId ?? id`). Carries the evaluation name,
     /// date, and discipline linkage only — never a value.
     func spotlightEvaluations(
         now: Date,

@@ -142,10 +142,16 @@ struct StudentGradeRecord: Codable, Equatable, Sendable, FetchableRecord, Persis
     /// yyyy-MM-dd.
     var date: String?
     /// Upstream grade id. The backend replicates the same grade set onto
-    /// every group row of a multi-group discipline; this is the dedup key.
+    /// every group row of a multi-group discipline; see `gradeKey`.
     var platformId: String? = nil
     /// Evaluation weight as a decimal string.
     var weight: String? = nil
+}
+
+extension StudentGradeRecord {
+    /// One grade across its group-row copies, and its row identity. Upstream
+    /// can reuse one id across a discipline's evaluations, hence the ordinal.
+    var gradeKey: String { "\(platformId ?? id)#\(ordinal)" }
 }
 
 struct LectureRecord: Codable, Equatable, Sendable, FetchableRecord, PersistableRecord {

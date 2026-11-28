@@ -41,7 +41,7 @@ extension SemesterSnapshot {
             let dedupedGrades = enrollments
                 .flatMap { gradesByStudentClass[$0.studentClass.id] ?? [] }
                 .sorted { ($0.ordinal, $0.date ?? "", $0.id) < ($1.ordinal, $1.date ?? "", $1.id) }
-                .filter { seenGradeKeys.insert($0.platformId ?? $0.id).inserted }
+                .filter { seenGradeKeys.insert($0.gradeKey).inserted }
             let grades = dedupedGrades.filter { !isFinalExamRow($0) }
             let finalExam = dedupedGrades.first(where: isFinalExamRow)
 
@@ -76,7 +76,7 @@ extension SemesterSnapshot {
                 groupsLabel: groupsLabel(for: enrollments.map(\.group)),
                 grades: grades.map {
                     DisciplineGrade(
-                        id: $0.platformId ?? $0.id,
+                        id: $0.gradeKey,
                         label: gradeLabel($0),
                         name: gradeTitle($0),
                         value: $0.value.flatMap(parseDecimal),
@@ -86,7 +86,7 @@ extension SemesterSnapshot {
                     // The SAGRES "Adicional" short label gives way to
                     // localized copy, same as the detail section.
                     [DisciplineGrade(
-                        id: $0.platformId ?? $0.id,
+                        id: $0.gradeKey,
                         label: String.localized(.disciplinesDetailFinalExamLabel),
                         name: gradeTitle($0),
                         value: $0.value.flatMap(parseDecimal),

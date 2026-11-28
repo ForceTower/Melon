@@ -74,8 +74,7 @@ public struct SpotlightEvaluation: Equatable, Codable, Sendable, Identifiable {
     public var id: String
     public var semesterId: String
     public var disciplineId: String
-    /// The deduplicated grade-row key (`platformId ?? id` — the detail
-    /// screen's grade id).
+    /// The deduplicated upstream grade id (`platformId ?? id`).
     public var gradeId: String
     /// "Prova 1 — Cálculo II"
     public var title: String
