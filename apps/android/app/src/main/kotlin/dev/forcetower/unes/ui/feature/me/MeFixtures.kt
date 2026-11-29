@@ -26,7 +26,7 @@ import dev.forcetower.unes.remote.FeatureGates
 // the labels stay translatable even though the catalogue itself is fixed.
 internal object MeFixtures {
     // Hero/progress placeholder used by previews only — the live screen hides
-    // those cards until the KMP profile flow emits.
+    // those cards until the profile flow emits.
     val identity = ProfileIdentity(
         name = "Mariana Nogueira",
         firstName = "Mariana",

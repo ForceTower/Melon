@@ -1,7 +1,7 @@
 package dev.forcetower.unes.ui.feature.overview
 
 // UI projection types for the "Hoje" screen (2026 redesign — dc project
-// `UNES Home - Android`). The screen maps raw KMP payloads into these; the
+// `UNES Home - Android`). The screen maps raw domain payloads into these; the
 // same types feed Compose previews on the components via `OverviewFixtures`.
 
 // Class payload shared by the hero's upcoming/live states.

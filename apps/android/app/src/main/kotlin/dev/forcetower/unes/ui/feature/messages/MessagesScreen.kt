@@ -69,7 +69,7 @@ import java.time.LocalDateTime
 // tonal-avatar rows. Tapping a row pushes `MessageDetail` onto the Messages
 // tab's back stack (see `ConnectedNavigator`).
 //
-// Driven by `MessagesViewModel`, which subscribes to the KMP inbox flow; the
+// Driven by `MessagesViewModel`, which subscribes to the inbox flow; the
 // per-message detail flow is started by `MessageDetailRoute` on composition
 // and torn down on dispose.
 @Composable

@@ -42,7 +42,7 @@ extension SemesterSnapshot {
     }
 
     /// The allocation with the smallest forward distance in the week from
-    /// `now`, using the same week-slot arithmetic as the KMP dashboard.
+    /// `now`, using the same week-slot arithmetic as Android's dashboard.
     private func nextClass(enrolledIds: Set<String>, now: Date, calendar: Calendar) -> NextClassInfo? {
         let minutesInDay = 24 * 60
         let minutesInWeek = 7 * minutesInDay

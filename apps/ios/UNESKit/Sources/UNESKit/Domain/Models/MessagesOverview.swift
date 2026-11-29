@@ -18,7 +18,7 @@ struct MessagesOverview: Equatable, Sendable {
 }
 
 /// Where a message came from, resolved from its source + scope rows the same
-/// way the KMP `MessageOriginResolver` does: app-authored messages are always
+/// way Android's `MessageOriginResolver` does: app-authored messages are always
 /// `.app`; otherwise the most specific scope wins (class → discipline,
 /// personal → direct, coordination → secretariat, course/university → campus,
 /// list → app) and scopeless upstream messages fall back to `.campus`.

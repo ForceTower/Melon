@@ -78,7 +78,7 @@ import kotlinx.coroutines.launch
 // Atual · Histórico backed by a swipeable pager, tonal course cards with the
 // média ring on Atual, and the accumulated-performance card + semester
 // accordions (+ tap-to-download placeholders) on Histórico. Consumes the same
-// KMP feed as before (`ObserveDisciplinesListUseCase`, `SyncSemesterUseCase`)
+// disciplines feed as before (`ObserveDisciplinesListUseCase`, `SyncSemesterUseCase`)
 // through `DisciplinesListViewModel`.
 @Composable
 internal fun DisciplinesScreen(
@@ -91,7 +91,7 @@ internal fun DisciplinesScreen(
     val palette = MaterialTheme.melon.palette
 
     // Color resolution depends on the palette CompositionLocal, so we tint the
-    // KMP-mapped projection here (the ViewModel left `color = Unspecified`).
+    // mapped projection here (the ViewModel left `color = Unspecified`).
     val current = remember(state.current, palette) { state.current?.tinted(palette) }
     val past = remember(state.past, palette) { state.past.map { it.tinted(palette) } }
 
@@ -505,8 +505,8 @@ private fun HistoryPane(
                 modifier = Modifier.fadeUpOnAppear(delayMs = 180 + index * 60),
             )
         }
-        // Pending placeholders — tap kicks off `SyncSemesterUseCase`. KMP
-        // re-emits with the semester moved into `past`, so the placeholder
+        // Pending placeholders — tap kicks off `SyncSemesterUseCase`. The
+        // flow re-emits with the semester moved into `past`, so the placeholder
         // disappears once the fetch lands.
         itemsIndexed(
             items = visiblePending,

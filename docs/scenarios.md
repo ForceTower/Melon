@@ -55,7 +55,7 @@ override guarded by the isolated build flag; ordinary builds cannot activate it.
 The notification journeys deliver the tap as a backend message push does: an
 intent to the running app carrying `kind`, `messageId` and `url` extras. The
 after-refresh variant serves the one-message page in `contracts/v1/messages.json`,
-which KMP decodes in `MessagesContractTest`; the mock also answers the read
+which Android decodes in `MessagesContractTest`; the mock also answers the read
 acknowledgment that opening the message sends.
 
 Enrollment uses the additional shared provider example `contracts/v1/enrollment.json`.

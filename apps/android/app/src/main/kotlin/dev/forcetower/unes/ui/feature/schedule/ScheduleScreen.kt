@@ -47,8 +47,8 @@ import dev.forcetower.unes.ui.feature.schedule.components.ScheduleWeekRail
 // connected timeline of tonal per-discipline cards with expandable quick
 // actions. A "Hoje" FAB jumps back to today whenever another day is
 // selected. Free days keep the Folio mascot (long-press opens the runner
-// easter egg). The `ScheduleViewModel` owns the KMP flow; this composable
-// maps the raw KMP payload into the local UI projection types.
+// easter egg). The `ScheduleViewModel` owns the schedule flow; this composable
+// maps the raw domain payload into the local UI projection types.
 @Composable
 internal fun ScheduleScreen(
     modifier: Modifier = Modifier,
@@ -96,8 +96,8 @@ private fun ScheduleContent(
     onOpenFolioRunner: () -> Unit = {},
 ) {
     var activeIdx by rememberSaveable { mutableIntStateOf(-1) }
-    // Seed the active day once the first valid emission lands — the KMP use
-    // case is the source of truth on what counts as "today".
+    // Seed the active day once the first valid emission lands — the use case
+    // is the source of truth on what counts as "today".
     LaunchedEffect(state.todayIdx >= 0) {
         if (activeIdx < 0 && state.todayIdx >= 0) {
             activeIdx = state.todayIdx.coerceAtLeast(0)

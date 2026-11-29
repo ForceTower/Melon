@@ -3,7 +3,7 @@ package dev.forcetower.unes.ui.feature.calendar
 import java.time.LocalDate
 
 // Seed data mirroring `CAL_EVENTS` in `screens-calendar-data.jsx`. Used only
-// by `@Preview`s; the live screen always pulls from the KMP flow.
+// by `@Preview`s; the live screen always pulls from the calendar flow.
 internal object CalendarFixtures {
     val events: List<CalendarEvent> = listOf(
         ev(

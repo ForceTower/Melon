@@ -27,8 +27,8 @@ import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-// Drives `DisciplineDetailScreen`. Subscribes to the same KMP detail flow iOS
-// uses (see `DisciplineDetailViewModel.swift`); each emission is mapped into
+// Drives `DisciplineDetailScreen`. Subscribes to the discipline detail flow,
+// mirroring iOS (see `DisciplineDetailViewModel.swift`); each emission is mapped into
 // the local UI projection by `mapDetail`. Until the first non-null emission
 // lands, the screen renders the seed Discipline carried over from the list.
 internal sealed interface DisciplineDetailIntent : UiIntent {

@@ -727,8 +727,8 @@ internal fun ConnectedScreen(
 
 // Minimal seed handed to `DisciplinesListViewModel` when an Overview/Schedule
 // tap pushes `DisciplineDetail`. The detail VM hydrates the full payload from
-// KMP via `offerId`; the seed only powers the first frame so the screen has
-// something to render before the flow emits.
+// the disciplines module via `offerId`; the seed only powers the first frame
+// so the screen has something to render before the flow emits.
 private fun seedDiscipline(
     code: String,
     title: String,

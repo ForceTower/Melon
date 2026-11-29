@@ -12,7 +12,7 @@ import dev.forcetower.melon.feature.messages.domain.model.MessageFeedSource
 // without Hilt wiring. Same attachments + timestamps end up
 // landing in the same date buckets as iOS once the mapper runs.
 //
-// The KMP feed has no `MODULE` origin — the two "module" fixtures from the
+// The messages feed has no `MODULE` origin — the two "module" fixtures from the
 // iOS bundle become app-origin entries here so the preview still exercises
 // the subject + preview row layout.
 internal object MessagesFixtures {

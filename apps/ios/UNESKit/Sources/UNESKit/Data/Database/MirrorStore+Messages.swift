@@ -254,7 +254,7 @@ extension MirrorStore {
         )
     }
 
-    /// The KMP `MessageOriginResolver` rule: app-authored messages are always
+    /// Android's `MessageOriginResolver` rule: app-authored messages are always
     /// `.app`; scopeless upstream ones fall back to `.campus`; otherwise the
     /// most specific scope decides.
     static func resolveOrigin(source: String?, scopes: [MessageScopeRecord]) -> MessageOrigin {

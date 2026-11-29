@@ -1,8 +1,8 @@
 # Native iOS verification
 
-Run from the repository root with Xcode 27.1 and an iOS 27 simulator. The native
-app and UNESKit remain independent of KMP. Install Bun through `mise install bun`
-for simulator selection and the hermetic HTTP server.
+Run from the repository root with Xcode 27.1 and an iOS 27 simulator. Install
+Bun through `mise install bun` for simulator selection and the hermetic HTTP
+server.
 
 ```sh
 bash apps/ios/verify.sh app

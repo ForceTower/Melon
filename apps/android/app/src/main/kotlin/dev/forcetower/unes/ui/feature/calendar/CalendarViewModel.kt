@@ -33,7 +33,7 @@ internal sealed interface CalendarIntent : UiIntent
 internal sealed interface CalendarEffect : UiEffect
 
 // Drives `CalendarScreen`. Filtering, view mode, and selection are all view
-// concerns — the VM projects the KMP flows and owns the personal-entry writes.
+// concerns — the VM projects the use case flows and owns the personal-entry writes.
 @HiltViewModel
 internal class CalendarViewModel @Inject constructor(
     observeEvents: ObserveCalendarEventsUseCase,

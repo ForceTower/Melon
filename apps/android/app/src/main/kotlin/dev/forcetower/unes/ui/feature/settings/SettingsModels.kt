@@ -20,7 +20,7 @@ internal enum class SpoilerMode(
     }
 }
 
-// Full UI state bag. Identity comes from the KMP profile flow, credentials
+// Full UI state bag. Identity comes from the profile flow, credentials
 // from the vault flow, and the toggles from `ObserveSettingsUseCase`; each
 // toggle write goes through `UpdateSettingsUseCase` so the local DAO flips
 // first and the network PATCH reconciles afterwards. The theme mode is
@@ -68,7 +68,7 @@ internal data class SettingsUiState(
 private fun countOn(vararg values: Boolean): Int = values.count { it }
 
 // Identifiers for each notification toggle so the screen can route taps back
-// through one mutator instead of nine. Mapped to the corresponding KMP patch
+// through one mutator instead of nine. Mapped to the corresponding settings patch
 // field by `SettingsViewModel.toggle`.
 internal enum class NotifToggle {
     MsgBroadcast,

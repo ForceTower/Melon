@@ -51,7 +51,7 @@ class RefreshSessionUseCase @Inject internal constructor(
             is Outcome.Ok -> listOutcome.value
         }
 
-        // Same rule as the KMP dashboard and iOS: every semester whose
+        // Same rule as the dashboard module and iOS: every semester whose
         // [startDate, endDate] contains today; between terms, the most recent
         // one. Lex compare of yyyy-MM-dd matches calendar order.
         val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date.toString()

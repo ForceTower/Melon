@@ -16,7 +16,7 @@ import dev.forcetower.unes.ui.feature.disciplines.DisciplineGroup
 import dev.forcetower.unes.ui.feature.disciplines.GradeEntry
 import dev.forcetower.unes.ui.feature.disciplines.GradeSection
 
-// KMP `DisciplineDetail` → presentation `Discipline`. Mirrors iOS
+// Domain `DisciplineDetail` → presentation `Discipline`. Mirrors iOS
 // `DisciplineDetailViewModel.map(detail:seed:)` so both clients land on the
 // same projection. Color is left as `Color.Unspecified` here; the screen
 // resolves it against the live palette via `ColorFor.discipline`.
@@ -82,7 +82,7 @@ private fun mapGroup(raw: KmpGroup) =
 
 private fun isFinalExamGrade(raw: KmpGrade): Boolean = isFinalExam(raw.gradeName, raw.gradeNameShort)
 
-// KMP emits a single merged section per discipline (groupName null, kind ""
+// The use case emits a single merged section per discipline (groupName null, kind ""
 // on multi-group). The UI's section header reads `name`, so a blank kind
 // falls back to "Notas".
 private fun mapSection(

@@ -11,7 +11,7 @@ struct Semester: Equatable, Sendable, Identifiable {
 
 extension [Semester] {
     /// First semester whose [startDate, endDate] contains today; otherwise the
-    /// most recent one. Same rule the KMP dashboard uses.
+    /// most recent one. Same rule Android's dashboard uses.
     func active(today: String) -> Semester? {
         first { $0.startDate <= today && today <= $0.endDate }
             ?? self.max { $0.startDate < $1.startDate }

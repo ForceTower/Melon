@@ -254,7 +254,7 @@ internal class OverviewViewModel @Inject constructor(
             foregroundSignal.pulses.collect { refreshCredentialStatus() }
         }
         // Clock ticker — refreshes greeting/eyebrow/countdown labels without
-        // forcing KMP flows to re-emit. Mirrors iOS `runClockTicker`.
+        // forcing the use case flows to re-emit. Mirrors iOS `runClockTicker`.
         viewModelScope.launch {
             while (isActive) {
                 setState { copy(clock = appClock.now(), timeZone = appClock.timeZone, locale = Locale.getDefault()) }

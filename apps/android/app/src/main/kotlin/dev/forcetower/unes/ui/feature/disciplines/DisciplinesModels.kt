@@ -8,7 +8,7 @@ import dev.forcetower.unes.ui.feature.overview.ColorFor
 // UI projection types for the Disciplinas screen. Mirrors iOS
 // `DisciplineModels.swift` — same field names, same derived helpers — so the
 // list/detail components can read either platform's payload without renaming.
-// Built from the KMP `DisciplinesListState` / `DisciplineDetail` flow output
+// Built from the domain `DisciplinesListState` / `DisciplineDetail` flow output
 // in `DisciplinesListViewModel.kt`.
 
 internal data class GradeEntry(
@@ -115,7 +115,7 @@ internal data class Discipline(
     // Score stays null until the grade is published.
     val finalExam: GradeEntry? = null,
     // Keys carried for the detail-view handoff. Populated when the data
-    // originates from the KMP feed.
+    // originates from the disciplines feed.
     val disciplineId: String? = null,
     val offerId: String? = null,
     val semesterId: String? = null,
@@ -267,7 +267,7 @@ internal val Discipline.nextEvaluation: GradeEntry?
 
 // Filter sections to those visible for the currently-selected group pill.
 // `null` (= "Tudo") returns all sections; a specific group returns only its
-// sections plus any group-agnostic ones (KMP emits one merged section with
+// sections plus any group-agnostic ones (the use case emits one merged section with
 // `group = null` so it stays visible across every pill).
 internal fun Discipline.sectionsForGroup(groupCode: String?): List<GradeSection> {
     if (groupCode == null) return sections
@@ -330,7 +330,7 @@ internal fun Discipline.tinted(palette: MelonPaletteColors): Discipline =
 // ───────── Date helpers ─────────
 
 internal object DisciplineDateFormatting {
-    // KMP emits ISO "yyyy-MM-dd"; the UI reads "dd/MM/yyyy" — same conversion
+    // The disciplines module emits ISO "yyyy-MM-dd"; the UI reads "dd/MM/yyyy" — same conversion
     // iOS uses in `DisciplineDateFormatting.swift`.
     fun ddMmYyyy(iso: String?): String? {
         if (iso == null || iso.length < 10) return null
