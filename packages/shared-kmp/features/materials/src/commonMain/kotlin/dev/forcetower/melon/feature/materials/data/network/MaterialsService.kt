@@ -26,7 +26,9 @@ import dev.forcetower.melon.feature.materials.domain.model.MaterialUploader
 import dev.forcetower.melon.feature.materials.domain.model.MaterialsDisciplineDetails
 import dev.forcetower.melon.feature.materials.domain.model.MaterialsError
 import dev.forcetower.melon.feature.materials.domain.model.MaterialsOverview
+import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.HttpClientEngine
@@ -46,7 +48,9 @@ import kotlinx.coroutines.CancellationException
 // live (nothing mirrors into the local DB); mutations are fire-and-confirm so
 // callers can apply optimistic UI and roll back on Err. Mirrors iOS
 // `MaterialsRepository+Live.swift`, which defined the contract client-first.
+// App-scoped: an unclosed client stays a child of the shared engine's job.
 @Inject
+@SingleIn(AppScope::class)
 internal class MaterialsService(
     private val client: HttpClient,
     engine: HttpClientEngine,

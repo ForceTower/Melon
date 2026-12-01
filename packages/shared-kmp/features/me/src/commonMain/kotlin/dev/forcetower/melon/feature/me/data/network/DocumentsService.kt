@@ -5,7 +5,9 @@ import dev.forcetower.melon.core.network.ApiEnvelope
 import dev.forcetower.melon.feature.me.domain.model.AcademicDocument
 import dev.forcetower.melon.feature.me.domain.model.DocumentFetchError
 import dev.forcetower.melon.feature.me.domain.model.FetchedAcademicDocument
+import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.HttpClientEngine
@@ -23,7 +25,9 @@ import kotlinx.serialization.Serializable
 // (carrying the reCAPTCHA answer when one was demanded) and stores it
 // server-side; the response is a short-lived presigned URL this client then
 // downloads. Mirrors iOS `DocumentsRepository`.
+// App-scoped: an unclosed client stays a child of the shared engine's job.
 @Inject
+@SingleIn(AppScope::class)
 internal class DocumentsService(
     private val client: HttpClient,
     engine: HttpClientEngine,
