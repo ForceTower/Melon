@@ -60,6 +60,8 @@ internal fun RecaptchaWebView(
                 )
             }
         },
+        // Stops the page and frees its renderer now, not whenever GC finalizes the view.
+        onRelease = { it.destroy() },
     )
 }
 
