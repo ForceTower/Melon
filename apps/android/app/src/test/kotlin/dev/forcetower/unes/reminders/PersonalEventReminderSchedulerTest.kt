@@ -2,6 +2,7 @@ package dev.forcetower.unes.reminders
 
 import android.content.Context
 import co.touchlab.kermit.Logger
+import dev.forcetower.melon.core.network.apiJson
 import dev.forcetower.melon.feature.calendar.domain.model.PersonalEvent
 import dev.forcetower.melon.feature.calendar.domain.model.PersonalEventCategory
 import dev.forcetower.melon.feature.calendar.domain.model.PersonalEventReminder
@@ -34,6 +35,7 @@ internal class PersonalEventReminderSchedulerTest {
         every { context.getSystemService(Context.ALARM_SERVICE) } returns null
     }
     private val events = MutableSharedFlow<List<PersonalEvent>>(replay = 1, extraBufferCapacity = 8)
+    private val json = apiJson()
 
     @AfterTest
     fun tearDown() {
@@ -71,11 +73,12 @@ internal class PersonalEventReminderSchedulerTest {
     private fun TestScope.startScheduler() {
         val observeEvents = mockk<ObservePersonalEventsUseCase>()
         every { observeEvents() } returns events
-        PersonalEventReminderScheduler(context, observeEvents, backgroundScope, Logger).start()
+        PersonalEventReminderScheduler(context, observeEvents, backgroundScope, json, Logger).start()
         runCurrent()
     }
 
-    private fun published(): PersonalEventReminderSnapshot = assertNotNull(PersonalEventReminderSnapshot.load(context))
+    private fun published(): PersonalEventReminderSnapshot =
+        assertNotNull(PersonalEventReminderSnapshot.load(context, json))
 
     private fun event(
         id: String,

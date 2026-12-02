@@ -25,14 +25,12 @@ internal data class PersonalEventReminderSnapshot(
     companion object {
         const val FILE_NAME = "personal-event-reminders.json"
 
-        private val json = Json {
-            ignoreUnknownKeys = true
-            encodeDefaults = true
-        }
-
         fun file(context: Context): File = File(context.filesDir, FILE_NAME)
 
-        fun load(context: Context): PersonalEventReminderSnapshot? {
+        fun load(
+            context: Context,
+            json: Json,
+        ): PersonalEventReminderSnapshot? {
             val f = file(context)
             if (!f.exists()) return null
             return runCatching {
@@ -42,6 +40,7 @@ internal data class PersonalEventReminderSnapshot(
 
         fun save(
             context: Context,
+            json: Json,
             snapshot: PersonalEventReminderSnapshot,
         ) {
             val f = file(context)

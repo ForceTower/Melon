@@ -1,6 +1,7 @@
 package dev.forcetower.unes.ui.feature.me.documents
 
 import android.content.Context
+import dev.forcetower.melon.core.network.apiJson
 import dev.forcetower.melon.core.session.domain.SessionStore
 import dev.forcetower.melon.core.session.domain.model.AuthState
 import dev.forcetower.melon.core.session.domain.model.User
@@ -21,7 +22,7 @@ internal class LocalDocumentStoreTest {
     private val filesDir = createTempDirectory("local-documents").toFile()
     private val context = mockk<Context>().also { every { it.filesDir } returns filesDir }
     private val sessionStore = mockk<SessionStore>()
-    private val store = LocalDocumentStore(context, sessionStore)
+    private val store = LocalDocumentStore(context, sessionStore, apiJson())
 
     @AfterTest
     fun tearDown() {

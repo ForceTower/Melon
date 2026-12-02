@@ -28,14 +28,12 @@ internal data class EvaluationReminderSnapshot(
     companion object {
         const val FILE_NAME = "evaluation-reminders.json"
 
-        private val json = Json {
-            ignoreUnknownKeys = true
-            encodeDefaults = true
-        }
-
         fun file(context: Context): File = File(context.filesDir, FILE_NAME)
 
-        fun load(context: Context): EvaluationReminderSnapshot? {
+        fun load(
+            context: Context,
+            json: Json,
+        ): EvaluationReminderSnapshot? {
             val f = file(context)
             if (!f.exists()) return null
             return runCatching {
@@ -45,6 +43,7 @@ internal data class EvaluationReminderSnapshot(
 
         fun save(
             context: Context,
+            json: Json,
             snapshot: EvaluationReminderSnapshot,
         ) {
             val f = file(context)

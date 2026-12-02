@@ -51,17 +51,12 @@ internal data class WidgetSnapshot(
     companion object {
         const val FILE_NAME = "next-class-snapshot.json"
 
-        // Format used by both reader and writer; lenient so an extra field
-        // shipped by a newer producer doesn't break an older consumer (and
-        // vice versa during in-flight upgrades).
-        private val json = Json {
-            ignoreUnknownKeys = true
-            encodeDefaults = true
-        }
-
         fun file(context: Context): File = File(context.filesDir, FILE_NAME)
 
-        fun load(context: Context): WidgetSnapshot? {
+        fun load(
+            context: Context,
+            json: Json,
+        ): WidgetSnapshot? {
             val f = file(context)
             if (!f.exists()) return null
             return runCatching {
@@ -71,6 +66,7 @@ internal data class WidgetSnapshot(
 
         fun save(
             context: Context,
+            json: Json,
             snapshot: WidgetSnapshot,
         ) {
             val f = file(context)
@@ -104,9 +100,10 @@ internal data class WidgetSnapshot(
 // false (the bar/subject colors aren't read by the alarm scheduler).
 internal fun loadCurrentEntry(
     context: Context,
+    json: Json,
     isDark: Boolean = false,
 ): NextClassEntry? {
-    val snapshot = WidgetSnapshot.load(context) ?: return null
+    val snapshot = WidgetSnapshot.load(context, json) ?: return null
     val tz = TimeZone.getDefault()
     val now = Calendar.getInstance(tz)
     val nowMinutes = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)

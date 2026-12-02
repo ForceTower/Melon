@@ -12,6 +12,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
 
 internal sealed interface LicensesIntent : UiIntent
 internal sealed interface LicensesEffect : UiEffect
@@ -31,12 +32,13 @@ internal data class LicensesUiState(
 @HiltViewModel
 internal class LicensesViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
+    private val json: Json,
 ) : MviViewModel<LicensesUiState, LicensesIntent, LicensesEffect>(LicensesUiState()) {
 
     init {
         viewModelScope.launch {
             val (loaded, size) = withContext(Dispatchers.IO) {
-                LicensesAssetLoader.load(context) to LicensesAssetLoader.rawManifest(context)?.size
+                LicensesAssetLoader.load(context, json) to LicensesAssetLoader.rawManifest(context)?.size
             }
             setState { copy(packages = loaded, manifestSizeBytes = size) }
         }

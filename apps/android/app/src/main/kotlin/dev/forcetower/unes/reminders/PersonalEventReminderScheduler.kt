@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.minus
+import kotlinx.serialization.json.Json
 
 // Keeps the personal-entry reminder snapshot and its alarm honest: collects the
 // student's entries from the database, so composer writes, check-offs and the
@@ -28,6 +29,7 @@ internal class PersonalEventReminderScheduler @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val observeEvents: ObservePersonalEventsUseCase,
     @param:ApplicationScope private val scope: CoroutineScope,
+    private val json: Json,
     logger: Logger,
 ) {
     private val log = logger.withTag("PersonalEventReminderScheduler")
@@ -41,9 +43,9 @@ internal class PersonalEventReminderScheduler @Inject constructor(
                 .distinctUntilChanged()
                 .catch { log.w(it) { "personal reminder read failed" } }
                 .collect { snapshot ->
-                    runCatching { PersonalEventReminderSnapshot.save(context, snapshot) }
+                    runCatching { PersonalEventReminderSnapshot.save(context, json, snapshot) }
                         .onFailure { log.w(it) { "personal reminder snapshot write failed" } }
-                    PersonalEventReminderAlarms.rearm(context)
+                    PersonalEventReminderAlarms.rearm(context, json)
                     log.d { "personal reminder snapshot published count=${snapshot.reminders.size}" }
                 }
         }

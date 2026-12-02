@@ -25,8 +25,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
+import kotlinx.serialization.json.Json
 
-// Subscribes to the KMP schedule flows (current week for today's classes,
+// Subscribes to the schedule flows (current week for today's classes,
 // `ObserveNextClassDayUseCase` for the first future day with classes) and
 // writes a JSON snapshot to internal storage, then asks AppWidgetManager
 // to refresh the "Próxima aula" widget.
@@ -44,6 +45,7 @@ internal class WidgetSnapshotPublisher @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val week: ObserveScheduleWeekUseCase,
     private val nextDay: ObserveNextClassDayUseCase,
+    private val json: Json,
     logger: Logger,
 ) {
     private val log = logger.withTag("WidgetSnapshotPublisher")
@@ -82,7 +84,7 @@ internal class WidgetSnapshotPublisher @Inject constructor(
     private fun publish(reason: String) {
         val w = latestWeek ?: return
         val snapshot = buildSnapshot(w, latestNextDay)
-        runCatching { WidgetSnapshot.save(context, snapshot) }
+        runCatching { WidgetSnapshot.save(context, json, snapshot) }
             .onSuccess {
                 log.d {
                     "widget snapshot published reason=$reason classes=${snapshot.today.size} " +

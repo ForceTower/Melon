@@ -37,8 +37,8 @@ private data class DocumentMeta(
 internal class LocalDocumentStore @Inject constructor(
     @ApplicationContext private val context: Context,
     private val sessionStore: SessionStore,
+    private val json: Json,
 ) {
-    private val json = Json { ignoreUnknownKeys = true }
 
     suspend fun load(document: AcademicDocument): StoredAcademicDocument? =
         withContext(Dispatchers.IO) {

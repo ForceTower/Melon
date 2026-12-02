@@ -12,12 +12,10 @@ import kotlinx.serialization.json.Json
 internal object LicensesAssetLoader {
     private const val ASSET_NAME = "artifacts.json"
 
-    private val json = Json {
-        ignoreUnknownKeys = true
-        coerceInputValues = true
-    }
-
-    fun load(context: Context): List<LicensePackage> {
+    fun load(
+        context: Context,
+        json: Json,
+    ): List<LicensePackage> {
         val raw = rawManifest(context)?.decodeToString() ?: return emptyList()
 
         val artifacts: List<LicenseeArtifact> = runCatching {
