@@ -18,9 +18,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyAssertion
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyAttestation
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyChallenge
-import dev.forcetower.unes.webauthn.decodeAssertion
-import dev.forcetower.unes.webauthn.decodeAttestation
-import dev.forcetower.unes.webauthn.encodeRequestJson
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.serialization.json.Json
@@ -37,6 +34,7 @@ import kotlinx.serialization.json.put
 @Singleton
 internal class PasskeyClient @Inject constructor(
     @ApplicationContext private val context: Context,
+    private val json: Json,
     logger: Logger,
 ) {
     private val log = logger.withTag("PasskeyClient")
@@ -45,7 +43,7 @@ internal class PasskeyClient @Inject constructor(
         challenge: PasskeyChallenge,
         activity: Activity,
     ): PasskeyAssertion {
-        val requestJson = encodeRequestJson(challenge)
+        val requestJson = json.encodeToString(challenge.toRequestOptionsJson())
         val option = GetPublicKeyCredentialOption(requestJson = requestJson)
         val request = GetCredentialRequest(credentialOptions = listOf(option))
 
@@ -62,7 +60,9 @@ internal class PasskeyClient @Inject constructor(
         val credential = response.credential as? PublicKeyCredential
             ?: throw PasskeyException.NoCredential(IllegalStateException("non-public-key credential"))
 
-        return decoded { decodeAssertion(credential.authenticationResponseJson) }
+        return decoded {
+            json.decodeFromString<AuthenticationResponseJson>(credential.authenticationResponseJson).toAssertion()
+        }
     }
 
     // Enrolls a brand-new passkey. `requestJson` is the server's verbatim
@@ -93,7 +93,9 @@ internal class PasskeyClient @Inject constructor(
         val result = response as? CreatePublicKeyCredentialResponse
             ?: throw PasskeyException.Unknown(IllegalStateException("unexpected create response"))
 
-        return decoded { decodeAttestation(result.registrationResponseJson) }
+        return decoded {
+            json.decodeFromString<RegistrationResponseJson>(result.registrationResponseJson).toAttestation()
+        }
     }
 
     private fun applyAuthenticatorAttachment(
@@ -102,7 +104,7 @@ internal class PasskeyClient @Inject constructor(
     ): String {
         if (attachment == null) return requestJson
         val root = try {
-            JSON.parseToJsonElement(requestJson).jsonObject
+            json.parseToJsonElement(requestJson).jsonObject
         } catch (e: Exception) {
             throw PasskeyException.InvalidChallenge(e)
         }
@@ -121,6 +123,7 @@ internal class PasskeyClient @Inject constructor(
         try {
             decode()
         } catch (e: IllegalArgumentException) {
+            // Also catches SerializationException, which extends it.
             throw PasskeyException.InvalidChallenge(e)
         }
 
@@ -144,9 +147,5 @@ internal class PasskeyClient @Inject constructor(
         class Unknown(
             cause: Throwable? = null,
         ) : PasskeyException(cause)
-    }
-
-    private companion object {
-        val JSON = Json { ignoreUnknownKeys = true }
     }
 }

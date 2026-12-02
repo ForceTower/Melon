@@ -117,6 +117,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.createGraphFactory
+import kotlinx.serialization.json.Json
 
 @DependencyGraph(AppScope::class)
 interface UmbrellaGraph {
@@ -144,6 +145,7 @@ interface UmbrellaGraph {
     val registerNotificationTokenUseCase: RegisterNotificationTokenUseCase
     val unregisterNotificationTokenUseCase: UnregisterNotificationTokenUseCase
     val sessionStore: SessionStore
+    val json: Json
     val logger: Logger
     val analytics: Analytics
     val machineIdSource: MachineIdSource

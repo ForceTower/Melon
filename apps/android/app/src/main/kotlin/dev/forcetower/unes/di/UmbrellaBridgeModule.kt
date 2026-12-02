@@ -126,6 +126,7 @@ import javax.inject.Singleton
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.datetime.TimeZone
+import kotlinx.serialization.json.Json
 
 // Bridges the Metro `UmbrellaGraph` from `:packages:shared-kmp:umbrella` into
 // Hilt's SingletonComponent. The graph is created once at app startup; each
@@ -181,6 +182,8 @@ internal object UmbrellaBridgeModule {
 
     @Provides
     fun provideSessionStore(graph: UmbrellaGraph): SessionStore = graph.sessionStore
+    @Provides
+    fun provideJson(graph: UmbrellaGraph): Json = graph.json
     @Provides
     fun provideLogger(graph: UmbrellaGraph): Logger = graph.logger
     @Provides

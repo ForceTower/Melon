@@ -41,18 +41,17 @@ internal fun PasskeyAssertion.toDto(): PasskeyAssertionPayload {
     )
 }
 
-internal fun PasskeyAttestation.toDto(): PasskeyAttestationPayload {
-    return PasskeyAttestationPayload(
-        id = id,
-        rawId = rawId,
-        authenticatorAttachment = authenticatorAttachment,
-        clientDataJSON = clientDataJSON,
-        attestationObject = attestationObject,
-    )
-}
-
 internal fun PasskeyAttestation.toVerifyRequest(deviceName: String?): PasskeyRegisterVerifyRequest {
-    return PasskeyRegisterVerifyRequest(response = toDto(), deviceName = deviceName)
+    return PasskeyRegisterVerifyRequest(
+        response = PasskeyAttestationPayload(
+            id = id,
+            rawId = rawId,
+            authenticatorAttachment = authenticatorAttachment,
+            clientDataJSON = clientDataJSON,
+            attestationObject = attestationObject,
+        ),
+        deviceName = deviceName,
+    )
 }
 
 internal fun PasskeyCredentialDto.toDomain(): PasskeyCredential {

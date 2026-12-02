@@ -5,11 +5,9 @@ import co.touchlab.kermit.Logger
 import dev.forcetower.melon.core.common.Outcome
 import dev.forcetower.melon.core.session.domain.model.User
 import dev.forcetower.melon.feature.auth.domain.model.LoginError
-import dev.forcetower.melon.feature.auth.domain.model.PasskeyAssertion
-import dev.forcetower.melon.feature.auth.domain.model.PasskeyAttestation
-import dev.forcetower.melon.feature.auth.domain.model.PasskeyChallenge
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyError
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyRegistrationOptions
+import dev.forcetower.melon.feature.auth.domain.model.RestoreKeyChallenge
 import dev.forcetower.melon.feature.auth.domain.usecase.BeginRestoreKeyLoginUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.CompleteRestoreKeyLoginUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.DeactivateRestoreKeyUseCase
@@ -20,14 +18,12 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
-import io.mockk.slot
 import io.mockk.unmockkAll
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CompletableDeferred
@@ -36,7 +32,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import kotlinx.serialization.json.Json
 
 @OptIn(ExperimentalCoroutinesApi::class)
 internal class RestoreKeyManagerTest {
@@ -68,7 +63,7 @@ internal class RestoreKeyManagerTest {
         coEvery { client.create(any()) } returns REGISTRATION_RESPONSE
         coEvery { register(any()) } returns Outcome.Ok(Unit)
         coEvery { client.clear() } returns Unit
-        coEvery { beginLogin() } returns Outcome.Ok(challenge)
+        coEvery { beginLogin() } returns Outcome.Ok(RestoreKeyChallenge("restore-session", REQUEST_OPTIONS))
         coEvery { client.get(any()) } returns ASSERTION_RESPONSE
         coEvery { completeLogin(any(), any()) } returns Outcome.Ok(User("user-1", "Ana Souza", null))
         coEvery { deactivate() } returns Outcome.Ok(Unit)
@@ -86,17 +81,7 @@ internal class RestoreKeyManagerTest {
             manager.ensureEnrolled()
 
             coVerify(exactly = 1) { client.create(CREATION_OPTIONS) }
-            coVerify(exactly = 1) {
-                register(
-                    PasskeyAttestation(
-                        id = "key-id",
-                        rawId = "key-raw-id",
-                        authenticatorAttachment = "platform",
-                        clientDataJSON = "client-data",
-                        attestationObject = "attestation-object",
-                    ),
-                )
-            }
+            coVerify(exactly = 1) { register(REGISTRATION_RESPONSE) }
             assertTrue(markerFile.exists())
         }
 
@@ -149,9 +134,9 @@ internal class RestoreKeyManagerTest {
         }
 
     @Test
-    fun aMalformedPlatformResponseIsNotSentToTheServer() =
+    fun aKeyThePlatformFailsToCreateIsNotSentToTheServer() =
         runTest {
-            coEvery { client.create(any()) } returns """{"id":"key-id"}"""
+            coEvery { client.create(any()) } throws RestoreCredentialException.Failed(IllegalStateException())
 
             manager.ensureEnrolled()
 
@@ -204,38 +189,10 @@ internal class RestoreKeyManagerTest {
     @Test
     fun restoreAssertsTheServerChallengeWithTheDevicesRestoreKey() =
         runTest {
-            val requestJson = slot<String>()
-            coEvery { client.get(capture(requestJson)) } returns ASSERTION_RESPONSE
-
             manager.restoreSession()
 
-            assertEquals(
-                Json.parseToJsonElement(
-                    """
-                    {
-                      "challenge": "restore-challenge",
-                      "rpId": "restore.example.invalid",
-                      "userVerification": "discouraged",
-                      "allowCredentials": []
-                    }
-                    """.trimIndent(),
-                ),
-                Json.parseToJsonElement(requestJson.captured),
-            )
-            coVerify(exactly = 1) {
-                completeLogin(
-                    "restore-session",
-                    PasskeyAssertion(
-                        id = "key-id",
-                        rawId = "key-raw-id",
-                        authenticatorAttachment = null,
-                        clientDataJSON = "client-data",
-                        authenticatorData = "authenticator-data",
-                        signature = "signature",
-                        userHandle = "user-handle",
-                    ),
-                )
-            }
+            coVerify(exactly = 1) { client.get(REQUEST_OPTIONS) }
+            coVerify(exactly = 1) { completeLogin("restore-session", ASSERTION_RESPONSE) }
         }
 
     @Test
@@ -299,18 +256,12 @@ internal class RestoreKeyManagerTest {
 
             coVerify(exactly = 1) { deactivate() }
         }
-
-    private val challenge = PasskeyChallenge(
-        sessionId = "restore-session",
-        challenge = "restore-challenge",
-        rpId = "restore.example.invalid",
-        userVerification = "discouraged",
-        timeout = null,
-        allowCredentials = emptyList(),
-    )
 }
 
 private const val CREATION_OPTIONS = """{"challenge":"enroll-challenge","user":{"id":"user-handle"}}"""
+
+private const val REQUEST_OPTIONS =
+    """{"challenge":"restore-challenge","rpId":"restore.example.invalid","userVerification":"discouraged"}"""
 
 private val REGISTRATION_RESPONSE =
     """

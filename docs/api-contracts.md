@@ -88,16 +88,19 @@ checks need a separate isolated account and cleanup policy.
 
 Android restore keys (Google Play's restore-credentials requirement) are WebAuthn
 credentials kept in Block Store, which carries them to a new device through a
-device-to-device transfer or an end-to-end encrypted cloud backup. They reuse the
-passkey wire shapes, and every response has the usual envelope. Native iOS has no
-counterpart.
+device-to-device transfer or an end-to-end encrypted cloud backup. Unlike the
+passkey endpoints, whose flat verify bodies iOS shares, they speak the standard W3C
+WebAuthn JSON that Credential Manager consumes and produces: the client hands the
+server's options to Credential Manager verbatim and forwards its response JSON
+without parsing it, leaving validation to the server. Every response has the usual
+envelope. Native iOS has no counterpart.
 
 | Endpoint | Session | Body | `data` |
 | --- | --- | --- | --- |
-| `POST /api/restore-key/register/options` | Bearer | None | A `PublicKeyCredentialCreationOptionsJSON`, shaped like `POST /api/passkey/register/options`; clients pass it to Credential Manager verbatim. |
-| `POST /api/restore-key/register/verify` | Bearer | `{ "response": … }`, the flat attestation sent to `POST /api/passkey/register/verify`, without `deviceName`. | `null`; 400 when verification fails. |
-| `POST /api/restore-key/authenticate/options` | None | `{}` | `{ options, sessionId }`, shaped like `POST /api/passkey/authenticate/options`, with empty `allowCredentials` and `userVerification: "discouraged"`. |
-| `POST /api/restore-key/authenticate/verify` | None | `{ "sessionId", "response": … }`, the flat assertion sent to `POST /api/passkey/authenticate/verify`. | The `api/auth/login` login response; 401 when the key is unknown or revoked. |
+| `POST /api/restore-key/register/options` | Bearer | None | A `PublicKeyCredentialCreationOptionsJSON`, which clients pass to `CreateRestoreCredentialRequest` verbatim. |
+| `POST /api/restore-key/register/verify` | Bearer | `{ "response": … }`, where `response` is the `RegistrationResponseJSON` from `CreateRestoreCredentialResponse.responseJson`, unmodified. | `null`; 400 when verification fails. |
+| `POST /api/restore-key/authenticate/options` | None | `{}` | `{ options, sessionId }`; `options` is a `PublicKeyCredentialRequestOptionsJSON` with empty `allowCredentials` and `userVerification: "discouraged"`, which clients pass to `GetRestoreCredentialOption` verbatim. |
+| `POST /api/restore-key/authenticate/verify` | None | `{ "sessionId", "response": … }`, where `response` is the `AuthenticationResponseJSON` from `RestoreCredential.authenticationResponseJson`, unmodified. | The `api/auth/login` login response; 401 when the key is unknown or revoked. |
 | `DELETE /api/restore-key` | Bearer | None | `null`; deactivates the keys the calling session registered. |
 
 The Android app enrolls a key after sign-in, and at launch for a signed-in install
@@ -112,6 +115,7 @@ rejected key from Block Store so later launches stop retrying it. Signing out fr
 calls the `DELETE` while the session can still authorize it; every sign-out then
 clears the key from Block Store and deletes the marker.
 
-KMP `RestoreKeyRepositoryTest` and `LoginFlowTest` check paths, bodies, envelope
-decoding and the 401 outcome against a mock engine. There is no versioned example
-and the provider does not verify these shapes yet.
+KMP `RestoreKeyRepositoryTest` and `LoginFlowTest` check paths, that `options` and
+the platform JSON pass through unchanged, envelope decoding and the 401 outcome
+against a mock engine. There is no versioned example and the provider does not
+verify these shapes yet.

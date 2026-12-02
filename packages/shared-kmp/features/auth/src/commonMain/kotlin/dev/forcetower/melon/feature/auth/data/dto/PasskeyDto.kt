@@ -57,12 +57,6 @@ internal data class PasskeyRegisterVerifyRequest(
     val deviceName: String? = null,
 )
 
-// `POST api/restore-key/register/verify` takes the same flat attestation, unnamed.
-@Serializable
-internal data class RestoreKeyRegisterVerifyRequest(
-    val response: PasskeyAttestationPayload,
-)
-
 @Serializable
 internal data class PasskeyAttestationPayload(
     val id: String,

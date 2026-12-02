@@ -3,6 +3,7 @@ package dev.forcetower.melon.feature.auth
 import co.touchlab.kermit.Logger
 import dev.forcetower.melon.core.common.Outcome
 import dev.forcetower.melon.core.network.AuthTokenSource
+import dev.forcetower.melon.core.network.NetworkGraph
 import dev.forcetower.melon.core.session.domain.SessionStore
 import dev.forcetower.melon.core.session.domain.model.AuthState
 import dev.forcetower.melon.core.session.domain.model.User
@@ -10,8 +11,7 @@ import dev.forcetower.melon.core.session.domain.model.UserCredentials
 import dev.forcetower.melon.feature.auth.data.network.AuthService
 import dev.forcetower.melon.feature.auth.data.repository.AuthRepositoryImpl
 import dev.forcetower.melon.feature.auth.domain.model.LoginError
-import dev.forcetower.melon.feature.auth.domain.model.PasskeyAssertion
-import dev.forcetower.melon.feature.auth.domain.model.PasskeyChallenge
+import dev.forcetower.melon.feature.auth.domain.model.RestoreKeyChallenge
 import dev.forcetower.melon.feature.auth.domain.usecase.BeginRestoreKeyLoginUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.CompleteRestoreKeyLoginUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.LoginUseCase
@@ -33,7 +33,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
-import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -136,7 +135,10 @@ class LoginFlowTest {
                 val body = assertIs<TextContent>(request.body).text
                 bodies[request.url.encodedPath] = Json.decodeFromString<JsonObject>(body)
                 when (request.url.encodedPath) {
-                    "/api/restore-key/authenticate/options" -> jsonResponse(RESTORE_OPTIONS, HttpStatusCode.OK)
+                    "/api/restore-key/authenticate/options" -> jsonResponse(
+                        """{"ok":true,"data":{"options":$RESTORE_REQUEST_OPTIONS,"sessionId":"restore-session"}}""",
+                        HttpStatusCode.OK,
+                    )
                     "/api/restore-key/authenticate/verify" -> jsonResponse(
                         loginOk(userId = "user-1"),
                         HttpStatusCode.OK,
@@ -145,31 +147,19 @@ class LoginFlowTest {
                 }
             }
 
-            val challenge = assertIs<Outcome.Ok<PasskeyChallenge>>(BeginRestoreKeyLoginUseCase(repository)()).value
-            val result = CompleteRestoreKeyLoginUseCase(repository)(challenge.sessionId, restoreAssertion)
+            val challenge = assertIs<Outcome.Ok<RestoreKeyChallenge>>(BeginRestoreKeyLoginUseCase(repository)()).value
+            val result = CompleteRestoreKeyLoginUseCase(repository)(challenge.sessionId, RESTORE_ASSERTION)
 
             assertEquals(Outcome.Ok(User("user-1", "Alice", null)), result)
             assertEquals("restore-session", challenge.sessionId)
-            assertEquals("restore.example.invalid", challenge.rpId)
-            assertEquals("discouraged", challenge.userVerification)
-            assertTrue(challenge.allowCredentials.isEmpty())
+            assertEquals(
+                Json.parseToJsonElement(RESTORE_REQUEST_OPTIONS),
+                Json.parseToJsonElement(challenge.requestJson),
+            )
             assertEquals(JsonObject(emptyMap()), bodies["/api/restore-key/authenticate/options"])
             assertEquals(
                 Json.decodeFromString<JsonObject>(
-                    """
-                    {
-                      "sessionId": "restore-session",
-                      "response": {
-                        "id": "restore-key-id",
-                        "rawId": "restore-key-id",
-                        "type": "public-key",
-                        "clientDataJSON": "client-data",
-                        "authenticatorData": "authenticator-data",
-                        "signature": "signature",
-                        "userHandle": "user-handle"
-                      }
-                    }
-                    """.trimIndent(),
+                    """{ "sessionId": "restore-session", "response": $RESTORE_ASSERTION }""",
                 ),
                 bodies["/api/restore-key/authenticate/verify"],
             )
@@ -191,22 +181,24 @@ class LoginFlowTest {
                 )
             }
 
-            val result = CompleteRestoreKeyLoginUseCase(repository)("restore-session", restoreAssertion)
+            val result = CompleteRestoreKeyLoginUseCase(repository)("restore-session", RESTORE_ASSERTION)
 
             assertEquals(Outcome.Err(LoginError.Kind.InvalidCredentials), result)
             assertNull(sessionStore.lastAccessToken)
             assertEquals(AuthState.Unauthenticated, sessionStore.authState.value)
         }
 
-    private val restoreAssertion = PasskeyAssertion(
-        id = "restore-key-id",
-        rawId = "restore-key-id",
-        authenticatorAttachment = null,
-        clientDataJSON = "client-data",
-        authenticatorData = "authenticator-data",
-        signature = "signature",
-        userHandle = "user-handle",
-    )
+    @Test
+    fun a_restore_response_that_is_not_a_json_object_is_never_sent() =
+        runTest {
+            val sessionStore = RecordingSessionStore()
+            val repository = buildRepository(sessionStore) { request -> error("unexpected ${request.url.encodedPath}") }
+
+            val result = CompleteRestoreKeyLoginUseCase(repository)("restore-session", "[]")
+
+            assertEquals(Outcome.Err(LoginError.Kind.Unexpected), result)
+            assertEquals(AuthState.Unauthenticated, sessionStore.authState.value)
+        }
 
     private fun loginOk(userId: String): String =
         """
@@ -229,18 +221,12 @@ class LoginFlowTest {
         sessionStore: SessionStore,
         handler: suspend MockRequestHandleScope.(HttpRequestData) -> HttpResponseData,
     ): AuthRepositoryImpl {
+        val json = NetworkGraph.json()
         val client = HttpClient(MockEngine(handler)) {
             expectSuccess = false
-            install(ContentNegotiation) {
-                json(
-                    Json {
-                        ignoreUnknownKeys = true
-                        explicitNulls = false
-                    },
-                )
-            }
+            install(ContentNegotiation) { json(json) }
         }
-        return AuthRepositoryImpl(AuthService(client), sessionStore, Logger)
+        return AuthRepositoryImpl(AuthService(client), sessionStore, json, Logger)
     }
 
     private fun MockRequestHandleScope.jsonResponse(
@@ -256,20 +242,33 @@ class LoginFlowTest {
 
 private const val STORED_ACCESS_TOKEN = "stored-access"
 
-private val RESTORE_OPTIONS =
+private val RESTORE_REQUEST_OPTIONS =
     """
     {
-      "ok": true,
-      "data": {
-        "options": {
-          "challenge": "restore-challenge",
-          "rpId": "restore.example.invalid",
-          "timeout": 60000,
-          "userVerification": "discouraged",
-          "allowCredentials": []
-        },
-        "sessionId": "restore-session"
-      }
+      "challenge": "restore-challenge",
+      "rpId": "restore.example.invalid",
+      "timeout": 60000,
+      "userVerification": "discouraged",
+      "allowCredentials": [],
+      "hints": ["client-device"]
+    }
+    """.trimIndent()
+
+// Shaped like `RestoreCredential.authenticationResponseJson`.
+private val RESTORE_ASSERTION =
+    """
+    {
+      "id": "restore-key-id",
+      "rawId": "restore-key-id",
+      "type": "public-key",
+      "authenticatorAttachment": null,
+      "response": {
+        "clientDataJSON": "client-data",
+        "authenticatorData": "authenticator-data",
+        "signature": "signature",
+        "userHandle": "user-handle"
+      },
+      "clientExtensionResults": {}
     }
     """.trimIndent()
 

@@ -12,12 +12,15 @@ import dev.forcetower.melon.feature.auth.data.dto.LoginResponse
 import dev.forcetower.melon.feature.auth.data.dto.PasskeyAuthOptionsRequest
 import dev.forcetower.melon.feature.auth.data.dto.PasskeyAuthOptionsResponse
 import dev.forcetower.melon.feature.auth.data.dto.PasskeyAuthVerifyRequest
+import dev.forcetower.melon.feature.auth.data.dto.RestoreKeyAuthOptionsResponse
+import dev.forcetower.melon.feature.auth.data.dto.RestoreKeyAuthVerifyRequest
 import dev.forcetower.melon.feature.auth.data.mapper.toDomain
 import dev.forcetower.melon.feature.auth.data.mapper.toDto
 import dev.forcetower.melon.feature.auth.data.network.AuthService
 import dev.forcetower.melon.feature.auth.domain.model.LoginError
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyAssertion
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyChallenge
+import dev.forcetower.melon.feature.auth.domain.model.RestoreKeyChallenge
 import dev.forcetower.melon.feature.auth.domain.repository.AuthRepository
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -27,6 +30,8 @@ import io.ktor.client.call.body
 import io.ktor.client.statement.HttpResponse
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 
 @Inject
 @SingleIn(AppScope::class)
@@ -34,6 +39,7 @@ import kotlinx.serialization.SerializationException
 internal class AuthRepositoryImpl(
     private val api: AuthService,
     private val sessionStore: SessionStore,
+    private val json: Json,
     logger: Logger,
 ) : AuthRepository {
 
@@ -62,7 +68,11 @@ internal class AuthRepositoryImpl(
 
     override suspend fun beginPasskeyLogin(username: String?): Outcome<PasskeyChallenge, LoginError> {
         log.i { "passkey begin username=${username ?: "<discoverable>"}" }
-        return beginAssertion("passkey") { api.passkeyAuthOptions(PasskeyAuthOptionsRequest(username)) }
+        return beginAssertion(
+            label = "passkey",
+            request = { api.passkeyAuthOptions(PasskeyAuthOptionsRequest(username)) },
+            toDomain = PasskeyAuthOptionsResponse::toDomain,
+        )
     }
 
     override suspend fun completePasskeyLogin(
@@ -75,38 +85,44 @@ internal class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun beginRestoreKeyLogin(): Outcome<PasskeyChallenge, LoginError> {
+    override suspend fun beginRestoreKeyLogin(): Outcome<RestoreKeyChallenge, LoginError> {
         log.i { "restore key begin" }
-        return beginAssertion("restore key") { api.restoreKeyAuthOptions() }
+        return beginAssertion(
+            label = "restore key",
+            request = { api.restoreKeyAuthOptions() },
+            toDomain = RestoreKeyAuthOptionsResponse::toDomain,
+        )
     }
 
     override suspend fun completeRestoreKeyLogin(
         sessionId: String,
-        assertion: PasskeyAssertion,
+        responseJson: String,
     ): Outcome<User, LoginError> {
         log.i { "restore key complete sessionId=$sessionId" }
         return completeAssertion("restore key") {
-            api.restoreKeyAuthVerify(PasskeyAuthVerifyRequest(sessionId = sessionId, response = assertion.toDto()))
+            val credential = json.decodeFromString<JsonObject>(responseJson)
+            api.restoreKeyAuthVerify(RestoreKeyAuthVerifyRequest(sessionId = sessionId, response = credential))
         }
     }
 
-    private suspend fun beginAssertion(
+    private suspend inline fun <reified T, R> beginAssertion(
         label: String,
         request: suspend () -> HttpResponse,
-    ): Outcome<PasskeyChallenge, LoginError> =
+        toDomain: (T) -> R,
+    ): Outcome<R, LoginError> =
         try {
             val response = request()
             when (val status = response.status.value) {
                 in 200..299 -> {
-                    val envelope = response.body<ApiEnvelope<PasskeyAuthOptionsResponse>>()
+                    val envelope = response.body<ApiEnvelope<T>>()
                     val payload = envelope.data ?: run {
                         log.w { "$label begin 2xx with null data" }
                         return Outcome.Err(LoginError.Kind.Unexpected)
                     }
-                    Outcome.Ok(payload.toDomain())
+                    Outcome.Ok(toDomain(payload))
                 }
                 in 500..599 -> {
-                    val envelope = runCatching { response.body<ApiEnvelope<PasskeyAuthOptionsResponse>>() }.getOrNull()
+                    val envelope = runCatching { response.body<ApiEnvelope<T>>() }.getOrNull()
                     log.w { "$label begin server $status message=${envelope?.message ?: "<none>"}" }
                     Outcome.Err(LoginError.Server(envelope?.message))
                 }

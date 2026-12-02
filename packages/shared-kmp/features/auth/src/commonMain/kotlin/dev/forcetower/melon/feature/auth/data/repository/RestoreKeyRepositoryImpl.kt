@@ -4,9 +4,7 @@ import co.touchlab.kermit.Logger
 import dev.forcetower.melon.core.common.Outcome
 import dev.forcetower.melon.core.network.ApiEnvelope
 import dev.forcetower.melon.feature.auth.data.dto.RestoreKeyRegisterVerifyRequest
-import dev.forcetower.melon.feature.auth.data.mapper.toDto
 import dev.forcetower.melon.feature.auth.data.network.RestoreKeyService
-import dev.forcetower.melon.feature.auth.domain.model.PasskeyAttestation
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyError
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyRegistrationOptions
 import dev.forcetower.melon.feature.auth.domain.repository.RestoreKeyRepository
@@ -15,6 +13,7 @@ import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import io.ktor.client.call.body
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 
 @Inject
@@ -22,6 +21,7 @@ import kotlinx.serialization.json.JsonObject
 @ContributesBinding(AppScope::class)
 internal class RestoreKeyRepositoryImpl(
     private val api: RestoreKeyService,
+    private val json: Json,
     logger: Logger,
 ) : RestoreKeyRepository {
 
@@ -42,9 +42,10 @@ internal class RestoreKeyRepositoryImpl(
             }
         }
 
-    override suspend fun register(attestation: PasskeyAttestation): Outcome<Unit, PasskeyError> =
+    override suspend fun register(responseJson: String): Outcome<Unit, PasskeyError> =
         passkeyCall(log, "restoreKeyRegister") {
-            val response = api.registerVerify(RestoreKeyRegisterVerifyRequest(response = attestation.toDto()))
+            val credential = json.decodeFromString<JsonObject>(responseJson)
+            val response = api.registerVerify(RestoreKeyRegisterVerifyRequest(response = credential))
             when (val status = response.status.value) {
                 in 200..299 -> Outcome.Ok(Unit)
                 else -> passkeyStatusError(log, "restoreKeyRegister", status, response)

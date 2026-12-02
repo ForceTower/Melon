@@ -2,9 +2,9 @@ package dev.forcetower.melon.feature.auth
 
 import co.touchlab.kermit.Logger
 import dev.forcetower.melon.core.common.Outcome
+import dev.forcetower.melon.core.network.NetworkGraph
 import dev.forcetower.melon.feature.auth.data.network.RestoreKeyService
 import dev.forcetower.melon.feature.auth.data.repository.RestoreKeyRepositoryImpl
-import dev.forcetower.melon.feature.auth.domain.model.PasskeyAttestation
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyError
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyRegistrationOptions
 import dev.forcetower.melon.feature.auth.domain.usecase.DeactivateRestoreKeyUseCase
@@ -58,7 +58,7 @@ internal class RestoreKeyRepositoryTest {
         }
 
     @Test
-    fun registrationSendsTheFlatAttestationWithoutADeviceName() =
+    fun registrationForwardsThePlatformResponseVerbatim() =
         runTest {
             var body: String? = null
             val repository = repository { request ->
@@ -68,35 +68,34 @@ internal class RestoreKeyRepositoryTest {
                 jsonResponse("""{"ok":true,"data":null}""")
             }
 
-            val result = RegisterRestoreKeyUseCase(repository)(attestation)
+            val result = RegisterRestoreKeyUseCase(repository)(REGISTRATION_RESPONSE)
 
             assertEquals(Outcome.Ok(Unit), result)
             assertEquals(
-                Json.parseToJsonElement(
-                    """
-                    {
-                      "response": {
-                        "id": "restore-key-id",
-                        "rawId": "restore-key-id",
-                        "authenticatorAttachment": "platform",
-                        "clientDataJSON": "client-data",
-                        "attestationObject": "attestation-object"
-                      }
-                    }
-                    """.trimIndent(),
-                ),
+                Json.parseToJsonElement("""{ "response": $REGISTRATION_RESPONSE }"""),
                 Json.parseToJsonElement(body!!),
             )
         }
 
     @Test
-    fun aRejectedAttestationIsAFailure() =
+    fun aRejectedRegistrationIsAFailure() =
         runTest {
             val repository = repository {
                 jsonResponse("""{"ok":false,"message":"Verification failed"}""", HttpStatusCode.BadRequest)
             }
 
-            assertEquals(Outcome.Err(PasskeyError.Unexpected), RegisterRestoreKeyUseCase(repository)(attestation))
+            assertEquals(
+                Outcome.Err(PasskeyError.Unexpected),
+                RegisterRestoreKeyUseCase(repository)(REGISTRATION_RESPONSE),
+            )
+        }
+
+    @Test
+    fun aPlatformResponseThatIsNotAJsonObjectIsNeverSent() =
+        runTest {
+            val repository = repository { request -> error("unexpected ${request.url.encodedPath}") }
+
+            assertEquals(Outcome.Err(PasskeyError.Unexpected), RegisterRestoreKeyUseCase(repository)("not json"))
         }
 
     @Test
@@ -127,29 +126,15 @@ internal class RestoreKeyRepositoryTest {
             )
         }
 
-    private val attestation = PasskeyAttestation(
-        id = "restore-key-id",
-        rawId = "restore-key-id",
-        authenticatorAttachment = "platform",
-        clientDataJSON = "client-data",
-        attestationObject = "attestation-object",
-    )
-
     private fun repository(
         handler: suspend MockRequestHandleScope.(HttpRequestData) -> HttpResponseData,
     ): RestoreKeyRepositoryImpl {
+        val json = NetworkGraph.json()
         val client = HttpClient(MockEngine(handler)) {
             expectSuccess = false
-            install(ContentNegotiation) {
-                json(
-                    Json {
-                        ignoreUnknownKeys = true
-                        explicitNulls = false
-                    },
-                )
-            }
+            install(ContentNegotiation) { json(json) }
         }
-        return RestoreKeyRepositoryImpl(RestoreKeyService(client), Logger)
+        return RestoreKeyRepositoryImpl(RestoreKeyService(client), json, Logger)
     }
 
     private fun MockRequestHandleScope.jsonResponse(
@@ -162,3 +147,23 @@ internal class RestoreKeyRepositoryTest {
             headers = headersOf(HttpHeaders.ContentType, "application/json"),
         )
 }
+
+// Shaped like `CreateRestoreCredentialResponse.responseJson`.
+private val REGISTRATION_RESPONSE =
+    """
+    {
+      "id": "restore-key-id",
+      "rawId": "restore-key-id",
+      "type": "public-key",
+      "authenticatorAttachment": "platform",
+      "response": {
+        "clientDataJSON": "client-data",
+        "attestationObject": "attestation-object",
+        "authenticatorData": "authenticator-data",
+        "transports": ["internal"],
+        "publicKey": "public-key",
+        "publicKeyAlgorithm": -7
+      },
+      "clientExtensionResults": { "credProps": { "rk": true } }
+    }
+    """.trimIndent()

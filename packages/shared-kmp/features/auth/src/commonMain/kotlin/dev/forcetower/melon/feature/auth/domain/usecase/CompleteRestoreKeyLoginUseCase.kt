@@ -3,7 +3,6 @@ package dev.forcetower.melon.feature.auth.domain.usecase
 import dev.forcetower.melon.core.common.Outcome
 import dev.forcetower.melon.core.session.domain.model.User
 import dev.forcetower.melon.feature.auth.domain.model.LoginError
-import dev.forcetower.melon.feature.auth.domain.model.PasskeyAssertion
 import dev.forcetower.melon.feature.auth.domain.repository.AuthRepository
 import dev.zacsweers.metro.Inject
 
@@ -13,6 +12,6 @@ class CompleteRestoreKeyLoginUseCase internal constructor(
 ) {
     suspend operator fun invoke(
         sessionId: String,
-        assertion: PasskeyAssertion,
-    ): Outcome<User, LoginError> = repository.completeRestoreKeyLogin(sessionId, assertion)
+        responseJson: String,
+    ): Outcome<User, LoginError> = repository.completeRestoreKeyLogin(sessionId, responseJson)
 }

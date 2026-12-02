@@ -10,9 +10,6 @@ import dev.forcetower.melon.feature.auth.domain.usecase.GetRestoreKeyRegistratio
 import dev.forcetower.melon.feature.auth.domain.usecase.RegisterRestoreKeyUseCase
 import dev.forcetower.unes.BuildConfig
 import dev.forcetower.unes.restore.RestoreCredentialClient.RestoreCredentialException
-import dev.forcetower.unes.webauthn.decodeAssertion
-import dev.forcetower.unes.webauthn.decodeAttestation
-import dev.forcetower.unes.webauthn.encodeRequestJson
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
@@ -40,8 +37,7 @@ internal class RestoreKeyManager @Inject constructor(
             if (marker.exists()) return
             bestEffort("enrollment") {
                 val options = getRegistrationOptions().valueOrFail("options")
-                val attestation = decodeAttestation(client.create(options.requestJson))
-                registerRestoreKey(attestation).valueOrFail("verification")
+                registerRestoreKey(client.create(options.requestJson)).valueOrFail("verification")
                 marker.write()
                 log.i { "restore key enrolled" }
             }
@@ -52,11 +48,11 @@ internal class RestoreKeyManager @Inject constructor(
         if (BuildConfig.SCENARIO) return
         bestEffort("sign-in") {
             val challenge = beginRestoreLogin().valueOrFail("options")
-            val responseJson = client.get(encodeRequestJson(challenge)) ?: run {
+            val responseJson = client.get(challenge.requestJson) ?: run {
                 log.i { "no restore key on this device" }
                 return
             }
-            val outcome = completeRestoreLogin(challenge.sessionId, decodeAssertion(responseJson))
+            val outcome = completeRestoreLogin(challenge.sessionId, responseJson)
             if (outcome is Outcome.Err && outcome.error == LoginError.Kind.InvalidCredentials) {
                 // The server retired this key; drop it so later launches stop retrying it.
                 client.clear()

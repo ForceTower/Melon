@@ -3,6 +3,7 @@ package dev.forcetower.melon.feature.auth.data.network
 import dev.forcetower.melon.feature.auth.data.dto.LoginRequest
 import dev.forcetower.melon.feature.auth.data.dto.PasskeyAuthOptionsRequest
 import dev.forcetower.melon.feature.auth.data.dto.PasskeyAuthVerifyRequest
+import dev.forcetower.melon.feature.auth.data.dto.RestoreKeyAuthVerifyRequest
 import dev.zacsweers.metro.Inject
 import io.ktor.client.HttpClient
 import io.ktor.client.request.post
@@ -40,7 +41,7 @@ internal class AuthService(
             setBody(JsonObject(emptyMap()))
         }
 
-    suspend fun restoreKeyAuthVerify(body: PasskeyAuthVerifyRequest): HttpResponse =
+    suspend fun restoreKeyAuthVerify(body: RestoreKeyAuthVerifyRequest): HttpResponse =
         client.post("api/restore-key/authenticate/verify") {
             contentType(ContentType.Application.Json)
             setBody(body)
