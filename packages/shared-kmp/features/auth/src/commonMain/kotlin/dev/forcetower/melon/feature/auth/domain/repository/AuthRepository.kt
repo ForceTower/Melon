@@ -18,4 +18,11 @@ internal interface AuthRepository {
         sessionId: String,
         assertion: PasskeyAssertion,
     ): Outcome<User, LoginError>
+
+    suspend fun beginRestoreKeyLogin(): Outcome<PasskeyChallenge, LoginError>
+
+    suspend fun completeRestoreKeyLogin(
+        sessionId: String,
+        assertion: PasskeyAssertion,
+    ): Outcome<User, LoginError>
 }

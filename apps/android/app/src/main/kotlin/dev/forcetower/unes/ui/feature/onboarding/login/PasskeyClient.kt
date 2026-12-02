@@ -18,16 +18,12 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyAssertion
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyAttestation
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyChallenge
+import dev.forcetower.unes.webauthn.decodeAssertion
+import dev.forcetower.unes.webauthn.decodeAttestation
+import dev.forcetower.unes.webauthn.encodeRequestJson
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonNull
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.add
-import kotlinx.serialization.json.addJsonObject
-import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
@@ -66,7 +62,7 @@ internal class PasskeyClient @Inject constructor(
         val credential = response.credential as? PublicKeyCredential
             ?: throw PasskeyException.NoCredential(IllegalStateException("non-public-key credential"))
 
-        return decodeAssertion(credential.authenticationResponseJson)
+        return decoded { decodeAssertion(credential.authenticationResponseJson) }
     }
 
     // Enrolls a brand-new passkey. `requestJson` is the server's verbatim
@@ -97,7 +93,7 @@ internal class PasskeyClient @Inject constructor(
         val result = response as? CreatePublicKeyCredentialResponse
             ?: throw PasskeyException.Unknown(IllegalStateException("unexpected create response"))
 
-        return decodeAttestation(result.registrationResponseJson)
+        return decoded { decodeAttestation(result.registrationResponseJson) }
     }
 
     private fun applyAuthenticatorAttachment(
@@ -121,80 +117,11 @@ internal class PasskeyClient @Inject constructor(
         }.toString()
     }
 
-    private fun decodeAttestation(responseJson: String): PasskeyAttestation {
-        val parsed = try {
-            JSON.parseToJsonElement(responseJson).jsonObject
-        } catch (e: Exception) {
+    private inline fun <T> decoded(decode: () -> T): T =
+        try {
+            decode()
+        } catch (e: IllegalArgumentException) {
             throw PasskeyException.InvalidChallenge(e)
-        }
-
-        val response = parsed["response"]?.jsonObject
-            ?: throw PasskeyException.InvalidChallenge(IllegalStateException("missing response"))
-
-        return PasskeyAttestation(
-            id = parsed.requireString("id"),
-            rawId = parsed.requireString("rawId"),
-            authenticatorAttachment = parsed["authenticatorAttachment"]?.optionalString(),
-            clientDataJSON = response.requireString("clientDataJSON"),
-            attestationObject = response.requireString("attestationObject"),
-        )
-    }
-
-    private fun encodeRequestJson(challenge: PasskeyChallenge): String {
-        val json = buildJsonObject {
-            put("challenge", challenge.challenge)
-            put("rpId", challenge.rpId)
-            challenge.userVerification?.let { put("userVerification", it) }
-            challenge.timeout?.let { put("timeout", it) }
-            put(
-                "allowCredentials",
-                buildJsonArray {
-                    challenge.allowCredentials.forEach { allowed ->
-                        addJsonObject {
-                            put("type", allowed.type)
-                            put("id", allowed.id)
-                            put(
-                                "transports",
-                                buildJsonArray { allowed.transports.forEach { add(it) } },
-                            )
-                        }
-                    }
-                },
-            )
-        }
-        return json.toString()
-    }
-
-    private fun decodeAssertion(responseJson: String): PasskeyAssertion {
-        val parsed = try {
-            JSON.parseToJsonElement(responseJson).jsonObject
-        } catch (e: Exception) {
-            throw PasskeyException.InvalidChallenge(e)
-        }
-
-        val response = parsed["response"]?.jsonObject
-            ?: throw PasskeyException.InvalidChallenge(IllegalStateException("missing response"))
-
-        return PasskeyAssertion(
-            id = parsed.requireString("id"),
-            rawId = parsed.requireString("rawId"),
-            authenticatorAttachment = parsed["authenticatorAttachment"]?.optionalString(),
-            clientDataJSON = response.requireString("clientDataJSON"),
-            authenticatorData = response.requireString("authenticatorData"),
-            signature = response.requireString("signature"),
-            userHandle = response["userHandle"]?.optionalString(),
-        )
-    }
-
-    private fun JsonObject.requireString(key: String): String =
-        get(key)?.optionalString()
-            ?: throw PasskeyException.InvalidChallenge(IllegalStateException("missing $key"))
-
-    private fun JsonElement.optionalString(): String? =
-        when (this) {
-            is JsonNull -> null
-            is JsonPrimitive -> content
-            else -> null
         }
 
     sealed class PasskeyException(

@@ -10,6 +10,10 @@ import dev.forcetower.melon.core.session.domain.model.UserCredentials
 import dev.forcetower.melon.feature.auth.data.network.AuthService
 import dev.forcetower.melon.feature.auth.data.repository.AuthRepositoryImpl
 import dev.forcetower.melon.feature.auth.domain.model.LoginError
+import dev.forcetower.melon.feature.auth.domain.model.PasskeyAssertion
+import dev.forcetower.melon.feature.auth.domain.model.PasskeyChallenge
+import dev.forcetower.melon.feature.auth.domain.usecase.BeginRestoreKeyLoginUseCase
+import dev.forcetower.melon.feature.auth.domain.usecase.CompleteRestoreKeyLoginUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.LoginUseCase
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
@@ -19,7 +23,9 @@ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.HttpRequestData
 import io.ktor.client.request.HttpResponseData
 import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.content.TextContent
 import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.utils.io.ByteReadChannel
@@ -27,12 +33,14 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 
 class LoginFlowTest {
 
@@ -118,6 +126,88 @@ class LoginFlowTest {
             assertEquals("access-123", sessionStore.lastAccessToken)
         }
 
+    @Test
+    fun restore_key_login_persists_the_session_without_portal_credentials() =
+        runTest {
+            val sessionStore = RecordingSessionStore()
+            val bodies = mutableMapOf<String, JsonObject>()
+            val repository = buildRepository(sessionStore) { request ->
+                assertEquals(HttpMethod.Post, request.method)
+                val body = assertIs<TextContent>(request.body).text
+                bodies[request.url.encodedPath] = Json.decodeFromString<JsonObject>(body)
+                when (request.url.encodedPath) {
+                    "/api/restore-key/authenticate/options" -> jsonResponse(RESTORE_OPTIONS, HttpStatusCode.OK)
+                    "/api/restore-key/authenticate/verify" -> jsonResponse(
+                        loginOk(userId = "user-1"),
+                        HttpStatusCode.OK,
+                    )
+                    else -> error("unexpected ${request.url.encodedPath}")
+                }
+            }
+
+            val challenge = assertIs<Outcome.Ok<PasskeyChallenge>>(BeginRestoreKeyLoginUseCase(repository)()).value
+            val result = CompleteRestoreKeyLoginUseCase(repository)(challenge.sessionId, restoreAssertion)
+
+            assertEquals(Outcome.Ok(User("user-1", "Alice", null)), result)
+            assertEquals("restore-session", challenge.sessionId)
+            assertEquals("restore.example.invalid", challenge.rpId)
+            assertEquals("discouraged", challenge.userVerification)
+            assertTrue(challenge.allowCredentials.isEmpty())
+            assertEquals(JsonObject(emptyMap()), bodies["/api/restore-key/authenticate/options"])
+            assertEquals(
+                Json.decodeFromString<JsonObject>(
+                    """
+                    {
+                      "sessionId": "restore-session",
+                      "response": {
+                        "id": "restore-key-id",
+                        "rawId": "restore-key-id",
+                        "type": "public-key",
+                        "clientDataJSON": "client-data",
+                        "authenticatorData": "authenticator-data",
+                        "signature": "signature",
+                        "userHandle": "user-handle"
+                      }
+                    }
+                    """.trimIndent(),
+                ),
+                bodies["/api/restore-key/authenticate/verify"],
+            )
+            assertEquals("access-123", sessionStore.lastAccessToken)
+            assertEquals("refresh-456", sessionStore.lastRefreshToken)
+            assertEquals(AuthState.Authenticated(User("user-1", "Alice", null)), sessionStore.authState.value)
+            assertNull(sessionStore.lastUsername)
+            assertNull(sessionStore.lastPassword)
+        }
+
+    @Test
+    fun a_revoked_restore_key_is_rejected_without_a_session() =
+        runTest {
+            val sessionStore = RecordingSessionStore()
+            val repository = buildRepository(sessionStore) { _ ->
+                jsonResponse(
+                    """{"ok":false,"message":"Unknown restore key","data":null}""",
+                    HttpStatusCode.Unauthorized,
+                )
+            }
+
+            val result = CompleteRestoreKeyLoginUseCase(repository)("restore-session", restoreAssertion)
+
+            assertEquals(Outcome.Err(LoginError.Kind.InvalidCredentials), result)
+            assertNull(sessionStore.lastAccessToken)
+            assertEquals(AuthState.Unauthenticated, sessionStore.authState.value)
+        }
+
+    private val restoreAssertion = PasskeyAssertion(
+        id = "restore-key-id",
+        rawId = "restore-key-id",
+        authenticatorAttachment = null,
+        clientDataJSON = "client-data",
+        authenticatorData = "authenticator-data",
+        signature = "signature",
+        userHandle = "user-handle",
+    )
+
     private fun loginOk(userId: String): String =
         """
         {
@@ -133,12 +223,24 @@ class LoginFlowTest {
     private fun buildUseCase(
         sessionStore: SessionStore,
         handler: suspend MockRequestHandleScope.(HttpRequestData) -> HttpResponseData,
-    ): LoginUseCase {
+    ): LoginUseCase = LoginUseCase(buildRepository(sessionStore, handler))
+
+    private fun buildRepository(
+        sessionStore: SessionStore,
+        handler: suspend MockRequestHandleScope.(HttpRequestData) -> HttpResponseData,
+    ): AuthRepositoryImpl {
         val client = HttpClient(MockEngine(handler)) {
             expectSuccess = false
-            install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
+            install(ContentNegotiation) {
+                json(
+                    Json {
+                        ignoreUnknownKeys = true
+                        explicitNulls = false
+                    },
+                )
+            }
         }
-        return LoginUseCase(AuthRepositoryImpl(AuthService(client), sessionStore, Logger))
+        return AuthRepositoryImpl(AuthService(client), sessionStore, Logger)
     }
 
     private fun MockRequestHandleScope.jsonResponse(
@@ -153,6 +255,23 @@ class LoginFlowTest {
 }
 
 private const val STORED_ACCESS_TOKEN = "stored-access"
+
+private val RESTORE_OPTIONS =
+    """
+    {
+      "ok": true,
+      "data": {
+        "options": {
+          "challenge": "restore-challenge",
+          "rpId": "restore.example.invalid",
+          "timeout": 60000,
+          "userVerification": "discouraged",
+          "allowCredentials": []
+        },
+        "sessionId": "restore-session"
+      }
+    }
+    """.trimIndent()
 
 private class RecordingSessionStore(
     storedUser: User? = null,

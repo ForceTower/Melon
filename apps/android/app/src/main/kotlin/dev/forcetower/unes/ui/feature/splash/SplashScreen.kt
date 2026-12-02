@@ -58,15 +58,17 @@ import kotlinx.coroutines.launch
 internal fun SplashScreen(
     onGoHome: () -> Unit,
     onGoOnboarding: () -> Unit,
+    onGoSync: (firstName: String) -> Unit,
     vm: SplashViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(state) {
-        when (state) {
+        when (val target = state) {
             SplashState.Holding -> Unit
             SplashState.GoHome -> onGoHome()
             SplashState.GoOnboarding -> onGoOnboarding()
+            is SplashState.GoSync -> onGoSync(target.firstName)
         }
     }
 

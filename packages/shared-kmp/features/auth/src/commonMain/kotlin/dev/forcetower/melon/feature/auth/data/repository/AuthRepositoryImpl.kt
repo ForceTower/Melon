@@ -60,77 +60,106 @@ internal class AuthRepositoryImpl(
             Outcome.Err(LoginError.Kind.NoConnection)
         }
 
-    override suspend fun beginPasskeyLogin(username: String?): Outcome<PasskeyChallenge, LoginError> =
+    override suspend fun beginPasskeyLogin(username: String?): Outcome<PasskeyChallenge, LoginError> {
+        log.i { "passkey begin username=${username ?: "<discoverable>"}" }
+        return beginAssertion("passkey") { api.passkeyAuthOptions(PasskeyAuthOptionsRequest(username)) }
+    }
+
+    override suspend fun completePasskeyLogin(
+        sessionId: String,
+        assertion: PasskeyAssertion,
+    ): Outcome<User, LoginError> {
+        log.i { "passkey complete sessionId=$sessionId" }
+        return completeAssertion("passkey") {
+            api.passkeyAuthVerify(PasskeyAuthVerifyRequest(sessionId = sessionId, response = assertion.toDto()))
+        }
+    }
+
+    override suspend fun beginRestoreKeyLogin(): Outcome<PasskeyChallenge, LoginError> {
+        log.i { "restore key begin" }
+        return beginAssertion("restore key") { api.restoreKeyAuthOptions() }
+    }
+
+    override suspend fun completeRestoreKeyLogin(
+        sessionId: String,
+        assertion: PasskeyAssertion,
+    ): Outcome<User, LoginError> {
+        log.i { "restore key complete sessionId=$sessionId" }
+        return completeAssertion("restore key") {
+            api.restoreKeyAuthVerify(PasskeyAuthVerifyRequest(sessionId = sessionId, response = assertion.toDto()))
+        }
+    }
+
+    private suspend fun beginAssertion(
+        label: String,
+        request: suspend () -> HttpResponse,
+    ): Outcome<PasskeyChallenge, LoginError> =
         try {
-            log.i { "passkey begin username=${username ?: "<discoverable>"}" }
-            val response = api.passkeyAuthOptions(PasskeyAuthOptionsRequest(username))
+            val response = request()
             when (val status = response.status.value) {
                 in 200..299 -> {
                     val envelope = response.body<ApiEnvelope<PasskeyAuthOptionsResponse>>()
                     val payload = envelope.data ?: run {
-                        log.w { "passkey begin 2xx with null data" }
+                        log.w { "$label begin 2xx with null data" }
                         return Outcome.Err(LoginError.Kind.Unexpected)
                     }
                     Outcome.Ok(payload.toDomain())
                 }
                 in 500..599 -> {
                     val envelope = runCatching { response.body<ApiEnvelope<PasskeyAuthOptionsResponse>>() }.getOrNull()
-                    log.w { "passkey begin server $status message=${envelope?.message ?: "<none>"}" }
+                    log.w { "$label begin server $status message=${envelope?.message ?: "<none>"}" }
                     Outcome.Err(LoginError.Server(envelope?.message))
                 }
                 else -> {
-                    log.w { "passkey begin unexpected status $status" }
+                    log.w { "$label begin unexpected status $status" }
                     Outcome.Err(LoginError.Kind.Unexpected)
                 }
             }
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (ex: NetworkError.Tls) {
-            log.w(throwable = ex) { "passkey begin failed: TLS — ${ex.message}" }
+            log.w(throwable = ex) { "$label begin failed: TLS — ${ex.message}" }
             Outcome.Err(ex.toLoginError())
         } catch (ex: SerializationException) {
-            log.e(throwable = ex) { "passkey begin failed: deserialization" }
+            log.e(throwable = ex) { "$label begin failed: deserialization" }
             Outcome.Err(LoginError.Kind.Unexpected)
         } catch (ex: Throwable) {
-            log.w(throwable = ex) { "passkey begin failed: transport" }
+            log.w(throwable = ex) { "$label begin failed: transport" }
             Outcome.Err(LoginError.Kind.NoConnection)
         }
 
-    override suspend fun completePasskeyLogin(
-        sessionId: String,
-        assertion: PasskeyAssertion,
+    private suspend fun completeAssertion(
+        label: String,
+        request: suspend () -> HttpResponse,
     ): Outcome<User, LoginError> =
         try {
-            log.i { "passkey complete sessionId=$sessionId" }
-            val response = api.passkeyAuthVerify(
-                PasskeyAuthVerifyRequest(sessionId = sessionId, response = assertion.toDto()),
-            )
+            val response = request()
             when (val status = response.status.value) {
-                in 200..299 -> persistPasskeySession(response.body())
+                in 200..299 -> persistSessionWithoutCredentials(label, response.body())
                 401 -> {
-                    log.w { "passkey complete: rejected by server" }
+                    log.w { "$label complete: rejected by server" }
                     Outcome.Err(LoginError.Kind.InvalidCredentials)
                 }
                 in 500..599 -> {
                     val envelope = runCatching { response.body<ApiEnvelope<LoginResponse>>() }.getOrNull()
-                    log.w { "passkey complete server $status message=${envelope?.message ?: "<none>"}" }
+                    log.w { "$label complete server $status message=${envelope?.message ?: "<none>"}" }
                     Outcome.Err(LoginError.Server(envelope?.message))
                 }
                 else -> {
-                    log.w { "passkey complete unexpected status $status" }
+                    log.w { "$label complete unexpected status $status" }
                     Outcome.Err(LoginError.Kind.Unexpected)
                 }
             }
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (ex: NetworkError.Tls) {
-            log.w(throwable = ex) { "passkey complete failed: TLS — ${ex.message}" }
+            log.w(throwable = ex) { "$label complete failed: TLS — ${ex.message}" }
             Outcome.Err(ex.toLoginError())
         } catch (ex: SerializationException) {
-            log.e(throwable = ex) { "passkey complete failed: deserialization" }
+            log.e(throwable = ex) { "$label complete failed: deserialization" }
             Outcome.Err(LoginError.Kind.Unexpected)
         } catch (ex: Throwable) {
-            log.w(throwable = ex) { "passkey complete failed: transport" }
+            log.w(throwable = ex) { "$label complete failed: transport" }
             Outcome.Err(LoginError.Kind.NoConnection)
         }
 
@@ -180,13 +209,16 @@ internal class AuthRepositoryImpl(
         return Outcome.Ok(user)
     }
 
-    // Passkey login doesn't yield upstream Snowpiercer credentials, so we
-    // persist the session without caching them. Background Snowpiercer
-    // re-auth will be unavailable until the user logs in with username +
-    // password at least once.
-    private suspend fun persistPasskeySession(envelope: ApiEnvelope<LoginResponse>): Outcome<User, LoginError> {
+    // Passkey and restore-key logins don't yield upstream Snowpiercer
+    // credentials, so we persist the session without caching them. Background
+    // Snowpiercer re-auth will be unavailable until the user logs in with
+    // username + password at least once.
+    private suspend fun persistSessionWithoutCredentials(
+        label: String,
+        envelope: ApiEnvelope<LoginResponse>,
+    ): Outcome<User, LoginError> {
         val payload = envelope.data ?: run {
-            log.w { "passkey 2xx with null data (message=${envelope.message})" }
+            log.w { "$label 2xx with null data (message=${envelope.message})" }
             return Outcome.Err(LoginError.Kind.Unexpected)
         }
         val user = payload.user.toDomain()
@@ -196,7 +228,7 @@ internal class AuthRepositoryImpl(
             refreshToken = payload.refreshToken,
             user = user,
         )
-        log.i { "passkey ok userId=${user.id}" }
+        log.i { "$label ok userId=${user.id}" }
         return Outcome.Ok(user)
     }
 

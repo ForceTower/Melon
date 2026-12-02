@@ -10,6 +10,7 @@ import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
+import kotlinx.serialization.json.JsonObject
 
 @Inject
 internal class AuthService(
@@ -29,6 +30,18 @@ internal class AuthService(
 
     suspend fun passkeyAuthVerify(body: PasskeyAuthVerifyRequest): HttpResponse =
         client.post("api/passkey/authenticate/verify") {
+            contentType(ContentType.Application.Json)
+            setBody(body)
+        }
+
+    suspend fun restoreKeyAuthOptions(): HttpResponse =
+        client.post("api/restore-key/authenticate/options") {
+            contentType(ContentType.Application.Json)
+            setBody(JsonObject(emptyMap()))
+        }
+
+    suspend fun restoreKeyAuthVerify(body: PasskeyAuthVerifyRequest): HttpResponse =
+        client.post("api/restore-key/authenticate/verify") {
             contentType(ContentType.Application.Json)
             setBody(body)
         }

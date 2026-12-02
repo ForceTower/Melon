@@ -19,9 +19,11 @@ import dev.forcetower.unes.firebase.PushRegistrar
 import dev.forcetower.unes.reminders.EvaluationReminderScheduler
 import dev.forcetower.unes.reminders.PersonalEventReminderScheduler
 import dev.forcetower.unes.remote.FeatureFlags
+import dev.forcetower.unes.restore.RestoreKeyManager
 import dev.forcetower.unes.review.ReviewPrompter
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -58,6 +60,9 @@ internal class MelonApp : Application() {
 
     @Inject
     lateinit var reviewPrompter: ReviewPrompter
+
+    @Inject
+    lateinit var restoreKeys: RestoreKeyManager
 
     @Inject
     @ApplicationScope
@@ -111,6 +116,25 @@ internal class MelonApp : Application() {
                             analytics.reset()
                             analytics.register(mapOf("machine_id" to machineId))
                             identified = false
+                        }
+                    }
+                }
+        }
+        // Same seed rule as analytics; collectLatest lets a sign-out cancel an enrollment in flight.
+        applicationScope.launch {
+            var signedIn = false
+            sessionStore.authState
+                .map { (it as? AuthState.Authenticated)?.user?.id }
+                .distinctUntilChanged()
+                .collectLatest { userId ->
+                    when {
+                        userId != null -> {
+                            signedIn = true
+                            restoreKeys.ensureEnrolled()
+                        }
+                        signedIn -> {
+                            signedIn = false
+                            restoreKeys.forgetLocally()
                         }
                     }
                 }

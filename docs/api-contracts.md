@@ -83,3 +83,35 @@ Decoding examples protect consumer compatibility, and provider serializer checks
 protect the produced shape. Neither exercises a live deployment, authentication
 infrastructure, upstream data collection, or a real enrollment submission. Staging
 checks need a separate isolated account and cleanup policy.
+
+## Restore keys
+
+Android restore keys (Google Play's restore-credentials requirement) are WebAuthn
+credentials kept in Block Store, which carries them to a new device through a
+device-to-device transfer or an end-to-end encrypted cloud backup. They reuse the
+passkey wire shapes, and every response has the usual envelope. Native iOS has no
+counterpart.
+
+| Endpoint | Session | Body | `data` |
+| --- | --- | --- | --- |
+| `POST /api/restore-key/register/options` | Bearer | None | A `PublicKeyCredentialCreationOptionsJSON`, shaped like `POST /api/passkey/register/options`; clients pass it to Credential Manager verbatim. |
+| `POST /api/restore-key/register/verify` | Bearer | `{ "response": … }`, the flat attestation sent to `POST /api/passkey/register/verify`, without `deviceName`. | `null`; 400 when verification fails. |
+| `POST /api/restore-key/authenticate/options` | None | `{}` | `{ options, sessionId }`, shaped like `POST /api/passkey/authenticate/options`, with empty `allowCredentials` and `userVerification: "discouraged"`. |
+| `POST /api/restore-key/authenticate/verify` | None | `{ "sessionId", "response": … }`, the flat assertion sent to `POST /api/passkey/authenticate/verify`. | The `api/auth/login` login response; 401 when the key is unknown or revoked. |
+| `DELETE /api/restore-key` | Bearer | None | `null`; deactivates the keys the calling session registered. |
+
+The Android app enrolls a key after sign-in, and at launch for a signed-in install
+without the `has_synced_restore_credential` marker in `noBackupFilesDir`, so a
+restored device enrolls its own key. It asks for cloud backup first and falls back
+to device-to-device only on `E2eeUnavailableException`. A signed-out launch asks
+for authenticate options, reads the key with a lone `GetRestoreCredentialOption`,
+and on success saves the session without portal credentials, as a passkey login
+does, then runs the initial sync. 401, no key, unsupported Play services and
+network failures all fall back to the normal Welcome flow; a 401 also clears the
+rejected key from Block Store so later launches stop retrying it. Signing out from Eu
+calls the `DELETE` while the session can still authorize it; every sign-out then
+clears the key from Block Store and deletes the marker.
+
+KMP `RestoreKeyRepositoryTest` and `LoginFlowTest` check paths, bodies, envelope
+decoding and the 401 outcome against a mock engine. There is no versioned example
+and the provider does not verify these shapes yet.

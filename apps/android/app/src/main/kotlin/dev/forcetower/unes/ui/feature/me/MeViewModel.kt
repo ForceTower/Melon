@@ -26,6 +26,7 @@ import dev.forcetower.unes.mvi.UiIntent
 import dev.forcetower.unes.mvi.UiState
 import dev.forcetower.unes.remote.FeatureFlags
 import dev.forcetower.unes.remote.FeatureGates
+import dev.forcetower.unes.restore.RestoreKeyManager
 import dev.forcetower.unes.ui.feature.me.documents.LocalDocumentStore
 import dev.forcetower.unes.ui.feature.me.documents.StoredAcademicDocument
 import java.time.Instant
@@ -203,6 +204,7 @@ internal class MeViewModel @Inject constructor(
     private val clearCommutePlan: ClearCommutePlanUseCase,
     private val pushRegistrar: PushRegistrar,
     private val commuteLiveUpdates: CommuteLiveUpdates,
+    private val restoreKeys: RestoreKeyManager,
     private val analytics: Analytics,
 ) : MviViewModel<MeUiState, MeIntent, MeEffect>(MeUiState()) {
 
@@ -456,6 +458,7 @@ internal class MeViewModel @Inject constructor(
         viewModelScope.launch {
             // Before the session ends — the DELETEs need the session bearer.
             runCatching { commuteLiveUpdates.stop() }
+            restoreKeys.deactivateOnServer()
             runCatching { pushRegistrar.unregisterAll(endSession = sessionStore::logout) }
             // User-scoped snapshot outside the DB teardown — iOS wipes it
             // with the mirror; here it lives in KeyValueStorage.

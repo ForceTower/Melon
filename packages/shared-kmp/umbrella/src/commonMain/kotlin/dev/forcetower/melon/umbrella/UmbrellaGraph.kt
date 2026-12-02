@@ -13,12 +13,17 @@ import dev.forcetower.melon.core.network.MachineIdSource
 import dev.forcetower.melon.core.network.TlsInterceptionMonitor
 import dev.forcetower.melon.core.session.domain.SessionStore
 import dev.forcetower.melon.feature.auth.domain.usecase.BeginPasskeyLoginUseCase
+import dev.forcetower.melon.feature.auth.domain.usecase.BeginRestoreKeyLoginUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.CompletePasskeyLoginUseCase
+import dev.forcetower.melon.feature.auth.domain.usecase.CompleteRestoreKeyLoginUseCase
+import dev.forcetower.melon.feature.auth.domain.usecase.DeactivateRestoreKeyUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.DeletePasskeyUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.GetPasskeyRegistrationOptionsUseCase
+import dev.forcetower.melon.feature.auth.domain.usecase.GetRestoreKeyRegistrationOptionsUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.ListPasskeysUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.LoginUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.RegisterPasskeyUseCase
+import dev.forcetower.melon.feature.auth.domain.usecase.RegisterRestoreKeyUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.RenamePasskeyUseCase
 import dev.forcetower.melon.feature.calendar.domain.usecase.DeletePersonalEventUseCase
 import dev.forcetower.melon.feature.calendar.domain.usecase.ObserveActiveSemesterCodeUseCase
@@ -127,6 +132,13 @@ interface UmbrellaGraph {
     val listPasskeysUseCase: ListPasskeysUseCase
     val renamePasskeyUseCase: RenamePasskeyUseCase
     val deletePasskeyUseCase: DeletePasskeyUseCase
+
+    // Restore keys: Android Block Store credentials that sign a new device back in.
+    val getRestoreKeyRegistrationOptionsUseCase: GetRestoreKeyRegistrationOptionsUseCase
+    val registerRestoreKeyUseCase: RegisterRestoreKeyUseCase
+    val deactivateRestoreKeyUseCase: DeactivateRestoreKeyUseCase
+    val beginRestoreKeyLoginUseCase: BeginRestoreKeyLoginUseCase
+    val completeRestoreKeyLoginUseCase: CompleteRestoreKeyLoginUseCase
     val refreshSessionUseCase: RefreshSessionUseCase
     val backfillMirrorUseCase: BackfillMirrorUseCase
     val registerNotificationTokenUseCase: RegisterNotificationTokenUseCase

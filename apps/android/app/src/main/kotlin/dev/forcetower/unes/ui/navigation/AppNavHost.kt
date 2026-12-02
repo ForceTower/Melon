@@ -63,6 +63,7 @@ internal fun AppNavHost() {
                 SplashScreen(
                     onGoHome = { replace(AppRoute.Connected) },
                     onGoOnboarding = { replace(AppRoute.Welcome) },
+                    onGoSync = { firstName -> replace(AppRoute.Sync(firstName = firstName)) },
                 )
             }
             entry<AppRoute.Welcome> {
