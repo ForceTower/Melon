@@ -12,7 +12,7 @@ android {
     }
     sourceSets {
         getByName("test") {
-            resources.srcDir("schemas")
+            resources.directories.add("schemas")
         }
     }
 }

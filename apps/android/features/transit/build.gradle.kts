@@ -8,7 +8,7 @@ android {
     namespace = "dev.forcetower.melon.feature.transit"
     sourceSets {
         getByName("test") {
-            resources.srcDir(rootProject.file("contracts"))
+            resources.directories.add(rootProject.file("contracts").path)
         }
     }
 }
