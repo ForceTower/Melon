@@ -1,7 +1,7 @@
 // With only a couple of generic events, the analysis lives in these property
 // *values* — a typo here would silently split a funnel. Keep the known values
 // as constants rather than inline strings at call sites. These mirror the
-// Android contract in `packages/shared-kmp/.../analytics/AnalyticsKeys.kt`
+// Android contract in `apps/android/core/analytics/.../AnalyticsKeys.kt`
 // verbatim so the two platforms never drift; add new values there first.
 
 enum Screens {

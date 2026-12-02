@@ -9,12 +9,9 @@ test("documentation-only changes leave platform jobs unselected", () => {
   });
 });
 
-test("KMP and Gradle configuration select Android without requiring macOS", () => {
+test("Android modules and Gradle configuration select Android without requiring macOS", () => {
   expect(
-    affectedPlatforms([
-      "packages/shared-kmp/core/network/build.gradle.kts",
-      "gradle/libs.versions.toml",
-    ]),
+    affectedPlatforms(["apps/android/core/network/build.gradle.kts", "gradle/libs.versions.toml"]),
   ).toEqual({ android: true, ios: false, landing: false });
 });
 

@@ -18,7 +18,7 @@ This keeps nested commands on Bun's runtime instead of the system executable.
 | --- | --- |
 | `bun run check` | Oxlint and Oxfmt checks for the TypeScript repository. |
 | `bun run verify:repository` | Verification-tool tests, Android conventions, fixture/credential checks and hermetic mock-server tests. |
-| `bun run android:check` | ktlint, release and benchmark test-APK assembly, Android debug unit tests, KMP JVM tests, custom lint tests and Android lint. |
+| `bun run android:check` | ktlint, release and benchmark test-APK assembly, Android debug unit tests (app, core and feature modules), custom lint tests and Android lint. |
 | `bun run android:scenario home.populated --serial emulator-5554` | Installed scenario build, synthetic-account journey and captured device evidence. |
 | `bun run landing:check` | Astro type checking and production build. |
 
@@ -31,17 +31,19 @@ example:
 
 ```sh
 ./gradlew :apps:android:app:testDebugUnitTest --tests '*DeepLinkParserTest'
-./gradlew :packages:shared-kmp:features:auth:jvmTest
+./gradlew :apps:android:features:auth:testDebugUnitTest
 ```
+
+Core and feature module tests run on the host JVM. Tests that open a `MelonDatabase`
+use the real bundled SQLite (the build swaps in its desktop natives) and depend on
+`testFixtures(project(":apps:android:core:database"))`, which restores the exception
+messages Room's `@Upsert` relies on.
 
 Use `bun run fix` for TypeScript formatting and lint fixes, and
 `./gradlew ktlintFormat` for Kotlin. `ktlintCheck` covers every `*.kt`/`*.kts` file
 in the repository (including `build-logic`) against the rules in `.editorconfig`,
 which Android Studio also reads, and writes a checkstyle report to
-`build/reports/ktlint/ktlint.xml`. Do not use root Gradle `build`
-or `check` in the Linux lane: those aggregate tasks can select Apple targets.
-Both Android and iOS KMP targets remain configured; native iOS itself does not
-consume KMP.
+`build/reports/ktlint/ktlint.xml`.
 
 Every behavior change should name the behavior at risk and add the smallest
 useful test that protects it. A bug fix should include a regression that fails
@@ -56,7 +58,7 @@ Documentation and mechanical changes do not require artificial test quotas.
 Repository checks always run. `scripts/ci-affected.ts` selects Android, native iOS
 and landing lanes from the changed paths; deleted/renamed paths are included.
 Shared fixtures, scripts, root configuration and workflow changes select all
-platforms. KMP and Gradle changes select Android without requiring macOS.
+platforms. Android module and Gradle changes select Android without requiring macOS.
 Documentation-only changes skip platform builds. Manual dispatch selects all.
 
 The final **Required verification** job runs even when a dependency fails or is
@@ -181,7 +183,7 @@ prints the current findings for review; do not regenerate the baseline to hide d
 
 Restore keys ([contract](api-contracts.md#restore-keys)) are off in scenario and
 benchmark builds, so no emulator journey covers them. `RestoreKeyManagerTest`,
-`SplashViewModelTest`, `MeViewModelTest` and the KMP auth tests cover the client
+`SplashViewModelTest`, `MeViewModelTest` and the auth module tests cover the client
 logic; the Block Store round trip is checked by hand:
 
 1. Build and install a variant signed with a key whose SHA-256 the server lists in

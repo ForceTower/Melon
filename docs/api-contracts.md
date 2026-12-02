@@ -1,11 +1,11 @@
 # Client/server contract boundary
 
 The private `unes-backrooms` repository owns HTTP behavior. Melon contains native
-Kotlin and Swift consumers; native iOS does not link the KMP graph. There is no
+Kotlin (Android) and Swift (iOS) consumers. There is no
 `apps/api` service in this repository.
 
 `contracts/v1/pilot.json` is a versioned synthetic example shared by the mock
-server, KMP JVM decoding tests and native Swift decoding/database tests. Its
+server, Android module decoding tests and native Swift decoding/database tests. Its
 `login`, `profile`, `onboarding`, `semester`, `messages` and `events` properties
 are response **data**; HTTP adds `{ ok, message, data }` envelopes. The provider
 keeps a matching example and verifies production serializers against it. Changes
@@ -15,12 +15,12 @@ credentials or a real university account.
 
 `contracts/v1/messages.json` is a populated one-message inbox page (response
 **data** for `GET /api/sync/messages`) used by the notification journeys and
-decoded by KMP. The provider does not yet verify a populated message against it.
+decoded by Android. The provider does not yet verify a populated message against it.
 
 `contracts/v1/enrollment.json` adds the live window, offers and complete desired
 submission set. Provider tests exercise actual serializers and the service's
 open/publish/close sequence, omission of removed sections, waitlist/toggle mapping,
-error handling and audit records using synthetic dependencies. KMP decodes the
+error handling and audit records using synthetic dependencies. Android decodes the
 same example and tests the real repository's HTTP body and error mapping. The
 mock's named variants alter constraints or metadata to reproduce client failures;
 they do not claim those invalid proposals are safe to submit to the real portal.
@@ -33,7 +33,7 @@ the catalog changes after the semester: the provider writes both from the same
 upstream workload, but the catalog row is overwritten by every later sync and
 the offer is not. Clients count the offer's hours first. Another past
 discipline failed for absences with no mean (`REPROVADO POR FALTA`), which the
-CR counts as 0 over its hours. KMP and Swift decode this example; the provider
+CR counts as 0 over its hours. Android and Swift decode this example; the provider
 does not yet verify against it.
 
 `contracts/v1/transit.json` covers "Meu trajeto" (response **data** for
@@ -44,8 +44,8 @@ state (`live`, `waiting`, `historical`), a follow payload and a saved plan.
 Instants are ISO strings; clients format bands and never show seconds. The
 server owns the saved plan: `PUT` replaces it whole (both directions always
 sent, `null` removes one) and answers with the stop names it resolved, which
-clients mirror locally. Swift decodes it in `TransitContractTests`; KMP decodes
-it in `TransitContractTest` (`packages/shared-kmp/features/transit`), which also
+clients mirror locally. Swift decodes it in `TransitContractTests`; Android decodes
+it in `TransitContractTest` (`apps/android/features/transit`), which also
 round-trips the plan through the Android key-value mirror.
 
 Its `liveActivity` section covers following a departure outside the app: the
@@ -63,7 +63,7 @@ Android receives a data message with `kind: "transit_live_activity"`,
 string), `timestamp`, and `staleDate` or `dismissalDate`, all Unix seconds as
 strings. ActivityKit decodes pushes with its own decoder, so the content's
 instants are Unix seconds, not ISO strings. Swift decodes them in
-`TransitContractTests` and KMP in `TransitContractTest`, which also checks the
+`TransitContractTests` and Android in `TransitContractTest`, which also checks the
 Android body; the backend's contract test serializes the same arrivals into
 them.
 
@@ -115,7 +115,7 @@ rejected key from Block Store so later launches stop retrying it. Signing out fr
 calls the `DELETE` while the session can still authorize it; every sign-out then
 clears the key from Block Store and deletes the marker.
 
-KMP `RestoreKeyRepositoryTest` and `LoginFlowTest` check paths, that `options` and
+Android `RestoreKeyRepositoryTest` and `LoginFlowTest` check paths, that `options` and
 the platform JSON pass through unchanged, envelope decoding and the 401 outcome
 against a mock engine. There is no versioned example and the provider does not
 verify these shapes yet.

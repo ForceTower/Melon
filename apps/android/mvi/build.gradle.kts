@@ -1,5 +1,5 @@
 plugins {
-    id("melon.android-library")
+    id("melon.android-compose-library")
 }
 
 android {

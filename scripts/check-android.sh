@@ -4,7 +4,6 @@ cd "$(dirname "$0")/.."
 
 java scripts/CompareScreenshots.java --self-test
 
-# Generic build/check tasks also select Apple KMP targets and cannot run on Linux.
 ./gradlew \
     -Pmelon.verification=true \
     ktlintCheck \
@@ -12,4 +11,4 @@ java scripts/CompareScreenshots.java --self-test
     :apps:android:app:assembleRelease \
     :apps:android:benchmark:assembleBenchmark \
     :apps:android:benchmark:assembleProfile \
-    testDebugUnitTest jvmTest lintDebug --stacktrace --profile "$@"
+    testDebugUnitTest lintDebug --stacktrace --profile "$@"

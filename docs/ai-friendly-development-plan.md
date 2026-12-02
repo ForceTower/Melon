@@ -80,7 +80,7 @@ and a 1h discipline allowing 1) and now pass, including a 75% invariant over
 iOS treats as critical; that test failed first and now passes. Android gained 21
 calculation tests reusing the iOS Final Countdown, status and partial-mean
 examples, and iOS gained a direct absence-risk test. Reproduce with
-`./gradlew :packages:shared-kmp:features:disciplines:jvmTest` and
+`./gradlew :apps:android:features:disciplines:testDebugUnitTest` and
 `./gradlew :apps:android:app:testDebugUnitTest --tests '*DisciplineRulesTest'`.
 
 A read-only, aggregate production check settled the grade-weight questions: no
@@ -266,7 +266,7 @@ Property tests can exercise many valid inputs; selective mutation testing can
 later check whether critical tests detect intentionally broken behavior.
 
 Because the backend is separate, agree on versioned, synthetic API examples or a
-schema with its repository. Both KMP and Swift should decode the same relevant
+schema with its repository. Both Android and Swift should decode the same relevant
 examples. Client fixtures alone cannot prove the server still honors a contract;
 provider verification belongs in the backend pipeline. Real staging checks should
 be a separate lane with an isolated test account and explicit cleanup.
@@ -407,9 +407,8 @@ issue, an owner, and an expiry; quarantining a critical journey must leave the
 coverage gap visible. Raise coverage expectations gradually around changed and
 high-risk code instead of imposing an arbitrary repository-wide percentage.
 
-Retain Linux Android and KMP verification without pulling iOS targets into the
-required Gradle lane. Keep both KMP targets configured. Continue the existing
-native iOS macOS validation, then expand it during the iOS phase.
+Retain the Linux Android verification lane. Continue the existing native iOS
+macOS validation, then expand it during the iOS phase.
 
 ## 4 Turn Crashlytics issues into a repair queue
 

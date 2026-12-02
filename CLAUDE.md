@@ -4,7 +4,7 @@
 
 - This repository holds the **client applications** (Android, iOS, and the landing site).
   The backend they talk to is a separate, closed-source service; API contracts are
-  consumed over HTTP and mirrored in `packages/shared-kmp` for native consumers.
+  consumed over HTTP by each native app.
 - Code readability matters most.
 - ALWAYS read and understand relevant files before proposing edits. Do not speculate
   about code you have not inspected.
@@ -16,7 +16,7 @@
   We do NOT use `npm`, `yarn`, or `pnpm`. `bunx` must be used in place of `npx`.
 - `oxlint` is used for linting, `oxfmt` for formatting (we do NOT use `prettier`,
   `eslint`, or anything else). Run `bun run fix` to format + lint with fixes.
-- `gradle` is used for the JVM side (Android app + Kotlin Multiplatform shared package).
+- `gradle` is used for the JVM side (the Android app and its modules).
 - `ktlint` formats and lints all Kotlin (`*.kt`, `*.kts`) with the rules in `.editorconfig`,
   run through plain `JavaExec` tasks in the root `build.gradle.kts` — no Gradle plugin.
   Run `./gradlew ktlintFormat` before finishing Kotlin changes; `./gradlew ktlintCheck`
@@ -32,13 +32,13 @@
 
 ## Monorepo Structure
 
-- `apps/android` — Native Android app (Kotlin + Jetpack Compose), Gradle.
+- `apps/android` — Native Android app (Kotlin + Jetpack Compose), Gradle. `app/` is the
+  application; `core/` (database, network, session, …) and `features/` (auth, dashboard,
+  …) are Android library modules holding the data and domain layers, which the app
+  depends on directly. `design-system/` and `mvi/` are UI libraries.
 - `apps/ios` — Native iOS app (Swift + SwiftUI + The Composable Architecture); local
-  SPM package `UNESKit`, no KMP.
+  SPM package `UNESKit`.
 - `apps/landing` — Marketing site (Astro), deployed to Cloudflare.
-- `packages/shared-kmp` — Shared business logic via Kotlin Multiplatform, packaged as an
-  XCFramework for iOS and a library for Android. Split into `core/` (database, network),
-  `features/` (auth, dashboard, …), and `umbrella/` (combined build target).
 - `build-logic/` — Gradle convention plugins shared across the JVM projects.
 
 ## File Organization & Naming
@@ -64,14 +64,6 @@
 - Native back chevrons only; multi-step flows value-route on the host `NavigationStack`
   (no `fullScreenCover`/nested stacks). Every screen gets a bare `#Preview`.
 
-## Cross-Platform (KMP / Native) Notes
-
-- `packages/shared-kmp` holds the shared business logic and is consumed by the Android
-  app. The iOS app (`apps/ios`) is fully native and does not consume KMP; the iOS
-  XCFramework target is kept building regardless.
-- KMP changes only need the Android (Gradle) build to verify — no iOS compile required.
-  Keep both KMP targets (Android library + iOS XCFramework) in the build config.
-
 ## Android (Kotlin)
 
 - **Visibility**: declare classes, functions, and top-level properties as `internal` by
@@ -80,6 +72,11 @@
 - **ViewModel dependencies**: inject typed use cases through the normal constructor.
   Do not replace use cases with lambda parameters or add alternate constructors for
   tests. Keep mocks and test-specific adapters in test sources.
+- **Dependency injection**: Hilt everywhere. Classes use `@Inject constructor`; each
+  `core`/`features` module binds its own interfaces in a `di/<Name>Module` installed in
+  `SingletonComponent`. The app only supplies what those modules can't know (build
+  config, Firebase/PostHog) in `di/CoreConfigModule`. Library modules apply the
+  `melon.android-library` + `melon.hilt` convention plugins.
 
 ## Android Design System (`apps/android/design-system`)
 

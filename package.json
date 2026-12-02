@@ -17,8 +17,7 @@
     "android:scenario": "bun run scripts/android-scenario.ts",
     "landing:check": "bun run --filter @melon/landing typecheck && bun run --filter @melon/landing build",
     "mock": "bun run scripts/mock-melon.ts",
-    "mock:test": "bun test scripts/mock-melon.test.ts",
-    "kmp:xcframework": "./gradlew :packages:shared-kmp:umbrella:assembleUmbrellaReleaseXCFramework"
+    "mock:test": "bun test scripts/mock-melon.test.ts"
   },
   "devDependencies": {
     "oxfmt": "^0.78.0",

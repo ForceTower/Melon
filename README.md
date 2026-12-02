@@ -18,10 +18,9 @@ Android app this repository grew out of.
 
 | Path                   | What                                                                          |
 | ---------------------- | ----------------------------------------------------------------------------- |
-| `apps/android`         | Native Android app (Kotlin + Jetpack Compose)                                 |
+| `apps/android`         | Native Android app (Kotlin + Jetpack Compose), with `core/` and `features/` modules |
 | `apps/ios`             | Native iOS app (Swift + SwiftUI + The Composable Architecture)                |
 | `apps/landing`         | Marketing site (Astro)                                                        |
-| `packages/shared-kmp`  | Shared business logic (Kotlin Multiplatform) — XCFramework for iOS, lib for Android |
 | `build-logic`          | Gradle convention plugins shared across the JVM projects                       |
 
 ## Building
@@ -33,7 +32,6 @@ mise install        # JDK, Gradle, Bun
 ```
 
 - **Android:** `./gradlew :apps:android:app:assembleDebug`
-- **Shared KMP XCFramework:** `./gradlew :packages:shared-kmp:umbrella:assembleUmbrellaReleaseXCFramework`
 - **iOS:** open `apps/ios` in Xcode
 - **Landing:** `cd apps/landing && bun install && bun run dev`
 

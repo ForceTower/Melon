@@ -7,9 +7,9 @@ import dev.forcetower.melon.feature.messages.domain.model.MessageFeedItem
 import dev.forcetower.melon.feature.messages.domain.model.MessageFeedOrigin
 import dev.forcetower.melon.feature.messages.domain.model.MessageFeedSource
 
-// KMP-shaped fixtures for `@Preview` blocks. Mirrors `screens-messages-data.jsx`
+// Domain-shaped fixtures for `@Preview` blocks. Mirrors `screens-messages-data.jsx`
 // and the iOS `MessageFixtures` ids/order so the preview canvas keeps rendering
-// without Hilt/UmbrellaGraph wiring. Same attachments + timestamps end up
+// without Hilt wiring. Same attachments + timestamps end up
 // landing in the same date buckets as iOS once the mapper runs.
 //
 // The KMP feed has no `MODULE` origin — the two "module" fixtures from the

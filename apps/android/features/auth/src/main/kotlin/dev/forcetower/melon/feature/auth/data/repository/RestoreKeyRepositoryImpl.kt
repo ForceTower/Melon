@@ -1,0 +1,59 @@
+package dev.forcetower.melon.feature.auth.data.repository
+
+import co.touchlab.kermit.Logger
+import dev.forcetower.melon.core.common.Outcome
+import dev.forcetower.melon.core.network.ApiEnvelope
+import dev.forcetower.melon.feature.auth.data.dto.RestoreKeyRegisterVerifyRequest
+import dev.forcetower.melon.feature.auth.data.network.RestoreKeyService
+import dev.forcetower.melon.feature.auth.domain.model.PasskeyError
+import dev.forcetower.melon.feature.auth.domain.model.PasskeyRegistrationOptions
+import dev.forcetower.melon.feature.auth.domain.repository.RestoreKeyRepository
+import io.ktor.client.call.body
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+
+@Singleton
+internal class RestoreKeyRepositoryImpl @Inject constructor(
+    private val api: RestoreKeyService,
+    private val json: Json,
+    logger: Logger,
+) : RestoreKeyRepository {
+
+    private val log = logger.withTag("RestoreKeyRepositoryImpl")
+
+    override suspend fun registrationOptions(): Outcome<PasskeyRegistrationOptions, PasskeyError> =
+        passkeyCall(log, "restoreKeyOptions") {
+            val response = api.registerOptions()
+            when (val status = response.status.value) {
+                in 200..299 -> {
+                    val data = response.body<ApiEnvelope<JsonObject>>().data ?: run {
+                        log.w { "restoreKeyOptions 2xx with null data" }
+                        return@passkeyCall Outcome.Err(PasskeyError.Unexpected)
+                    }
+                    Outcome.Ok(PasskeyRegistrationOptions(requestJson = data.toString()))
+                }
+                else -> passkeyStatusError(log, "restoreKeyOptions", status, response)
+            }
+        }
+
+    override suspend fun register(responseJson: String): Outcome<Unit, PasskeyError> =
+        passkeyCall(log, "restoreKeyRegister") {
+            val credential = json.decodeFromString<JsonObject>(responseJson)
+            val response = api.registerVerify(RestoreKeyRegisterVerifyRequest(response = credential))
+            when (val status = response.status.value) {
+                in 200..299 -> Outcome.Ok(Unit)
+                else -> passkeyStatusError(log, "restoreKeyRegister", status, response)
+            }
+        }
+
+    override suspend fun deactivate(): Outcome<Unit, PasskeyError> =
+        passkeyCall(log, "restoreKeyDeactivate") {
+            val response = api.deactivate()
+            when (val status = response.status.value) {
+                in 200..299 -> Outcome.Ok(Unit)
+                else -> passkeyStatusError(log, "restoreKeyDeactivate", status, response)
+            }
+        }
+}

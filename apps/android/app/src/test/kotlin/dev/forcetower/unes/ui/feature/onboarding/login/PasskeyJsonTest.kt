@@ -1,6 +1,6 @@
 package dev.forcetower.unes.ui.feature.onboarding.login
 
-import dev.forcetower.melon.core.network.NetworkGraph
+import dev.forcetower.melon.core.network.apiJson
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyAllowedCredential
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyAssertion
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyAttestation
@@ -11,7 +11,7 @@ import kotlin.test.assertFailsWith
 import kotlinx.serialization.json.Json
 
 internal class PasskeyJsonTest {
-    private val json = NetworkGraph.json()
+    private val json = apiJson()
 
     @Test
     fun aRegistrationResponseDecodesToTheAttestation() {

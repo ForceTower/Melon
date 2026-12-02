@@ -60,7 +60,7 @@ build anyway.
 
 Logging lane: **Timber**, matching the platform-glue code in
 `dev.forcetower.unes.firebase.*` (the Kermit `Logger` lane is for
-KMP-facing ViewModels like `ConnectedViewModel`). `Timber.DebugTree` is only
+ViewModels built on the core modules, like `ConnectedViewModel`). `Timber.DebugTree` is only
 planted in debug (`MelonApp.kt`), which is exactly where the feature gets
 exercised by hand; release stays silent by design — these are expected states,
 not errors, so no Crashlytics non-fatals.
@@ -325,7 +325,7 @@ strings are the entire user-facing surface we own.
 - No Settings "check for updates" entry.
 - No analytics events on prompt/accept/decline.
 - No Robolectric (see Testing — separate infra change if ever justified).
-- Nothing on iOS or in `packages/shared-kmp`.
+- Nothing on iOS or in the Android `core`/`features` modules.
 
 ## File-by-file change list
 

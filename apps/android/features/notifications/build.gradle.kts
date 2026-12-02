@@ -1,0 +1,20 @@
+plugins {
+    id("melon.android-library")
+    id("melon.hilt")
+    alias(libs.plugins.kotlin.serialization)
+}
+
+android {
+    namespace = "dev.forcetower.melon.feature.notifications"
+}
+
+dependencies {
+    api(project(":apps:android:core:common"))
+    implementation(project(":apps:android:core:network"))
+    implementation(project(":apps:android:core:session"))
+    implementation(libs.kermit)
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.content.negotiation)
+}

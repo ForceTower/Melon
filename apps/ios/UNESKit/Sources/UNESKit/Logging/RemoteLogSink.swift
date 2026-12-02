@@ -5,7 +5,7 @@ import os
 /// the OTel backend server-side under this app's service name and stamps the
 /// device's machine id from the `X-Machine-Id` header (see
 /// `apps/api/src/api/logs.ts` in the private backend repository; the v1
-/// pipeline is `ApiLogWriter` in `packages/shared-kmp`). The endpoint is
+/// pipeline is `ApiLogWriter` in `apps/android/core/network`). The endpoint is
 /// unauthenticated by design, so the watch ships its own logs too — as
 /// `melon-watchos`, under the watch's own machine id.
 ///
