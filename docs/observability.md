@@ -50,7 +50,7 @@ existing logging call sites still need auditing against it.
 | Repeated backend failure prevents a task | Warn/error based on user impact; include stable error code and retryability. |
 | Unexpected client invariant or unhandled failure | Error/fatal as appropriate; record sanitized diagnostic context. |
 
-The existing KMP `LoggingConfig` defaults to warning-level Crashlytics non-fatal
+The existing `LoggingConfig` (core/logging) defaults to warning-level Crashlytics non-fatal
 reporting. Changing documentation does not change that runtime behavior. Audit
 expected warning call sites before using raw non-fatal counts as an incident
 rate. Native iOS already handles cancellation separately in its logging pipeline.

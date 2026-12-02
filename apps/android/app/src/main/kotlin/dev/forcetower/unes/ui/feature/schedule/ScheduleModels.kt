@@ -2,7 +2,7 @@ package dev.forcetower.unes.ui.feature.schedule
 
 import androidx.compose.ui.graphics.Color
 
-// Local UI projection of a schedule entry — the KMP `ScheduleClass` plus the
+// Local UI projection of a schedule entry — the domain `ScheduleClass` plus the
 // per-discipline tint resolved via `ColorFor`, so the timeline components
 // stay self-contained. Mirrors iOS
 // `apps/ios/UNES/Features/Schedule/Models/ScheduleModels.swift`.
@@ -17,7 +17,7 @@ internal data class ScheduleClass(
     val room: String?,
     val campus: String?,
     val topic: String?,
-    // DisciplineOffer id — non-null once the KMP feed lands. Pre-sync /
+    // DisciplineOffer id — non-null once the schedule feed lands. Pre-sync /
     // fixture rows leave it null so the Turma quick action renders
     // non-tappable (mirrors iOS `DayColumn.detailSeed`).
     val offerId: String? = null,

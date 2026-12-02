@@ -684,7 +684,7 @@ private fun formatSemesterSummary(
     }
 }
 
-// KMP emits "HH:mm[:ss]" — trim to "HH:mm".
+// The use case emits "HH:mm[:ss]" — trim to "HH:mm".
 private fun trimTime(raw: String): String = raw.split(':').take(2).joinToString(":")
 
 private fun formatTimeRange(

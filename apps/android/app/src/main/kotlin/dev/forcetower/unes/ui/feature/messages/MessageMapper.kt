@@ -15,17 +15,17 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import kotlin.time.Instant
 
-// KMP feed types → presentation `Message` projection. Mirrors
+// Domain feed types → presentation `Message` projection. Mirrors
 // `apps/ios/UNES/Features/Messages/Models/MessageMapping.swift`. Fields the
 // DB doesn't track (moduleId, link title/host, attachment size, sender role)
 // are either left null or derived here from what we *do* have.
 //
-// `MessageOrigin.Module` is intentionally never emitted — the KMP feed has
+// `MessageOrigin.Module` is intentionally never emitted — the messages feed has
 // no module origin, but the UI keeps the case defined for future module
 // inboxes (intercâmbio, biblioteca, RU).
 
 // Pre-resolved role strings — looked up once per composition so the mapper
-// stays a pure (Context-free) function below. Discipline rows use the KMP
+// stays a pure (Context-free) function below. Discipline rows use the feed's
 // `disciplineName` directly when present and fall back to this default.
 internal data class MessageRoleStrings(
     val disciplineDefault: String,

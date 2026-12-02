@@ -155,7 +155,7 @@ internal class MelonApp : Application() {
             evaluationReminders.start()
             personalEventReminders.start()
         }
-        // Process-wide (not per-Activity) so time-derived KMP flows recompute
+        // Process-wide (not per-Activity) so time-derived flows recompute
         // "today" the instant the app resumes, mirroring iOS `.sceneActivated`.
         // Every app open also re-sends the push registration, so the backend
         // always holds this device's current identifier.

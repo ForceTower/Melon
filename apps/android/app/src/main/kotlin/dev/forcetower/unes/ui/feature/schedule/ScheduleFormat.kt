@@ -13,7 +13,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-// KMP → UI projection and date formatting shared by the two Horário
+// Domain → UI projection and date formatting shared by the two Horário
 // renderings (`ScheduleScreen` timeline and `ScheduleGridScreen`). Mirrors
 // iOS `apps/ios/UNESKit/Sources/UNESKit/Features/Schedule/ScheduleFormat.swift`.
 

@@ -38,7 +38,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// "Eu" tab. Mirrors `MeFeature` on iOS — one KMP flow drives the hero payload
+// "Eu" tab. Mirrors `MeFeature` on iOS — one flow drives the hero payload
 // (identity + campus + attendance + semester), a second carries the lifetime
 // CR with its delta, and the remote-config gates decide which shortcut tiles
 // render. All three feed a single mapped `ProfileIdentity` + shortcut list
@@ -490,7 +490,7 @@ private val AcademicDocument.shortcutItemId: String
         AcademicDocument.AcademicHistory -> "academic_history"
     }
 
-// ───────── KMP → UI mapping ─────────
+// ───────── Domain → UI mapping ─────────
 
 private val ShortDateFormatter: DateTimeFormatter
     get() = DateTimeFormatter.ofPattern("d MMM", Locale.getDefault())

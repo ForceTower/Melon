@@ -38,7 +38,7 @@ internal sealed interface ConnectedRoute : NavKey {
     @Serializable data object Passkeys : ConnectedRoute
 
     // Pushed onto the active tab when the "Calendário" shortcut is tapped on
-    // the Me hub. No payload — the screen drives off the KMP events flow.
+    // the Me hub. No payload — the screen drives off the calendar events flow.
     @Serializable data object Calendar : ConnectedRoute
 
     // Pushed onto the active tab when the "Final Countdown" shortcut is tapped

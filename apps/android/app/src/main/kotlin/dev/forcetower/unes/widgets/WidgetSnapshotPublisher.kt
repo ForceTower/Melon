@@ -99,7 +99,7 @@ internal class WidgetSnapshotPublisher @Inject constructor(
 
     // The widget host pulls our composition on the next AppWidgetProvider
     // update broadcast — send one explicitly here so the widget reflects the
-    // new snapshot within seconds of a KMP flow tick rather than waiting on
+    // new snapshot within seconds of a schedule flow tick rather than waiting on
     // the per-minute AlarmManager beat.
     private fun broadcastUpdate() {
         val mgr = AppWidgetManager.getInstance(context)
@@ -152,7 +152,7 @@ internal class WidgetSnapshotPublisher @Inject constructor(
             endTime = c.endTime?.let(::trim),
         )
 
-    // KMP carries times as "HH:mm" or "HH:mm:ss" depending on upstream — same
+    // `ScheduleClass` carries times as "HH:mm" or "HH:mm:ss" depending on upstream — same
     // fixup the iOS publisher does (`String(value.prefix(5))`).
     private fun trim(value: String): String = if (value.length > 5) value.substring(0, 5) else value
 }

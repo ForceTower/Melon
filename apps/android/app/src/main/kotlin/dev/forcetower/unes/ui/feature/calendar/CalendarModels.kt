@@ -6,7 +6,7 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
 // Audience the event reaches. Mirrors the upstream `scope` field returned by
-// the academic-calendar feed (KMP `CalendarFeedScope`).
+// the academic-calendar feed (domain `CalendarFeedScope`).
 internal enum class CalendarScope(
     @StringRes val labelRes: Int,
 ) {

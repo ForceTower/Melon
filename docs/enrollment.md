@@ -41,7 +41,7 @@ not submission blockers, because the provider filters the offered catalogue.
 
 ## Verification
 
-`EnrollmentRulesTest`, `EnrollmentViewModelTest` and the KMP enrollment suite
+`EnrollmentRulesTest`, `EnrollmentViewModelTest` and the enrollment module's suite
 cover conflict boundaries, hour limits, deadline crossing, waitlist/toggle
 mapping, cancellation, and retry of the complete desired proposal. The shared
 example is `contracts/v1/enrollment.json`; provider serializer/service tests in

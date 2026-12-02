@@ -241,14 +241,14 @@ internal class MirrorRepositoryImpl @Inject constructor(
             throw cancellation
         } catch (ex: SerializationException) {
             // Response envelope didn't match the expected DTO shape — most often a
-            // backend field drift that wasn't mirrored on the KMP side. Surface
+            // backend field drift that wasn't mirrored in the DTOs. Surface
             // the concrete exception so we don't guess at the schema mismatch.
             log.e(throwable = ex) { "$op serialization failure" }
             Outcome.Err(SyncError.Unexpected)
         } catch (ex: Throwable) {
             // All other throwables land here as `NoConnection` — transport
             // failures, Ktor body-parse errors, etc. Log with the real cause so
-            // failures are diagnosable from the Xcode console / logcat.
+            // failures are diagnosable from logcat.
             log.w(throwable = ex) { "$op transport failure" }
             Outcome.Err(SyncError.NoConnection)
         }

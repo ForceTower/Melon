@@ -195,7 +195,7 @@ private val FinalCountdownIntent.editsRows: Boolean
     get() = this !is FinalCountdownIntent.PickDiscipline &&
         this !is FinalCountdownIntent.SeedFromRoute
 
-// ───────── KMP → UI projection + seeding ─────────
+// ───────── Domain → UI projection + seeding ─────────
 
 internal fun mapChoice(
     raw: KmpListItem,

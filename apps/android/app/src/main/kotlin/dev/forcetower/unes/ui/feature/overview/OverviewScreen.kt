@@ -68,7 +68,7 @@ import kotlin.time.Instant
 // "Hoje" tab — 2026 redesign (dc project `UNES Home - Android`): app bar,
 // mesh hero card (next / live / day-done), "Reta final" countdown, the
 // "Seu dia" timeline and the latest-message preview. Driven by
-// `OverviewViewModel`; this file maps raw KMP payloads into the UI projection
+// `OverviewViewModel`; this file maps raw domain payloads into the UI projection
 // types declared in `OverviewFixtures.kt`.
 @Composable
 internal fun OverviewScreen(
@@ -377,7 +377,7 @@ internal fun OverviewContent(
     }
 }
 
-// ───────── KMP → UI projection mappers ─────────
+// ───────── Domain → UI projection mappers ─────────
 
 // Hero precedence: a class running right now wins; a fully concluded day wins
 // over the (tomorrow's) next class; otherwise the next class card; nothing

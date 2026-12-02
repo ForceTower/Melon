@@ -22,9 +22,9 @@ import dev.forcetower.unes.mvi.UiState
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
-// Drives `DisciplinesScreen`. Subscribes to the same `ObserveDisciplinesList`
-// flow iOS uses (see `DisciplinesListViewModel.swift`); each emission maps the
-// KMP payload into the local UI projection types in `DisciplinesModels.kt`.
+// Drives `DisciplinesScreen`. Subscribes to the `ObserveDisciplinesList` flow,
+// mirroring iOS (see `DisciplinesListViewModel.swift`); each emission maps the
+// domain payload into the local UI projection types in `DisciplinesModels.kt`.
 // `download(semesterCode)` invokes `SyncSemesterUseCase` for a tapped pending
 // placeholder card — DB writes trigger the flow to re-emit and reclassify the
 // semester into `current` / `past`, so no local mutation is needed afterwards.
@@ -149,7 +149,7 @@ internal class DisciplinesListViewModel @Inject constructor(
     }
 }
 
-// ───────── KMP → UI projection ─────────
+// ───────── Domain → UI projection ─────────
 
 private fun mapSemester(raw: KmpSemester): Semester =
     Semester(

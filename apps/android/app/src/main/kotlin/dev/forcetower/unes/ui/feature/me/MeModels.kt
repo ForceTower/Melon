@@ -2,7 +2,7 @@ package dev.forcetower.unes.ui.feature.me
 
 import androidx.compose.ui.graphics.vector.ImageVector
 
-// Local UI projection of the KMP `MeProfile` payload — everything the hero
+// Local UI projection of the domain `MeProfile` payload — everything the hero
 // card and the semester progress card render comes from a single value of
 // this type. Mirrors the dc `EuScreen` identity card + progress card fields.
 internal data class ProfileIdentity(
