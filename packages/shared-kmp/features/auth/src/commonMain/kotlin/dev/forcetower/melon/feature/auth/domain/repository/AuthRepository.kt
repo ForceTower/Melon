@@ -5,6 +5,7 @@ import dev.forcetower.melon.core.session.domain.model.User
 import dev.forcetower.melon.feature.auth.domain.model.LoginError
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyAssertion
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyChallenge
+import dev.forcetower.melon.feature.auth.domain.model.RestoreKeyChallenge
 
 internal interface AuthRepository {
     suspend fun login(
@@ -17,5 +18,12 @@ internal interface AuthRepository {
     suspend fun completePasskeyLogin(
         sessionId: String,
         assertion: PasskeyAssertion,
+    ): Outcome<User, LoginError>
+
+    suspend fun beginRestoreKeyLogin(): Outcome<RestoreKeyChallenge, LoginError>
+
+    suspend fun completeRestoreKeyLogin(
+        sessionId: String,
+        responseJson: String,
     ): Outcome<User, LoginError>
 }

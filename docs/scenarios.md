@@ -21,8 +21,11 @@ match your source. Each invocation gets fresh server and app storage.
 
 The runner selects pt-BR for this package. Its `AppClock` controls Home, schedule,
 profile, ready, and the Disciplines list and detail projections. Analytics, crash reporting, remote logging,
-remote configuration, push registration, reminders and store prompts are disabled
-in the scenario build; normal release builds cannot select the scenario mode.
+remote configuration, push registration, restore keys, reminders and store prompts
+are disabled in the scenario build; normal release builds cannot select the
+scenario mode. Restore keys need Play services and a release-signed build, so they
+have a [manual device check](testing.md#restore-keys-on-a-device) instead of a
+journey, and the mock serves no restore-key routes.
 Scenario feature gates use their false defaults instead of debug's all-on policy.
 The enrollment journeys explicitly enable only the enrollment gate through an
 override guarded by the isolated build flag; ordinary builds cannot activate it.

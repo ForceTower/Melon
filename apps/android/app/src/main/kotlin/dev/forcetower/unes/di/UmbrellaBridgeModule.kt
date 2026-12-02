@@ -17,12 +17,17 @@ import dev.forcetower.melon.core.network.MachineIdSource
 import dev.forcetower.melon.core.network.TlsInterceptionMonitor
 import dev.forcetower.melon.core.session.domain.SessionStore
 import dev.forcetower.melon.feature.auth.domain.usecase.BeginPasskeyLoginUseCase
+import dev.forcetower.melon.feature.auth.domain.usecase.BeginRestoreKeyLoginUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.CompletePasskeyLoginUseCase
+import dev.forcetower.melon.feature.auth.domain.usecase.CompleteRestoreKeyLoginUseCase
+import dev.forcetower.melon.feature.auth.domain.usecase.DeactivateRestoreKeyUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.DeletePasskeyUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.GetPasskeyRegistrationOptionsUseCase
+import dev.forcetower.melon.feature.auth.domain.usecase.GetRestoreKeyRegistrationOptionsUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.ListPasskeysUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.LoginUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.RegisterPasskeyUseCase
+import dev.forcetower.melon.feature.auth.domain.usecase.RegisterRestoreKeyUseCase
 import dev.forcetower.melon.feature.auth.domain.usecase.RenamePasskeyUseCase
 import dev.forcetower.melon.feature.calendar.domain.usecase.DeletePersonalEventUseCase
 import dev.forcetower.melon.feature.calendar.domain.usecase.ObserveActiveSemesterCodeUseCase
@@ -121,6 +126,7 @@ import javax.inject.Singleton
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.datetime.TimeZone
+import kotlinx.serialization.json.Json
 
 // Bridges the Metro `UmbrellaGraph` from `:packages:shared-kmp:umbrella` into
 // Hilt's SingletonComponent. The graph is created once at app startup; each
@@ -177,6 +183,8 @@ internal object UmbrellaBridgeModule {
     @Provides
     fun provideSessionStore(graph: UmbrellaGraph): SessionStore = graph.sessionStore
     @Provides
+    fun provideJson(graph: UmbrellaGraph): Json = graph.json
+    @Provides
     fun provideLogger(graph: UmbrellaGraph): Logger = graph.logger
     @Provides
     fun provideAnalytics(graph: UmbrellaGraph): Analytics = graph.analytics
@@ -208,6 +216,23 @@ internal object UmbrellaBridgeModule {
     fun provideRenamePasskeyUseCase(graph: UmbrellaGraph): RenamePasskeyUseCase = graph.renamePasskeyUseCase
     @Provides
     fun provideDeletePasskeyUseCase(graph: UmbrellaGraph): DeletePasskeyUseCase = graph.deletePasskeyUseCase
+
+    // Restore keys — `RestoreKeyManager`.
+    @Provides
+    fun provideGetRestoreKeyRegistrationOptionsUseCase(graph: UmbrellaGraph): GetRestoreKeyRegistrationOptionsUseCase =
+        graph.getRestoreKeyRegistrationOptionsUseCase
+    @Provides
+    fun provideRegisterRestoreKeyUseCase(graph: UmbrellaGraph): RegisterRestoreKeyUseCase =
+        graph.registerRestoreKeyUseCase
+    @Provides
+    fun provideDeactivateRestoreKeyUseCase(graph: UmbrellaGraph): DeactivateRestoreKeyUseCase =
+        graph.deactivateRestoreKeyUseCase
+    @Provides
+    fun provideBeginRestoreKeyLoginUseCase(graph: UmbrellaGraph): BeginRestoreKeyLoginUseCase =
+        graph.beginRestoreKeyLoginUseCase
+    @Provides
+    fun provideCompleteRestoreKeyLoginUseCase(graph: UmbrellaGraph): CompleteRestoreKeyLoginUseCase =
+        graph.completeRestoreKeyLoginUseCase
 
     // Overview — nine flows that drive the "Hoje" tab.
     @Provides

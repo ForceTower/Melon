@@ -19,9 +19,11 @@ import dev.forcetower.unes.commute.CommuteLiveUpdates
 import dev.forcetower.unes.firebase.PushRegistrar
 import dev.forcetower.unes.remote.FeatureFlags
 import dev.forcetower.unes.remote.FeatureGates
+import dev.forcetower.unes.restore.RestoreKeyManager
 import dev.forcetower.unes.ui.feature.me.documents.LocalDocumentStore
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.unmockkAll
@@ -54,6 +56,7 @@ internal class MeViewModelTest {
     }
     private val updateProfile = mockk<UpdateProfileUseCase>()
     private val localDocuments = mockk<LocalDocumentStore>(relaxed = true)
+    private val restoreKeys = mockk<RestoreKeyManager>(relaxed = true)
 
     @BeforeTest
     fun setup() {
@@ -107,6 +110,22 @@ internal class MeViewModelTest {
             advanceUntilIdle()
 
             coVerify(exactly = 1) { localDocuments.clear() }
+        }
+
+    @Test
+    fun logoutRevokesTheRestoreKeyWhileTheSessionCanStillAuthorizeIt() =
+        runTest {
+            val model = model()
+            advanceUntilIdle()
+
+            model.onIntent(MeIntent.BeginLogout)
+            model.onIntent(MeIntent.ConfirmLogout)
+            advanceUntilIdle()
+
+            coVerifyOrder {
+                restoreKeys.deactivateOnServer()
+                sessionStore.logout()
+            }
         }
 
     @Test
@@ -170,6 +189,7 @@ internal class MeViewModelTest {
             clearCommutePlan = mockk<ClearCommutePlanUseCase>(relaxed = true),
             pushRegistrar = pushRegistrar,
             commuteLiveUpdates = mockk<CommuteLiveUpdates>(relaxed = true),
+            restoreKeys = restoreKeys,
             analytics = mockk<Analytics>(relaxed = true),
         )
     }

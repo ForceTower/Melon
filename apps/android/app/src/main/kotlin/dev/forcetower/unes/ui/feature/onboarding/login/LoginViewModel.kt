@@ -17,6 +17,7 @@ import dev.forcetower.unes.mvi.MviViewModel
 import dev.forcetower.unes.mvi.UiEffect
 import dev.forcetower.unes.mvi.UiIntent
 import dev.forcetower.unes.mvi.UiState
+import dev.forcetower.unes.ui.feature.onboarding.firstName
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
@@ -141,7 +142,7 @@ internal class LoginViewModel @Inject constructor(
         when (result) {
             is Outcome.Ok -> {
                 setState { copy(isLoading = false, errorRes = null, errorArg = null) }
-                emitEffect(LoginEffect.Authenticated(result.value.name.firstName()))
+                emitEffect(LoginEffect.Authenticated(result.value.firstName()))
             }
             is Outcome.Err -> setState {
                 copy(isLoading = false, errorRes = result.error.toMessageRes(), errorArg = result.error.serverMessage())
@@ -182,5 +183,3 @@ private fun PasskeyClient.PasskeyException.toMessageRes(): Int =
         is PasskeyClient.PasskeyException.Cancelled -> R.string.onboarding_login_passkey_no_credential
         is PasskeyClient.PasskeyException.Unknown -> R.string.onboarding_login_error_unexpected
     }
-
-private fun String.firstName(): String = trim().split(' ', '\t', '\n').firstOrNull().orEmpty()

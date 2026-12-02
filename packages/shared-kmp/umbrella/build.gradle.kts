@@ -51,6 +51,7 @@ kotlin {
             api(project(":packages:shared-kmp:features:settings"))
             api(project(":packages:shared-kmp:features:sync"))
             api(project(":packages:shared-kmp:features:transit"))
+            api(libs.kotlinx.serialization.json)
         }
     }
 }

@@ -177,6 +177,32 @@ not a blanket exemption for its file, and changing its literal or adding another
 instance also fails. `bun run scripts/check-android-conventions.ts --inventory`
 prints the current findings for review; do not regenerate the baseline to hide debt.
 
+## Restore keys on a device
+
+Restore keys ([contract](api-contracts.md#restore-keys)) are off in scenario and
+benchmark builds, so no emulator journey covers them. `RestoreKeyManagerTest`,
+`SplashViewModelTest`, `MeViewModelTest` and the KMP auth tests cover the client
+logic; the Block Store round trip is checked by hand:
+
+1. Build and install a variant signed with a key whose SHA-256 the server lists in
+   its WebAuthn origins and `assetlinks.json` — the release key. Restore keys
+   validate the relying party through Digital Asset Links, so a debug-signed
+   build logs `restore key enrollment failed` and never enrolls.
+2. Use a device with Google Play services 242200000 or later, a Google account
+   and a screen lock.
+3. Sign in and wait for `restore key enrolled` from the `RestoreKeyManager` tag
+   in logcat.
+4. In Android Studio, run **Backup App Data** with the **Device to Device** type.
+5. `adb uninstall` the package, then reinstall the same build.
+6. Run **Restore App Data**, then launch the app. The splash should go straight
+   to the initial sync, signed in, and logcat should show `session restored`.
+   The app keeps `allowBackup="false"`; only the Block Store key is restored.
+7. Sign out from Eu and repeat steps 4–6: the launch should reach Welcome.
+
+The **Cloud** backup type exercises the end-to-end encrypted path, which needs
+the screen lock. Without it, enrollment falls back to a device-to-device-only key.
+A device without compatible Play services skips every step silently.
+
 ## Synthetic fixtures and credential checks
 
 `bun run check:fixtures` scans tracked and non-ignored source files for known
