@@ -35,11 +35,30 @@ jobs:
           key: swiftpm-${{ runner.os }}-${{ hashFiles('apps/ios/**/Package.resolved') }}
           restore-keys: swiftpm-${{ runner.os }}-
 
+      - name: Restore compilation cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/compilation-cache
+          key: xcode-cas-app-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: xcode-cas-app-
+
       - name: Build for iOS Simulator
         run: bash apps/ios/verify.sh app
+        env:
+          IOS_COMPILATION_CACHE: ${{ runner.temp }}/compilation-cache
 
       - name: Run intents and hermetic UI journeys
         run: bash apps/ios/verify.sh ui
+        env:
+          IOS_COMPILATION_CACHE: ${{ runner.temp }}/compilation-cache
+
+      # Pull requests read main's cache instead of each adding a multi-GB entry.
+      - name: Save compilation cache
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/compilation-cache
+          key: xcode-cas-app-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload app test evidence
         if: always()
@@ -77,9 +96,25 @@ jobs:
           restore-keys: swiftpm-${{ runner.os }}-
 
       # iOS Simulator, not macOS: UNESKit has iOS-only SwiftUI (navigationBar*) that won't build for macOS.
+      - name: Restore compilation cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/compilation-cache
+          key: xcode-cas-kit-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: xcode-cas-kit-
+
       # Pin pt-BR: alert-copy assertions expect the app's primary language, not the sim default (en).
       - name: Run UNESKit tests
         run: bash apps/ios/verify.sh kit
+        env:
+          IOS_COMPILATION_CACHE: ${{ runner.temp }}/compilation-cache
+
+      - name: Save compilation cache
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/compilation-cache
+          key: xcode-cas-kit-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload package test evidence
         if: always()

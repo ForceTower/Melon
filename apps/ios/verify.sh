@@ -19,6 +19,10 @@ fi
 artifacts=${IOS_ARTIFACTS:-$root/artifacts/ios}
 mkdir -p "$artifacts"
 common=(-destination "$destination" -skipMacroValidation -skipPackagePluginValidation -quiet)
+# Content-keyed, so CI's fresh checkout still reuses the cache it restores here.
+if [[ -n "${IOS_COMPILATION_CACHE:-}" ]]; then
+  common+=(COMPILATION_CACHE_ENABLE_CACHING=YES "COMPILATION_CACHE_CAS_PATH=$IOS_COMPILATION_CACHE")
+fi
 tests=(-testLanguage pt-BR -testRegion BR -parallel-testing-enabled NO)
 
 case "$lane" in
