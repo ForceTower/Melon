@@ -44,6 +44,15 @@ struct RefreshResponseDTO: Decodable {
     let refreshToken: String
 }
 
+// MARK: - api/auth/companion-session
+
+/// Proves the caller's refresh token, not just its access token; answered with a `LoginResponseDTO`.
+struct CompanionSessionRequestDTO: Encodable {
+    let refreshToken: String
+    /// The watch's `MachineIdentity`, labelling the new session.
+    let machineId: String?
+}
+
 // MARK: - api/passkey/authenticate
 
 struct PasskeyOptionsRequestDTO: Encodable {

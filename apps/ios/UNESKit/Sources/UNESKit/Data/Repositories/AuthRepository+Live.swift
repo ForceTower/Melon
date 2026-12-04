@@ -66,6 +66,22 @@ extension AuthRepository: DependencyKey {
             } catch {
                 throw AuthError(passkeyFailure: error)
             }
+        },
+        companionSession: { machineId in
+            @Dependency(\.apiClient) var apiClient
+            @Dependency(\.sessionStore) var sessionStore
+
+            // Sessions adopted from the legacy app can carry an empty refresh token.
+            guard let current = sessionStore.current(), !current.refreshToken.isEmpty else {
+                log.warn("companionSession skipped: no refreshable session")
+                return nil
+            }
+            let dto: LoginResponseDTO = try await apiClient.post(
+                to: "api/auth/companion-session",
+                body: CompanionSessionRequestDTO(refreshToken: current.refreshToken, machineId: machineId)
+            )
+            log.info("companionSession ok userId=\(dto.user.id)")
+            return dto.domain
         }
     )
 }

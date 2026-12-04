@@ -111,6 +111,10 @@ extension DependencyValues {
 private final class WatchSessionReceiver: NSObject, WCSessionDelegate, Sendable {
     static let shared = WatchSessionReceiver()
 
+    /// Minting is a server round trip, and context pushes arrive in bursts.
+    private static let sessionRequestCooldown: TimeInterval = 5 * 60
+    private let lastSessionRequest = LockIsolated<Date?>(nil)
+
     func activate() {
         let session = WCSession.default
         guard session.delegate !== self else { return }
@@ -163,6 +167,60 @@ private final class WatchSessionReceiver: NSObject, WCSessionDelegate, Sendable 
         log.debug("requestSnapshot sent")
     }
 
+    /// Live-first like `requestSnapshot`; the phone answers via `transferUserInfo`, which survives this app sleeping.
+    private func requestSession() {
+        @Dependency(\.date) var date
+        let now = date.now
+        let session = WCSession.default
+        guard session.activationState == .activated else {
+            log.warn("requestSession skipped reason=inactive")
+            return
+        }
+        let throttled = lastSessionRequest.withValue { last in
+            if let last, now.timeIntervalSince(last) < Self.sessionRequestCooldown { return true }
+            last = now
+            return false
+        }
+        guard !throttled else { return }
+        let payload: [String: Any] = ["requestSession": true, "machineId": MachineIdentity.id]
+        guard session.isReachable else {
+            session.transferUserInfo(payload)
+            log.debug("requestSession queued")
+            return
+        }
+        session.sendMessage(payload, replyHandler: nil) { error in
+            log.warn("requestSession send failed, queueing", error: error)
+            session.transferUserInfo(payload)
+        }
+        log.debug("requestSession sent")
+    }
+
+    private func reconcileSession(phoneUserId: String?) {
+        @Dependency(\.sessionStore) var sessionStore
+        @Dependency(\.sessionInvalidation) var sessionInvalidation
+        @Dependency(\.defaultAppStorage) var defaults
+        let step = WatchSessionHandoff.step(
+            phoneUserId: phoneUserId,
+            stored: sessionStore.current(),
+            invalidated: defaults.bool(forKey: SessionInvalidation.storageKey)
+        )
+        switch step {
+        case .keep:
+            break
+        case .clear:
+            do {
+                try sessionStore.clear()
+            } catch {
+                log.error("session clear failed", error: error)
+                return
+            }
+            sessionInvalidation.clear()
+            log.info("session cleared: phone signed out")
+        case .request:
+            requestSession()
+        }
+    }
+
     private static let spaceImpactReportedKey = "spaceImpactDiscoveryReported"
 
     /// One-shot, live-first like `reportRead`: `sendMessage` while the phone
@@ -201,15 +259,45 @@ private final class WatchSessionReceiver: NSObject, WCSessionDelegate, Sendable 
         }
         log.info("activated state=\(activationState.rawValue)")
         // A payload pushed while the app wasn't running is delivered here.
-        guard !session.receivedApplicationContext.isEmpty else { return }
-        apply(context: session.receivedApplicationContext)
+        let context = session.receivedApplicationContext
+        guard !context.isEmpty else {
+            reconcileSession(phoneUserId: nil)
+            return
+        }
+        apply(context: context)
     }
 
     func session(_ session: WCSession, didReceiveApplicationContext context: [String: Any]) {
         apply(context: context)
     }
 
+    func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any] = [:]) {
+        guard let data = userInfo["session"] as? Data else { return }
+        guard let minted = try? JSONDecoder().decode(Session.self, from: data) else {
+            log.warn("session receive failed reason=decode")
+            return
+        }
+        // Minted for an account the phone has since signed out of.
+        guard minted.user.id == session.receivedApplicationContext["userId"] as? String else {
+            log.warn("session dropped: phone account changed")
+            return
+        }
+        @Dependency(\.sessionStore) var sessionStore
+        @Dependency(\.sessionInvalidation) var sessionInvalidation
+        do {
+            try sessionStore.save(minted)
+        } catch {
+            log.error("session save failed", error: error)
+            return
+        }
+        sessionInvalidation.clear()
+        lastSessionRequest.setValue(nil)
+        log.info("session received userId=\(minted.user.id)")
+    }
+
     private func apply(context: [String: Any]) {
+        reconcileSession(phoneUserId: context["userId"] as? String)
+
         let snapshot: WatchSnapshot?
         if let data = context["snapshot"] as? Data {
             guard let decoded = try? JSONDecoder().decode(WatchSnapshot.self, from: data) else {
@@ -218,7 +306,7 @@ private final class WatchSessionReceiver: NSObject, WCSessionDelegate, Sendable 
             }
             snapshot = decoded
         } else {
-            // The phone pushed an empty context — signed out.
+            // The phone signed out, or hasn't synced since signing in.
             snapshot = nil
         }
 

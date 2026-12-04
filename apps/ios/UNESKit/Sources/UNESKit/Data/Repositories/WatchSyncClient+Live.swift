@@ -18,11 +18,15 @@ extension WatchSyncClient: DependencyKey {
             @Dependency(\.database) var database
             @Dependency(\.date) var date
             @Dependency(\.messagesRepository) var wrappedMessagesRepository
+            @Dependency(\.sessionStore) var wrappedSessionStore
+            @Dependency(\.authRepository) var wrappedAuthRepository
             let messagesRepository = wrappedMessagesRepository
+            let sessionStore = wrappedSessionStore
+            let authRepository = wrappedAuthRepository
             let now = { @Sendable in date.now }
             let mirror = MirrorStore(writer: database)
 
-            // Outer nil: nothing emitted yet. Inner nil: signed out → clear.
+            // Outer nil: nothing emitted yet. Inner nil: no snapshot → clear.
             let latest = LockIsolated<Data??>(nil)
             let push: @Sendable () -> Void = {
                 guard let payload = latest.value else { return }
@@ -34,12 +38,51 @@ extension WatchSyncClient: DependencyKey {
                     log.debug("push skipped: no paired watch app")
                     return
                 }
+                // Sign-out clears the Keychain before the wipe pushes, so no userId tells the watch to drop its session.
+                var context: [String: Any] = [:]
+                if let userId = sessionStore.current()?.user.id {
+                    context["userId"] = userId
+                } else {
+                    cancelSessionTransfers(session)
+                }
+                if let payload {
+                    context["snapshot"] = payload
+                }
                 do {
-                    try session.updateApplicationContext(payload.map { ["snapshot": $0] } ?? [:])
-                    log.debug("push ok hasSnapshot=\(payload != nil)")
+                    try session.updateApplicationContext(context)
+                    log.debug("push ok hasSnapshot=\(payload != nil) signedIn=\(context["userId"] != nil)")
                 } catch {
                     // Heals on the next mirror emission or (re)activation.
                     log.warn("push failed", error: error)
+                }
+            }
+
+            // The watch's request arrives live and queued alike; one mint answers both.
+            let minting = LockIsolated(false)
+            let mintWatchSession: @Sendable (String?) -> Void = { machineId in
+                let alreadyMinting = minting.withValue { isMinting in
+                    let wasMinting = isMinting
+                    isMinting = true
+                    return wasMinting
+                }
+                guard !alreadyMinting else { return }
+                Task {
+                    defer { minting.setValue(false) }
+                    do {
+                        guard let minted = try await authRepository.companionSession(machineId: machineId) else { return }
+                        let session = WCSession.default
+                        guard session.activationState == .activated, session.isWatchAppInstalled else {
+                            log.warn("watch session dropped: watch app unreachable")
+                            return
+                        }
+                        let data = try JSONEncoder().encode(minted)
+                        cancelSessionTransfers(session)
+                        // Queued, so it lands even if the watch app has gone to sleep by now.
+                        session.transferUserInfo(["session": data])
+                        log.info("watch session minted userId=\(minted.user.id)")
+                    } catch {
+                        log.warn("watch session mint failed", error: error)
+                    }
                 }
             }
 
@@ -79,6 +122,10 @@ extension WatchSyncClient: DependencyKey {
                             log.warn("snapshot request refresh failed", error: error)
                         }
                     }
+                },
+                onSessionRequest: { machineId in
+                    log.info("session request received from watch")
+                    mintWatchSession(machineId)
                 }
             )
             WCSession.default.delegate = bridge
@@ -87,7 +134,7 @@ extension WatchSyncClient: DependencyKey {
 
             do {
                 for try await snapshot in mirror.watchSnapshotUpdates(now: { date.now }) {
-                    // Signed out (or encode failure): clear the watch.
+                    // Wiped, not yet synced, or an encode failure: clear the watch.
                     latest.setValue(.some(snapshot.flatMap { try? JSONEncoder().encode($0) }))
                     push()
                 }
@@ -99,6 +146,13 @@ extension WatchSyncClient: DependencyKey {
     )
 }
 
+/// A queued token is superseded by a newer mint and must not outlive a sign-out.
+private func cancelSessionTransfers(_ session: WCSession) {
+    for transfer in session.outstandingUserInfoTransfers where transfer.userInfo["session"] != nil {
+        transfer.cancel()
+    }
+}
+
 /// The session needs a delegate for its whole lifetime; pushes are retried
 /// from `onSessionReady` whenever the session becomes usable again.
 private final class WatchSessionBridge: NSObject, WCSessionDelegate, Sendable {
@@ -106,17 +160,20 @@ private final class WatchSessionBridge: NSObject, WCSessionDelegate, Sendable {
     private let onReadReceipts: @Sendable ([String]) -> Void
     private let onSecretIconUnlocks: @Sendable ([String]) -> Void
     private let onSnapshotRequest: @Sendable () -> Void
+    private let onSessionRequest: @Sendable (_ machineId: String?) -> Void
 
     init(
         onSessionReady: @escaping @Sendable () -> Void,
         onReadReceipts: @escaping @Sendable ([String]) -> Void,
         onSecretIconUnlocks: @escaping @Sendable ([String]) -> Void,
-        onSnapshotRequest: @escaping @Sendable () -> Void
+        onSnapshotRequest: @escaping @Sendable () -> Void,
+        onSessionRequest: @escaping @Sendable (_ machineId: String?) -> Void
     ) {
         self.onSessionReady = onSessionReady
         self.onReadReceipts = onReadReceipts
         self.onSecretIconUnlocks = onSecretIconUnlocks
         self.onSnapshotRequest = onSnapshotRequest
+        self.onSessionRequest = onSessionRequest
     }
 
     func session(
@@ -163,6 +220,9 @@ private final class WatchSessionBridge: NSObject, WCSessionDelegate, Sendable {
         }
         if payload["requestSnapshot"] as? Bool == true {
             onSnapshotRequest()
+        }
+        if payload["requestSession"] as? Bool == true {
+            onSessionRequest(payload["machineId"] as? String)
         }
     }
 }

@@ -6,6 +6,8 @@ struct AuthRepository: Sendable {
     var login: @Sendable (_ username: String, _ password: String) async throws -> Session
     var beginPasskeyLogin: @Sendable () async throws -> PasskeyChallenge
     var completePasskeyLogin: @Sendable (_ sessionId: String, _ assertion: PasskeyAssertion) async throws -> Session
+    /// The paired watch's own session, as rotating pairs can't be shared; nil with no refresh token to vouch.
+    var companionSession: @Sendable (_ machineId: String?) async throws -> Session?
 }
 
 extension AuthRepository: TestDependencyKey {
@@ -16,7 +18,8 @@ extension AuthRepository: TestDependencyKey {
         beginPasskeyLogin: {
             PasskeyChallenge(sessionId: "preview", challenge: "", rpId: "unes.forcetower.dev", allowedCredentialIds: [])
         },
-        completePasskeyLogin: { _, _ in .preview }
+        completePasskeyLogin: { _, _ in .preview },
+        companionSession: { _ in .preview }
     )
 }
 

@@ -1009,6 +1009,7 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
     const knownApi = new Set([
       "POST /api/auth/login",
       "POST /api/auth/token/refresh",
+      "POST /api/auth/companion-session",
       "GET /api/sync/profile",
       "GET /api/sync/semesters",
       `GET /api/sync/semesters/${pilot.semester.semester.id}`,
@@ -1107,6 +1108,20 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
         if (url.pathname === "/api/me/credentials")
           return ok({ credentials: credentialsStatus === "ok" ? pilot.account : null });
         if (url.pathname === "/api/campus-events/current") return ok({ event: null });
+      }
+      if (url.pathname === "/api/auth/companion-session" && req.method === "POST") {
+        const body: unknown = await req.json().catch(() => null);
+        if (!isRecord(body) || body.refreshToken !== `synthetic-refresh-${tokenVersion}`) {
+          return Response.json(
+            { ok: false, message: "Refresh token does not match this session", data: null },
+            { status: 403 },
+          );
+        }
+        return ok({
+          ...pilot.login,
+          accessToken: "synthetic-access-companion",
+          refreshToken: "synthetic-refresh-companion",
+        });
       }
       if (url.pathname === "/api/me/ping" && req.method === "POST") return ok({});
       if (url.pathname === "/api/sync/messages/read" && req.method === "POST") {

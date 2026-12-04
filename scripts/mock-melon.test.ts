@@ -118,6 +118,21 @@ describe("hermetic scenario server", () => {
     expect((await refresh()).status).toBe(400);
   });
 
+  test("a companion session takes the caller's live refresh token", async () => {
+    const handle = createMockHandler();
+    const mint = (refreshToken: string) =>
+      handle(request("/api/auth/companion-session", "POST", { refreshToken, machineId: "watch" }));
+    expect((await mint("synthetic-refresh-stale")).status).toBe(403);
+    const minted = await mint(pilot.login.refreshToken);
+    expect(await minted.json()).toMatchObject({
+      data: {
+        accessToken: "synthetic-access-companion",
+        refreshToken: "synthetic-refresh-companion",
+        user: pilot.login.user,
+      },
+    });
+  });
+
   test("a message announced by a push appears only after the scenario switch", async () => {
     const handle = createMockHandler();
     const inbox = async () => (await (await handle(request("/api/sync/messages"))).json()).data;

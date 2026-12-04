@@ -84,6 +84,32 @@ protect the produced shape. Neither exercises a live deployment, authentication
 infrastructure, upstream data collection, or a real enrollment submission. Staging
 checks need a separate isolated account and cleanup policy.
 
+## Companion sessions
+
+The Apple Watch holds a session of its own: it can't reuse the phone's, because
+refresh tokens rotate on use and two devices sharing a pair would strand each
+other. The signed-in phone mints it one.
+
+| Endpoint | Session | Body | `data` |
+| --- | --- | --- | --- |
+| `POST /api/auth/companion-session` | Bearer | `{ "refreshToken", "machineId"? }`, where `refreshToken` is the caller's current one and `machineId` is the watch's install id. | The `api/auth/login` login response for a new, independent session; 403 when the refresh token doesn't belong to the caller's live session; 429 past 10 mints per user an hour. |
+
+Requiring the refresh token as well as the access token stops a leaked access
+token from minting sessions that outlive it. A mismatch answers 403 rather than
+401 because clients answer 401 by rotating their own pair.
+
+The phone's WatchConnectivity application context carries `userId` while it is
+signed in, alongside the `snapshot`. When the watch has no session, its session
+belongs to another user, or its refresh has failed for good, it sends
+`{ "requestSession": true, "machineId" }`. The phone mints a session and queues it
+to the watch as `{ "session" }` through `transferUserInfo`. The watch keeps it
+only if it belongs to the `userId` in the latest context. It saves the session
+in its own Keychain and clears it once a context arrives without `userId`. The
+phone cancels queued session transfers when it signs out or when a newer mint
+replaces them. Swift `CompanionSessionTests` and `WatchSessionHandoffTests` cover
+the request and the watch's decisions. The backend's route test covers the
+endpoint, and the mock server answers it.
+
 ## Restore keys
 
 Android restore keys (Google Play's restore-credentials requirement) are WebAuthn
