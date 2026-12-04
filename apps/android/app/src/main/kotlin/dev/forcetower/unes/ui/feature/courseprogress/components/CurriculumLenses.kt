@@ -57,11 +57,6 @@ import dev.forcetower.unes.ui.feature.courseprogress.curriculumStatusStyle
 import dev.forcetower.unes.ui.feature.courseprogress.curriculumStatusTone
 import dev.forcetower.unes.ui.feature.courseprogress.trailDim
 
-// The fluxograma's three lenses over the same grid: one período at a time,
-// the whole course as a map of squares, and the side-by-side grid of cards.
-
-// ───────── Período rail ─────────
-
 @Composable
 internal fun CurriculumPeriodRail(
     periods: List<CurriculumPeriod>,
@@ -167,8 +162,6 @@ private fun RailPill(
     }
 }
 
-// ───────── Lens · períodos ─────────
-
 @Composable
 internal fun CurriculumPeriodsLens(
     progress: CourseProgress,
@@ -251,8 +244,7 @@ internal fun CurriculumPeriodsLens(
                     showDivider = position > 0,
                     dimmed = trail != null && entry.code !in trail.codes,
                     // Short label only: a long one ("Pré-requisito não
-                    // cumprido") squeezes the discipline name into three
-                    // lines. The full wording lives in the legend and sheet.
+                    // cumprido") squeezes the discipline name into three lines.
                     trailing = { CurriculumStatusChip(status = entry.status) },
                 )
             }
@@ -310,7 +302,6 @@ internal fun CurriculumPeriodsLens(
     }
 }
 
-// "CHF344 · 60 h" — the row's own identity; the situation rides the chip.
 @Composable
 private fun entryRowMeta(entry: CurriculumEntry): String =
     listOf(
@@ -320,8 +311,6 @@ private fun entryRowMeta(entry: CurriculumEntry): String =
             CourseProgressFormat.count(entry.hours),
         ),
     ).joinToString(" · ")
-
-// ───────── Lens · map ─────────
 
 @Composable
 internal fun CurriculumMapLens(
@@ -448,9 +437,7 @@ private fun MapTile(
         modifier = Modifier
             .trailDim(trail != null && !inTrail)
             .then(
-                // The chain reads as a ring around the tiles that belong to
-                // it; the focus gets the strongest one. The 2dp gutter is
-                // always reserved so turning a trail on never reflows the map.
+                // The 2dp gutter is always reserved so turning a trail on never reflows the map.
                 when {
                     focused -> Modifier.border(2.dp, tone, ringShape)
                     inTrail -> Modifier.border(1.5.dp, tone.copy(alpha = 0.5f), ringShape)
@@ -471,8 +458,6 @@ private fun MapTile(
     }
 }
 
-// With a chain highlighted, the map alone can't say which square is which —
-// these two lists name them, split by direction.
 @Composable
 private fun TrailGroups(
     progress: CourseProgress,
@@ -582,8 +567,6 @@ private fun TrailGroup(
         }
     }
 }
-
-// ───────── Lens · grid ─────────
 
 @Composable
 internal fun CurriculumGridLens(
@@ -788,8 +771,6 @@ private fun GridCell(
         }
     }
 }
-
-// ───────── Trail banner ─────────
 
 @Composable
 internal fun CurriculumTrailBanner(

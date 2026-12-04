@@ -26,10 +26,8 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
 
 /**
- * Bridges the auth module's `PasskeyChallenge` / `PasskeyAssertion` over
- * androidx.credentials.CredentialManager — the Android counterpart of the iOS
- * `PasskeyAuthenticator`. The platform layer already returns base64url-encoded
- * binary fields, which is exactly what the server expects, so we just forward.
+ * The platform layer already returns base64url-encoded binary fields, which is
+ * exactly what the server expects, so we just forward.
  */
 @Singleton
 internal class PasskeyClient @Inject constructor(
@@ -65,11 +63,9 @@ internal class PasskeyClient @Inject constructor(
         }
     }
 
-    // Enrolls a brand-new passkey. `requestJson` is the server's verbatim
-    // WebAuthn creation options (see `PasskeyRegistrationOptions`). The system
-    // credential-create sheet handles the biometric/screen-lock prompt and the
-    // save target; when `authenticatorAttachment` is set ("platform" for this
-    // device, "cross-platform" for a security key) we pin the JSON's
+    // `requestJson` is the server's verbatim WebAuthn creation options. When
+    // `authenticatorAttachment` is set ("platform" for this device,
+    // "cross-platform" for a security key) we pin the JSON's
     // `authenticatorSelection` so the picker skips straight to that kind.
     suspend fun register(
         requestJson: String,

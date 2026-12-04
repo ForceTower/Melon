@@ -6,8 +6,6 @@ import dev.forcetower.melon.feature.paradoxo.domain.model.ParadoxoError
 import dev.forcetower.melon.feature.paradoxo.domain.model.ParadoxoIndexEntry
 import javax.inject.Inject
 
-// Full searchable catalogue of disciplines + teachers. Fetched once per
-// screen session; the query filter runs client-side.
 class GetParadoxoIndexUseCase @Inject internal constructor(
     private val service: ParadoxoService,
 ) {

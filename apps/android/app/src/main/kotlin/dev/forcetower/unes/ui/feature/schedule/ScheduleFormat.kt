@@ -13,10 +13,6 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-// Domain → UI projection and date formatting shared by the two Horário
-// renderings (`ScheduleScreen` timeline and `ScheduleGridScreen`). Mirrors
-// iOS `apps/ios/UNESKit/Sources/UNESKit/Features/Schedule/ScheduleFormat.swift`.
-
 internal fun mapWeek(
     raw: KmpScheduleWeek?,
     palette: MelonPaletteColors,
@@ -55,12 +51,10 @@ private fun mapClass(
         disciplineId = raw.disciplineId,
     )
 
-// Upstream ships HH:mm or HH:mm:ss — trim to five chars so the time rail
-// renders minutes only, matching iOS `ScheduleFocusedViewModel.trimTime`.
+// Upstream ships HH:mm or HH:mm:ss.
 private fun trimTime(value: String): String = value.take(5)
 
-// "Terça-feira" — full weekday from the device locale, title-cased. Same
-// derivation Overview uses (no manual weekday-string surgery).
+// "Terça-feira"
 internal fun formatDayName(iso: String?): String {
     if (iso == null) return ""
     val date = runCatching { LocalDate.parse(iso) }.getOrNull() ?: return ""
@@ -80,12 +74,10 @@ internal fun formatDayDate(iso: String?): String {
     )
 }
 
-// "Quinta" — the weekday without the pt-BR "-feira" tail, for the grid's
-// agenda section headers and sheet caption. Locales without the tail pass
-// through unchanged.
+// "Quinta". Locales without the "-feira" tail pass through unchanged.
 internal fun formatShortDayName(iso: String?): String = formatDayName(iso).substringBefore("-feira")
 
-// "17 abr" — the compact date the grid's agenda list pairs with each weekday.
+// "17 abr"
 internal fun formatShortDayMonth(iso: String?): String {
     if (iso == null) return ""
     val date = runCatching { LocalDate.parse(iso) }.getOrNull() ?: return ""
@@ -120,9 +112,7 @@ internal fun formatWeekRange(
     }
 }
 
-// Mirrors `OverviewScreen.formatShortDate` post-processing — strip the
-// trailing dot some locales emit for `MMM`. Rendered uppercase by the header
-// anyway.
+// Strip the trailing dot some locales emit for `MMM`.
 private fun formatShortMonth(date: LocalDate): String =
     DateTimeFormatter.ofPattern("MMM", Locale.getDefault())
         .format(date)

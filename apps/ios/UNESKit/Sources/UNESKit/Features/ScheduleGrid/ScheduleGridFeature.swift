@@ -1,10 +1,8 @@
 import ComposableArchitecture
 import Foundation
 
-/// The week-grid variant of Horário: the whole week on one proportional time
-/// grid with an agenda list beneath it. Sibling of `ScheduleFeature` — a
-/// settings flag swaps the two screens at runtime, so each keeps its own
-/// state, reducer, and navigation stack.
+/// Sibling of `ScheduleFeature` — a settings flag swaps the two screens at
+/// runtime, so each keeps its own state, reducer, and navigation stack.
 @Reducer
 struct ScheduleGridFeature {
     @ObservableState
@@ -12,12 +10,10 @@ struct ScheduleGridFeature {
         var overview: ScheduleOverview?
         var isLoading = false
         var errorMessage: String?
-        /// Class opened in the bottom detail sheet.
         var sheet: SheetItem?
         var path = StackState<Path.State>()
     }
 
-    /// The tapped class plus the weekday it sits on, for the sheet header.
     struct SheetItem: Equatable, Identifiable {
         var scheduleClass: ScheduleClass
         /// Monday-first index into the overview's days.
@@ -127,8 +123,6 @@ struct ScheduleGridFeature {
         .forEach(\.path, action: \.path)
     }
 
-    /// Discipline detail's Materiais entry pushes the shelf (and its
-    /// material screens) on this stack.
     private func routeMaterials(_ action: Path.Action, state: inout State) -> Effect<Action> {
         switch action {
         case let .detail(.delegate(.openMaterials(discipline))):
@@ -141,8 +135,8 @@ struct ScheduleGridFeature {
         return .none
     }
 
-    /// The reactive backbone: every mirror write (sync refresh, semester
-    /// download — from any tab) lands here as a fresh week.
+    /// Every mirror write (sync refresh, semester download — from any tab)
+    /// lands here as a fresh week.
     private func observeMirror() -> Effect<Action> {
         .run { send in
             for await overview in scheduleRepository.observe() {
@@ -152,8 +146,7 @@ struct ScheduleGridFeature {
         .cancellable(id: CancelID.observation, cancelInFlight: true)
     }
 
-    /// Rewrites the mirror from upstream; the fresh week arrives through the
-    /// observation.
+    /// The fresh week arrives through the observation.
     private func refresh() -> Effect<Action> {
         .run { [log] send in
             do {

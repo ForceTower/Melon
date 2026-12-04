@@ -7,12 +7,6 @@ import androidx.compose.ui.graphics.Color
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.licenses.LicenseFamily
 
-// One accent color per license family — feeds the group icon tint, the row
-// dot, the distribution-bar segment, the copyright-notice wash, and the
-// repository link button. Matches the dc `LicensesScreen` palette: MIT rides
-// the adaptive accent (`--mit`), Apache-2.0 the jade token (`--apache`); the
-// remaining families (rare in our dependency set, but real) reuse the brand /
-// palette tokens so every group still reads distinctly.
 @Composable
 @ReadOnlyComposable
 internal fun LicenseFamily.toneBackground(): Color =

@@ -1,16 +1,13 @@
 import Foundation
 
-/// Grade-calculator math over the manual what-if rows. The academic rules
-/// themselves (thresholds, needed-final formula, tenth truncation) live in
-/// `DisciplineRules` so the calculator, the detail screen, and the Siri
-/// intents can never disagree.
+/// The academic rules themselves (thresholds, needed-final formula, tenth
+/// truncation) live in `DisciplineRules` so the calculator, the detail
+/// screen, and the Siri intents can never disagree.
 enum FinalCountdownMath {
     static let passThreshold = DisciplineRules.passThreshold
     static let failThreshold = DisciplineRules.failThreshold
     static let finalCutoff = DisciplineRules.finalCutoff
 
-    /// Simple or weighted mean of the rows whose score is set. Nil when
-    /// nothing's been filled.
     static func average(_ rows: [FCRow], weighted: Bool) -> Double? {
         let known: [(score: Double, weight: Int)] = rows.compactMap { row in
             row.score.map { ($0, row.weight) }
@@ -24,8 +21,6 @@ enum FinalCountdownMath {
         return known.reduce(0.0) { $0 + $1.score * Double($1.weight) } / Double(weightSum)
     }
 
-    /// The average if every missing score came back as `wildcardValue` —
-    /// best- and worst-case projections.
     static func projectAverage(_ rows: [FCRow], weighted: Bool, wildcardValue: Double) -> Double? {
         let projected = rows.map { row -> FCRow in
             guard row.score == nil else { return row }
@@ -90,7 +85,6 @@ enum FinalCountdownMath {
             return FCVerdict(kind: .final, avg: avg, need: need)
         }
 
-        // Partial: project best/worst and solve for the single-empty case.
         let best = projectAverage(rows, weighted: weighted, wildcardValue: 10).map(floorToTenth)
         let worst = projectAverage(rows, weighted: weighted, wildcardValue: 0).map(floorToTenth)
         let wildcardNeeded = neededForPass(rows, weighted: weighted).map(ceilToTenth)
@@ -110,7 +104,6 @@ enum FinalCountdownMath {
         return FCVerdict(kind: .borderlineFinal, avg: avg, best: best, worst: worst, wildcardNeeded: wildcardNeeded)
     }
 
-    /// Locale-aware grade formatting — one decimal, "—" for nil.
     static func formatGrade(_ value: Double?) -> String {
         guard let value, !value.isNaN else { return "—" }
         return value.formatted(.number.precision(.fractionLength(1)))

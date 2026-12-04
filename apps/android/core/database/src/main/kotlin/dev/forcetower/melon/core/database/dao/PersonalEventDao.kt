@@ -15,8 +15,6 @@ interface PersonalEventDao {
     @Query("SELECT * FROM PersonalEvent ORDER BY start ASC, createdAt ASC, id ASC")
     suspend fun all(): List<PersonalEventEntity>
 
-    // A discipline's checklist: pending entries by due date, completed ones
-    // after them.
     @Query(
         """
         SELECT * FROM PersonalEvent WHERE disciplineId = :disciplineId

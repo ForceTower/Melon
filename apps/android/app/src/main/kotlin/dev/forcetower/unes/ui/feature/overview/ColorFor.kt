@@ -9,11 +9,8 @@ import dev.forcetower.unes.designsystem.theme.MelonPaletteColors
 import dev.forcetower.unes.designsystem.theme.melon
 import kotlin.math.absoluteValue
 
-// Maps a discipline code to a stable visual color and mesh variant so the same
-// code lands on the same tint across NowCard, TodayTimeline, and the
-// DisciplinesStrip. Mirrors iOS `ColorFor` in `OverviewViewModel.swift` —
-// djb2 with seed 5381 over Char codes, byte-identical so a code resolves to
-// the same bucket on both platforms.
+// djb2 with seed 5381 over Char codes, byte-identical to iOS `ColorFor` so a
+// code resolves to the same bucket on both platforms.
 internal object ColorFor {
     @Composable
     @ReadOnlyComposable

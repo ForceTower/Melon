@@ -1,26 +1,14 @@
 import Foundation
 
-/// Global, DI-free logging entry point. Types hold a tag-scoped logger and
-/// log through it:
-///
-///     private let log = Log.scoped("HomeFeature")
-///     log.info("mirror hydrated")
-///     log.error("refresh failed", error: error)
-///
-/// Every record goes to OSLog (Xcode console / Console.app). Records at
-/// `info` and above are also batched and shipped to the Melon API's
+/// Besides OSLog, records at `info` and above ship to the Melon API's
 /// `/api/logs`, which re-emits them to the OTel backend — the same sink the
 /// v1 app feeds as `melon-ios`; this app shows up as `melon-iosv2`.
-/// Previews and test runs log locally but never ship.
 public enum Log {
-    /// Tag-bound logger for the caller. Store it as a member of the type
-    /// that owns the tag so call sites don't repeat it.
     public static func scoped(_ tag: StaticString) -> ScopedLog {
         ScopedLog(tag: String(describing: tag))
     }
 }
 
-/// A tag-bound view over the shared log pipeline. Obtain via `Log.scoped(_:)`.
 public struct ScopedLog: Sendable {
     let tag: String
 
@@ -40,7 +28,6 @@ public struct ScopedLog: Sendable {
         LogPipeline.shared.emit(.error, tag: tag, message: message, error: error)
     }
 
-    /// For call sites that pick the level at run time.
     func write(_ level: LogLevel, _ message: String, error: (any Error)? = nil) {
         LogPipeline.shared.emit(level, tag: tag, message: message, error: error)
     }
@@ -60,7 +47,6 @@ struct LogPipeline: Sendable {
 
     let local: OSLogSink
     let remote: RemoteLogSink?
-    /// Records below this level never leave the device.
     let remoteFloor: LogLevel
 
     func emit(_ level: LogLevel, tag: String, message: String, error: (any Error)?) {

@@ -36,9 +36,6 @@ import dev.forcetower.unes.ui.feature.schedule.ScheduleClass
 import dev.forcetower.unes.ui.feature.schedule.formatShortDayMonth
 import dev.forcetower.unes.ui.feature.schedule.formatShortDayName
 
-// The week's agenda in list form, under the grid (dc `ScheduleGridScreen`):
-// one section per day with class, each row a tonal card with the time column,
-// the discipline color bar, and the "Agora" badge on the live class.
 @Composable
 internal fun ScheduleGridAgenda(
     days: List<List<ScheduleClass>>,
@@ -127,8 +124,7 @@ private fun AgendaRow(
     val dark = LocalMelonDarkTheme.current
     val shape = RoundedCornerShape(20.dp)
     // Location and teacher get a line each — real locations ("Módulo 3 ·
-    // PAT36 · UEFS") plus a full teacher name never fit one row. Same call
-    // the timeline's `FooterRow` makes.
+    // PAT36 · UEFS") plus a full teacher name never fit one row.
     val location = listOfNotNull(cls.modulo, cls.room, cls.campus).joinToString(" · ")
 
     Row(

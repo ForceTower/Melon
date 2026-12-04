@@ -7,10 +7,8 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.receiveAsFlow
 
-// `unes://` deeplinks — carried by push notifications (the backend puts the
-// URL in the FCM `data.url` key) and by plain VIEW intents. A URL resolves to
-// one of the typed targets below; `ConnectedScreen` applies it by rewriting
-// the matching tab's back stack. Nav3 has no URI routing of its own, so this
+// Carried by push notifications (the backend puts the URL in the FCM `data.url`
+// key) and by plain VIEW intents. Nav3 has no URI routing of its own, so this
 // parser is the whole mapping surface.
 internal sealed interface DeepLinkTarget {
     data class Tab(
@@ -25,19 +23,11 @@ internal sealed interface DeepLinkTarget {
     data class MaterialDetail(
         val materialId: String,
     ) : DeepLinkTarget
-
-    /** `unes://reauth` — the credentials-invalid push. Lands on Hoje, which
-     *  opens the portal-password sheet. */
     data object Reauth : DeepLinkTarget
-
-    /** `unes://calendar` — Calendário, pushed on the Eu tab. Carried by the
-     *  personal-event reminder notifications. */
     data object Calendar : DeepLinkTarget
 
-    /** `unes://commute/follow` — a tap on the followed-bus notification:
-     *  "Seguindo o 087" over the board on Eu. `ConnectedViewModel` fills in
-     *  `bus` from the notification's last update; without one the board
-     *  opens alone. */
+    // `ConnectedViewModel` fills in `bus` from the notification's last update;
+    // without one the board opens alone.
     data class CommuteFollow(
         val bus: CommuteFollowSeed? = null,
     ) : DeepLinkTarget

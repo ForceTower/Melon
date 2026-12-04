@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// One value-prop slide of the intro carousel.
 struct IntroSlide: Identifiable {
     struct Segment {
         var text: String
@@ -15,7 +14,6 @@ struct IntroSlide: Identifiable {
     let variant: MeshView.Variant
     let eyebrow: String
     let accent: Color
-    /// Title lines; accented segments render in the slide accent color.
     let titleLines: [[Segment]]
     let body: String
     let illustration: Illustration

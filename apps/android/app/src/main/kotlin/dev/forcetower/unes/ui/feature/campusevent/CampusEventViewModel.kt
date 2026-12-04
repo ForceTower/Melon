@@ -46,9 +46,8 @@ internal sealed interface CampusEventIntent : UiIntent {
 
 internal sealed interface CampusEventEffect : UiEffect
 
-// Shared across the hub and every detail push. Activity-scoped (resolved via
-// plain `hiltViewModel()`, like Paradoxo), so all Nav3 entries read the same
-// event snapshot and the per-second clock only ticks once.
+// Activity-scoped (resolved via plain `hiltViewModel()`), so the hub and every
+// detail push read the same event snapshot.
 @HiltViewModel
 internal class CampusEventViewModel @Inject constructor(
     observeCampusEvent: ObserveCampusEventUseCase,
@@ -62,8 +61,7 @@ internal class CampusEventViewModel @Inject constructor(
             observeCampusEvent().collect { event ->
                 setState {
                     // Un-featuring (null) keeps the payload the screen was
-                    // opened with rather than blanking an open hub — same
-                    // rule as the iOS reducer.
+                    // opened with rather than blanking an open hub.
                     val next = event ?: this.event
                     val dayStillValid = next != null && selectedDay != null &&
                         next.days().any { it.date == selectedDay }
@@ -87,7 +85,7 @@ internal class CampusEventViewModel @Inject constructor(
         // (for the welcome chrome), and the gated fetch already runs in
         // `OverviewViewModel`. The hub refreshes via pull-to-refresh; the
         // per-second clock lives in the composables (`rememberCampusEventNow`),
-        // like iOS `TimelineView`, so nothing ticks while no screen shows it.
+        // so nothing ticks while no screen shows it.
     }
 
     override fun onIntent(intent: CampusEventIntent) {

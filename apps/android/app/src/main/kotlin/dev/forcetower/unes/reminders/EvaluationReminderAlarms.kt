@@ -7,13 +7,11 @@ import android.content.Intent
 import java.util.Calendar
 import kotlinx.serialization.json.Json
 
-// Alarm math + arming, shared by the publisher (data changed) and the
-// receiver (fired / boot / clock change). One pending alarm at a time — the
-// next 20:00-eve moment — and the receiver re-reads the snapshot when it
-// fires, so the payload is as fresh as the last sync.
+// One pending alarm at a time — the next 20:00-eve moment — and the receiver
+// re-reads the snapshot when it fires, so the payload is as fresh as the last sync.
 internal object EvaluationReminderAlarms {
-    // Evening-before fire hour, device-local time. Evaluation dates are
-    // day-only upstream, so "20:00 na véspera" stands in for "before the exam".
+    // Device-local time. Evaluation dates are day-only upstream, so
+    // "20:00 na véspera" stands in for "before the exam".
     const val FIRE_HOUR = 20
 
     fun rearm(
@@ -44,9 +42,8 @@ internal object EvaluationReminderAlarms {
             .filter { it > nowMs }
             .minOrNull()
 
-    // Entries whose evaluation is tomorrow — what the alarm firing "now"
-    // should announce. A Doze-deferred alarm that slips past midnight finds
-    // an empty set and stays silent rather than promising "amanhã" wrongly.
+    // A Doze-deferred alarm that slips past midnight finds an empty set and
+    // stays silent rather than promising "amanhã" wrongly.
     fun dueEntries(
         snapshot: EvaluationReminderSnapshot,
         nowMs: Long,
@@ -64,7 +61,6 @@ internal object EvaluationReminderAlarms {
         return snapshot.reminders.filter { it.dateIso == tomorrowIso }
     }
 
-    // 20:00 on the day before `dateIso`, in the device time zone.
     fun fireEpochMs(dateIso: String): Long? {
         val parts = dateIso.split("-").mapNotNull { it.toIntOrNull() }
         if (parts.size != 3) return null

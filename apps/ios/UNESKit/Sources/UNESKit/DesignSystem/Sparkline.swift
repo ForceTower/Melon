@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// Tiny trend line with a dot on the last point — grade history on the
-/// coefficient widgets.
 struct Sparkline: View {
     var values: [Double]
     var color: Color = UNESColor.tangerine

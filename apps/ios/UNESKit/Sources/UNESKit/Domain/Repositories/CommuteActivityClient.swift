@@ -1,7 +1,6 @@
 import ComposableArchitecture
 
-/// Following a departure on the lock screen and in the Dynamic Island. The
-/// device starts the Live Activity; the backend keeps it current with
+/// The device starts the Live Activity; the backend keeps it current with
 /// ActivityKit pushes (`api/transit/live-activities`) until the bus passes
 /// the stop. `start`, `stop`, `stopAll` and `resume` run one at a time, in
 /// call order.
@@ -15,7 +14,6 @@ struct CommuteActivityClient: Sendable {
         _ vehicleId: String?
     ) async throws -> Void
     var stop: @Sendable (_ arrivalId: String) async -> Void
-    /// The bus on the lock screen now; nil when none is.
     var current: @Sendable () async -> CommuteActivityContent? = { nil }
     /// Logout: a signed-out student's lock screen stops following anything.
     var stopAll: @Sendable () async -> Void
@@ -28,7 +26,6 @@ enum CommuteActivityStatus: Equatable, Sendable {
     /// Live Activities are off for the app.
     case unavailable
     case available
-    /// This departure is already on the lock screen.
     case running
 }
 

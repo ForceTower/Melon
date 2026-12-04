@@ -93,10 +93,6 @@ import dev.forcetower.unes.ui.feature.paradoxo.components.ParadoxoTierChip
 import dev.forcetower.unes.ui.feature.paradoxo.components.paradoxoShapeLabel
 import dev.forcetower.unes.ui.feature.paradoxo.components.paradoxoTone
 
-// Discipline detail — tinted hero with the all-time mean and outcomes,
-// semester-mean chart, grade distribution against the student's own grade,
-// curiosidades and the per-teacher breakdown (dc `ParadoxoScreen` discipline
-// stage, iOS `ParadoxoDisciplineView`).
 @Composable
 internal fun ParadoxoDisciplineScreen(
     id: String,
@@ -128,7 +124,6 @@ internal fun ParadoxoDisciplineScreen(
         if (loaded != null) {
             ParadoxoWash(tone = paradoxoTone(loaded.mean))
         }
-        // The app bar stays pinned; the hero and the stats scroll beneath it.
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -163,7 +158,6 @@ internal fun ParadoxoDisciplineScreen(
     }
 }
 
-// Soft severity-tinted radial wash bleeding from the top edge (dc `wash`).
 @Composable
 internal fun ParadoxoWash(
     tone: Color,
@@ -184,7 +178,6 @@ internal fun ParadoxoWash(
     }
 }
 
-// Shared detail top bar: back button + centered title.
 @Composable
 internal fun ParadoxoDetailBar(
     title: String,

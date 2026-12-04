@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
 // Minimum time the splash stays up before flowing into Welcome — only for
-// users who still need onboarding. Mirrors iOS OnboardingFeature (2.6s).
+// users who still need onboarding.
 internal const val SplashHoldMillis = 2_600L
 
 internal const val SplashRestoreTimeoutMillis = 10_000L
@@ -47,8 +47,8 @@ internal class SplashViewModel @Inject constructor(
     private val restoreKeys: RestoreKeyManager,
 ) : MviViewModel<SplashState, SplashIntent, SplashEffect>(SplashState.Holding) {
 
-    // A returning user goes home as soon as the session is known (same as iOS
-    // RootFeature.bootstrap); only the onboarding path waits out the hold.
+    // A returning user goes home as soon as the session is known; only the
+    // onboarding path waits out the hold.
     init {
         viewModelScope.launch {
             val hold = launch { delay(SplashHoldMillis) }

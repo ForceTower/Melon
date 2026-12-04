@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The horizontally scrolling filter pills, each carrying its match count.
 struct MessageFilterChips: View {
     var active: MessageFilter
     var messages: [MessageItem]

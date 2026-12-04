@@ -93,9 +93,6 @@ import dev.forcetower.unes.ui.feature.paradoxo.components.ParadoxoSparkline
 import dev.forcetower.unes.ui.feature.paradoxo.components.paradoxoTierLabel
 import dev.forcetower.unes.ui.feature.paradoxo.components.paradoxoTone
 
-// Paradoxo home — the university-wide grade explorer (dc `ParadoxoScreen`,
-// iOS `ParadoxoView`). Header + rotating pulse hero + explore grid + the
-// student's own disciplines, with an inline search mode over the index.
 @Composable
 internal fun ParadoxoScreen(
     onBack: () -> Unit,
@@ -169,8 +166,6 @@ private fun ParadoxoHomeContent(
     val scrollState = rememberScrollState()
     val scrolled by remember { derivedStateOf { scrollState.value > 0 } }
 
-    // The app bar stays pinned; the headline and the explorer scroll
-    // beneath it.
     Column(modifier = Modifier.fillMaxSize()) {
         ParadoxoHomeBar(
             onBack = onBack,
@@ -227,7 +222,6 @@ private fun ParadoxoHomeContent(
             }
 
             Column(modifier = Modifier.padding(horizontal = 20.dp)) {
-                // Search pill — tapping swaps the screen into search mode.
                 Row(
                     modifier = Modifier
                         .padding(top = 14.dp)
@@ -402,8 +396,7 @@ private fun ParadoxoHomeBar(
                     ),
                     color = MaterialTheme.melon.fixed.onHero,
                 )
-                // The monogram stays underneath as the loading/error
-                // fallback — the photo simply paints over it once it arrives.
+                // The monogram stays underneath as the loading/error fallback.
                 if (avatarUrl != null) {
                     AsyncImage(
                         model = avatarUrl,
@@ -416,8 +409,6 @@ private fun ParadoxoHomeBar(
         }
     }
 }
-
-// ───────── Explore grid ─────────
 
 private data class ExploreEntry(
     val kind: ParadoxoExploreKind,
@@ -512,7 +503,6 @@ private fun ExploreCard(
             .border(1.dp, MaterialTheme.melon.surface.line, shape)
             .clickable(role = Role.Button, onClick = onClick),
     ) {
-        // Tonal glow bleeding from the top-right corner (dc `glowStyle`).
         Box(
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -558,8 +548,6 @@ private fun ExploreCard(
         }
     }
 }
-
-// ───────── Search mode ─────────
 
 @Composable
 private fun ParadoxoSearchContent(
@@ -769,8 +757,6 @@ private fun SearchEmpty(query: String) {
         )
     }
 }
-
-// ───────── Row subtitles ─────────
 
 @Composable
 private fun mineSubtitle(

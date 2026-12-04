@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The guest list. Rows expand in place to show the bio, so the only state
-/// is which card is open — kept in the view.
 @Reducer
 struct CampusEventSpeakersFeature {
     @ObservableState

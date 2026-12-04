@@ -1,7 +1,5 @@
 import ComposableArchitecture
 
-/// Gates the app between onboarding, the connected tab shell, and the
-/// post-logout farewell.
 @Reducer
 struct RootFeature {
     @ObservableState
@@ -10,7 +8,6 @@ struct RootFeature {
         case connected(AppFeature.State)
         case farewell(FarewellFeature.State)
 
-        /// Session present → straight to the tab shell; otherwise onboarding.
         static func bootstrap() -> Self {
             @Dependency(\.sessionStore) var sessionStore
             return sessionStore.current() == nil
@@ -132,9 +129,6 @@ struct RootFeature {
     }
 }
 
-/// Forwards only actions that belong to the shell currently on screen; shell
-/// actions for a case the root has already left are teardown stragglers from
-/// the crossfade and are dropped silently.
 private struct ShellGate<Base: Reducer<RootFeature.State, RootFeature.Action>>: Reducer {
     let base: Base
 

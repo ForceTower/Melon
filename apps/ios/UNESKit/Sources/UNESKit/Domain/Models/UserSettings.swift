@@ -1,7 +1,6 @@
 import Foundation
 
-/// What a grade push reveals on the lock screen. The wire carries the raw
-/// value (`gradeSpoiler`); higher values reveal less.
+/// The wire carries the raw value (`gradeSpoiler`); higher values reveal less.
 enum GradeSpoiler: Int, Equatable, Sendable, CaseIterable {
     /// "Cálculo Diferencial B2 · 8,5" — the grade itself.
     case value = 0
@@ -11,7 +10,6 @@ enum GradeSpoiler: Int, Equatable, Sendable, CaseIterable {
     case discreet = 2
 }
 
-/// One push-notification switch on the Settings screen.
 enum NotificationToggle: Equatable, Hashable, Sendable, CaseIterable {
     case messageBroadcast, messageClass, messageDirect
     case gradePosted, gradeChanged, gradeDateChanged
@@ -32,9 +30,8 @@ enum NotificationToggle: Equatable, Hashable, Sendable, CaseIterable {
     }
 }
 
-/// Per-user notification + spoiler preferences, owned by the server. The
-/// defaults mirror the server's row defaults so the screen renders sensibly
-/// until the fetch lands.
+/// The defaults mirror the server's row defaults so the screen renders
+/// sensibly until the fetch lands.
 struct UserSettings: Equatable, Sendable {
     var gradeSpoiler: GradeSpoiler = .summary
     var messageBroadcast = true
@@ -65,8 +62,7 @@ struct UserSettings: Equatable, Sendable {
     }
 }
 
-/// A single-field settings mutation — `PATCH api/me/settings` ships exactly
-/// the field that changed.
+/// `PATCH api/me/settings` ships exactly the field that changed.
 enum SettingsChange: Equatable, Sendable {
     case gradeSpoiler(GradeSpoiler)
     case notification(NotificationToggle, isOn: Bool)
@@ -88,13 +84,11 @@ enum SettingsChange: Equatable, Sendable {
     }
 }
 
-/// The SAGRES login for the credentials vault in Settings, as entered on this device.
 struct AccountCredentials: Equatable, Sendable, Codable {
     var username: String
     var password: String?
 }
 
-/// Identity + preferences from `GET api/sync/profile` in one round-trip.
 struct SettingsAccount: Equatable, Sendable {
     var profile: Profile
     var settings: UserSettings

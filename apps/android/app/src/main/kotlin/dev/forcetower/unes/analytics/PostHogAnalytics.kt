@@ -3,9 +3,8 @@ package dev.forcetower.unes.analytics
 import com.posthog.PostHog
 import dev.forcetower.melon.core.analytics.Analytics
 
-// PostHog-backed Analytics. The SDK is initialized once in MelonApp; this only
-// forwards to the global client. Capture is fire-and-forget (the SDK queues and
-// batches off the caller), so it's safe to call on the UI thread.
+// Capture is fire-and-forget (the SDK queues and batches off the caller), so it's
+// safe to call on the UI thread.
 internal class PostHogAnalytics : Analytics {
     override fun screen(
         name: String,

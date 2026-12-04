@@ -11,19 +11,13 @@ import androidx.core.graphics.createBitmap
 import dev.forcetower.unes.designsystem.theme.MelonWidgetMeshKind
 import dev.forcetower.unes.designsystem.theme.MelonWidgetTheme
 
-// Static mesh-background bitmap used as the widget's hero surface. Glance's
-// `Image` lets us pass an `ImageProvider(Bitmap)` and have the system widget
-// host scale it into place — Compose's `Canvas` + `LinearGradient` aren't
-// available across the RemoteViews boundary, so the field is rasterized on
-// the host side and ferried over as a single texture.
+// Compose's `Canvas` + `LinearGradient` aren't available across the
+// RemoteViews boundary, so the field is rasterized on the host side and
+// ferried over as a single texture.
 //
-// Each blob is drawn with a multi-stop radial gradient (solid center →
-// transparent edge), the same shape the design-system `Mesh.kt` uses on
-// pre-API 31 devices when the runtime blur modifier isn't available. That
-// gives the soft blob silhouettes their characteristic cloud look — and,
-// critically, keeps them readable when the bitmap is upscaled to fit the
-// 338×354dp Large widget. An earlier revision drew solid circles softened
-// with `BlurMaskFilter`, which collapsed into a flat wash on upscale.
+// Blobs are multi-stop radial gradients so they stay readable when the bitmap
+// is upscaled to fit the 338×354dp Large widget; solid circles softened with
+// `BlurMaskFilter` collapsed into a flat wash on upscale.
 //
 // Canvas is rendered at 400×400 so blob centers stay defined when the
 // system widget host stretches into a Medium / Large footprint (~700px on
@@ -43,8 +37,7 @@ internal object MeshBackgroundBitmap {
             drawBlob(canvas, blob, intensity)
         }
 
-        // Top → bottom plum/cream wash that lifts contrast for foreground
-        // text, from `MelonWidgetTheme.veilTop/Bottom`.
+        // Lifts contrast for foreground text.
         val veilPaint = Paint().apply {
             shader = LinearGradient(
                 0f,
@@ -58,8 +51,6 @@ internal object MeshBackgroundBitmap {
         }
         canvas.drawRect(0f, 0f, CANVAS_PX.toFloat(), CANVAS_PX.toFloat(), veilPaint)
 
-        // 0.08-alpha highlight in the upper-left quadrant — same film-grain
-        // touch the iOS canvas applies on top of the blurred field.
         val highlight = Paint().apply {
             shader = RadialGradient(
                 CANVAS_PX * 0.3f,
@@ -87,9 +78,6 @@ internal object MeshBackgroundBitmap {
         val cy = top + sizePx / 2f
         val radius = sizePx / 2f
 
-        // Color at each stop carries its own alpha — multiplying by
-        // intensity scales the whole blob, matching iOS's
-        // `0.85 * intensity` falloff (light dampens, dark plays at full).
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = RadialGradient(
                 cx,
@@ -109,11 +97,9 @@ internal object MeshBackgroundBitmap {
         canvas.drawCircle(cx, cy, radius, paint)
     }
 
-    // Blob layout for the two variants the widget uses. Same fractional
-    // positions, same colors, same blob-size-fraction (≈ iOS 320pt blob in
-    // a 158pt card → 2× canvas; we use 1.4–1.6× here, slightly tighter so
-    // the blob silhouettes stay distinguishable when the canvas stretches
-    // into a wider Medium / Large footprint).
+    // Sizes are 1.4–1.6× rather than iOS's ≈2×, slightly tighter so the blob
+    // silhouettes stay distinguishable when the canvas stretches into a wider
+    // Medium / Large footprint.
     private fun blobsFor(kind: MelonWidgetMeshKind): List<Blob> =
         when (kind) {
             MelonWidgetMeshKind.Sun -> listOf(

@@ -1,11 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// One discipline, end to end: mesh hero with the partial mean, stat cards,
-/// grades, the student's tasks, attendance, syllabus, the lecture timeline,
-/// and attachments. The
-/// inline nav title fades in as the large header scrolls away, mirroring the
-/// system large-title collapse.
 struct DisciplineDetailView: View {
     @Bindable var store: StoreOf<DisciplineDetailFeature>
     @State private var titleProgress: CGFloat = 0
@@ -18,7 +13,6 @@ struct DisciplineDetailView: View {
             UNESColor.surface.ignoresSafeArea()
             ambientTint
 
-            // The page's width inside the safe area.
             Color.clear
                 .onGeometryChange(for: CGFloat.self) { proxy in
                     proxy.size.width
@@ -201,8 +195,6 @@ struct DisciplineDetailView: View {
         .padding(EdgeInsets(top: 2, leading: 20, bottom: 6, trailing: 20))
     }
 
-    /// One row per group when browsing "Tudo" on a multi-group discipline;
-    /// otherwise the single (or selected) professor.
     @ViewBuilder
     private func teachers(_ detail: DisciplineDetail) -> some View {
         if detail.hasMultipleGroups, store.selectedGroup == nil {
@@ -285,7 +277,6 @@ struct DisciplineDetailView: View {
 
     // MARK: Final Countdown
 
-    /// Entry to the grade calculator, seeded from this discipline.
     private var countdownRow: some View {
         let tone = UNESColor.readable(0xB23A7A)
         return Button {
@@ -340,7 +331,6 @@ struct DisciplineDetailView: View {
         }
     }
 
-    /// Ambient wash in the discipline's color bleeding down from the top.
     private var ambientTint: some View {
         EllipticalGradient(
             stops: [
@@ -370,8 +360,8 @@ struct DisciplineDetailView: View {
 
 // MARK: - Group segmented control
 
-/// "Tudo | Teórica T01 | Prática T01P01" — a two-line segmented control; the
-/// native picker can't stack the group code under the kind.
+/// A two-line segmented control; the native picker can't stack the group
+/// code under the kind.
 struct DisciplineGroupSegmented: View {
     var groups: [DisciplineDetailGroup]
     var selected: String?

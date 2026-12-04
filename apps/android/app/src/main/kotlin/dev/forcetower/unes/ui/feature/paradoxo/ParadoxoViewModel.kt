@@ -19,12 +19,10 @@ import javax.inject.Inject
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 
-// One activity-scoped ViewModel for the whole Paradoxo stack (home, search,
-// explore, discipline/teacher details). Nav3 entries all resolve the same
-// instance — same trick as `MessagesViewModel` — so pushed details keep their
-// data on back navigation and the overview/index are fetched once per
-// session. Data is live/uncached beyond that: the aggregates change once a
-// semester (mirrors iOS `ParadoxoRepository`).
+// Activity-scoped and shared by the whole Paradoxo stack so pushed details
+// keep their data on back navigation and the overview/index are fetched once
+// per session. Data is live/uncached beyond that: the aggregates change once
+// a semester.
 @HiltViewModel
 internal class ParadoxoViewModel @Inject constructor(
     private val getOverview: GetParadoxoOverviewUseCase,
@@ -84,7 +82,7 @@ internal class ParadoxoViewModel @Inject constructor(
                         },
                     )
                 }
-                // Search degrades silently without an index, same as iOS.
+                // Search degrades silently without an index.
                 is Outcome.Err -> Unit
             }
         }

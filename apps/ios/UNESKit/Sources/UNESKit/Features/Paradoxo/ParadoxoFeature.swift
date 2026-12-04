@@ -15,8 +15,7 @@ struct ParadoxoFeature {
             !searchQuery.trimmingCharacters(in: .whitespaces).isEmpty
         }
 
-        /// Disciplines first, then teachers — both capped so a two-letter
-        /// query doesn't dump the whole index.
+        /// Both capped so a two-letter query doesn't dump the whole index.
         var searchResults: (disciplines: [ParadoxoIndexEntry], teachers: [ParadoxoIndexEntry]) {
             let folded = ParadoxoIndexEntry.fold(searchQuery.trimmingCharacters(in: .whitespaces))
             guard !folded.isEmpty else { return ([], []) }

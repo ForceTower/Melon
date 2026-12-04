@@ -1,10 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// The document-request sheet. Every successful fetch lands in the on-device
-/// offline slot, so reopening the sheet offers the saved copy immediately and
-/// the portal is only contacted to refresh it — through the reCAPTCHA gate
-/// when remote config delivers a site key.
 @Reducer
 struct MeDocumentFeature {
     @ObservableState
@@ -12,9 +8,8 @@ struct MeDocumentFeature {
         let document: AcademicDocument
         var studentName: String?
         var course: String?
-        /// The CR feeding the histórico summary row.
         var score: Double?
-        /// The offline copy on this device — loaded by MeFeature on open.
+        /// Loaded by MeFeature on open.
         var stored: StoredAcademicDocument?
         var stage: Stage
         @Shared(.appStorage(FeatureFlags.documentCaptchaSiteKeyKey)) var captchaSiteKey = ""
@@ -36,24 +31,18 @@ struct MeDocumentFeature {
         }
 
         enum Stage: Equatable {
-            /// Nothing saved yet — just the download CTA.
             case intro
-            /// The offline copy, offered straight away on open.
             case saved
             case captcha
             case generating
-            /// Refresh landed — the offline copy was just replaced.
             case fresh
-            /// Refresh failed — showing the offline copy. The date is the
-            /// badge's: the server copy's generation date when its fallback
-            /// answered, or the local save date when nothing did.
+            /// The date is the badge's: the server copy's generation date when
+            /// its fallback answered, or the local save date when nothing did.
             case stale(savedAt: Date)
-            /// Nothing to show, and no saved copy to fall back on.
             case failed(FailureReason)
         }
 
         enum FailureReason: Equatable, Sendable {
-            /// Request never landed, or the server errored.
             case connection
             /// The backend answered 404: the portal did not issue this
             /// document for the student (and no stored version exists).

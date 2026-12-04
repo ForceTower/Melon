@@ -2,7 +2,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The watch "Recados" list: the pushed inbox slice, newest first.
 struct WatchMessagesView: View {
     let store: StoreOf<WatchAppFeature>
 
@@ -44,8 +43,6 @@ struct WatchMessagesView: View {
     }
 }
 
-/// One inbox row: unread dot, origin color bar, badge + sender + time, then
-/// the subject-led preview and the first attachment's name.
 struct WatchMessageRow: View {
     var message: MessageItem
     var now: Date
@@ -98,7 +95,6 @@ struct WatchMessageRow: View {
     }
 }
 
-/// "Subject · preview" with the subject bolded, or just the preview.
 struct WatchMessagePreviewText: View {
     var message: MessageItem
 
@@ -111,8 +107,6 @@ struct WatchMessagePreviewText: View {
     }
 }
 
-/// The latest-message hero on "Hoje": the origin mesh washed in its accent,
-/// with the same badge + sender + preview line the list rows carry.
 struct WatchMessageHeroCard: View {
     var message: MessageItem
     var now: Date

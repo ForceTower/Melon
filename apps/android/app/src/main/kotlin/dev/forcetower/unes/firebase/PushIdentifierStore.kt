@@ -12,9 +12,7 @@ import kotlinx.coroutines.flow.first
 
 private val Context.fcmDataStore by preferencesDataStore(name = "fcm_preferences")
 
-// Caches the FCM registration token (onNewToken / getToken) plus the
-// identifiers whose backend DELETE hasn't succeeded yet. `installation_id` is
-// the Firebase Installation ID cache left behind by the retired FID-targeting
+// `installation_id` is the Firebase Installation ID cache left behind by the retired FID-targeting
 // builds (same DataStore file) — it's only read so the FID row a previous app
 // version registered can be deleted, then cleared for good.
 @Singleton

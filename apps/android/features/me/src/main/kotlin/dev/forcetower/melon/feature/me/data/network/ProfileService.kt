@@ -16,10 +16,8 @@ import javax.inject.Inject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
-// Profile customization endpoints. Name and picture are separate calls on the
-// API (`PATCH api/me/name`, `POST/DELETE api/me/picture`); the caller re-pulls
-// `api/sync/profile` afterwards so the mirrored User row picks up whatever the
-// server normalized (e.g. re-typing the official name stores null).
+// The caller re-pulls `api/sync/profile` afterwards so the mirrored User row
+// picks up whatever the server normalized (e.g. re-typing the official name stores null).
 internal class ProfileService @Inject constructor(
     private val client: HttpClient,
 ) {
@@ -35,9 +33,9 @@ internal class ProfileService @Inject constructor(
             setBody(buildJsonObject { put("name", name) })
         }
 
-    // Multipart with a single `file` part. The part's Content-Type must be
-    // the real image MIME — the server sniffs magic numbers against it and
-    // rejects a mismatch (or a generic octet-stream) with a 400.
+    // The part's Content-Type must be the real image MIME — the server sniffs
+    // magic numbers against it and rejects a mismatch (or a generic
+    // octet-stream) with a 400.
     suspend fun uploadPicture(
         bytes: ByteArray,
         mimeType: String,

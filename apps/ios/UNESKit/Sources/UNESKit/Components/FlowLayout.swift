@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Left-aligned wrapping rows — CSS `flex-wrap: wrap` for chip clusters.
 /// Subviews wider than the container are clamped to it, so oversized chips
 /// truncate instead of overflowing.
 struct FlowLayout: Layout {

@@ -121,8 +121,6 @@ struct ScheduleFeature {
         .forEach(\.path, action: \.path)
     }
 
-    /// Discipline detail's Materiais entry pushes the shelf (and its
-    /// material screens) on this stack.
     private func routeMaterials(_ action: Path.Action, state: inout State) -> Effect<Action> {
         switch action {
         case let .detail(.delegate(.openMaterials(discipline))):
@@ -135,8 +133,8 @@ struct ScheduleFeature {
         return .none
     }
 
-    /// The reactive backbone: every mirror write (sync refresh, semester
-    /// download — from any tab) lands here as a fresh week.
+    /// Every mirror write (sync refresh, semester download — from any tab)
+    /// lands here as a fresh week.
     private func observeMirror() -> Effect<Action> {
         .run { send in
             for await overview in scheduleRepository.observe() {
@@ -146,8 +144,7 @@ struct ScheduleFeature {
         .cancellable(id: CancelID.observation, cancelInFlight: true)
     }
 
-    /// Rewrites the mirror from upstream; the fresh week arrives through the
-    /// observation.
+    /// The fresh week arrives through the observation.
     private func refresh() -> Effect<Action> {
         .run { [log] send in
             do {

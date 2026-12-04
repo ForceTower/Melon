@@ -36,11 +36,6 @@ import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.me.ProfileIdentity
 
-// Confirmation sheet rendered when the user taps "Sair da conta" — dc
-// `EuScreen` logout-confirm step. Error-tonal icon tile + "Sair da conta?"
-// header with the session owner, one paragraph explaining that nothing stays
-// on the device, and a cancel/destructive pill pair where the destructive
-// half is slightly wider (1.25× weight) so the eye lands on the verb.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LogoutSheet(
@@ -135,7 +130,6 @@ private fun FooterRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        // Cancel — outlined ghost pill.
         Box(
             modifier = Modifier
                 .weight(1f)
@@ -155,9 +149,7 @@ private fun FooterRow(
                 color = MaterialTheme.colorScheme.onBackground,
             )
         }
-        // Confirm — error fill, slightly wider (1.25× weight) so the verb is
-        // the visual anchor. Drop shadow tinted with the same color sells the
-        // affordance.
+        // Slightly wider (1.25× weight) so the verb is the visual anchor.
         Row(
             modifier = Modifier
                 .weight(1.25f)

@@ -6,8 +6,7 @@ import java.text.NumberFormat
 import kotlin.math.abs
 import kotlin.math.floor
 
-// Number formatting for the aggregates. Grades truncate to one decimal
-// (6,95 → 6,9 — never round toward approval, mirrors iOS `formatGrade`);
+// Grades truncate to one decimal (6,95 → 6,9 — never round toward approval);
 // counts group by the device locale ("6.868" in pt-BR).
 internal object ParadoxoFormat {
 
@@ -17,7 +16,7 @@ internal object ParadoxoFormat {
         return "%.1f".format(truncated).replace('.', ',')
     }
 
-    // True minus sign, matching iOS `signedGrade` ("+1,8" / "−2,3").
+    // True minus sign ("+1,8" / "−2,3").
     fun signedGrade(value: Double): String {
         val sign = if (value < 0) "−" else "+"
         return sign + grade(abs(value))
@@ -27,8 +26,6 @@ internal object ParadoxoFormat {
 
     fun percent(value: Int): String = "$value%"
 
-    // Trend/rising pulse cards show a signed delta; every other kind shows a
-    // plain grade.
     fun metric(fact: ParadoxoPulseFact): String =
         when (fact.kind) {
             ParadoxoPulseKind.Trend, ParadoxoPulseKind.Rising -> signedGrade(fact.metric)

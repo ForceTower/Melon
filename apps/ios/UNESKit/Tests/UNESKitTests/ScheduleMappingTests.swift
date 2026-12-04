@@ -3,8 +3,6 @@ import Testing
 
 @testable import UNESKit
 
-/// Mapping of the semester snapshot into the Horário week.
-///
 /// Fixture week: April 16, 2026 is a Thursday (upstream day 4), so the
 /// Monday-first week runs April 13–19 — ISO week 16.
 /// - ALGI (c1): Thursday 08:00–10:00, Friday 08:00–10:00

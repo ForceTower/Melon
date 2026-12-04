@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Where the event happens: an illustrated campus map (when the venues carry
-/// coordinates) over the venue list. Pin selection is view-only state.
 @Reducer
 struct CampusEventVenuesFeature {
     @ObservableState

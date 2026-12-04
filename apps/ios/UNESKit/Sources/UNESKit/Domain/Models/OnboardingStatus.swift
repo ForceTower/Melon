@@ -1,5 +1,4 @@
-/// Server-side progress of the two-phase initial backfill, polled from
-/// `api/sync/onboarding-status` while the sync screen is up.
+/// Polled from `api/sync/onboarding-status` while the sync screen is up.
 struct OnboardingStatus: Equatable, Sendable {
     var courseLinked: Bool
     var initial: InitialStatus

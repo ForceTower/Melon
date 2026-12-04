@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cold-start splash icon. Static values are the FINAL (fully visible) state so
-     the pre-API-31 core-splashscreen backport renders a correct still icon; the
-     targets below animate it in on API 31+, echoing the in-app Compose splash
-     (glyph scales up, the four melon dots pop in staggered). -->
+<!-- Static values are the FINAL (fully visible) state so the pre-API-31
+     core-splashscreen backport renders a correct still icon. -->
 <animated-vector
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
@@ -47,8 +45,6 @@
         </vector>
     </aapt:attr>
 
-    <!-- Whole glyph scales up with an overshoot, mirroring the Compose splash's
-         CubicBezier(0.2, 0.9, 0.3, 1.3) icon entrance. -->
     <target android:name="pop">
         <aapt:attr name="android:animation">
             <set>

@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The Notas privacy pair: a live lock-screen mock showing exactly what a
-/// grade push would reveal, and the picker that drives it.
 struct SettingsSpoilerSection: View {
     var spoiler: GradeSpoiler
     var onSelect: (GradeSpoiler) -> Void
@@ -100,7 +98,6 @@ struct SettingsSpoilerSection: View {
         }
     }
 
-    /// "quinta-feira, 17 de abril" — the lock-screen date line.
     private static func lockScreenDate(_ date: Date) -> String {
         date.formatted(
             .dateTime.weekday(.wide).day().month(.wide)
@@ -157,7 +154,6 @@ extension GradeSpoiler {
         }
     }
 
-    /// What the mock push shows for a fresh Cálculo Diferencial B2 grade.
     var lockScreenPreview: String {
         switch self {
         case .value: String.localized(.settingsSpoilerPreviewValue)

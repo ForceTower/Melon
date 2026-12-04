@@ -26,9 +26,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.ui.feature.messages.MessageFilter
 
-// Horizontally scrolling M3 filter chips. Selected chip fills with the accent
-// and gains the leading check mark; unselected chips are outlined. "Todas"
-// carries no count; every other chip shows its match count.
 @Composable
 internal fun FilterChipRow(
     active: MessageFilter,

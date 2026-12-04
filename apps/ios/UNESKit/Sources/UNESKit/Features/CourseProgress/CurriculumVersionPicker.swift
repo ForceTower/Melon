@@ -13,7 +13,6 @@ extension CurriculumStanding {
         }
     }
 
-    /// The grid taking entrants today is "live"; everything else is history.
     var tone: Color {
         self == .current ? UNESBannerTone.ok : UNESColor.ink4
     }
@@ -21,8 +20,6 @@ extension CurriculumStanding {
 
 // MARK: - Entry row on the progress screen
 
-/// Which curriculum the numbers below are computed on, and the door into the
-/// picker. Only shown when there is something to pick between.
 struct CourseProgressVersionButton: View {
     var progress: CourseProgress
     var course: String?
@@ -83,10 +80,6 @@ struct CourseProgressVersionButton: View {
 
 // MARK: - Picker sheet
 
-/// Every version of the course, each scored against the student's own
-/// history, so "which grid is mine?" is answerable from the numbers rather
-/// than from memory. Picking one re-binds server-side and the screen behind
-/// re-renders from the rebuilt payload.
 struct CurriculumVersionPickerSheet: View {
     var progress: CourseProgress
     var course: String?
@@ -176,8 +169,6 @@ struct CurriculumVersionPickerSheet: View {
     }
 }
 
-/// One version: code, its place in the succession, the student's numbers
-/// against it, and how much of their history it accounts for.
 struct CurriculumVersionRow: View {
     var version: CurriculumVersion
     var standing: CurriculumStanding

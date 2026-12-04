@@ -16,13 +16,10 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 
-// Single-snapshot mirror of the featured campus event, the Android analogue
-// of iOS `MirrorStore+CampusEvent` (which uses a one-row GRDB table): the
-// last payload persists as JSON in `KeyValueStorage` so the Home card renders
-// offline, refreshes land through `observe`, and identical `(id, revision)`
-// publishes write nothing so observers only wake for real changes. Requests
-// run one at a time, in order, so an older answer can never overwrite a newer
-// one.
+// The last payload persists as JSON in `KeyValueStorage` so the Home card
+// renders offline, and identical `(id, revision)` publishes write nothing so
+// observers only wake for real changes. Requests run one at a time, in order,
+// so an older answer can never overwrite a newer one.
 @Singleton
 class CampusEventRepository @Inject internal constructor(
     private val service: CampusEventService,
@@ -45,8 +42,7 @@ class CampusEventRepository @Inject internal constructor(
             emitAll(state)
         }
 
-    // Failures never surface — the stale offline payload is kept, exactly
-    // like the iOS repository's silent refresh.
+    // Failures never surface — the stale offline payload is kept.
     suspend fun refresh() {
         val began = hydrate()
         operations.withLock {
@@ -60,8 +56,7 @@ class CampusEventRepository @Inject internal constructor(
 
     // Logout wipe — the featured event is user/course-scoped, so it must not
     // leak into the next account on the device, not even from a request still
-    // in flight. iOS gets this through the GRDB mirror wipe; here the
-    // key-value snapshot is cleared explicitly.
+    // in flight.
     suspend fun clear() {
         mirror.withLock {
             hydrated = true

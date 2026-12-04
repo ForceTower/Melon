@@ -65,11 +65,6 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.time.Instant
 
-// "Hoje" tab — 2026 redesign (dc project `UNES Home - Android`): app bar,
-// mesh hero card (next / live / day-done), "Reta final" countdown, the
-// "Seu dia" timeline and the latest-message preview. Driven by
-// `OverviewViewModel`; this file maps raw domain payloads into the UI projection
-// types declared in `OverviewFixtures.kt`.
 @Composable
 internal fun OverviewScreen(
     modifier: Modifier = Modifier,
@@ -84,8 +79,7 @@ internal fun OverviewScreen(
 ) {
     val vm: OverviewViewModel = hiltViewModel()
     val state by vm.state.collectAsStateWithLifecycle()
-    // Meu trajeto under the hero: its own ViewModel so the bus polling stays
-    // tied to this tab being on screen, like iOS `CommuteHeroFeature`.
+    // Its own ViewModel so the bus polling stays tied to this tab being on screen.
     val commuteVm: CommuteHeroViewModel = hiltViewModel()
     val commuteState by commuteVm.state.collectAsStateWithLifecycle()
     val commuteSchedule = CommuteDaySchedule.fromStartTimes(state.todayRaw.map { it.startTime })
@@ -199,8 +193,8 @@ internal fun OverviewContent(
     onOpenSchedule: () -> Unit = {},
     onOpenProfile: () -> Unit = {},
     onOpenCampusEvent: () -> Unit = {},
-    // The Meu trajeto line; `separated` draws the hairline that splits it
-    // from the class above. Null hides it (gate off, switch off, or tests).
+    // `separated` draws the hairline that splits it from the class above.
+    // Null hides it (gate off, switch off, or tests).
     commute: (@Composable (separated: Boolean) -> Unit)? = null,
 ) {
     val hero = deriveHeroState(state)
@@ -224,8 +218,6 @@ internal fun OverviewContent(
     val scrollState = rememberScrollState()
     val scrolled by remember { derivedStateOf { scrollState.value > 0 } }
 
-    // The greeting header stays pinned; the hero and the cards below scroll
-    // beneath it.
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -295,9 +287,6 @@ internal fun OverviewContent(
                 Spacer(Modifier.height(22.dp))
             }
 
-            // Featured campus event — sits above the class hero while the
-            // server features one and the `enable_campus_event` flag is on,
-            // like iOS.
             val campusEvent = state.campusEvent
             if (campusEvent != null) {
                 CampusEventHomeCard(
@@ -377,11 +366,7 @@ internal fun OverviewContent(
     }
 }
 
-// ───────── Domain → UI projection mappers ─────────
-
-// Hero precedence: a class running right now wins; a fully concluded day wins
-// over the (tomorrow's) next class; otherwise the next class card; nothing
-// renders while there's no schedule at all.
+// A fully concluded day wins over the (tomorrow's) next class.
 private fun deriveHeroState(state: OverviewUiState): OverviewHeroState? {
     val now = state.nowRaw
     if (now != null && now.isHappeningNow) {
@@ -428,10 +413,7 @@ private fun mapHeroClass(raw: KmpOverviewNowClass): OverviewHeroClass =
         timeRange = formatTimeRange(raw.startTime, raw.endTime),
     )
 
-// The exam variant wins whenever an evaluation is on the horizon; otherwise
-// fall back to the semester-end countdown — but only once the semester really
-// is in its final stretch, so a freshly started semester doesn't advertise 130+
-// days as "Reta final".
+// Keeps a freshly started semester from advertising 130+ days as "Reta final".
 private const val FINAL_STRETCH_WINDOW_DAYS = 30
 
 private fun deriveFinalStretch(state: OverviewUiState): OverviewFinalStretch? {
@@ -494,8 +476,6 @@ private fun relativeTimeLabel(
     }
 }
 
-// ───────── formatting helpers ─────────
-
 private fun parseHhMm(value: String?): Int? {
     if (value == null) return null
     val parts = value.take(5).split(':')
@@ -514,8 +494,7 @@ private fun formatTimeRange(
     return "$s – $e"
 }
 
-// "Seg, 21 mar" — device-locale formatted, abbreviation dots stripped,
-// leading capital to match the design.
+// "Seg, 21 mar" — abbreviation dots stripped, leading capital to match the design.
 private fun formatExamDate(iso: String): String =
     runCatching {
         DateTimeFormatter.ofPattern("EEE, d MMM", Locale.getDefault())

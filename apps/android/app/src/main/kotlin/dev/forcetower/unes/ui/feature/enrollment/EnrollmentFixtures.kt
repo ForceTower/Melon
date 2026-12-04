@@ -9,10 +9,6 @@ import dev.forcetower.melon.feature.enrollment.domain.model.EnrollmentSlot
 import dev.forcetower.melon.feature.enrollment.domain.model.EnrollmentWindow
 import dev.forcetower.melon.feature.enrollment.domain.model.EnrollmentWindowState
 
-// Preview-only sample catalogue mirroring `EnrollmentFixtures.swift` / the dc
-// `matricula-data.js` set: a suggested discipline with two sections, a
-// theory+practice bundle, a full section exercising the waitlist path, an
-// "a definir" section with no slots, and an optativa with an unmet prereq.
 internal object EnrollmentFixtures {
 
     val window = EnrollmentWindow(

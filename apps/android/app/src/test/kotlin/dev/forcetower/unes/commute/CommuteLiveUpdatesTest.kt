@@ -35,9 +35,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 
-// The followed bus's lifecycle outside the app: registered with the backend,
-// redrawn by pushes and alarms, and ended even when the backend's end never
-// comes.
 @OptIn(ExperimentalCoroutinesApi::class)
 internal class CommuteLiveUpdatesTest {
     private val now = Instant.parse("2026-10-02T09:50:00Z")

@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// "Seu dia" — the grouped list of today's sessions with a live current-time
-/// line threaded between rows.
 struct HomeDaySection: View {
     let today: [TodayClass]
     var onSeeSchedule: () -> Void
@@ -20,7 +18,6 @@ struct HomeDaySection: View {
     private func card(now: Date) -> some View {
         let calendar = Calendar.current
         let nowMinutes = calendar.component(.hour, from: now) * 60 + calendar.component(.minute, from: now)
-        // The live line slots in before the first session yet to start.
         let nowIndex = today.firstIndex { $0.startMinute > nowMinutes } ?? today.count
 
         return VStack(spacing: 0) {
@@ -58,7 +55,6 @@ struct HomeDaySection: View {
     }
 }
 
-/// Shared "Seu dia" / "Turmas" section heading with a trailing accent action.
 struct HomeSectionHeader: View {
     var title: LocalizedStringResource
     var action: LocalizedStringResource?
@@ -162,7 +158,6 @@ private struct HomeDayRow: View {
     }
 }
 
-/// Rows highlight like table cells while pressed.
 struct HomeRowButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -171,8 +166,7 @@ struct HomeRowButtonStyle: ButtonStyle {
     }
 }
 
-/// The red "now" indicator: time label, glowing dot, and a hairline across
-/// the card — zero-height so it floats between rows. At the card's edges the
+/// Zero-height so it floats between rows. At the card's edges the
 /// zero-height trick would let the rounded-corner clip cut it in half, so
 /// those positions reserve room on the clipped side.
 private struct HomeNowLine: View {

@@ -46,12 +46,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.courseprogress.CourseProgressFormat
 import dev.forcetower.unes.ui.feature.courseprogress.curriculumStatusTone
 
-// The three cards that make up "Progresso do curso": the overall hours gauge,
-// the per-nature breakdown, and the "faltam ao todo" rollup — plus the
-// fluxograma entrance with its mini-map of the whole grid.
-
-// ───────── Overall gauge ─────────
-
 @Composable
 internal fun CourseProgressGaugeCard(
     progress: CourseProgress,
@@ -233,8 +227,6 @@ internal fun CourseProgressGaugeCard(
     }
 }
 
-// ───────── Fluxograma entrance ─────────
-
 @Composable
 internal fun CurriculumFlowCard(
     progress: CourseProgress,
@@ -310,9 +302,6 @@ internal fun CurriculumFlowCard(
         }
 
         if (available && periods.isNotEmpty()) {
-            // Mini-map: one column per período, one bar per discipline. Not a
-            // control — it's the shape of the course, so the reader knows what
-            // the fluxograma opens onto.
             // Short períodos are padded with blank slots so every column ends
             // on the same line and the semester numbers read as one row.
             val tallest = periods.maxOf { it.entries.size }
@@ -374,8 +363,6 @@ private fun MiniMapBar(status: CurriculumEntryStatus) {
                 },
             )
             .then(
-                // The two situations that need a mark of their own at this
-                // size: "cursando" gets a ring, "trancada" an outline.
                 when (status) {
                     CurriculumEntryStatus.InProgress ->
                         Modifier.border(1.5.dp, tone, shape)
@@ -386,8 +373,6 @@ private fun MiniMapBar(status: CurriculumEntryStatus) {
             ),
     )
 }
-
-// ───────── Per-nature breakdown ─────────
 
 @Composable
 internal fun CurriculumRequirementsCard(
@@ -617,8 +602,6 @@ private fun RequirementHint(
         )
     }
 }
-
-// ───────── "Faltam ao todo" ─────────
 
 @Composable
 internal fun CurriculumRemainingCard(

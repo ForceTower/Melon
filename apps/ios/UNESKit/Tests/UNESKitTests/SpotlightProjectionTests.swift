@@ -3,9 +3,6 @@ import Testing
 
 @testable import UNESKit
 
-/// The mirror → Spotlight projection: what gets indexed, what never does
-/// (grades, read/star state), and the identifier format that rides results
-/// back into the app.
 struct SpotlightProjectionTests {
     let calendar = Calendar.current
 
@@ -190,8 +187,6 @@ struct SpotlightProjectionTests {
         #expect(messages.map(\.messageId) == ["m2", "m1"])
         let scoped = messages[0]
         #expect(scoped.id == "message/m2")
-        // Subject-less class notice: titled by the discipline, with the
-        // sender demoted to the subtitle beside the date + body snippet.
         #expect(scoped.title == "Algoritmos I")
         #expect(scoped.subtitle.hasPrefix("Adriana Matos · "))
         #expect(scoped.subtitle.contains("Aula cancelada hoje."))
@@ -232,11 +227,8 @@ struct SpotlightProjectionTests {
         let messages = try await store.spotlightRecentMessages(limit: 5)
 
         #expect(messages.map(\.messageId) == ["m3", "m2", "m1"])
-        // Personal note: the sender IS the headline, and stays out of the
-        // subtitle.
         #expect(messages[0].title == "Beatriz Sampaio")
         #expect(!messages[0].subtitle.contains("Beatriz"))
-        // Institutional messages headline their origin, not the individual.
         #expect(messages[1].title == String.localized(.messagesFilterUniversity))
         #expect(messages[1].subtitle.hasPrefix("Reitoria UEFS · "))
         #expect(messages[2].title == String.localized(.messagesRoleSecretariat))

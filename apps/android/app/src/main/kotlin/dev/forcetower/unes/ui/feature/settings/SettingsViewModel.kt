@@ -25,15 +25,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-// Drives `SettingsScreen` (dc `UNES Configurações - Android`). Subscribes to
-// the profile identity (vault name/avatar), the credentials flow, the theme
-// preference, and the user-settings flow; ticks a minute clock so the
-// lock-screen preview stamp stays honest. Each server-backed mutation writes
-// to local state optimistically, then forwards the patch to
-// `UpdateSettingsUseCase`; the resulting flow emission overwrites the local
-// value with the canonical server value. A save the server never confirmed
-// is rolled back (the flow re-emits the previous value) and reported with
-// `SaveFailed`. The theme mode is device-local and goes to DataStore instead.
+// Each server-backed mutation writes to local state optimistically, then
+// forwards the patch to `UpdateSettingsUseCase`; the resulting flow emission
+// overwrites the local value with the canonical server value. A save the
+// server never confirmed is rolled back (the flow re-emits the previous value)
+// and reported with `SaveFailed`.
 internal sealed interface SettingsIntent : UiIntent {
     data class SetTheme(
         val value: ThemeMode,

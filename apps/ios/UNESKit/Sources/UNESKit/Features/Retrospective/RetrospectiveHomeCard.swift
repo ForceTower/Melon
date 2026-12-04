@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// Home's entrance while the Retrospectiva window is open: the celebratory
-/// mesh banner with confetti until the story is seen, then a slim
-/// "toque pra rever" row.
 struct RetrospectiveBanner: View {
     var semesterLabel: String
     var seen: Bool
@@ -130,8 +127,7 @@ struct RetrospectiveBanner: View {
     }
 }
 
-/// Five brand-toned flecks drifting down the banner, looping — decorative
-/// only, so it sits still under Reduce Motion.
+/// Decorative only, so it sits still under Reduce Motion.
 private struct RetroConfetti: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 

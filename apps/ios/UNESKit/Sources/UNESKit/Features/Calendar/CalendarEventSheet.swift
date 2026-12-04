@@ -4,8 +4,6 @@ import SwiftUI
 import EventKitUI
 #endif
 
-/// Event detail: identity header, display-size countdown, the meta grid and
-/// a handoff into the system calendar.
 struct CalendarEventSheet: View {
     let event: CalendarEvent
     let today: Date
@@ -207,8 +205,6 @@ struct CalendarEventSheet: View {
         .background(UNESColor.surface2, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
-    /// The student's own entries get check-off, edit and delete where the
-    /// institutional ones get the system-calendar handoff.
     @ViewBuilder
     private var actions: some View {
         if let personal = event.personal {
@@ -303,8 +299,7 @@ struct CalendarEventSheet: View {
 
 #if canImport(EventKitUI)
 
-/// The system event composer, prefilled with the academic event as an
-/// all-day entry. Presenting it needs no calendar permission on iOS 17+.
+/// Presenting it needs no calendar permission on iOS 17+.
 private struct CalendarEventEditor: UIViewControllerRepresentable {
     let event: CalendarEvent
     var onFinish: () -> Void

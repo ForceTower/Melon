@@ -11,8 +11,6 @@ import dev.forcetower.unes.di.ApplicationScope
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-// The followed-bus notification's own broadcasts: "Parar" (or swiping it
-// away, where the system allows it) and the stale alarm.
 internal class CommuteLiveUpdateReceiver : BroadcastReceiver() {
     @EntryPoint
     @InstallIn(SingletonComponent::class)

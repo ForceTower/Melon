@@ -1,11 +1,9 @@
 import Foundation
 
-/// Build / device metadata surfaced by the "Sobre o aplicativo" sheet.
 struct AppInfo: Equatable, Sendable, Identifiable {
     let version: String
     let build: String
-    /// MD5 hex digest of the installation UUID minted on first launch —
-    /// the legacy apps' recipe: stable per install, safe to share in debug
+    /// MD5 hex digest of the installation UUID: safe to share in debug
     /// reports, and never the raw id.
     let machineId: String
     /// Hardware identifier, e.g. "iPhone15,3".
@@ -21,7 +19,6 @@ struct AppInfo: Equatable, Sendable, Identifiable {
     /// sheet-item identity.
     var id: String { machineId }
 
-    /// The plaintext block the sheet's copy button puts on the pasteboard.
     var debugText: String {
         """
         UNES — debug info

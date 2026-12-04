@@ -55,7 +55,6 @@ public struct RootView: View {
         }
     }
 
-    /// Which of the three shells is on screen — the crossfade trigger.
     private var phase: String {
         switch store.state {
         case .onboarding: "onboarding"

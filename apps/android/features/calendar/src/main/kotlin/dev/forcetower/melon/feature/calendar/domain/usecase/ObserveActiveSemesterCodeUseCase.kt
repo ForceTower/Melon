@@ -18,10 +18,8 @@ class ObserveActiveSemesterCodeUseCase @Inject internal constructor(
             pickActiveSemester(all, today)?.code
         }
 
-    // Same active-semester rule used in ObserveMeProfileUseCase / disciplines:
-    // today inside [startDate, endDate]; otherwise fall back to the most
-    // recently started semester. Duplicated by design — a 2-line helper isn't
-    // worth coupling feature modules.
+    // Same active-semester rule used in ObserveMeProfileUseCase / disciplines.
+    // Duplicated by design — a 2-line helper isn't worth coupling feature modules.
     private fun pickActiveSemester(
         all: List<SemesterEntity>,
         todayIso: String,

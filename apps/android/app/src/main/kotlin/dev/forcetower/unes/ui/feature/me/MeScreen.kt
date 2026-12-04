@@ -65,14 +65,6 @@ import dev.forcetower.unes.ui.feature.me.components.ShortcutGrid
 import dev.forcetower.unes.ui.feature.me.components.rememberAppInfo
 import dev.forcetower.unes.ui.feature.me.documents.MeDocumentSheet
 
-// "Eu" tab — 2026 redesign (dc project `UNES Eu - Android`). Stack from top
-// to bottom: M3 large header, identity mesh card with the
-// Score · Frequência · Semestre stats, semester linear-progress card, tonal
-// shortcut grid, the Definições list, the
-// sign-out pill, and the version footer. Shortcut visibility mirrors the iOS
-// remote-config gates. The screen owns three modal surfaces (about / logout
-// confirmation / logout flash) and a fullscreen `LoggedOutView` swap-in once
-// the logout flow lands.
 @Composable
 internal fun MeScreen(
     onLoggedOut: () -> Unit,
@@ -102,7 +94,7 @@ internal fun MeScreen(
     val openShortcut: (ShortcutKind) -> Unit = { kind ->
         when (kind) {
             // The board picks the leg from the time of day (or opens the
-            // intro when nothing is saved), like iOS `commutePlanResolved`.
+            // intro when nothing is saved).
             ShortcutKind.Commute -> {
                 vm.trackShortcutOpen("commute")
                 connectedNavigator.navigate(ConnectedRoute.Commute())
@@ -147,8 +139,6 @@ internal fun MeScreen(
     val scrollState = rememberScrollState()
     val scrolled by remember { derivedStateOf { scrollState.value > 0 } }
 
-    // The "Eu" header stays pinned; the identity card and everything below
-    // scroll beneath it. The outer Box hosts the save-confirmation toast.
     Box(modifier = modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -318,11 +308,6 @@ private fun Footer(
     )
 }
 
-// Fires a `mailto:` SEND_TO intent — Android's analogue to iOS's
-// `sms:joaopaulo761@gmail.com?body=…` (which on iOS routes through iMessage
-// since the recipient is an email-as-iMessage-id). On Android there's no
-// iMessage equivalent, so feedback goes through the user's email client; the
-// debug-info body iOS attaches survives the platform swap unchanged.
 private fun launchFeedbackEmail(
     context: android.content.Context,
     recipient: String,
@@ -336,7 +321,6 @@ private fun launchFeedbackEmail(
     try {
         context.startActivity(intent)
     } catch (_: ActivityNotFoundException) {
-        // No email client installed — drop silently, same as iOS when
-        // `canOpenURL` rejects the sms: URL.
+        // No email client installed — drop silently.
     }
 }

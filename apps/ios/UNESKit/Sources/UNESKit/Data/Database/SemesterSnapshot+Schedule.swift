@@ -3,8 +3,6 @@ import Foundation
 // MARK: - Semester snapshot → ScheduleOverview
 
 extension SemesterSnapshot {
-    /// The weekly timetable for the calendar week containing `now`,
-    /// Monday-first, with lecture topics resolved against each day's date.
     func scheduleOverview(now: Date, calendar: Calendar = .current) -> ScheduleOverview {
         let index = SnapshotIndex(snapshot: self)
         let days = ScheduleWeek.dates(containing: now, calendar: calendar).enumerated().map { position, date in

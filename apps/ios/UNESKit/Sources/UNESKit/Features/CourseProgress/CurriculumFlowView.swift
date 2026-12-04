@@ -118,7 +118,6 @@ struct CurriculumFlowView: View {
         }
     }
 
-    /// One page per período; the rail and the swipe share the selection.
     private var periodsLens: some View {
         TabView(selection: periodBinding) {
             ForEach(store.periods) { period in
@@ -409,7 +408,6 @@ struct CurriculumPeriodPage: View {
     }
 }
 
-/// Full-width discipline row: badge, full portal name, code · hours · status.
 struct CurriculumEntryRow: View {
     var entry: CurriculumEntry
     var dimmed = false
@@ -512,7 +510,6 @@ struct CurriculumMap: View {
     }
 }
 
-/// A discipline as a single glyph tile — the map density.
 struct CurriculumMapTile: View {
     var entry: CurriculumEntry
     var size: CGFloat
@@ -539,8 +536,6 @@ struct CurriculumMapTile: View {
     }
 }
 
-/// The chain spelled out under the map: what must come before the focused
-/// discipline and what it eventually opens, each entry tappable.
 struct CurriculumTrailPanel: View {
     var progress: CourseProgress
     var focus: CurriculumEntry
@@ -671,7 +666,6 @@ struct CurriculumGridColumn: View {
     }
 }
 
-/// A discipline as a compact cell — the grid density.
 struct CurriculumGridCell: View {
     var entry: CurriculumEntry
     var width: CGFloat

@@ -116,9 +116,9 @@ extension SemesterSnapshot {
 
     // MARK: Coefficient stand-in (shared with the Me overview)
 
-    /// Plain mean of the semester's posted grades. MirrorStore replaces this
-    /// with the cross-semester CR (`CoefficientHistory`) once any discipline
-    /// has a closed result, so it only shows before the first one does.
+    /// MirrorStore replaces this with the cross-semester CR
+    /// (`CoefficientHistory`) once any discipline has a closed result, so it
+    /// only shows before the first one does.
     var coefficientSummary: CoefficientSummary? {
         let spark = studentGrades
             .filter { $0.value != nil }

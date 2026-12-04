@@ -64,8 +64,7 @@ extension CampusEventAudience {
     }
 }
 
-/// Deterministic per-name accent, stable across launches (unlike
-/// `String.hashValue`) — drives avatar gradients and list tints.
+/// Stable across launches (unlike `String.hashValue`).
 func campusEventStableIndex(_ text: String, count: Int) -> Int {
     guard count > 0 else { return 0 }
     var hash: UInt32 = 0
@@ -75,7 +74,6 @@ func campusEventStableIndex(_ text: String, count: Int) -> Int {
     return Int(hash % UInt32(count))
 }
 
-/// The rotating tint palette for venues and organizations.
 let campusEventPalette: [Color] = [
     UNESColor.violet, UNESColor.teal, UNESColor.amber,
     UNESColor.magenta, UNESColor.successGreen, UNESColor.coral,
@@ -88,8 +86,6 @@ func campusEventTone(for text: String) -> Color {
 // MARK: - Card chrome
 
 extension View {
-    /// The standard v2 card: white/dark card fill, hairline border, soft
-    /// shadow.
     func campusEventCard() -> some View {
         background(UNESColor.card)
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
@@ -101,7 +97,6 @@ extension View {
     }
 }
 
-/// Section title with an optional supporting note, aligned with the cards.
 struct CampusEventSectionHeader: View {
     var title: LocalizedStringResource
     var note: LocalizedStringResource?
@@ -130,7 +125,6 @@ struct CampusEventSectionHeader: View {
 
 // MARK: - Chips & tiles
 
-/// Audience capsule: tinted dot + label.
 struct CampusEventAudienceChip: View {
     var audience: CampusEventAudience
     var large = false
@@ -152,7 +146,6 @@ struct CampusEventAudienceChip: View {
     }
 }
 
-/// Category badge: icon + label on a tinted rounded rect.
 struct CampusEventCategoryPill: View {
     var category: CampusEventCategory
 
@@ -171,7 +164,6 @@ struct CampusEventCategoryPill: View {
     }
 }
 
-/// Rounded square glyph carrying the category color.
 struct CampusEventCategoryTile: View {
     var category: CampusEventCategory
     var size: CGFloat = 44
@@ -189,7 +181,6 @@ struct CampusEventCategoryTile: View {
     }
 }
 
-/// Initials over a gradient picked by a stable hash of the name.
 struct CampusEventAvatar: View {
     var name: String
     var size: CGFloat = 42
@@ -230,8 +221,6 @@ struct CampusEventAvatar: View {
     }
 }
 
-/// Faint tinted radial washing down from behind the navigation title on
-/// detail screens.
 struct CampusEventDetailWash: View {
     var tone: Color
 
@@ -252,7 +241,6 @@ struct CampusEventDetailWash: View {
 
 // MARK: - Countdown
 
-/// One D/H/M/S cell of the big countdown.
 struct CampusEventCountCell: View {
     var value: Int
     var label: LocalizedStringResource
@@ -274,8 +262,7 @@ struct CampusEventCountCell: View {
     }
 }
 
-/// The full "DD : HH : MM : SS" row, rendered for a frozen `now` — wrap in a
-/// `TimelineView` to tick.
+/// Rendered for a frozen `now` — wrap in a `TimelineView` to tick.
 struct CampusEventCountdownRow: View {
     var target: Date
     var now: Date
@@ -303,8 +290,6 @@ struct CampusEventCountdownRow: View {
 
 // MARK: - Hero bits (on-dark)
 
-/// Compact activity block inside the hero footer: category tile + tagged
-/// title + time/venue meta.
 struct CampusEventHeroActivityBlock: View {
     var activity: CampusEventActivity
     var tag: LocalizedStringResource
@@ -335,8 +320,6 @@ struct CampusEventHeroActivityBlock: View {
     }
 }
 
-/// Per-day progress segments while the event runs: done days in white, the
-/// current one in live green.
 struct CampusEventDayProgress: View {
     var dayCount: Int
     var currentIndex: Int
@@ -356,7 +339,6 @@ struct CampusEventDayProgress: View {
     }
 }
 
-/// Number + label stat in the ended hero.
 struct CampusEventHeroStat: View {
     var value: Int
     var label: LocalizedStringResource

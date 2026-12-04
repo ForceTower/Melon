@@ -22,9 +22,9 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 
-// A message push can be tapped before the mirror has the message. Like iOS,
-// the shell refreshes the inbox once and opens the message only if it is then
-// on the device; otherwise the inbox is the floor, never an endless spinner.
+// A message push can be tapped before the mirror has the message. The shell
+// refreshes the inbox once and opens the message only if it is then on the
+// device; otherwise the inbox is the floor, never an endless spinner.
 internal class ConnectedViewModelDeepLinkTest {
     private val handler = DeepLinkHandler()
     private val observeDetail = mockk<ObserveMessageDetailUseCase>()

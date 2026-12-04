@@ -11,15 +11,12 @@ import dev.forcetower.melon.feature.transit.domain.model.TransitNetwork
 import dev.forcetower.melon.feature.transit.domain.model.TransitStopBoard
 import javax.inject.Inject
 
-// The lines, routes and stops — cached for a few hours, stale on failure.
 class GetTransitNetworkUseCase @Inject internal constructor(
     private val repository: TransitRepository,
 ) {
     suspend operator fun invoke(): Outcome<TransitNetwork, TransitError> = repository.network()
 }
 
-// One stop's board for the saved lines in one direction. Polled while the
-// board or the Hoje line is on screen.
 class GetStopArrivalsUseCase @Inject internal constructor(
     private val repository: TransitRepository,
 ) {
@@ -30,8 +27,6 @@ class GetStopArrivalsUseCase @Inject internal constructor(
     ): Outcome<TransitStopBoard, TransitError> = repository.arrivals(stopId, direction, lineNumbers)
 }
 
-// Asks the backend to push a followed departure's updates to this device,
-// which redraws its ongoing notification from them.
 class RegisterTransitLiveUpdateUseCase @Inject internal constructor(
     private val repository: TransitRepository,
 ) {
@@ -46,14 +41,12 @@ class UnregisterTransitLiveUpdateUseCase @Inject internal constructor(
         repository.unregisterLiveUpdate(activityId)
 }
 
-// Reads the `content` of a pushed update.
 class DecodeTransitLiveUpdateUseCase @Inject internal constructor(
     private val repository: TransitRepository,
 ) {
     operator fun invoke(content: String): TransitLiveUpdate? = repository.decodeLiveUpdate(content)
 }
 
-// One departure's buses and band, polled while "Seguindo" is on screen.
 class FollowTransitArrivalUseCase @Inject internal constructor(
     private val repository: TransitRepository,
 ) {

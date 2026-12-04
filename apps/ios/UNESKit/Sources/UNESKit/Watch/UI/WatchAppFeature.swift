@@ -2,15 +2,12 @@
 import ComposableArchitecture
 import Foundation
 
-/// The whole watch app: one snapshot observation feeding every screen, and
-/// value-routed navigation on the host NavigationStack.
 @Reducer
 struct WatchAppFeature {
     @ObservableState
     struct State: Equatable {
         /// nil after load means signed out (or the phone never pushed).
         var snapshot: WatchSnapshot?
-        /// The observation replays the store immediately; until then, spinner.
         var hasLoaded = false
         var path: [Route] = []
         /// A content deeplink that arrived before the store's first emission —
@@ -42,8 +39,6 @@ struct WatchAppFeature {
 
     private let log = Log.scoped("WatchAppFeature")
 
-    /// How long the inbox waits for the back-channel-refreshed snapshot to
-    /// deliver a tapped message before giving up on the detail upgrade.
     private static let messageGraceWindow: Duration = .seconds(15)
 
     private enum CancelID { case observation, routes, deeplinkGrace }
@@ -201,7 +196,6 @@ struct WatchAppFeature {
         }
     }
 
-    /// The read receipt for an opened message; the caller sets the path.
     private func markReadEffect(_ id: String, _ state: State) -> Effect<Action> {
         guard state.snapshot?.messages.first(where: { $0.id == id })?.unread == true else {
             return .none

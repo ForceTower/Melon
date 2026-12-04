@@ -63,9 +63,6 @@ import dev.forcetower.unes.ui.feature.enrollment.components.EnrollmentWorkloadCa
 import dev.forcetower.unes.ui.feature.enrollment.components.workloadSignal
 import dev.forcetower.unes.ui.feature.overview.ColorFor
 
-// Matrícula status hub (dc `MatriculaScreen` status view): identity strip,
-// mesh window hero, the disciplinas/conflitos/em fila stat trio, the workload
-// meter and the current proposal list, with the step CTA in the dock.
 @Composable
 internal fun EnrollmentScreen(
     onBack: () -> Unit,

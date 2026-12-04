@@ -32,11 +32,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.disciplines.formatGrade
 import java.util.Locale
 
-// "Desempenho acumulado" card at the top of the Histórico tab — overall CR,
-// count of disciplines taken, and approval rate across downloaded semesters.
-// Every number belongs to one program: a student with a mestrado on top of
-// their graduação picks which one through the chip row, and students with a
-// single program never see it.
 @Composable
 internal fun HistorySummaryCard(
     overallMean: Double?,
@@ -93,9 +88,8 @@ internal fun HistorySummaryCard(
     }
 }
 
-// One chip per program the student has semesters in. The track code is the
-// label — upstream gives us no name for a program, only the suffix it stamps
-// on its semester codes (22.1RUE → "RUE").
+// The track code is the label — upstream gives us no name for a program, only
+// the suffix it stamps on its semester codes (22.1RUE → "RUE").
 @Composable
 private fun ProgramChips(
     tracks: List<String?>,

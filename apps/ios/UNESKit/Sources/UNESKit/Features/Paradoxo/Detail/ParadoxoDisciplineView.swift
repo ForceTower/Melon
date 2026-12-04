@@ -352,7 +352,6 @@ struct ParadoxoDisciplineView: View {
     }
 }
 
-/// Faint severity-toned radial wash bleeding from behind the navigation bar.
 struct ParadoxoToneWash: View {
     var tone: Color
 

@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// One exportable 9:16 story frame per card: wordmark header, one hero
-/// stat (or the closing recap composite), signed footer. 360×640pt,
-/// rendered at 3× for a 1080×1920 story image.
+/// 360×640pt, rendered at 3× for a 1080×1920 story image.
 struct RetroStoryRender: View {
     var deck: RetrospectiveDeck
     var card: RetroCard
@@ -218,8 +216,6 @@ struct RetroStoryRender: View {
     }
 }
 
-/// The share sheet: the current card's story render previewed, exported
-/// through the system share sheet.
 struct RetroShareSheet: View {
     var deck: RetrospectiveDeck
     var card: RetroCard

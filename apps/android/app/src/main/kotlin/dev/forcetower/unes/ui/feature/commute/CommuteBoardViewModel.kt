@@ -28,9 +28,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-// "Meu trajeto": the saved stop's next buses ("Meu ponto" on the way in,
-// "Saindo da UEFS" on the way out), polled while on screen. Mirrors iOS
-// `CommuteBoardFeature`.
 internal data class CommuteBoardUiState(
     val plan: CommutePlan = CommutePlan(),
     // The mirror answered once — the screen can tell "no plan yet" from
@@ -44,7 +41,6 @@ internal data class CommuteBoardUiState(
     val boardReceivedAt: Instant? = null,
     val network: TransitNetwork? = null,
     val loadFailed: Boolean = false,
-    // The arrival "Como calculamos" explains.
     val explained: TransitArrival? = null,
     val explainerOpen: Boolean = false,
 ) : UiState {

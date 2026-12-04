@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// Uppercase capsule marking a feature still in beta — coral on a faint
-/// coral wash, sitting opposite the icon on hub tiles.
 struct BetaTag: View {
     private let tone = UNESColor.readable(0xE85D4E)
 

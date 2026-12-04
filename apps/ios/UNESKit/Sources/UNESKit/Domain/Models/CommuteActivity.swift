@@ -3,12 +3,11 @@ import ActivityKit
 #endif
 import Foundation
 
-/// "Seguindo o 087" outside the app. The fixed part is what the app knew when
-/// the student started following; `ContentState` is what the backend pushes
-/// from then on (`contracts/v1/transit.json` → `liveActivity.content`).
+/// The fixed part is what the app knew when the student started following;
+/// `ContentState` is what the backend pushes from then on
+/// (`contracts/v1/transit.json` → `liveActivity.content`).
 struct CommuteActivityAttributes: Codable, Hashable, Sendable {
     struct Stop: Codable, Hashable, Sendable {
-        /// "Terminal", "UEFS" or the street, as the route line labels it.
         var name: String
         var distanceMeters: Double
     }
@@ -31,7 +30,6 @@ struct CommuteActivityAttributes: Codable, Hashable, Sendable {
             case live
             case waiting
             case historical
-            /// The followed bus went by the stop.
             case passed
             /// The departure stopped running, or following it timed out.
             case ended
@@ -58,11 +56,9 @@ struct CommuteActivityAttributes: Codable, Hashable, Sendable {
     }
 }
 
-/// A running Live Activity as its last update left it.
 struct CommuteActivityContent: Equatable, Sendable {
     var attributes: CommuteActivityAttributes
     var state: CommuteActivityAttributes.ContentState
-    /// When that update reached the device.
     var receivedAt: Date
 }
 
@@ -91,8 +87,6 @@ extension CommuteActivityAttributes.ContentState {
         )
     }
 
-    /// The followed departure as the app's estimate rules read it; nil once
-    /// the activity ended.
     func arrival(for attributes: CommuteActivityAttributes) -> TransitArrival? {
         guard let window, let state = TransitArrivalState(rawValue: status.rawValue) else { return nil }
         let date = { (seconds: TimeInterval) in Date(timeIntervalSince1970: seconds) }

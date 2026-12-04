@@ -1,10 +1,10 @@
 import ComposableArchitecture
 import Foundation
 
-/// Student-contributed study materials. The feature is online-only: every
-/// screen fetches live and nothing is persisted on device — "Salvos" is a
-/// server-synced bookmark, and `open` streams the file into a temp URL that
-/// QuickLook consumes and the system discards.
+/// The feature is online-only: every screen fetches live and nothing is
+/// persisted on device — "Salvos" is a server-synced bookmark, and `open`
+/// streams the file into a temp URL that QuickLook consumes and the system
+/// discards.
 @DependencyClient
 struct MaterialsRepository: Sendable {
     var overview: @Sendable () async throws -> MaterialsOverview
@@ -13,14 +13,14 @@ struct MaterialsRepository: Sendable {
     /// the detail without a shelf in hand.
     var material: @Sendable (_ id: String) async throws -> Material
     var saved: @Sendable () async throws -> [Material]
-    /// Toggles the "útil" vote; returns the new vote count.
+    /// Returns the new vote count.
     var setUseful: @Sendable (_ materialId: String, _ isUseful: Bool) async throws -> Int
     var setSaved: @Sendable (_ materialId: String, _ isSaved: Bool) async throws -> Void
     var report: @Sendable (_ materialId: String, _ reason: MaterialReportReason) async throws -> Void
     /// Resolves the file into a local temp URL for QuickLook (counts as a
     /// download server-side).
     var open: @Sendable (_ material: Material) async throws -> URL
-    /// Sends a new upload into moderation; returns it as `pending`.
+    /// Returns it as `pending`.
     var submit: @Sendable (_ submission: MaterialSubmission) async throws -> Material
     /// Quick-pick semester labels for the upload sheet, newest first. The one
     /// local read in an otherwise online-only feature — the semester list is

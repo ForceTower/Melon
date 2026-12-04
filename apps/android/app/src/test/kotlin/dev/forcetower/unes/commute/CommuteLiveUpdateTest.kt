@@ -24,8 +24,6 @@ import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.jsonObject
 
-// What the followed-bus notification says and how it draws the route line,
-// decided before any string or platform style gets involved.
 internal class CommuteLiveUpdateTest {
     private val now = Instant.parse("2026-10-02T09:50:00Z")
     private val inbound = CommuteFixtures.network.route("087", TransitDirection.ToCampus)!!

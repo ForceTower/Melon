@@ -35,10 +35,6 @@ import dev.forcetower.unes.ui.feature.messages.categoryColor
 import dev.forcetower.unes.ui.feature.messages.originIcon
 import dev.forcetower.unes.ui.feature.messages.relativeTime
 
-// One M3-style list row of the redesigned inbox — tonal circular avatar in the
-// category hue, category tag (+ bookmark when saved), sender name, two-line
-// preview, and the trailing time + unread dot. Unread rows sit on an
-// accent-tinted plate ("Fundo tonal" in the dc prototype).
 @Composable
 internal fun MessageRow(
     message: Message,

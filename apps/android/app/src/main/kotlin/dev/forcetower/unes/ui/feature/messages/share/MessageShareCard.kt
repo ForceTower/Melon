@@ -44,10 +44,8 @@ import dev.forcetower.unes.ui.feature.messages.paragraphs
 import dev.forcetower.unes.ui.feature.messages.rememberMessageRoleStrings
 import dev.forcetower.unes.ui.feature.messages.toUi
 
-// The file that leaves the app (dc `MessageShareCard`): fixed width, height
-// following the text, whole message inside. Everything is placed on the dc's
-// 1080-unit grid and scaled by `width`, so this one composable backs both the
-// sheet preview and the exported PNG.
+// Everything is placed on a 1080-unit grid and scaled by `width`, so this one
+// composable backs both the sheet preview and the exported PNG.
 //
 // `dark` is resolved once and pinned for the whole card, along with the font
 // scale: the PNG is a bitmap read on someone else's device, so it has to carry
@@ -194,8 +192,6 @@ private fun Rule(
     )
 }
 
-// Maps the dc's 1080-unit grid onto the width the card is drawn at. Styles are
-// derived from the theme's body role, so the card stays on Manrope.
 private class ShareCardGrid(
     width: Dp,
     private val base: TextStyle,
@@ -206,7 +202,7 @@ private class ShareCardGrid(
 
     fun dp(units: Int): Dp = (units * scale).dp
 
-    // `tracking` and `leading` are the dc's em-relative values.
+    // `tracking` and `leading` are em-relative.
     fun style(
         units: Int,
         weight: FontWeight,

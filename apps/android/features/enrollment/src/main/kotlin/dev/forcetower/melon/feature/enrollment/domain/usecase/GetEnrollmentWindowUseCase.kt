@@ -6,7 +6,6 @@ import dev.forcetower.melon.feature.enrollment.domain.repository.EnrollmentError
 import dev.forcetower.melon.feature.enrollment.domain.repository.EnrollmentRepository
 import javax.inject.Inject
 
-// Cheap availability + window status: drives the hub gate and the entry screen.
 class GetEnrollmentWindowUseCase @Inject internal constructor(
     private val repository: EnrollmentRepository,
 ) {

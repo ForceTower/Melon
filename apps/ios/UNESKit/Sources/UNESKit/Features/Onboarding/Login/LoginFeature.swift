@@ -34,7 +34,7 @@ struct LoginFeature {
         case delegate(Delegate)
 
         enum Delegate: Equatable {
-            /// `username` is the typed SAGRES user; nil for passkey logins.
+            /// `username` is nil for passkey logins.
             case loggedIn(username: String?, session: Session)
         }
     }

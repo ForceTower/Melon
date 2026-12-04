@@ -1,31 +1,25 @@
 import SwiftUI
 
-/// What the setup screens hand each other: the directions chosen on the
-/// first screen, the legs saved so far, and the plan being replaced (only
-/// read for prefill).
 struct CommuteSetupDraft: Equatable, Sendable {
     var directions: [TransitDirection]
     var plan = CommutePlan()
+    /// The plan being replaced, only read for prefill.
     var existing: CommutePlan
 
     var totalSteps: Int {
         1 + (directions.contains(.toCampus) ? 2 : 0) + (directions.contains(.fromCampus) ? 1 : 0)
     }
 
-    /// The step number of the lines screen for `direction`.
     func linesStep(for direction: TransitDirection) -> Int {
         direction == .toCampus ? 3 : totalSteps
     }
 
-    /// The direction still waiting for its lines after `direction`, if any.
     func direction(after direction: TransitDirection) -> TransitDirection? {
         guard let index = directions.firstIndex(of: direction) else { return nil }
         return directions.dropFirst(index + 1).first
     }
 }
 
-/// The setup screens' shared shape: step counter, large question, content,
-/// and a pinned call to action over a fade.
 struct CommuteSetupScaffold<Content: View, Footer: View>: View {
     var step: Int
     var total: Int
@@ -84,7 +78,6 @@ struct CommuteSetupScaffold<Content: View, Footer: View>: View {
     }
 }
 
-/// The round check the setup lists use for selection.
 struct CommuteCheckmark: View {
     var isOn: Bool
 

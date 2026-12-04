@@ -12,10 +12,8 @@ import kotlinx.coroutines.flow.map
 
 private val Context.commuteDataStore by preferencesDataStore(name = "commute_preferences")
 
-// The Configurações switch that keeps Meu trajeto off Hoje for students who
-// don't take the bus (iOS `CommuteHeroFeature.onHomeKey`). Device-local by
-// design, like `ThemePreferenceStore`: the saved plan itself lives on the
-// server, this only decides whether Hoje shows it.
+// Device-local by design: the saved plan itself lives on the server, this only
+// decides whether Hoje shows it.
 @Singleton
 internal class CommutePreferenceStore @Inject constructor(
     @ApplicationContext context: Context,

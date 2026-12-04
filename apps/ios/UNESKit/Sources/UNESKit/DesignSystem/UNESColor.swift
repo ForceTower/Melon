@@ -32,7 +32,6 @@ extension Color {
     }
 }
 
-/// Design tokens for the v2 redesign. Neutrals adapt to light/dark; brand colors are fixed.
 enum UNESColor {
     // MARK: Adaptive neutrals
 
@@ -52,13 +51,11 @@ enum UNESColor {
     static let cardLine = Color(light: Color(hex: 0x1A1420, opacity: 0.09), dark: Color(hex: 0xF5EFE6, opacity: 0.06))
     static let pageBg = Color(light: Color(hex: 0xFFFFFF), dark: Color(hex: 0x0C0810))
 
-    /// Coral in light mode, amber in dark mode.
     static let accent = Color(light: Color(hex: 0xE85D4E), dark: Color(hex: 0xF4A23C))
     static let accentPress = Color(light: Color(hex: 0xC94538), dark: Color(hex: 0xE88A1D))
 
-    /// Drop shadow under the message-share card preview. Fixed rather than
-    /// adaptive: `ink` flips to cream in dark mode, which would light the
-    /// shadow instead of casting it.
+    /// Fixed rather than adaptive: `ink` flips to cream in dark mode, which
+    /// would light the shadow instead of casting it.
     static let shareCardShadow = Color(hex: 0x141020, opacity: 0.22)
 
     // MARK: Fixed brand palette
@@ -79,11 +76,8 @@ enum UNESColor {
     static let liveGreen = Color(hex: 0x34C759)
     static let successGreen = Color(hex: 0x2F9E5E)
     static let alertRed = Color(hex: 0xFF3B30)
-    /// Warning orange — shaky grades and absence bars running hot.
     static let caution = Color(hex: 0xD9852E)
 
-    /// The grade ramp: teal for excellent, ink for solid, caution for
-    /// passing-but-shaky, coral below the cutoff, muted while unreleased.
     static func score(_ value: Double?) -> Color {
         guard let value else { return ink4 }
         if value >= 8.5 { return teal }
@@ -92,12 +86,8 @@ enum UNESColor {
         return coral
     }
 
-    /// Stable per-discipline tints, assigned by the discipline's color index.
     static let disciplinePalette: [Color] = disciplineHexes.map { Color(hex: $0) }
 
-    /// The same palette lifted for dark-mode legibility: hues darker than 50%
-    /// lightness get saturation ≥ 0.5 and lightness ≥ 0.62 in dark mode, so
-    /// accent rails and badges stay readable on card surfaces.
     static let disciplineReadablePalette: [Color] = disciplineHexes.map(readable)
 
     static func disciplineColor(_ index: Int) -> Color {
@@ -116,8 +106,7 @@ enum UNESColor {
         return ((index % count) + count) % count
     }
 
-    /// `hex` in light mode, lifted for legibility on dark card surfaces —
-    /// the v2 `mReadable` treatment.
+    /// `hex` in light mode, lifted for legibility on dark card surfaces.
     static func readable(_ hex: UInt32) -> Color {
         let r = Double((hex >> 16) & 0xFF) / 255
         let g = Double((hex >> 8) & 0xFF) / 255
@@ -158,27 +147,19 @@ enum UNESColor {
 
     // MARK: On-dark hero accents (discipline detail "precisa de" line)
 
-    /// Unreachable-target red, legible over the dark mesh.
     static let dangerOnDark = Color(hex: 0xFF6B5C)
-    /// Softer variant for the emphasized value next to it.
     static let dangerSoftOnDark = Color(hex: 0xFF9A8F)
-    /// Reachable-target green over the dark mesh.
     static let successOnDark = Color(hex: 0x54D08A)
 
     // MARK: Mensagens origins (dark-readable like the discipline palette)
 
-    /// Secretaria senders + disciplines that aren't mirrored locally.
     static let slate = readable(0x6B5E70)
-    /// The "App & módulos" digest slice.
     static let deepViolet = readable(0x6B4B9C)
-    /// App-origin senders + the "Disciplinas" digest slice.
     static let tealReadable = readable(0x3B9EAE)
 
     // MARK: Mensagens widget (always dark, like the hero)
 
-    /// Backdrop behind the rose mesh.
     static let roseBg = Color(hex: 0x1A0F28)
-    /// Base of the scrim layered over the rose mesh.
     static let roseScrim = Color(hex: 0x100A1A)
 
     // MARK: Meu trajeto
@@ -186,7 +167,6 @@ enum UNESColor {
     static let transit003 = Color(light: plum, dark: Color(hex: 0x7A5BC0))
     static let transit087 = Color(light: magenta, dark: Color(hex: 0xD8609E))
     static let transit088 = Color(light: coral, dark: Color(hex: 0xF07C6E))
-    /// "Aguardando saída" — the design's readable magenta.
     static let transitWaiting = Color(light: magenta, dark: Color(hex: 0xD8609E))
     /// The lock-screen Live Activity; translucent, the system blurs the wallpaper behind it.
     static let transitActivityBackground = Color(
@@ -205,11 +185,8 @@ enum UNESColor {
 
     // MARK: Always-dark screens (splash / welcome / sync)
 
-    /// Backdrop behind the mesh on always-dark screens, in both themes.
     static let darkBg = Color(hex: 0x12100E)
-    /// Foreground on always-dark screens — the light-theme surface, fixed.
     static let paper = Color(hex: 0xFBF7F2)
-    /// Base of the gradient scrims layered over the mesh.
     static let scrim = Color(hex: 0x0A0810)
 }
 

@@ -24,10 +24,8 @@ import io.ktor.http.isSuccess
 import javax.inject.Inject
 import kotlinx.serialization.Serializable
 
-// Read-only aggregates from `api/paradoxo/*`. Unknown pulse/ranking/ref
-// kinds are dropped rather than failing the payload, so the backend can
-// ship new card kinds ahead of the clients. Mirrors iOS
-// `ParadoxoRepository+Live.swift`.
+// Unknown pulse/ranking/ref kinds are dropped rather than failing the
+// payload, so the backend can ship new card kinds ahead of the clients.
 internal class ParadoxoService @Inject constructor(
     private val client: HttpClient,
 ) {

@@ -2,10 +2,6 @@ package dev.forcetower.melon.feature.transit.domain.model
 
 import kotlin.time.Instant
 
-// A followed departure outside the app: the backend pushes one of these
-// whenever what the ongoing notification shows would change
-// (`contracts/v1/transit.json` → `liveActivity.content`, the iOS
-// `CommuteActivityAttributes.ContentState`).
 data class TransitLiveUpdate(
     val status: Status,
     // Null once it ended.
@@ -43,7 +39,6 @@ data class TransitLiveUpdate(
         val expected: Instant,
     )
 
-    // The followed departure as the estimate rules read it; null once it ended.
     fun arrival(
         id: String,
         lineNumber: String,
@@ -85,7 +80,6 @@ data class TransitLiveUpdate(
     }
 }
 
-// `POST api/transit/live-activities` for this device's ongoing notification.
 data class TransitLiveUpdateRegistration(
     val activityId: String,
     val deviceToken: String,

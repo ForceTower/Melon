@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// The celebration sheet that slides up when the version-footer easter egg
-/// unlocks the secret icons: one row per icon with its story and a "Usar"
-/// shortcut, plus a single accent dismiss.
 struct SettingsIconUnlockSheet: View {
     var icons: [AppIcon]
     var onUse: (AppIcon) -> Void

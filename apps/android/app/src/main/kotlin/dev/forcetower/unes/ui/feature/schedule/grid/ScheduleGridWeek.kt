@@ -45,20 +45,12 @@ import dev.forcetower.unes.ui.feature.schedule.durationMin
 import dev.forcetower.unes.ui.feature.schedule.endMin
 import dev.forcetower.unes.ui.feature.schedule.startMin
 
-// The week grid proper (dc `ScheduleGridScreen`, compact density): the hour
-// rail on the left, one column per day with tonal class blocks positioned by
-// minute, hairline hour lines, an accent tint over today's column, and the
-// accent "agora" line. Greedy lane packing (as in `EnrollmentTimetableGrid`)
-// keeps overlapping blocks side by side instead of stacked.
-
-// dc compact density: 46px per hour.
 private val HourHeight = 46.dp
 internal val ScheduleGridRailWidth = 40.dp
 
-// The axis hugs the week's classes — first hour of the earliest class down to
-// the last hour of the latest, no empty rows on either end. The dc mock's
-// 07:00–18:00 span survives only as the fallback for a class-less week
-// (which `ScheduleGridContent` never actually renders as a grid).
+// The axis hugs the week's classes; this span survives only as the fallback
+// for a class-less week (which `ScheduleGridContent` never actually renders
+// as a grid).
 private const val FallbackStartHour = 7
 private const val FallbackEndHour = 18
 
@@ -164,8 +156,8 @@ private fun HourRail(
                 color = MaterialTheme.colorScheme.outlineVariant,
                 textAlign = TextAlign.End,
                 maxLines = 1,
-                // -6dp, like the dc mock — also exactly the grid's top
-                // padding, so the first label stays inside the reveal buffer.
+                // -6dp is exactly the grid's top padding, so the first label
+                // stays inside the reveal buffer.
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .offset(x = (-8).dp, y = HourHeight * (hour - startHour) - 6.dp),
@@ -229,8 +221,7 @@ private fun GridDayColumn(
     }
 }
 
-// Greedy first-free-lane packing, same scheme as `EnrollmentTimetableGrid` —
-// a regular enrolled week has one lane per day, but sync conflicts must not
+// A regular enrolled week has one lane per day, but sync conflicts must not
 // draw blocks on top of each other.
 private fun packLanes(classes: List<ScheduleClass>): List<GridBlock> {
     val sorted = classes.sortedBy { it.startMin }
@@ -301,9 +292,8 @@ private fun GridClassBlock(
             }
             .padding(start = 7.dp, top = 5.dp, end = 5.dp, bottom = 5.dp),
     ) {
-        // dc sixday sizing, adopted for every width — labelSmall's default
-        // tracking plus 11sp ExtraBold overflowed six-character codes on
-        // real-world column widths.
+        // labelSmall's default tracking plus 11sp ExtraBold overflowed
+        // six-character codes on real-world column widths.
         Text(
             text = cls.code,
             style = MaterialTheme.typography.labelSmall.copy(
@@ -383,7 +373,5 @@ private fun NowLine(
     }
 }
 
-// Tonal block fill = discipline hue mixed into the page background, matching
-// the dc `color-mix(…)` recipe.
 @Composable
 private fun Color.compositeOverBackground(): Color = compositeOver(MaterialTheme.colorScheme.background)

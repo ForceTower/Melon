@@ -28,12 +28,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-// The "Contribuir" wizard (M3 bottom sheet): discipline → source → details →
-// guidelines → success. Opened from the hub it starts on the discipline pick;
-// opened from a discipline shelf it's locked to that discipline and starts on
-// the source step. Guidelines show only until the student's first successful
-// submission (`materials_guidelines_acknowledged`), mirroring iOS
-// `MaterialsUploadFeature`.
 internal enum class MaterialsUploadStep {
     PickDiscipline,
     Source,
@@ -79,8 +73,8 @@ internal data class MaterialsUploadUiState(
     val canContinue: Boolean
         get() = title.trim().length > 1 && file != null && isSemesterValid
 
-    // Non-blank and within the server's length cap — no shape check, because
-    // the server takes any label and a moderator reviews every upload.
+    // No shape check, because the server takes any label and a moderator
+    // reviews every upload.
     val isSemesterValid: Boolean
         get() = semester.trim().isNotEmpty() && semester.trim().length <= SEMESTER_MAX_LENGTH
     val showsBack: Boolean
@@ -94,25 +88,18 @@ internal data class MaterialsUploadUiState(
 }
 
 internal sealed interface MaterialsUploadIntent : UiIntent {
-    // Hub entry — free discipline pick over the overview's options.
     data class StartFromHub(
         val options: List<MaterialsDiscipline>,
     ) : MaterialsUploadIntent
-
-    // Shelf entry — locked to the discipline the student is looking at.
     data class StartFromDiscipline(
         val discipline: MaterialsDiscipline,
     ) : MaterialsUploadIntent
-
     data class PickDiscipline(
         val disciplineId: String,
     ) : MaterialsUploadIntent
     data class FilePicked(
         val uri: Uri,
     ) : MaterialsUploadIntent
-
-    // ML Kit document scanner result — already a PDF in app storage, with the
-    // page count reported by the scanner.
     data class ScanPicked(
         val pdfUri: Uri,
         val pages: Int,
@@ -135,8 +122,6 @@ internal sealed interface MaterialsUploadIntent : UiIntent {
     // Details CTA — advances to guidelines, or submits directly once they
     // were acknowledged on a previous upload.
     data object Continue : MaterialsUploadIntent
-
-    // Guidelines CTA.
     data object Publish : MaterialsUploadIntent
     data object Dismiss : MaterialsUploadIntent
 }
@@ -262,7 +247,6 @@ internal class MaterialsUploadViewModel @Inject constructor(
         }
     }
 
-    // SAF grant → bytes + display name + page count off the main thread.
     private fun readFile(uri: Uri) {
         val startedIn = session
         viewModelScope.launch {
@@ -296,8 +280,7 @@ internal class MaterialsUploadViewModel @Inject constructor(
     private fun pageCount(descriptor: ParcelFileDescriptor): Int = PdfRenderer(descriptor).use { it.pageCount }
 
     // The scanner flattens the captured sheets into a PDF and reports its
-    // page count, so only the bytes need lifting. Fixed name mirrors iOS
-    // ("digitalizacao.pdf").
+    // page count, so only the bytes need lifting.
     private fun readScan(intent: MaterialsUploadIntent.ScanPicked) {
         val startedIn = session
         viewModelScope.launch {
@@ -388,7 +371,6 @@ internal class MaterialsUploadViewModel @Inject constructor(
     private fun prefs() = context.getSharedPreferences("materials", Context.MODE_PRIVATE)
 
     private companion object {
-        // Same key iOS uses in appStorage so the semantics stay recognizable.
         const val KEY_GUIDELINES = "materials_guidelines_acknowledged"
     }
 }

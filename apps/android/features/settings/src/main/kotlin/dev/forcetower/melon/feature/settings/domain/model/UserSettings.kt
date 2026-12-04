@@ -1,8 +1,5 @@
 package dev.forcetower.melon.feature.settings.domain.model
 
-// Domain shape consumed by `ObserveSettingsUseCase`. Mirrors the Room entity
-// minus the userId — the iOS side only ever sees the singleton row, so the
-// id is noise at the UI boundary.
 data class UserSettings(
     val gradeSpoiler: Int,
     val notifMsgBroadcast: Boolean,
@@ -16,9 +13,7 @@ data class UserSettings(
     val notifClassSubject: Boolean,
 )
 
-// All-nullable patch shape. Null = leave alone. The Settings UI hands back
-// one of these per toggle; the use case writes to the local DAO and pushes
-// the same patch over the wire.
+// Null = leave alone.
 data class UserSettingsPatch(
     val gradeSpoiler: Int? = null,
     val notifMsgBroadcast: Boolean? = null,

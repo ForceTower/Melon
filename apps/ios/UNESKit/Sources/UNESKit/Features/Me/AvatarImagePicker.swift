@@ -2,10 +2,8 @@
 import SwiftUI
 import UIKit
 
-/// Camera capture for the avatar — plain shot, no system editing: the crop
-/// happens in `AvatarCropView`, which the reducer presents with the returned
-/// bytes. (`allowsEditing` was tried first and silently returned no
-/// `editedImage` on device, so the uncropped original went up — never again.)
+/// No system editing: `allowsEditing` silently returned no `editedImage` on
+/// device, so the uncropped original went up. The crop is `AvatarCropView`.
 struct AvatarCameraPicker: UIViewControllerRepresentable {
     var onCaptured: (Data) -> Void
     var onCancel: () -> Void

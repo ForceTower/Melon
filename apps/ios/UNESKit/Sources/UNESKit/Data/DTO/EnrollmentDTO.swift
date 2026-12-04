@@ -1,11 +1,9 @@
 import Foundation
 
-// Wire shapes of `api/enrollment/*`. Dates and times arrive as SAGRES sends
-// them — offset datetimes that may omit seconds, "HH:mm" or "HH:mm:ss"
-// clock times — so both parse leniently here instead of trusting the
-// envelope's ISO decoder.
+// Dates and times arrive as SAGRES sends them — offset datetimes that may
+// omit seconds, "HH:mm" or "HH:mm:ss" clock times — so both parse leniently
+// here instead of trusting the envelope's ISO decoder.
 
-/// `GET api/enrollment/window`.
 struct EnrollmentWindowResponseDTO: Decodable {
     let available: Bool
     let window: EnrollmentWindowDTO?
@@ -38,7 +36,6 @@ struct EnrollmentWindowDTO: Decodable {
     }
 }
 
-/// `GET api/enrollment/offers`.
 struct EnrollmentOffersResponseDTO: Decodable {
     let disciplines: [EnrollmentDisciplineDTO]
 
@@ -149,7 +146,6 @@ struct EnrollmentSlotDTO: Decodable {
     }
 }
 
-/// `POST api/enrollment/submit`.
 struct EnrollmentSubmitRequestDTO: Encodable {
     let selections: [EnrollmentSelectionDTO]
 

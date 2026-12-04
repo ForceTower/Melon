@@ -64,9 +64,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
-// Where the event happens: an illustrated campus map (when the venues carry
-// coordinates) over the venue list. Pin selection is view-only state.
-// Mirrors iOS `CampusEventVenuesScreen` and the dc map screen.
 @Composable
 internal fun CampusEventVenuesScreen(
     onBack: () -> Unit,
@@ -122,8 +119,6 @@ internal fun CampusEventVenuesScreen(
         }
     }
 }
-
-// MARK: Campus map
 
 private const val CAMPUS_MAP_ASPECT_RATIO = 1368f / 1150f
 private const val CAMPUS_MAP_MAX_ZOOM = 3f
@@ -264,8 +259,6 @@ private fun clampMapPan(
         x = pan.x.coerceIn(size.width * (1f - zoom), 0f),
         y = pan.y.coerceIn(size.height * (1f - zoom), 0f),
     )
-
-// MARK: Venue list
 
 @Composable
 private fun VenueList(

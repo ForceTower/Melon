@@ -57,10 +57,6 @@ import dev.forcetower.unes.ui.feature.calendar.color
 import java.time.ZoneId
 import java.util.Locale
 
-// M3 bottom sheet with the full event detail: category tile + title, big
-// countdown card, 2×2 meta grid (Quando / Duração / Âmbito / Situação), the
-// fixed-date pin, and an "add to system calendar" CTA. Mirrors the dc
-// `CalendarScreen` sheet.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CalEventSheet(
@@ -100,8 +96,6 @@ internal fun CalEventSheet(
                 FixedBadge()
             }
             Spacer(modifier = Modifier.height(18.dp))
-            // The student's own entries get edit + delete where the
-            // institutional ones get the system-calendar handoff.
             if (personal != null) {
                 CompletionButton(entry = personal, accent = accent, onToggle = onToggleCompleted)
                 Spacer(modifier = Modifier.height(8.dp))

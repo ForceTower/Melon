@@ -6,8 +6,6 @@ import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.time.Clock
 
-// What OkHttp's TlsDiagnosticInterceptor recorded when a TLS handshake failed;
-// consumed by installTlsDiagnostics when a matching request later throws.
 internal data class TlsDiagnostic(
     val host: String,
     val capturedAtEpochMs: Long,
@@ -50,10 +48,8 @@ internal object TlsDiagnosticReporter {
     }
 }
 
-// Curated mapping from issuer-name fragments to a friendly product name. We do
-// substring-contains, case-insensitive — issuer fields aren't standardized so a
-// loose match is the right tool. The list is intentionally short: it only exists to
-// polish the most common interceptors. Anything not on the list still surfaces with
+// Substring-contains, case-insensitive — issuer fields aren't standardized so a
+// loose match is the right tool. Anything not on the list still surfaces with
 // the raw issuer CN/O via NetworkError.Tls.Intercepted.displayName.
 internal object MitmIssuerMatcher {
     private data class Rule(

@@ -1,9 +1,8 @@
 import Foundation
 
-/// Locale-aware display strings for campus events. Built on `FormatStyle`
-/// (Sendable) rather than cached `DateFormatter`s, like `HomeFormat`. Every
-/// date renders in the event's time zone so the schedule reads the same for
-/// a student traveling outside the campus zone.
+/// Built on `FormatStyle` (Sendable) rather than cached `DateFormatter`s, like
+/// `HomeFormat`. Every date renders in the event's time zone so the schedule
+/// reads the same for a student traveling outside the campus zone.
 enum CampusEventFormat {
     private static let locale = Locale.autoupdatingCurrent
 

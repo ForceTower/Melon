@@ -46,9 +46,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.finalcountdown.FCRow
 import dev.forcetower.unes.ui.feature.finalcountdown.FinalCountdownIntent
 
-// Editable evaluation list — label + score inputs per row, the ×N weight
-// stepper in weighted mode, a remove affordance, and the "Adicionar
-// avaliação" footer. Mirrors the dc grade-list card.
 @Composable
 internal fun FCGradeList(
     rows: List<FCRow>,

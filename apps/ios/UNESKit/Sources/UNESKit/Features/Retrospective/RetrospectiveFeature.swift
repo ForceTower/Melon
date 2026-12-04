@@ -3,7 +3,7 @@ import Foundation
 
 private let log = Log.scoped("RetrospectiveFeature")
 
-/// The story beats, in the design's arc plus the turma percentile beat. Data-dependent cards only exist when their numbers do.
+/// Data-dependent cards only exist when their numbers do.
 enum RetroCard: Equatable, Sendable {
     case abertura
     case notas
@@ -28,10 +28,8 @@ enum RetroCard: Equatable, Sendable {
 
 @Reducer
 struct RetrospectiveFeature {
-    /// Auto-advance dwell per card.
     static let cardDuration: TimeInterval = 7
 
-    /// The once-per-semester announce reveal's seen marker.
     static let seenSemesterKey = "retrospective_seen_semester"
 
     enum Playback: Equatable, Sendable {
@@ -53,11 +51,8 @@ struct RetrospectiveFeature {
         var isShowingAnnounce: Bool
         var playback: Playback = .playing
         var isSharePresented = false
-        /// Progress bookkeeping for the segmented bars: when the current
-        /// card's dwell started, and how much had elapsed before a pause.
         var cardStartedAt: Date?
         var elapsedBeforePause: TimeInterval = 0
-        /// Press latch for the tap/hold gesture.
         var pressBeganAt: Date?
         /// No auto-advance under Reduce Motion, like the design.
         var reduceMotion = false
@@ -168,7 +163,6 @@ struct RetrospectiveFeature {
 
             case .autoAdvanced:
                 guard state.index < state.cards.count - 1 else {
-                    // The story parks on the closing card, like the design.
                     pause(&state, as: .parked)
                     return .none
                 }
@@ -196,8 +190,6 @@ struct RetrospectiveFeature {
         }
     }
 
-    /// Fresh dwell for the current card: progress restarts and the
-    /// auto-advance rearms (unless Reduce Motion turned it off).
     private func restartDwell(_ state: inout State) -> Effect<Action> {
         state.elapsedBeforePause = 0
         state.cardStartedAt = date.now

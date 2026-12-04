@@ -48,11 +48,9 @@ import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.mvi.collectAsEffect
 import kotlin.math.roundToInt
 
-// Setup, last step per direction: the lines the student really takes at that
-// stop and how long the walk there is. Leaving campus has a single boarding
-// stop, so that direction comes straight here (dc `MeuTrajetoScreen` ·
-// Linhas; iOS `CommuteLinesView`). The "me avise na hora de sair" switch
-// from the design is the notifications follow-up and isn't here yet.
+// Leaving campus has a single boarding stop, so that direction comes straight
+// here. The "me avise na hora de sair" switch from the design is the
+// notifications follow-up and isn't here yet.
 @Composable
 internal fun CommuteLinesScreen(
     direction: TransitDirection,
@@ -228,7 +226,6 @@ private fun LineRow(
     }
 }
 
-// The walk to the stop on an M3 slider, the value beside the label.
 @Composable
 private fun WalkCard(
     state: CommuteSetupUiState,

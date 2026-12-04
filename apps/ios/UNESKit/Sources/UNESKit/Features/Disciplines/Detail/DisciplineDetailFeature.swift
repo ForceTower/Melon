@@ -12,18 +12,13 @@ struct DisciplineDetailFeature {
         var name: String
         var colorIndex: Int
         var detail: DisciplineDetail?
-        /// Selected group code; nil renders every group ("Tudo").
+        /// nil renders every group ("Tudo").
         var selectedGroup: String?
-        /// The discipline's Materiais shelf entry — nil (card hidden) until
-        /// the count lands, and forever for past-semester disciplines, which
-        /// the materials overview doesn't cover.
         var materials: MaterialsDiscipline?
-        /// The student's own entries tagged with this discipline, pending
-        /// first.
+        /// Pending first.
         var tasks: [PersonalEvent] = []
-        /// Resolved against the mirrored overview on `task`. Only the running
-        /// semester takes new tasks — the composer's class picker offers
-        /// nothing else.
+        /// Only the running semester takes new tasks — the composer's class
+        /// picker offers nothing else.
         var isCurrentSemester = false
         var composerOptions: [PersonalEventDisciplineOption] = []
         /// Local midnight the due labels count from.
@@ -31,7 +26,6 @@ struct DisciplineDetailFeature {
         @Presents var composer: CalendarPersonalEventFeature.State?
         @Shared(.appStorage(FeatureFlags.materialsEnabledKey)) var isMaterialsEnabled = false
 
-        /// A past discipline keeps the section only for what it already has.
         var showsTasks: Bool { isCurrentSemester || !tasks.isEmpty }
 
         /// Debug builds skip the flag so the flow stays reachable.
@@ -76,10 +70,7 @@ struct DisciplineDetailFeature {
         case delegate(Delegate)
 
         enum Delegate: Equatable {
-            /// The parent stack pushes the calculator seeded from this
-            /// discipline.
             case openCountdown
-            /// The parent stack pushes the discipline's materials shelf.
             case openMaterials(MaterialsDiscipline)
         }
     }
@@ -218,10 +209,9 @@ struct DisciplineDetailFeature {
         }
     }
 
-    /// One-shot count for the entry card, straight from the discipline's
-    /// shelf endpoint so past-semester disciplines get the card too (access
-    /// is "ever enrolled"). Failures — offline, not enrolled — just keep the
-    /// card hidden.
+    /// Straight from the discipline's shelf endpoint so past-semester
+    /// disciplines get the card too (access is "ever enrolled"). Failures —
+    /// offline, not enrolled — just keep the card hidden.
     private func loadMaterials(disciplineId: String) -> Effect<Action> {
         .run { [log] send in
             do {

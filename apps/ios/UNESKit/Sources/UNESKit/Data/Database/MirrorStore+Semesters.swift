@@ -2,10 +2,6 @@ import Foundation
 import GRDB
 
 extension MirrorStore {
-    /// Semester labels for the materials upload sheet's quick-picks, newest
-    /// first. The semester list is already mirrored for Turmas, so this needs
-    /// no network and works offline.
-    ///
     /// Suggestions only — the upload field is free text, since a student can
     /// legitimately tag something from a term that never reached the mirror.
     func uploadSemesterLabels() async throws -> [String] {

@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The story player: auto-advancing cards with animated
-/// segment bars, tap right/left to move, press-and-hold to pause, glass
-/// chrome, and the once-per-semester announce reveal on top.
 struct RetrospectiveView: View {
     @Bindable var store: StoreOf<RetrospectiveFeature>
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -73,8 +70,7 @@ struct RetrospectiveView: View {
 
     // MARK: Tap / hold navigation
 
-    /// Leaves the top chrome and the bottom action band free: 96pt below
-    /// the top, 116pt above the bottom.
+    /// Leaves the top chrome and the bottom action band free.
     private var pressLayer: some View {
         GeometryReader { proxy in
             Color.clear
@@ -176,8 +172,6 @@ struct RetrospectiveView: View {
     }
 }
 
-/// The fullscreen staged reveal — shown once per semester before the
-/// player starts.
 struct RetroAnnounceView: View {
     var deck: RetrospectiveDeck
     var onEnter: () -> Void

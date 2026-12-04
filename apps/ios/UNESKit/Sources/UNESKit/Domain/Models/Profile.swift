@@ -12,8 +12,6 @@ struct Profile: Equatable, Sendable, Identifiable {
     var alternateName: String?
     var imageUrl: String?
 
-    /// What the UI calls the user: the customization when one is set, the
-    /// registry name otherwise.
     var displayName: String { alternateName ?? name }
 }
 

@@ -1,10 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Chaves de acesso — the passkey manager: a dark-free cool-mesh header over a
-/// card list of enrolled keys, an add affordance, and the create / rename /
-/// delete flows. Authentication itself is the system's job, so "Continuar"
-/// hands off to the platform passkey sheet.
 struct PasskeysView: View {
     let store: StoreOf<PasskeysFeature>
     @State private var titleProgress: CGFloat = 0
@@ -241,7 +237,6 @@ struct PasskeysView: View {
             .transition(.offset(y: 12).combined(with: .opacity))
     }
 
-    /// Faint cool mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .cool, intensity: 0.5)
             .frame(height: 320)
@@ -292,7 +287,6 @@ struct PasskeysView: View {
     }
 }
 
-/// A tinted, rounded device tile — the visual anchor of every passkey.
 struct PasskeyTile: View {
     let credential: PasskeyCredential
     var size: CGFloat = 38
@@ -309,7 +303,6 @@ struct PasskeyTile: View {
     }
 }
 
-/// One enrolled passkey: device tile, name, sync + creation line, chevron.
 private struct PasskeyRow: View {
     let credential: PasskeyCredential
     let isNew: Bool

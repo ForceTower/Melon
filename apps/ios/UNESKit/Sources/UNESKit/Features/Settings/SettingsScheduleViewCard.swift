@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The Horário picker card: miniature previews of the two layouts over a
-/// segmented control, with the subtitle narrating the current choice.
 struct SettingsScheduleViewCard: View {
     var mode: ScheduleViewMode
     var onSelect: (ScheduleViewMode) -> Void
@@ -66,7 +64,6 @@ struct SettingsScheduleViewCard: View {
         .buttonStyle(.pressableCard)
     }
 
-    /// Five columns of abstract class blocks — the week grid at a squint.
     private var gridThumb: some View {
         let opacities: [Double] = [
             0.9, 0, 0.5, 0, 0.7,
@@ -87,7 +84,6 @@ struct SettingsScheduleViewCard: View {
         }
     }
 
-    /// Time-rail-and-row bars — the day list at a squint.
     private var listThumb: some View {
         VStack(spacing: 5) {
             ForEach([0.9, 0.65, 0.45], id: \.self) { opacity in

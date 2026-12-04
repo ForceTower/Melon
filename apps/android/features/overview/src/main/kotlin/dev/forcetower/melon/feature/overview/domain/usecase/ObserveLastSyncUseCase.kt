@@ -4,8 +4,7 @@ import dev.forcetower.melon.core.database.dao.StudentDao
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 
-// Raw ISO-8601 string of the most recent upstream fetch the server completed
-// for this student. ViewModel formats "há X min". Null until the first sync.
+// Raw ISO-8601 string; null until the first sync.
 class ObserveLastSyncUseCase @Inject internal constructor(
     private val studentDao: StudentDao,
 ) {

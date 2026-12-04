@@ -10,9 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 
-// The while-in-use prompt, raised only from a button the student taps. An
-// already granted permission skips the dialog; a denial lands on `onDenied`
-// so the screen can say location is optional and point at Settings.
+// Raised only from a button the student taps.
 @Composable
 internal fun rememberLocationRequest(
     permissions: Array<String>,
@@ -32,7 +30,6 @@ internal fun rememberLocationRequest(
     }
 }
 
-// "Permitir em Configurações" — the app's own page in the system settings.
 internal fun openAppSettings(context: Context) {
     val intent = Intent(
         Settings.ACTION_APPLICATION_DETAILS_SETTINGS,

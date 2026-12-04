@@ -97,10 +97,6 @@ import dev.forcetower.unes.ui.feature.materials.upload.MaterialsUploadViewModel
 import dev.forcetower.unes.ui.feature.overview.ColorFor
 import java.io.File
 
-// Material detail (dc `MateriaisScreen` detail state) — preview mock, útil/
-// salvar toggles, metadata, semi-anonymous author, report sheet, and the
-// pinned "Abrir PDF" CTA. The student's own pending/rejected uploads render
-// the moderation-status variant instead (dc status state).
 @Composable
 internal fun MaterialsDetailScreen(
     materialId: String,
@@ -193,7 +189,6 @@ private fun DetailContent(
     val scrolled by remember { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        // Type-tinted wash behind the header (dc `det.wash`).
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -206,8 +201,6 @@ private fun DetailContent(
                 ),
         )
 
-        // The app bar stays pinned; the header and the cards scroll
-        // beneath it.
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -452,7 +445,6 @@ private fun DetailContent(
             }
         }
 
-        // Pinned "Abrir PDF/foto" CTA (dc bottom CTA).
         Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
@@ -504,8 +496,6 @@ private fun DetailContent(
     }
 }
 
-// Decorative 3:4 page mock (dc preview card): striped paper, skeleton text
-// lines, type badge, and the file-kind strip.
 @Composable
 private fun PreviewCard(material: Material) {
     val tint = material.type.hue()
@@ -586,8 +576,6 @@ private fun PreviewCard(material: Material) {
     }
 }
 
-// "Útil" / "Salvar" pill — neutral plate that flips to the green success
-// treatment when active.
 @Composable
 private fun ToggleActionButton(
     label: String,
@@ -722,8 +710,6 @@ private fun UploaderCard(
     }
 }
 
-// ───────── moderation status (own pending/rejected uploads) ─────────
-
 @Composable
 private fun ModerationStatusContent(
     material: Material,
@@ -737,7 +723,6 @@ private fun ModerationStatusContent(
     val scrollState = rememberScrollState()
     val scrolled by remember { derivedStateOf { scrollState.value > 0 } }
 
-    // The app bar stays pinned; the status content scrolls beneath it.
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -1024,8 +1009,6 @@ private fun ModerationTimeline() {
     }
 }
 
-// ───────── report sheet ─────────
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ReportSheet(
@@ -1180,8 +1163,6 @@ private fun Material.asDiscipline() =
         counts = emptyMap(),
     )
 
-// Hands the downloaded copy to the system viewer through the app's
-// FileProvider grant — same mechanism as the Me documents sheet.
 private fun viewFile(
     context: Context,
     file: File,

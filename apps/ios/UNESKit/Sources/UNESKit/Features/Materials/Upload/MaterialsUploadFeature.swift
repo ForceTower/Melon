@@ -1,19 +1,15 @@
 import ComposableArchitecture
 import Foundation
 
-/// A file picked or scanned for upload, already flattened to PDF data.
+/// Already flattened to PDF data.
 struct MaterialPickedFile: Equatable, Sendable {
     var fileName: String
     var byteCount: Int
     var pages: Int
     var data: Data
-    /// Came from the camera scanner rather than the file picker.
     var isScan: Bool
 }
 
-/// The contribution wizard: (discipline →) source → details → guidelines →
-/// success. The guidelines step runs once — after the first acknowledged
-/// submission it's skipped and "Continuar" submits directly.
 @Reducer
 struct MaterialsUploadFeature {
     @ObservableState
@@ -26,18 +22,14 @@ struct MaterialsUploadFeature {
             case success
         }
 
-        /// Choices for the discipline picker; a single locked entry when the
-        /// flow starts inside a discipline.
+        /// A single locked entry when the flow starts inside a discipline.
         var disciplines: [MaterialsDiscipline]
-        /// Set → the picker is skipped and back never returns to it.
         var isDisciplineLocked: Bool
         var discipline: MaterialsDiscipline?
         /// Quick-picks only; `semester` is free text and may hold anything.
         var semesterOptions: [String]
-        /// First screen of the sheet's own NavigationStack.
         let root: Step
-        /// Steps pushed past the root — value-routed so the native pop
-        /// gesture works between them.
+        /// Value-routed so the native pop gesture works between steps.
         var path: [Step] = []
         var file: MaterialPickedFile?
         var type: MaterialType = .exam
@@ -74,9 +66,9 @@ struct MaterialsUploadFeature {
             title.trimmingCharacters(in: .whitespaces).count > 1 && file != nil && isSemesterValid
         }
 
-        /// Non-blank and within the server's length cap. No shape check — the
-        /// server takes any label and every upload is moderated, so a student
-        /// on a term we have never seen ("26.2PGM") can still tag it.
+        /// No shape check — the server takes any label and every upload is
+        /// moderated, so a student on a term we have never seen ("26.2PGM")
+        /// can still tag it.
         var isSemesterValid: Bool {
             let trimmed = semester.trimmingCharacters(in: .whitespaces)
             return !trimmed.isEmpty && trimmed.count <= MaterialsFormat.semesterMaxLength

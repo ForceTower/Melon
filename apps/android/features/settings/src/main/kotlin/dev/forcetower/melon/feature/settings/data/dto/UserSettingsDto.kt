@@ -2,9 +2,6 @@ package dev.forcetower.melon.feature.settings.data.dto
 
 import kotlinx.serialization.Serializable
 
-// Wire shape for the per-user settings row. Field names match the camelCase
-// keys the API emits in `/api/sync/profile.settings` and accepts on
-// `PATCH /api/me/settings`.
 @Serializable
 data class UserSettingsDto(
     val gradeSpoiler: Int,
@@ -19,8 +16,7 @@ data class UserSettingsDto(
     val notifClassSubject: Boolean,
 )
 
-// Optional fields so the client only ships what changed; the API mirrors
-// PATCH semantics on its side.
+// Optional fields so the client only ships what changed.
 @Serializable
 internal data class UpdateUserSettingsRequest(
     val gradeSpoiler: Int? = null,

@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// Runs the initial sync as six user-visible steps. Steps are tolerant of
-/// transient failures (marked done and skipped); a 401 aborts to login.
 @Reducer
 struct SyncFeature {
     enum Step: Int, CaseIterable, Equatable, Sendable {
@@ -126,31 +124,25 @@ struct SyncFeature {
             }
         }
 
-        // 1. auth — validates the token server-side
         _ = try await step(.auth) { try await sync.ping() }
 
         // The FID usually lands before login (the app delegate stores it);
         // now that the session exists, forward it to the backend.
         await push.reconcile()
 
-        // 2. profile
         if let profile = try await step(.profile, { try await profileRepository.current() }) {
             await send(.profileLoaded(profile))
         }
 
-        // 3. schedule — wait for phase 1 to reach a terminal state, then
-        // resolve the active semester
         let semester = try await step(.schedule) { () -> Semester? in
             try await poll(upTo: 20) { $0.initial.state.isTerminal }
             return try await sync.semesters().active(today: now.dayStamp)
         } ?? nil
 
-        // 4. classes — gate until class data is actually applied
         _ = try await step(.classes) {
             try await poll(upTo: 200) { $0.initial.appliedSemesters > 0 || $0.initial.state == .failed }
         }
 
-        // 5. grades — pull the full active-semester snapshot (grades included)
         if let semester {
             if let overview = try await step(.grades, { try await sync.readyOverview(semester, now) }) {
                 await send(.overviewLoaded(overview))
@@ -159,15 +151,13 @@ struct SyncFeature {
             await send(.stepCompleted(.grades))
         }
 
-        // 6. messages
         _ = try await step(.messages) { try await sync.fetchFirstMessagesPage() }
 
         try await clock.sleep(for: .milliseconds(750))
         await send(.finished)
     }
 
-    /// Polls the onboarding status until `until` is satisfied or `upTo` ticks
-    /// elapse. Transient errors keep polling; auth failures abort.
+    /// Transient errors keep polling; auth failures abort.
     private func poll(upTo ticks: Int, until: (OnboardingStatus) -> Bool) async throws {
         for _ in 0..<ticks {
             do {

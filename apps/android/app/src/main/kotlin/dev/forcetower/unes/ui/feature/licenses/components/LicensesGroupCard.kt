@@ -64,10 +64,6 @@ import dev.forcetower.unes.ui.feature.licenses.LicenseFamily
 import dev.forcetower.unes.ui.feature.licenses.LicensePackage
 import kotlinx.coroutines.delay
 
-// One license-family group: an M3 list header (tinted glyph tile + family name +
-// blurb + "matched de total" count pill) above a card of expandable package
-// rows. Mirrors the dc `LicensesScreen` groups. Tapping a row reveals the
-// copyright notice, the repository link, and copy/license-text chips.
 @Composable
 internal fun LicensesGroupCard(
     family: LicenseFamily,
@@ -292,8 +288,6 @@ private fun ExpandedDetail(
             .fillMaxWidth()
             .padding(start = 40.dp, end = 16.dp, bottom = 18.dp),
     ) {
-        // Copyright notice — tone washed into the card so each license family
-        // reads with its own tint without leaving the neutral surface.
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -454,8 +448,6 @@ private fun copyToClipboard(
     return true
 }
 
-// "https://github.com/owner/repo" → "github.com/owner/repo" — trims the scheme
-// and a trailing slash so the link pill stays compact.
 private fun displayHost(url: String): String {
     val withoutScheme = url.substringAfter("://", url)
     return withoutScheme.trimEnd('/')

@@ -19,10 +19,6 @@ import kotlinx.coroutines.SupervisorJob
 )
 internal annotation class ApplicationScope
 
-// Process-lifetime coroutine scope for fire-and-forget work that must outlive
-// any individual ViewModel (e.g. background pagination kicked off during
-// onboarding sync). Replaces ad-hoc GlobalScope usage so cancellation,
-// dispatcher choice, and exception handling stay consistent across features.
 // SupervisorJob keeps a failing child from cancelling siblings; Dispatchers
 // default to compute-bound — call sites switch to IO when they need it.
 @Module

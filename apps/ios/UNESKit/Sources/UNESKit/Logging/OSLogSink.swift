@@ -1,9 +1,8 @@
 import Foundation
 import os
 
-/// Local sink — one cached `os.Logger` per tag (the OSLog category), all
-/// under the process bundle identifier so Console.app groups the app's
-/// records together.
+/// All loggers sit under the process bundle identifier so Console.app groups
+/// the app's records together.
 final class OSLogSink: Sendable {
     private let subsystem = Bundle.main.bundleIdentifier ?? "dev.forcetower.unes"
     private let loggers = OSAllocatedUnfairLock<[String: os.Logger]>(initialState: [:])

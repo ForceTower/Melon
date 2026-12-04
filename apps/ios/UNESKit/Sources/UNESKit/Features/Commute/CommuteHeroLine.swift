@@ -1,11 +1,10 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The commute line inside the Home hero. Always drawn on the hero's dark mesh.
+/// Always drawn on the hero's dark mesh.
 struct CommuteHeroLine: View {
     let store: StoreOf<CommuteHeroFeature>
     var schedule: CommuteDaySchedule
-    /// Draws the hairline that separates it from the class above.
     var separated = true
 
     var body: some View {
@@ -287,7 +286,6 @@ struct CommuteHeroLine: View {
     }
 }
 
-/// The commute line on its own dark card, for days the hero has no class.
 struct CommuteHeroCard: View {
     let store: StoreOf<CommuteHeroFeature>
     var schedule: CommuteDaySchedule

@@ -92,7 +92,6 @@ enum DisciplinesFixtures {
                 id: "\(rowPrefix)-3", studentClassId: studentClassId, name: "Relatórios", nameShort: "LAB",
                 ordinal: 3, value: "9.0", date: nil, platformId: "pg-fis-3", weight: "5"
             ),
-            // A posted Prova Final, replicated across groups like the rest.
             .init(
                 id: "\(rowPrefix)-f", studentClassId: studentClassId, name: "Prova Final", nameShort: "Adicional",
                 ordinal: 4, value: "6.5", date: "2026-07-10", platformId: "pg-fis-final"
@@ -104,7 +103,7 @@ enum DisciplinesFixtures {
 struct DisciplinesMappingTests {
     let calendar = Calendar.current
 
-    /// 2026-04-18 12:00 local — inside the fixture semester.
+    /// Inside the fixture semester.
     var now: Date {
         calendar.date(from: DateComponents(year: 2026, month: 4, day: 18, hour: 12))!
     }

@@ -25,15 +25,11 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 
-// Mirrors iOS `ConnectedView`'s sync orchestration: every entry into the
-// authenticated shell — first launch, logout→login, background→foreground —
-// fires `RefreshSession` to refresh profile + first-page messages and pull
-// active-semester payloads (latest semester between terms) and `PingActivity`
-// to bump `users.last_active_at` so the worker keeps the student on the hourly
-// cadence tier. The once-per-session `BackfillMirror` runs on first appearance
-// only; its own `backfillMirrorComplete` flag in SyncState makes subsequent
-// calls cheap, but we still gate locally so re-foregrounding the app doesn't
-// restart the poll-and-paginate work that's already done.
+// `PingActivity` bumps `users.last_active_at` so the worker keeps the student on
+// the hourly cadence tier. `BackfillMirror`'s own `backfillMirrorComplete` flag
+// in SyncState makes repeat calls cheap, but we still gate locally so
+// re-foregrounding the app doesn't restart the poll-and-paginate work that's
+// already done.
 @HiltViewModel
 internal class ConnectedViewModel @Inject constructor(
     private val refreshSession: RefreshSessionUseCase,
@@ -49,13 +45,10 @@ internal class ConnectedViewModel @Inject constructor(
     private val reviewPrompter: ReviewPrompter,
     logger: Logger,
 ) : ViewModel() {
-    // Deeplink targets buffered since the notification tap (or VIEW intent).
     // Surfaces here because the screen already holds this VM — the handler
     // itself stays an activity-agnostic singleton.
     val deepLinks: Flow<DeepLinkTarget> = deepLinkHandler.targets.map(::resolve)
 
-    // Same surfacing trick as deeplinks: a flexible in-app update finished
-    // downloading and the shell should offer the restart banner.
     val updateDownloaded = inAppUpdater.updateDownloaded
 
     fun completeUpdate() = inAppUpdater.completeUpdate()
@@ -72,15 +65,13 @@ internal class ConnectedViewModel @Inject constructor(
         when (target) {
             is DeepLinkTarget.Message -> resolveMessage(target)
             // The notification's own last update, so this works offline.
-            // Mirrors iOS `AppFeature.intentOpenCommuteFollow`.
             is DeepLinkTarget.CommuteFollow -> DeepLinkTarget.CommuteFollow(commuteLiveUpdates.followed())
             else -> target
         }
 
     // A message push can outrun the mirror. Refresh the inbox once and open
     // the message only if it is then on the device; otherwise land on the
-    // inbox rather than a detail that may never load. Mirrors iOS
-    // `AppFeature.intentOpenMessage`.
+    // inbox rather than a detail that may never load.
     private suspend fun resolveMessage(target: DeepLinkTarget.Message): DeepLinkTarget {
         if (isMirrored(target.id)) return target
         val refresh = syncMessages(since = null, cursor = null)
@@ -91,8 +82,6 @@ internal class ConnectedViewModel @Inject constructor(
 
     private suspend fun isMirrored(id: String): Boolean = observeMessageDetail(id).first() != null
 
-    // Called from the screen on every `Lifecycle.Event.ON_START` — covers
-    // first composition AND background → foreground transitions in one path.
     fun onAppeared(reason: String = "onStart") {
         log.i { "Firing on appear" }
         viewModelScope.launch { runRefresh(reason) }
@@ -102,8 +91,7 @@ internal class ConnectedViewModel @Inject constructor(
             viewModelScope.launch { runBackfill() }
         }
         // Idempotent — `start()` short-circuits if the publisher's flows are
-        // already subscribed. Mirrors iOS `ConnectedView`'s `.task` mounting
-        // of `WidgetSnapshotPublisher`.
+        // already subscribed.
         widgetSnapshotPublisher.start()
         reviewPrompter.noteActiveDay()
     }
@@ -152,9 +140,7 @@ internal class ConnectedViewModel @Inject constructor(
         }
     }
 
-    // Called by the shell whenever the top route of the active tab's stack
-    // changes — initial mount, tab switch, push, and pop all funnel through
-    // here. Dedupes consecutive repeats so an unrelated recomposition can't
+    // Dedupes consecutive repeats so an unrelated recomposition can't
     // double-fire the same screen_view.
     fun onRouteShown(route: NavKey) {
         val connectedRoute = route as? ConnectedRoute ?: return

@@ -1,10 +1,10 @@
 import ComposableArchitecture
 import Foundation
 
-/// The student's saved Meu trajeto. The server is the source of truth: `save`
-/// and `remove` only touch the local mirror after the server accepted them,
-/// with what it answered. `observe` streams the mirror on subscription and
-/// after every write, so every screen sees the same plan.
+/// The server is the source of truth: `save` and `remove` only touch the
+/// local mirror after the server accepted them, with what it answered.
+/// `observe` streams the mirror on subscription and after every write, so
+/// every screen sees the same plan.
 @DependencyClient
 struct CommutePlanRepository: Sendable {
     var observe: @Sendable () -> AsyncStream<CommutePlan> = { .finished }

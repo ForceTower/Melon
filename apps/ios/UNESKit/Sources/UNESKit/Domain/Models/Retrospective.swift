@@ -1,10 +1,8 @@
 import Foundation
 
-/// One closed semester distilled into the Retrospectiva deck.
 /// Everything is computed from the local mirror; the turma percentile is
 /// merged in afterwards from the one live endpoint and stays nil offline.
 struct RetrospectiveDeck: Equatable, Sendable {
-    /// Drives the adaptive copy: calouro / semestre difícil / veterano.
     enum Profile: Equatable, Sendable {
         case freshman
         case struggled
@@ -30,9 +28,8 @@ struct RetrospectiveDeck: Equatable, Sendable {
         var missedHours: Int
     }
 
-    /// The comeback beat: the approved discipline that demanded the most —
-    /// a survived Prova Final outranks everything, then the lowest passing
-    /// grade.
+    /// The approved discipline that demanded the most — a survived Prova
+    /// Final outranks everything, then the lowest passing grade.
     struct Victory: Equatable, Sendable {
         var discipline: String
         var grade: Double
@@ -42,8 +39,7 @@ struct RetrospectiveDeck: Equatable, Sendable {
     struct ScoreCard: Equatable, Sendable {
         var value: Double
         var previous: Double?
-        /// CR after each recent semester, oldest→newest, this one last —
-        /// the real sparkline (the design mocks it; we have the truth).
+        /// CR after each recent semester, oldest→newest, this one last.
         var series: [Double]
 
         var delta: Double? { previous.map { value - $0 } }
@@ -60,7 +56,7 @@ struct RetrospectiveDeck: Equatable, Sendable {
     var semesterCode: String
     /// "2026.1".
     var semesterLabel: String
-    /// "2026.2" — the closing card's hand-off.
+    /// "2026.2".
     var nextLabel: String
     var glance: Glance
     var grades: Grades?
@@ -79,7 +75,6 @@ struct RetrospectiveDeck: Equatable, Sendable {
     }
 }
 
-/// One discipline's turma comparison from `GET api/retrospective`.
 struct RetrospectivePercentile: Equatable, Sendable {
     var disciplineId: String
     var name: String
@@ -88,8 +83,8 @@ struct RetrospectivePercentile: Equatable, Sendable {
 }
 
 extension RetrospectiveDeck {
-    /// Folds the live percentiles in, keeping the single best rank — the
-    /// story tells one turma brag, not a table.
+    /// Keeps the single best rank — the story tells one turma brag, not a
+    /// table.
     func merging(_ percentiles: [RetrospectivePercentile]) -> RetrospectiveDeck {
         var merged = self
         let best = percentiles

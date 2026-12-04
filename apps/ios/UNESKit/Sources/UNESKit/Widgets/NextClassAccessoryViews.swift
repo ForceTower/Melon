@@ -2,8 +2,6 @@
 import SwiftUI
 import WidgetKit
 
-// Lock-screen and watch complication surfaces: monochrome, system-tinted.
-
 struct RectangularAccessoryView: View {
     var entry: NextClassEntry
 
@@ -87,7 +85,7 @@ struct RectangularAccessoryView: View {
         }
     }
 
-    /// "amanhã" / "segunda" — the compact day word for lock surfaces.
+    /// "amanhã" / "segunda".
     static func untilShort(for next: ClassOccurrence, at date: Date, calendar: Calendar = .current) -> String {
         if let tomorrow = calendar.date(byAdding: .day, value: 1, to: date),
            calendar.isDate(next.start, inSameDayAs: tomorrow) {

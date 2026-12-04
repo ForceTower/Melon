@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// One "Explorar" category as a ranked list, fed by the overview payload.
 @Reducer
 struct ParadoxoExploreFeature {
     @ObservableState

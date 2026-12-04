@@ -1,9 +1,8 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Sign back in without losing the app: the refresh token was spent, but the
-/// mirror is intact, so this swaps the tokens in place instead of routing
-/// through the farewell/onboarding flow. Reuses `LoginFeature` at sheet scale.
+/// The refresh token was spent, but the mirror is intact, so this swaps the
+/// tokens in place instead of routing through the farewell/onboarding flow.
 struct SessionExpiredSheet: View {
     @Bindable var store: StoreOf<LoginFeature>
 

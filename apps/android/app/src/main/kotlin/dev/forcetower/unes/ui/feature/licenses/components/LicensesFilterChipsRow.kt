@@ -24,11 +24,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.licenses.LicenseBreakdown
 import dev.forcetower.unes.ui.feature.licenses.LicenseFilter
 
-// "Tudo" + one M3 `FilterChip` per license family present in the bundled set.
-// Selecting a chip filters the group list; the active chip picks up the accent
-// tint and a leading check, matching the dc `LicensesScreen`. Full-bleed: the
-// row scrolls edge-to-edge with a 20.dp content inset so chips travel to the
-// screen edge rather than clipping at a padded container.
 @Composable
 internal fun LicensesFilterChipsRow(
     breakdown: List<LicenseBreakdown>,

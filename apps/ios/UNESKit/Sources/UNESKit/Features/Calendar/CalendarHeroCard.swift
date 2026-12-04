@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// The next actionable date over a category-tinted mesh: eyebrow with the
-/// live dot, category chip, title, display-size countdown and — while a
-/// multi-day event runs — its elapsed progress.
 struct CalendarHeroCard: View {
     let event: CalendarEvent
     let today: Date
@@ -77,7 +74,6 @@ struct CalendarHeroCard: View {
         }
     }
 
-    /// The category dot inside its soft halo ring, pulsing while active.
     private var haloDot: some View {
         Circle()
             .fill(category.color)
@@ -168,7 +164,6 @@ struct CalendarHeroCard: View {
     }
 }
 
-/// The design's `cvPulse` keyframes: opacity easing 1 → 0.35 → 1.
 struct CalendarPulse: ViewModifier {
     var active: Bool
     var duration: Double = 1.8

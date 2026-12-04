@@ -20,8 +20,7 @@ extension SemesterSnapshot {
         )
     }
 
-    /// Posted grade values in (date, ordinal) order. Grade values are decimal
-    /// strings with a dot separator.
+    /// Grade values are decimal strings with a dot separator.
     private var gradeSpark: [Double] {
         studentGrades
             .filter { $0.value != nil }
@@ -29,7 +28,6 @@ extension SemesterSnapshot {
             .compactMap { $0.value.flatMap(Double.init) }
     }
 
-    /// Presence over lectures already held (dated up to today).
     private func attendancePercent(enrolledIds: Set<String>, now: Date) -> Int? {
         let today = now.dayStamp
         let held = lectures.count { lecture in
@@ -41,8 +39,6 @@ extension SemesterSnapshot {
         return max(0, min(100, 100 - (missed * 100 + held / 2) / held))
     }
 
-    /// The allocation with the smallest forward distance in the week from
-    /// `now`, using the same week-slot arithmetic as Android's dashboard.
     private func nextClass(enrolledIds: Set<String>, now: Date, calendar: Calendar) -> NextClassInfo? {
         let minutesInDay = 24 * 60
         let minutesInWeek = 7 * minutesInDay

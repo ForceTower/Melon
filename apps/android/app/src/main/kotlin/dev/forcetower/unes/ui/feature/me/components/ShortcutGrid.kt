@@ -47,9 +47,6 @@ import dev.forcetower.unes.ui.feature.me.Shortcut
 import dev.forcetower.unes.ui.feature.me.ShortcutKind
 import dev.forcetower.unes.ui.feature.me.hue
 
-// Three-column grid of tonal shortcut cards — dc `EuScreen` "Atalhos". Each
-// card follows the `DisciplineCard` tonal recipe (8% plate, 20% border, 20%
-// icon container, full-hue icon); pressing scales to 0.97.
 @Composable
 internal fun ShortcutGrid(
     shortcuts: List<Shortcut>,
@@ -191,7 +188,6 @@ private fun BetaBadge() {
     )
 }
 
-// dc `color-mix(in srgb, hue 8%, card)` — the tonal plate every shortcut sits on.
 @Composable
 private fun tonalPlate(hue: Color): Color = hue.copy(alpha = 0.08f).compositeOver(MaterialTheme.melon.surface.card)
 

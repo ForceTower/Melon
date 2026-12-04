@@ -13,9 +13,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-// The offline copy kept on this device so the document opens without a
-// connection. `version` bumps on every successful refresh. Mirrors iOS
-// `StoredAcademicDocument`.
+// `version` bumps on every successful refresh.
 internal data class StoredAcademicDocument(
     val file: File,
     val version: Int,
@@ -29,10 +27,6 @@ private data class DocumentMeta(
     val ownerId: String? = null,
 )
 
-// The device-local slot each official document is kept in for offline
-// access — one file per kind under `filesDir/documents`, replaced on every
-// successful refresh, with a sidecar meta json carrying version + save
-// stamp + the account that saved it. Mirrors iOS `LocalDocumentStore`.
 @Singleton
 internal class LocalDocumentStore @Inject constructor(
     @ApplicationContext private val context: Context,

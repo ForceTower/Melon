@@ -14,10 +14,6 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import javax.inject.Inject
 
-// Authenticated passkey-management calls. The shared client attaches the
-// bearer token automatically (unlike the login-side `authenticate/*` calls,
-// which run before a session exists). Rename/delete address a credential by
-// id in the query string (`?id=…`), matching the API contract.
 internal class PasskeyService @Inject constructor(
     private val client: HttpClient,
 ) {

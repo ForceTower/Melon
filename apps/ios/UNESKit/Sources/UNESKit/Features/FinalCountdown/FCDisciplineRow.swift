@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// What the sandbox is simulating: a discipline (color badge, name,
-/// professor + semester) or "modo livre" hypotheticals, plus "Trocar" when
-/// there's somewhere else to go.
 struct FCDisciplineRow: View {
     let discipline: FCDiscipline?
     var canChange: Bool
@@ -80,8 +77,6 @@ struct FCDisciplineRow: View {
     }
 }
 
-/// The "Trocar" sheet: modo livre on top, then every current-semester
-/// discipline with its released count, checkmark on what's being simulated.
 struct FCDisciplinePicker: View {
     var choices: [DisciplineSummary]
     var selectedId: String?
@@ -142,7 +137,6 @@ struct FCDisciplinePicker: View {
         }
     }
 
-    /// A blank slate — hypotheticals with no discipline attached.
     private var freeModeRow: some View {
         Button {
             onPick(nil)

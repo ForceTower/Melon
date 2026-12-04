@@ -16,10 +16,6 @@ import dev.forcetower.unes.ui.feature.disciplines.DisciplineGroup
 import dev.forcetower.unes.ui.feature.disciplines.GradeEntry
 import dev.forcetower.unes.ui.feature.disciplines.GradeSection
 
-// Domain `DisciplineDetail` → presentation `Discipline`. Mirrors iOS
-// `DisciplineDetailViewModel.map(detail:seed:)` so both clients land on the
-// same projection. Color is left as `Color.Unspecified` here; the screen
-// resolves it against the live palette via `ColorFor.discipline`.
 internal fun mapDetail(
     raw: KmpDetail,
     seed: Discipline?,

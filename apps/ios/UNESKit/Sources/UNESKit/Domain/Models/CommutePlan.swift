@@ -1,7 +1,5 @@
 import Foundation
 
-/// One saved direction of "Meu trajeto": where the student boards and which
-/// lines they actually take there.
 struct CommuteLeg: Codable, Hashable, Sendable {
     var stopId: String
     var stopName: String
@@ -11,8 +9,8 @@ struct CommuteLeg: Codable, Hashable, Sendable {
     var walkMinutes: Int
 }
 
-/// The student's saved commute. The server owns it (`api/transit/plan`); the
-/// device mirrors whatever the server last answered.
+/// The server owns it (`api/transit/plan`); the device mirrors whatever the
+/// server last answered.
 struct CommutePlan: Codable, Hashable, Sendable {
     var toCampus: CommuteLeg?
     var fromCampus: CommuteLeg?

@@ -1,7 +1,7 @@
 import Foundation
 
-/// Authenticated session against the backend. Access token is a long-lived JWT;
-/// the refresh token is single-use (rotated by `api/auth/token/refresh`).
+/// Access token is a long-lived JWT; the refresh token is single-use (rotated
+/// by `api/auth/token/refresh`).
 struct Session: Equatable, Sendable, Codable {
     var accessToken: String
     var refreshToken: String

@@ -56,8 +56,6 @@ struct TransitRoute: Equatable, Sendable, Identifiable {
         stops.firstIndex { $0.id == stopId }
     }
 
-    /// Where `meters` falls between consecutive stops at `distances`, as a
-    /// fractional stop index; nil before the first one.
     static func fractionalIndex(_ meters: Double, distances: [Double]) -> Double? {
         guard let first = distances.first, let last = distances.last, meters >= first else { return nil }
         guard meters < last else { return Double(distances.count - 1) }
@@ -83,15 +81,12 @@ struct TransitNetwork: Equatable, Sendable {
         routes.first { $0.lineNumber == line && $0.direction == direction }
     }
 
-    /// Lines whose route in `direction` stops at `stopId`, in catalog order.
     func lines(serving stopId: String, direction: TransitDirection) -> [String] {
         lines.map(\.number).filter { number in
             route(line: number, direction: direction)?.index(of: stopId) != nil
         }
     }
 
-    /// Where a student can board towards `direction`: every stop before the
-    /// campus on the way in, deduplicated across lines and kept in route order.
     func boardingStops(direction: TransitDirection) -> [TransitStop] {
         var seen = Set<String>()
         var stops: [TransitStop] = []
@@ -111,9 +106,9 @@ struct TransitNetwork: Equatable, Sendable {
     }
 }
 
-/// What the estimate rests on. `live`: a bus is on its way. `waiting`: the bus
-/// that will make the trip hasn't left its origin. `historical`: no bus yet,
-/// only how that departure usually behaves.
+/// `live`: a bus is on its way. `waiting`: the bus that will make the trip
+/// hasn't left its origin. `historical`: no bus yet, only how that departure
+/// usually behaves.
 enum TransitArrivalState: String, Equatable, Sendable {
     case live
     case waiting
@@ -161,7 +156,6 @@ struct TransitArrival: Equatable, Sendable, Identifiable {
     var missing: Bool
     var basis: TransitEstimateBasis?
 
-    /// Ran on fewer than four of every five comparable days.
     var isFlaky: Bool {
         guard let ranDays, let observedDays, observedDays >= 3 else { return false }
         return Double(ranDays) / Double(observedDays) < 0.8
@@ -197,7 +191,6 @@ struct TransitFeed: Equatable, Sendable {
     var lastUpdateAt: Date?
 }
 
-/// Everything "Meu ponto" shows for one stop, direction and set of lines.
 struct TransitStopBoard: Equatable, Sendable {
     var generatedAt: Date
     var stopId: String
@@ -209,7 +202,6 @@ struct TransitStopBoard: Equatable, Sendable {
     var nextService: TransitNextService?
 }
 
-/// First usual passage on the next service day.
 struct TransitNextService: Equatable, Sendable {
     var lineNumber: String
     var usual: Date

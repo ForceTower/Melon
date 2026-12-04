@@ -73,8 +73,6 @@ internal class MelonApp : Application() {
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
-        // Don't ship crashes from local builds. Mirrors iOS AppDelegate.swift,
-        // which calls `setCrashlyticsCollectionEnabled(false)` under #if DEBUG.
         // Firebase itself auto-initializes via FirebaseInitProvider, so we
         // don't need to call FirebaseApp.initializeApp() here.
         if (!BuildConfig.SCENARIO) {
@@ -156,7 +154,7 @@ internal class MelonApp : Application() {
             personalEventReminders.start()
         }
         // Process-wide (not per-Activity) so time-derived flows recompute
-        // "today" the instant the app resumes, mirroring iOS `.sceneActivated`.
+        // "today" the instant the app resumes.
         // Every app open also re-sends the push registration, so the backend
         // always holds this device's current identifier.
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {

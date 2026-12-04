@@ -2,13 +2,10 @@
 import SwiftUI
 import WebKit
 
-/// Google reCAPTCHA v2 in a WKWebView. The widget is rendered explicitly
-/// with the site key remote config delivered, on a page anchored to the
-/// portal's login origin — the key belongs to the portal, so Google checks
-/// its domain allow-list against that origin.
+/// The page is anchored to the portal's login origin — the key belongs to the
+/// portal, so Google checks its domain allow-list against that origin.
 struct RecaptchaView: UIViewRepresentable {
     var siteKey: String
-    /// The portal login URL, also delivered by remote config.
     var origin: URL?
     var onToken: (String) -> Void
 

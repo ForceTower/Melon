@@ -3,9 +3,6 @@ import Testing
 
 @testable import UNESKit
 
-/// The auto-detected Retrospectiva window: opens a week after the semester
-/// ends (teachers get a grade-posting buffer), closes a week after that —
-/// no per-semester flag.
 struct RetrospectiveWindowTests {
     let calendar = Calendar.current
 

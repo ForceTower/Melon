@@ -2,7 +2,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The watch app's entry: one store, native NavigationStack, value routing.
 public struct WatchRootView: View {
     @State private var store = Store(initialState: WatchAppFeature.State()) {
         WatchAppFeature()

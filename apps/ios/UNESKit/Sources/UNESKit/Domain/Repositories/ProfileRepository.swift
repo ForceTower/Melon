@@ -13,7 +13,6 @@ struct ProfileRepository: Sendable {
     /// the real encoding of the bytes: the server sniffs magic numbers
     /// against it (jpeg/png/webp, ≤ 5 MB) and rejects a mismatch.
     var uploadPicture: @Sendable (_ data: Data, _ mimeType: String) async throws -> Void
-    /// `DELETE api/me/picture` — back to the monogram everywhere.
     var deletePicture: @Sendable () async throws -> Void
 }
 

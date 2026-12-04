@@ -185,7 +185,6 @@ private fun SyncContent(
                 )
             }
 
-            // Step list — frosted glass card.
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -288,7 +287,6 @@ private fun SyncProgressRing(
     )
 
     Box(modifier = Modifier.size(132.dp), contentAlignment = Alignment.Center) {
-        // Outer rotating dashed halo.
         Canvas(
             modifier = Modifier
                 .size(132.dp)
@@ -304,7 +302,6 @@ private fun SyncProgressRing(
                 ),
             )
         }
-        // Track + progress arc.
         Canvas(modifier = Modifier.size(123.dp)) {
             val sw = 9.dp.toPx()
             val inset = sw / 2f

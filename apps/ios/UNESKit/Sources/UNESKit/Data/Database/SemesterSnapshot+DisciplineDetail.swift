@@ -3,10 +3,6 @@ import Foundation
 // MARK: - Semester snapshot → DisciplineDetail
 
 extension SemesterSnapshot {
-    /// The full detail feed for one discipline, or nil when the id isn't in
-    /// this snapshot. Mirrors `disciplineSummaries`' reading of the flat
-    /// tables, then adds what only the detail screen renders: groups,
-    /// per-group grade sections, the lecture timeline, and attachments.
     func disciplineDetail(disciplineId: String, now: Date, calendar: Calendar = .current) -> DisciplineDetail? {
         let sortedDisciplines = disciplines
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
@@ -76,10 +72,9 @@ extension SemesterSnapshot {
         )
     }
 
-    /// One section per group that contributes grades of its own. The backend
-    /// replicates the discipline-level grade set onto every group row, so
-    /// after deduplicating by upstream id most disciplines collapse to a
-    /// single section — which is then unpinned from its group (nil
+    /// The backend replicates the discipline-level grade set onto every group
+    /// row, so after deduplicating by upstream id most disciplines collapse to
+    /// a single section — which is then unpinned from its group (nil
     /// `groupCode`) so it renders under every group filter.
     private func gradeSections(
         for enrollments: [(studentClass: StudentClassRecord, group: ClassRecord)],

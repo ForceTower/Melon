@@ -16,7 +16,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-// Best-effort Block Store restore keys; off in scenario/benchmark builds, which only reach the mock.
+// Off in scenario/benchmark builds, which only reach the mock.
 @Singleton
 internal class RestoreKeyManager @Inject constructor(
     private val client: RestoreCredentialClient,

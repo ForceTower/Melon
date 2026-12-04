@@ -1,9 +1,7 @@
 import SwiftUI
 
-/// Signed-out cold start. Frame zero is the system launch image — flat
-/// `darkBg` ground with `LaunchTile` at the screen centre — and everything
-/// grows out of it: the mesh blooms in, the tile pulses and lifts, and the
-/// wordmark and footer rise beneath it before the flow crossfades to Welcome.
+/// Frame zero is the system launch image — flat `darkBg` ground with
+/// `LaunchTile` at the screen centre — and everything grows out of it.
 struct SplashView: View {
     @State private var awake = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -40,7 +38,6 @@ struct SplashView: View {
         .onAppear { awake = true }
     }
 
-    /// Settles with a single pulse as the mesh blooms behind it.
     private var tile: some View {
         LaunchTile(shadowOpacity: awake ? 1 : 0)
             .keyframeAnimator(initialValue: CGFloat(1), trigger: awake && !reduceMotion) { content, scale in

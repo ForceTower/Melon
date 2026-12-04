@@ -37,9 +37,7 @@ class GetReadyOverviewUseCase @Inject internal constructor(
         )
     }
 
-    // Same rule used by iOS SyncViewModel: first semester whose [startDate,
-    // endDate] contains today; otherwise the most recent one. Lex compare of
-    // yyyy-MM-dd matches calendar order.
+    // Lex compare of yyyy-MM-dd matches calendar order.
     private fun pickActiveSemester(
         all: List<SemesterEntity>,
         timeZone: TimeZone,

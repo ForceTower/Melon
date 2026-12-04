@@ -120,8 +120,6 @@ struct MaterialsListView: View {
         typeChips
     }
 
-    /// Horizontally scrollable type chips — "Tudo" plus one per type on the
-    /// shelf.
     private var typeChips: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 8) {
@@ -239,8 +237,6 @@ struct MaterialsListView: View {
 
     // MARK: Contribute CTA
 
-    /// The floating bottom CTA over a surface fade, so the shelf scrolls
-    /// underneath it.
     private var contributeBar: some View {
         Button {
             store.send(.contributeTapped)
@@ -268,7 +264,6 @@ struct MaterialsListView: View {
         }
     }
 
-    /// Faint discipline-tinted wash behind the header.
     private var ambientWash: some View {
         RadialGradient(
             colors: [tone.opacity(0.3), .clear],
@@ -318,8 +313,6 @@ private struct MaterialsFilterChip<Label: View>: View {
 
 // MARK: - Empty shelf
 
-/// No materials at all — the dark mesh pitch plus the "what you can send"
-/// type list.
 private struct MaterialsEmptyShelf: View {
     var discipline: MaterialsDiscipline
     var onContribute: () -> Void

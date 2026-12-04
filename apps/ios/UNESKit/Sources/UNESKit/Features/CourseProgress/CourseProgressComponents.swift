@@ -18,7 +18,6 @@ extension CurriculumEntryStatus {
         }
     }
 
-    /// Narrow-row variant.
     var shortLabel: LocalizedStringResource {
         switch self {
         case .completed: .courseProgressStatusCompleted
@@ -43,9 +42,6 @@ extension CurriculumEntryStatus {
         }
     }
 
-    /// Done → success green; happening → teal (the app's "live/info"
-    /// accent); pickable → violet; paused → tangerine; failed → coral;
-    /// stuck / untouched → neutrals.
     var tone: Color {
         switch self {
         case .completed: UNESBannerTone.ok
@@ -62,7 +58,6 @@ extension CurriculumEntryStatus {
         self == .notTaken
     }
 
-    /// Fill alpha behind the glyph for the tinted states.
     var fillOpacity: Double {
         switch self {
         case .completed: 0.12
@@ -74,7 +69,6 @@ extension CurriculumEntryStatus {
 
 // MARK: - Border treatments
 
-/// The status-coded outline: solid, thick, dashed, hatched, or barely there.
 struct CurriculumStatusBorder: ViewModifier {
     var status: CurriculumEntryStatus
     var cornerRadius: CGFloat
@@ -98,7 +92,6 @@ struct CurriculumStatusBorder: ViewModifier {
     }
 }
 
-/// Diagonal stripes — the "not counted" / "trancada" texture.
 struct DiagonalHatch: View {
     var color: Color
     var lineWidth: CGFloat = 4
@@ -189,7 +182,6 @@ struct CurriculumStatusChip: View {
     }
 }
 
-/// Every status, in display order — the map/grid legend.
 struct CurriculumLegend: View {
     var body: some View {
         FlowLayout(spacing: 6, lineSpacing: 6) {
@@ -202,9 +194,8 @@ struct CurriculumLegend: View {
 
 // MARK: - Meter
 
-/// Hours completed over hours required. `unknown` draws no fill and a
-/// hatched track (no denominator); `hatched` keeps the denominator but marks
-/// the track as not observable.
+/// `unknown` draws no fill and a hatched track (no denominator); `hatched`
+/// keeps the denominator but marks the track as not observable.
 struct CurriculumMeter: View {
     var value: Int
     var total: Int?
@@ -241,7 +232,6 @@ struct CurriculumMeter: View {
 // MARK: - Card chrome
 
 extension View {
-    /// The standard v2 card: card fill, hairline border, soft shadow.
     func courseProgressCard(cornerRadius: CGFloat = 20) -> some View {
         background(UNESColor.card)
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
@@ -253,7 +243,6 @@ extension View {
     }
 }
 
-/// Section title with a supporting hint, aligned with the cards.
 struct CourseProgressSectionHeader: View {
     var title: LocalizedStringResource
     var hint: String?
@@ -275,7 +264,6 @@ struct CourseProgressSectionHeader: View {
     }
 }
 
-/// Hairline between stacked rows inside a card.
 struct CardRowDivider: View {
     var body: some View {
         Rectangle()
@@ -286,9 +274,7 @@ struct CardRowDivider: View {
 
 // MARK: - Hour-type row ("Por natureza")
 
-/// One requirement bucket: name, completed over required, meter, then the
-/// percent (or why it's legitimately zero) and how much is left. Numbers are
-/// always present — the meter is redundant on purpose.
+/// Numbers are always present — the meter is redundant on purpose.
 struct CurriculumRequirementRow: View {
     var requirement: CurriculumRequirementProgress
     /// No curriculum → hours cumpridas with no denominator.
@@ -400,7 +386,6 @@ struct CurriculumRequirementRow: View {
     }
 }
 
-/// Icon + text on one line, tight spacing.
 struct CompactLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 5) {
@@ -413,8 +398,6 @@ struct CompactLabelStyle: LabelStyle {
 
 // MARK: - Related-entry row (chains, prerequisites, unlocks)
 
-/// A discipline as a compact row inside a chain card: badge, name, then
-/// `code · semester · status`. Used by the discipline sheet and the trail panel.
 struct CurriculumRelatedEntryRow: View {
     var entry: CurriculumEntry
 

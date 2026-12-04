@@ -52,8 +52,8 @@ extension PasskeyClient: DependencyKey {
 import AuthenticationServices
 import UIKit
 
-/// Drives a single ASAuthorization assertion request. Owned per-call (one
-/// instance per `assert(...)`) so the delegate continuation is never reused.
+/// Owned per-call (one instance per `assert(...)`) so the delegate
+/// continuation is never reused.
 @MainActor
 private final class PasskeyAuthenticator: NSObject {
     private var continuation: CheckedContinuation<PasskeyAssertion, Error>?
@@ -138,9 +138,9 @@ extension PasskeyAuthenticator: ASAuthorizationControllerPresentationContextProv
     }
 }
 
-/// Drives a single ASAuthorization registration request. Owned per-call, like
-/// `PasskeyAuthenticator`. The system presents its own creation sheet — Face ID
-/// (platform) or key-tap (security key) is confirmed there, not by us.
+/// Owned per-call, like `PasskeyAuthenticator`. The system presents its own
+/// creation sheet — Face ID (platform) or key-tap (security key) is confirmed
+/// there, not by us.
 @MainActor
 private final class PasskeyRegistrar: NSObject {
     private var continuation: CheckedContinuation<PasskeyAttestation, Error>?
@@ -259,7 +259,6 @@ extension PasskeyRegistrar: ASAuthorizationControllerPresentationContextProvidin
     }
 }
 
-/// The key window that hosts the system authorization sheet.
 @MainActor
 private func passkeyPresentationAnchor() -> ASPresentationAnchor {
     UIApplication.shared.connectedScenes

@@ -38,9 +38,6 @@ import dev.forcetower.unes.ui.feature.disciplines.hasEqualWeights
 import dev.forcetower.unes.ui.feature.disciplines.sectionsForGroup
 import java.util.Locale
 
-// "Notas" — iOS-style grade list inside one card: a row per evaluation with
-// the tag chip, title, date, and the released grade. The Prova Final rides the
-// same card in its own labeled section (never mixed into the regular rows).
 @Composable
 internal fun DisciplineNotasCard(
     discipline: Discipline,

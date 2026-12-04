@@ -10,13 +10,9 @@ import androidx.navigation3.scene.Scene
 import dev.forcetower.unes.ui.navigation.iosPop
 import dev.forcetower.unes.ui.navigation.iosPush
 
-// Connected-shell transition specs. Wraps the generic iOS push/pop with a
-// tab-switch detector: when the top entry changes between two tab roots
-// (e.g. Overview → Schedule), `NavDisplay` would otherwise treat it as a
-// horizontal push because its diff just sees "different top key". iOS
-// `TabView` swaps tabs instantly (the underlying view hierarchy stays
-// alive), so we mirror that with `EnterTransition.None`. Intra-tab pushes
-// and pops still get the iOS push/pop keyframes.
+// When the top entry changes between two tab roots (e.g. Overview → Schedule),
+// `NavDisplay` would otherwise treat it as a horizontal push because its diff
+// just sees "different top key"; tabs swap instantly instead.
 
 // Tab roots are tagged via Nav3 entry `metadata` (see ConnectedScreen's
 // entryProvider) so the spec can detect tab-swap purely from

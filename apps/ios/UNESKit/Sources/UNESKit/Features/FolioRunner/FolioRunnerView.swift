@@ -1,9 +1,8 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Easter-egg Chrome-dino style runner starring Folio. Reachable from the
-/// free-day empty state in `ScheduleDayTimeline` — long-press the "Dia livre"
-/// mascot to open it as a full-screen cover.
+/// Reachable from the free-day empty state in `ScheduleDayTimeline` —
+/// long-press the "Dia livre" mascot to open it as a full-screen cover.
 struct FolioRunnerView: View {
     @Environment(\.dismiss) private var dismiss
     @Dependency(\.analytics) private var analytics
@@ -371,7 +370,6 @@ final class FolioRunnerEngine {
 
         drawClouds(into: ctx, size: size)
 
-        // Ground line.
         var ground = Path()
         ground.move(to: CGPoint(x: 0, y: footY))
         ground.addLine(to: CGPoint(x: size.width, y: footY))
@@ -380,8 +378,6 @@ final class FolioRunnerEngine {
             style: StrokeStyle(lineWidth: 1)
         )
 
-        // Hash marks below the ground line (the dino-game scrolling
-        // texture). Each tick is 8pt wide on a 24pt cycle.
         var marks = Path()
         var x = -groundOffset
         while x < size.width {
@@ -394,8 +390,7 @@ final class FolioRunnerEngine {
             style: StrokeStyle(lineWidth: 1, lineCap: .round)
         )
 
-        // Sparse pebbles, scrolled slightly faster than the hash marks for
-        // a parallax cue.
+        // Pebbles scroll slightly faster than the hash marks for a parallax cue.
         let pebbleSpan: CGFloat = size.width + 60
         for i in 0 ..< 4 {
             var px = (CGFloat(i) * 180 - groundOffset * 3.2)
@@ -439,9 +434,6 @@ final class FolioRunnerEngine {
     }
 
     private func drawClouds(into ctx: GraphicsContext, size: CGSize) {
-        // Two slow-moving paper-cutout clouds. The shape is a single
-        // bumpy curve closed along the bottom — cheap and reads as a
-        // friendly cloud at small sizes.
         func cloud(at origin: CGPoint, scale: CGFloat) -> Path {
             Path { p in
                 let x = origin.x, y = origin.y
@@ -487,8 +479,6 @@ final class FolioRunnerEngine {
 
         switch obs.kind {
         case .books:
-            // A small stack of textbooks in the brand palette — each
-            // slightly narrower than the one below it.
             let books: [(rect: CGRect, color: Color)] = [
                 (CGRect(x: obs.x - 16, y: footY - 14, width: 32, height: 14), FolioSprite.coral),
                 (CGRect(x: obs.x - 14, y: footY - 28, width: 28, height: 14), FolioSprite.amber),
@@ -498,7 +488,6 @@ final class FolioRunnerEngine {
                 let path = Path(roundedRect: book.rect, cornerRadius: 2)
                 ctx.fill(path, with: .color(book.color))
                 ctx.stroke(path, with: .color(FolioSprite.ink), style: inkStroke)
-                // A thin accent stripe near the spine for a book-cover cue.
                 var stripe = Path()
                 stripe.move(to: CGPoint(x: book.rect.minX + 4, y: book.rect.minY + 4))
                 stripe.addLine(to: CGPoint(x: book.rect.minX + 4, y: book.rect.maxY - 4))
@@ -509,7 +498,6 @@ final class FolioRunnerEngine {
             }
 
         case .plane:
-            // Paper airplane gliding nose-left.
             let baseY = footY - 78
             var body = Path()
             body.move(to: CGPoint(x: obs.x - 18, y: baseY + 9))

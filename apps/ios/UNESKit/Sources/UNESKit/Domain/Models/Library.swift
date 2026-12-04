@@ -2,8 +2,8 @@ import Foundation
 
 // MARK: - Biblioteca — the university library catalogue (Pergamum)
 
-/// Work types as the catalogue classifies them. Books are the overwhelming
-/// majority, so they read neutral; the regional/local tail gets accents.
+/// Books are the overwhelming majority, so they read neutral; the
+/// regional/local tail gets accents.
 enum LibraryWorkType: String, Equatable, Sendable, CaseIterable {
     case book = "livro"
     case pamphlet = "folheto"
@@ -15,9 +15,9 @@ enum LibraryWorkType: String, Equatable, Sendable, CaseIterable {
     case periodical = "periodico"
 }
 
-/// A campus library. The backend maps upstream branches to the known slugs
-/// where it can; anything it cannot map still arrives with its code and name,
-/// so this is a struct rather than a closed enum.
+/// The backend maps upstream branches to the known slugs where it can;
+/// anything it cannot map still arrives with its code and name, so this is a
+/// struct rather than a closed enum.
 struct LibraryBranch: Equatable, Hashable, Sendable {
     /// Stable identity — the app slug when known, else the upstream code.
     var id: String
@@ -28,7 +28,6 @@ struct LibraryBranch: Equatable, Hashable, Sendable {
     /// and pick it up today".
     var isNear: Bool
 
-    /// Compact label for refine rows.
     var shortName: String { Self.shortNames[id] ?? name }
 
     static let central = LibraryBranch(
@@ -48,7 +47,7 @@ struct LibraryBranch: Equatable, Hashable, Sendable {
         campus: "Santo Antônio de Jesus", isNear: false
     )
 
-    /// The mapped campus libraries, in display order.
+    /// In display order.
     static let known: [LibraryBranch] = [.central, .health, .lencois, .santoAntonio]
 
     private static let shortNames: [String: String] = [
@@ -59,7 +58,6 @@ struct LibraryBranch: Equatable, Hashable, Sendable {
     ]
 }
 
-/// One physical copy's circulation status.
 enum LibraryCopyStatus: Equatable, Sendable {
     case available
     /// `due` is nil when the loan record carries no credible return date —
@@ -80,17 +78,16 @@ struct LibraryCopy: Equatable, Sendable {
     var status: LibraryCopyStatus
 }
 
-/// One label/value row of the catalogue record ("ficha"). Labels come from
-/// the catalogue itself — an ordered listing, not a schema.
+/// Labels come from the catalogue itself — an ordered listing, not a schema.
 struct LibraryRecordField: Equatable, Sendable {
     var label: String
     var value: String
 }
 
-/// One catalogue work, keeping the record's dirty raw strings: the title
-/// carries edition and trailing junk, the year is text (one real value was
-/// "m"), the ISBN field mixes notes with the number. Parsing happens at the
-/// edge so the UI can be honest about what the catalogue actually holds.
+/// Keeps the record's dirty raw strings: the title carries edition and
+/// trailing junk, the year is text (one real value was "m"), the ISBN field
+/// mixes notes with the number. Parsing happens at the edge so the UI can be
+/// honest about what the catalogue actually holds.
 struct LibraryWork: Equatable, Sendable, Identifiable {
     /// The catalogue's `cod_acervo`.
     var id: String
@@ -124,8 +121,6 @@ struct LibraryWork: Equatable, Sendable, Identifiable {
 
 // MARK: - Dirty-string parsing
 
-/// The `obra` string decomposed: title, subtitle, inline edition, and the
-/// trailing "/ 0000" junk the catalogue appends.
 struct LibraryWorkTitle: Equatable, Sendable {
     var title: String
     var subtitle: String?
@@ -166,8 +161,7 @@ extension LibraryWork {
         return Self.parseISBN(rawISBN)
     }
 
-    /// Edition for the meta line — the one parsed out of the title wins over
-    /// the (rarer) dedicated field.
+    /// The one parsed out of the title wins over the (rarer) dedicated field.
     var edition: String? { parsedTitle.edition }
 
     static func parseTitle(_ raw: String) -> LibraryWorkTitle {
@@ -241,15 +235,11 @@ struct LibraryAvailability: Equatable, Sendable {
     var nextDue: Date?
     var branches: [Branch]
 
-    /// Copies that circulate at all — local-use ones never leave the building.
     var lendable: Int { total - localUse }
 
     enum Verdict: Equatable, Sendable {
-        /// At least one copy free on a shelf.
         case available
-        /// Every circulating copy is out.
         case allOnLoan
-        /// Nothing circulates — reference-only material.
         case localUseOnly
     }
 
@@ -259,14 +249,12 @@ struct LibraryAvailability: Equatable, Sendable {
         return .allOnLoan
     }
 
-    /// A free copy on the student's own campus.
     var hasNearAvailable: Bool {
         branches.contains { $0.branch.isNear && $0.available > 0 }
     }
 }
 
 extension LibraryWork {
-    /// `now` decides which due dates still count as "coming back".
     func availability(now: Date) -> LibraryAvailability {
         var available = 0, onLoan = 0, missing = 0, localUse = 0
         var nextDue: Date?
@@ -318,9 +306,8 @@ extension LibraryWork {
 
 // MARK: - Availability reading
 
-/// One consultation of the circulation system. The catalogue itself is
-/// reliable; the copy counts are only as good as the last time Pergamum
-/// answered — the UI always says when that was.
+/// The catalogue itself is reliable; the copy counts are only as good as the
+/// last time Pergamum answered — the UI always says when that was.
 enum LibraryReading: Equatable, Sendable {
     case fresh(checkedAt: Date)
     /// Pergamum stopped answering; this is the last known reading.
@@ -340,14 +327,12 @@ enum LibrarySearchScope: String, Equatable, Sendable, CaseIterable {
     case callNumber = "chamada"
 }
 
-/// How an advanced-search term joins the one before it — E / OU / NÃO.
 /// Raw values are the wire contract.
 enum LibrarySearchOperator: String, Equatable, Sendable, CaseIterable {
     case and, or, not
 }
 
-/// One term of a (possibly boolean) catalogue search. A plain search is a
-/// single term; the advanced sheet sends up to three.
+/// A plain search is a single term; the advanced sheet sends up to three.
 struct LibrarySearchTerm: Equatable, Sendable {
     var query: String
     var scope: LibrarySearchScope
@@ -356,7 +341,6 @@ struct LibrarySearchTerm: Equatable, Sendable {
 }
 
 extension [LibrarySearchTerm] {
-    /// Compact one-line rendering — "cálculo + guidorizzi − geometria".
     var display: String {
         guard let first else { return "" }
         return dropFirst().reduce(first.query) { text, term in
@@ -376,15 +360,14 @@ enum LibrarySort: String, Equatable, Sendable, CaseIterable {
     case oldest
     case titleAZ
 
-    /// The backend's `sort` parameter value.
     var wireValue: String {
         self == .titleAZ ? "title" : rawValue
     }
 }
 
-/// One page of a search response. Sorting, faceting and pagination run
-/// server-side over the full result set; `facets` counts the unfaceted set
-/// and is identical on every page of the same query.
+/// Sorting, faceting and pagination run server-side over the full result
+/// set; `facets` counts the unfaceted set and is identical on every page of
+/// the same query.
 struct LibrarySearchPage: Equatable, Sendable {
     var works: [LibraryWork]
     var total: Int
@@ -392,7 +375,6 @@ struct LibrarySearchPage: Equatable, Sendable {
     var facets: [LibraryFacetGroup: [LibraryFacetValue]]
 }
 
-/// One search call: the terms plus the server-side page/sort/facet options.
 struct LibrarySearchRequest: Equatable, Sendable {
     var terms: [LibrarySearchTerm]
     var sort: LibrarySort = .relevance
@@ -409,8 +391,6 @@ struct LibraryRecentSearch: Equatable, Sendable, Identifiable {
     var id: String { "\(scope.rawValue)|\(query)" }
 }
 
-/// The search-entry payload: recent searches plus the "novas no acervo"
-/// shelf (which arrives in the degraded record shape).
 struct LibraryOverview: Equatable, Sendable {
     var recents: [LibraryRecentSearch]
     var newAcquisitions: [LibraryWork]
@@ -427,7 +407,6 @@ enum LibraryFacetGroup: String, Equatable, Sendable, CaseIterable {
     case year
 }
 
-/// One refine option with its count over the unfiltered result set.
 struct LibraryFacetValue: Equatable, Sendable, Identifiable {
     var key: String
     var label: String
@@ -440,7 +419,6 @@ struct LibraryFacetValue: Equatable, Sendable, Identifiable {
 /// across groups they narrow (AND).
 typealias LibraryFacetSelection = [LibraryFacetGroup: Set<String>]
 
-/// Publication-decade buckets for the year facet.
 enum LibraryYearBucket: String, Equatable, Sendable, CaseIterable {
     case from2020 = "2020"
     case decade2010 = "2010"
@@ -462,7 +440,6 @@ enum LibraryYearBucket: String, Equatable, Sendable, CaseIterable {
 }
 
 extension LibraryWork {
-    /// The keys this work carries per facet group.
     func facetKeys(for group: LibraryFacetGroup) -> [String] {
         switch group {
         case .type: [type.rawValue]
@@ -480,7 +457,6 @@ extension LibraryWork {
         }
     }
 
-    /// Numeric year for sorting; unparseable years read as 0.
     var sortYear: Int {
         if case let .year(text) = year, let value = Int(text) { return value }
         return 0
@@ -489,8 +465,6 @@ extension LibraryWork {
 
 // MARK: - Mock search pipeline
 
-/// The server's search pipeline mirrored over in-memory works — the mock
-/// repository and previews stand in for the real backend with this.
 extension LibrarySearchPage {
     static func compute(
         over works: [LibraryWork],

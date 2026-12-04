@@ -30,9 +30,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-// The single line under the Hoje hero class: when the student's bus passes
-// their stop. Polls only while Hoje is on screen. Mirrors iOS
-// `CommuteHeroFeature`.
 internal data class CommuteHeroUiState(
     // The `enable_commute` gate.
     val enabled: Boolean = false,
@@ -53,7 +50,6 @@ internal data class CommuteHeroUiState(
 
     fun isOutdated(now: Instant): Boolean = CommuteFormat.isOutdated(boardReceivedAt, now)
 
-    // The next arrival worth a glance, skipping buses already gone.
     fun headline(now: Instant): TransitArrival? {
         val outdated = isOutdated(now)
         return board?.arrivals?.firstOrNull { arrival ->

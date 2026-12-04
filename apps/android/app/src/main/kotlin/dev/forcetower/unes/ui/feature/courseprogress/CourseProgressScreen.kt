@@ -63,13 +63,6 @@ import dev.forcetower.unes.ui.feature.courseprogress.components.CurriculumVersio
 import dev.forcetower.unes.ui.feature.courseprogress.components.CurriculumVersionPickerSheet
 import dev.forcetower.unes.ui.feature.courseprogress.components.requirementsHint
 
-// "Progresso do curso" — how much carga horária is done against the
-// curriculum, broken down by natureza, plus the door into the fluxograma
-// (dc `ProgressoScreen`, iOS `CourseProgressView`).
-//
-// Offline-first: the screen renders whatever the mirror holds and re-pulls
-// `api/curriculum` on every entry, so a failed refresh never blanks a payload
-// the student already has.
 @Composable
 internal fun CourseProgressScreen(
     onBack: () -> Unit,
@@ -118,8 +111,6 @@ private fun CourseProgressContent(
     modifier: Modifier = Modifier,
     bottomInset: Dp = 0.dp,
 ) {
-    // The large headline collapses into the bar title as the page scrolls —
-    // the M3 behaviour the design asks for, straight out of the box.
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val background = MaterialTheme.colorScheme.background
 
@@ -371,8 +362,6 @@ private fun LoadedContent(
     }
 }
 
-// "Psicologia · currículo 20232 · 3º semestre" — whichever of the three the
-// payload and profile actually know.
 @Composable
 private fun headerSubtitle(
     state: CourseProgressUiState,

@@ -5,7 +5,6 @@ import ComposableArchitecture
 /// the legacy container survives the App Store update.
 @DependencyClient
 struct LegacyMigrationClient: Sendable {
-    /// Tries to turn whatever the legacy app left on disk into a live session.
     /// Terminal outcomes also delete the legacy artifacts.
     var attempt: @Sendable () async -> LegacyMigrationOutcome = { .nothing }
     /// Deletes leftover legacy artifacts, for launches that already have a
@@ -14,7 +13,6 @@ struct LegacyMigrationClient: Sendable {
 }
 
 enum LegacyMigrationOutcome: Equatable, Sendable {
-    /// A session was recovered and persisted — the app can go straight in.
     case migrated(Session)
     /// Recovery is impossible (rejected token, stale or missing credentials);
     /// the login screen can be prefilled with the legacy username when known.
@@ -22,7 +20,6 @@ enum LegacyMigrationOutcome: Equatable, Sendable {
     /// Transient failure (offline, server error) — artifacts were kept so the
     /// next launch retries.
     case retry
-    /// Nothing legacy on disk.
     case nothing
 }
 

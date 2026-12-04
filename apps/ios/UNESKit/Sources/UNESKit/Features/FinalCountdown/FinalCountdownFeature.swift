@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// The grade-calculator sandbox: rows seed from a real discipline's
-/// evaluations, then the student edits freely — nothing writes back.
 @Reducer
 struct FinalCountdownFeature {
     @ObservableState
@@ -10,7 +8,6 @@ struct FinalCountdownFeature {
         var discipline: FCDiscipline?
         var rows: IdentifiedArrayOf<FCRow> = []
         var weighted = false
-        /// Current-semester disciplines feeding the "Trocar" picker.
         var choices: [DisciplineSummary] = []
         var currentSemesterCode: String?
         var isPickerPresented = false
@@ -25,7 +22,6 @@ struct FinalCountdownFeature {
             rows = Self.fallbackRows
         }
 
-        /// Discipline-detail entry, honoring the detail's group filter.
         init(detail: DisciplineDetail, selectedGroup: String?, semesterCode: String?) {
             discipline = FCDiscipline(
                 id: detail.id,
@@ -60,7 +56,6 @@ struct FinalCountdownFeature {
             })
         }
 
-        /// The blank trio shown when there's no discipline to seed from.
         static let fallbackRows: IdentifiedArrayOf<FCRow> = [
             FCRow(id: "fallback-1", label: "AV1"),
             FCRow(id: "fallback-2", label: "AV2"),
@@ -85,7 +80,7 @@ struct FinalCountdownFeature {
         case weightedToggled(Bool)
         case changeTapped
         case pickerDismissed
-        /// Nil is "modo livre" — hypotheticals with no discipline attached.
+        /// Nil is "modo livre".
         case disciplinePicked(String?)
     }
 

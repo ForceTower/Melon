@@ -34,9 +34,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.forcetower.unes.R
 
-// Shared frame for the campus-event detail pushes: tinted radial wash behind
-// a back + centered-title bar, scrollable content below. Mirrors the dc
-// detail-screen chrome and iOS's inline navigation bar + `CampusEventDetailWash`.
 @Composable
 internal fun CampusEventDetailScaffold(
     title: String,

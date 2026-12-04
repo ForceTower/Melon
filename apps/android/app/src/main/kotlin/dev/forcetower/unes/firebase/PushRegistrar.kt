@@ -16,12 +16,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
 import timber.log.Timber
 
-// Owns the device's push registration: the FCM registration token is
-// registered with the backend on every app foreground, and any Firebase
-// Installation ID row left behind by the retired FID-targeting builds is
-// deleted (FID-targeted sends stopped reaching some devices, so the clients
-// are fully back on tokens until FID push matures). The backend dedups rows
-// by identifier value, so a stale identifier's row stays live next to the
+// The backend dedups rows by identifier value, so a stale identifier's row stays live next to the
 // token row — and every push would arrive twice — until the delete lands;
 // failed deletes are queued and retried on later reconciles.
 @Singleton
@@ -119,7 +114,7 @@ internal class PushRegistrar @Inject constructor(
         return fetched
     }
 
-    // Logout teardown. The DELETEs need the session bearer, so they run first;
+    // The DELETEs need the session bearer, so they run first;
     // `endSession` then runs before the lock is released, so a reconcile queued
     // meanwhile (app foreground, token rotation) finds no session instead of
     // re-registering the departing account. Best-effort: after logout there is

@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The class detail sheet: code chip and weekday over the title, an inset
-/// table of facts, and the discipline shortcut.
 struct ScheduleGridClassSheet: View {
     let item: ScheduleGridFeature.SheetItem
     var onViewDiscipline: () -> Void

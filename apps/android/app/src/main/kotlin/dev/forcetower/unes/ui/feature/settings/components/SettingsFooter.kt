@@ -15,9 +15,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.R
 
-// Version + posture stamp at the bottom of the Configurações scroll (dc
-// `SettingsScreen` footer): "UNES vX · build N" over the reminder that sync
-// cadence lives on the server.
 @Composable
 internal fun SettingsFooter(
     appVersion: String,

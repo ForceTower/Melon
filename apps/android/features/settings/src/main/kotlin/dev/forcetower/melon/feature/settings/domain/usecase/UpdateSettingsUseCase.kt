@@ -7,10 +7,6 @@ import dev.forcetower.melon.feature.settings.domain.repository.SettingsError
 import dev.forcetower.melon.feature.settings.domain.repository.SettingsRepository
 import javax.inject.Inject
 
-// Default-null kwargs match the convention from
-// `RegisterNotificationTokenUseCase` so callers can flip a single toggle
-// without naming all ten fields. Pass null/omit any field to leave it
-// unchanged.
 class UpdateSettingsUseCase @Inject internal constructor(
     private val repository: SettingsRepository,
 ) {

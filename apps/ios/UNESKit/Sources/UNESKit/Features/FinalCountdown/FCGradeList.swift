@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The "Modo ponderado" switch row above the grade list.
 struct FCWeightedRow: View {
     var weighted: Bool
     var onChange: (Bool) -> Void
@@ -41,8 +40,6 @@ struct FCWeightedRow: View {
     }
 }
 
-/// The editable evaluation list: label + grade fields per row, an optional
-/// weight stepper, remove buttons, and the trailing "add evaluation" action.
 struct FCGradeList: View {
     var rows: [FCRow]
     var weighted: Bool
@@ -157,8 +154,7 @@ struct FCGradeList: View {
             Image(systemName: icon)
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(UNESColor.ink2)
-                // 36pt keeps the pill the height the old 30 + 3 padding gave;
-                // the inset stretches the touch target to ~44pt.
+                // The inset stretches the touch target to ~44pt.
                 .frame(width: 36, height: 36)
                 .contentShape(Rectangle().inset(by: -4))
         }

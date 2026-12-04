@@ -7,8 +7,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-// Same examples as iOS `DisciplinesMappingTests`, so both clients reach the
-// same verdicts from the same academic record.
 internal class DisciplineRulesTest {
     @Test
     fun absenceRiskWarnsAtHalfTheAllowanceAndTurnsCriticalAtThreeQuarters() {

@@ -2,11 +2,9 @@ import AppIntents
 import CoreSpotlight
 import UNESKit
 
-/// Spotlight/Shortcuts-visible entities — thin shells over UNESKit's
-/// Spotlight projections. They live in the app target because the metadata
-/// extractor reads their static display strings from this target's catalog
-/// (bare literal keys only); instance strings are projected data and resolve
-/// at runtime.
+/// The entities live in the app target because the metadata extractor reads
+/// their static display strings from this target's catalog (bare literal keys
+/// only); instance strings are projected data and resolve at runtime.
 
 nonisolated enum SpotlightDomain {
     static let discipline = "unes.discipline"
@@ -21,8 +19,6 @@ struct DisciplineEntity: AppEntity, IndexedEntity {
 
     let projection: SpotlightDiscipline
 
-    // Typed properties: what Shortcuts and Siri can read off a discipline
-    // beyond its title — the answer to "who teaches / where / when".
     @Property(title: "entity.discipline.property.code")
     var code: String
     @Property(title: "entity.discipline.property.teacher")
@@ -66,7 +62,6 @@ struct DisciplineEntityQuery: EntityStringQuery {
         await SpotlightSupport.disciplines(for: identifiers).map(DisciplineEntity.init)
     }
 
-    /// The active semester's disciplines, Turmas order — the Shortcuts picker.
     func suggestedEntities() async throws -> [DisciplineEntity] {
         await SpotlightSupport.suggestedDisciplines().map(DisciplineEntity.init)
     }
@@ -117,8 +112,7 @@ struct MessageEntityQuery: EntityQuery {
     }
 }
 
-/// A scheduled, still-pending evaluation — the calendar-shaped data. No
-/// body text, so the entity path suffices (unlike messages), and no grade
+/// No body text, so the entity path suffices (unlike messages), and no grade
 /// values anywhere. On iOS 27 the indexer writes `EvaluationEventEntity`
 /// (the calendar schema) instead.
 struct EvaluationEntity: AppEntity, IndexedEntity {
@@ -151,14 +145,12 @@ struct EvaluationEntityQuery: EntityQuery {
         await SpotlightSupport.evaluations(for: identifiers).map(EvaluationEntity.init)
     }
 
-    /// Soonest first.
     func suggestedEntities() async throws -> [EvaluationEntity] {
         await SpotlightSupport.suggestedEvaluations().map(EvaluationEntity.init)
     }
 }
 
-/// A lecture with a posted subject — the class content students search
-/// for before a test. Taps land on the discipline detail.
+/// Taps land on the discipline detail.
 struct LectureEntity: AppEntity, IndexedEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "entity.lecture.typeName")
     static let defaultQuery = LectureEntityQuery()
@@ -187,7 +179,6 @@ struct LectureEntityQuery: EntityQuery {
         await SpotlightSupport.lectures(for: identifiers).map(LectureEntity.init)
     }
 
-    /// Most recently dated first.
     func suggestedEntities() async throws -> [LectureEntity] {
         await SpotlightSupport.suggestedLectures().map(LectureEntity.init)
     }

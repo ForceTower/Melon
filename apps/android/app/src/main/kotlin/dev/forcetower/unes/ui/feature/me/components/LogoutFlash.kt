@@ -34,10 +34,6 @@ import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Transient overlay between the confirmation sheet and the goodbye view —
-// dc `EuScreen` logout "flashing" step. Full page-background plate that fades
-// in fast, holding an error-tonal icon tile over a spinner + "Encerrando
-// sessão…" row while the VM tears the session down (~0.9s).
 @Composable
 internal fun LogoutFlash(modifier: Modifier = Modifier) {
     val envelopeAlpha = remember { Animatable(0f) }

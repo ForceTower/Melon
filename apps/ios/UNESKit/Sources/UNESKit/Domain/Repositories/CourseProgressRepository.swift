@@ -1,11 +1,10 @@
 import ComposableArchitecture
 import Foundation
 
-/// Course progress ("quanto falta pra formar"). The local mirror is the
-/// source of truth: `observe` streams the mirrored payload on subscription
-/// and after every write that changes it, `refresh` rewrites the mirror from
-/// `api/curriculum` (landing through `observe`), and `cached` is a one-shot
-/// local read. nil means nothing was fetched yet.
+/// The local mirror is the source of truth: `observe` streams the mirrored
+/// payload on subscription and after every write that changes it, `refresh`
+/// rewrites the mirror from `api/curriculum` (landing through `observe`), and
+/// `cached` is a one-shot local read. nil means nothing was fetched yet.
 ///
 /// `selectVersion` binds the student to one of `availableVersions` by hand
 /// and `resetVersion` hands the binding back to the server's resolution;

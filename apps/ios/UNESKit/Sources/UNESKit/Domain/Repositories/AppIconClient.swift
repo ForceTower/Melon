@@ -1,6 +1,5 @@
 import ComposableArchitecture
 
-/// Reads and switches the Home Screen icon through UIKit's alternate-icon API.
 @DependencyClient
 struct AppIconClient: Sendable {
     var current: @Sendable () async -> AppIcon = { .aurora }

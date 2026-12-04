@@ -2,7 +2,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The watch discipline drill-down: partial average hero, grades, absences.
 struct WatchDisciplineView: View {
     let store: StoreOf<WatchAppFeature>
     var disciplineId: String

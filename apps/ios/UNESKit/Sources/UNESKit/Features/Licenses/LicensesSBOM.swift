@@ -1,8 +1,7 @@
 import Foundation
 
-/// The catalog rendered as a minimal CycloneDX 1.5 document — what the
-/// "Baixar SBOM" row shares. Deterministic (no timestamp, sorted keys) so
-/// the same build always produces the same file.
+/// Deterministic (no timestamp, sorted keys) so the same build always
+/// produces the same file.
 enum LicensesSBOM {
     static let data: Data = {
         let document = Document(components: LicenseCatalog.packages.map { package in
@@ -20,7 +19,6 @@ enum LicensesSBOM {
         return (try? encoder.encode(document)) ?? Data()
     }()
 
-    /// "CycloneDX · JSON · 4 KB" — the share row subtitle.
     static let sizeLabel = String.localized(.licensesSbomSizeLabel(max(1, data.count / 1024)))
 
     private struct Document: Encodable {

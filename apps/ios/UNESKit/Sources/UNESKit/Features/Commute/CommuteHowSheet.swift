@@ -1,8 +1,6 @@
 import Charts
 import SwiftUI
 
-/// "Como calculamos": plain language, the example's own numbers, and a tiny
-/// distribution of past trips with the shown band highlighted.
 struct CommuteHowSheet: View {
     var arrival: TransitArrival?
     var direction: TransitDirection

@@ -2,8 +2,6 @@ import SwiftUI
 
 // MARK: - Section header
 
-/// "Notas ......... peso igual" — a 22pt section title with an optional
-/// trailing caption, shared by every detail section.
 struct DisciplineSectionHeader: View {
     var title: LocalizedStringResource
     var trailing: String?
@@ -28,7 +26,6 @@ struct DisciplineSectionHeader: View {
 
 // MARK: - Stat card
 
-/// "Carga 60h" / "Faltas 4" — the two-up quick facts under the hero.
 struct DisciplineStatCard: View {
     var icon: String
     var tint: Color
@@ -76,8 +73,6 @@ struct DisciplineStatCard: View {
 
 // MARK: - Grades
 
-/// The "Notas" section: one grouped card per grade section, with a kind +
-/// group sub-header when a filter would change what's shown.
 struct DisciplineGradesBlock: View {
     let detail: DisciplineDetail
     let color: Color
@@ -166,7 +161,6 @@ struct DisciplineGradesBlock: View {
     }
 }
 
-/// One evaluation: label chip, name + date (or countdown), released value.
 private struct GradeDetailRow: View {
     let grade: DisciplineDetailGrade
     let color: Color
@@ -222,8 +216,6 @@ private struct GradeDetailRow: View {
 
 // MARK: - Presença
 
-/// Absences against the 75% rule: big counts, a tick meter, and a warning
-/// banner once half the allowance is gone.
 struct DisciplinePresencaCard: View {
     let detail: DisciplineDetail
 
@@ -331,7 +323,6 @@ struct DisciplinePresencaCard: View {
 
 // MARK: - Ementa
 
-/// The syllabus, clamped to a teaser until "ler mais".
 struct DisciplineEmentaCard: View {
     let detail: DisciplineDetail
     let color: Color
@@ -384,7 +375,6 @@ struct DisciplineEmentaCard: View {
 
 // MARK: - Empty card
 
-/// A quiet, centered placeholder card shared by the empty sections.
 struct DetailEmptyCard: View {
     var message: LocalizedStringResource
 

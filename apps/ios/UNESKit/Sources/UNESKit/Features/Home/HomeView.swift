@@ -261,7 +261,6 @@ struct HomeView: View {
         }
     }
 
-    /// The accent date line under the system large title.
     private var eyebrow: some View {
         Text(HomeFormat.dayEyebrow(for: .now))
             .textCase(.uppercase)
@@ -303,7 +302,6 @@ struct HomeView: View {
         .fadeUp(delay: 0.46)
     }
 
-    /// Faint warm mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .warm, intensity: 0.5)
             .frame(height: 320)

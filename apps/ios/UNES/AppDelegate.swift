@@ -54,8 +54,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         return true
     }
 
-    /// Events only — session replay and screen autocapture stay off, and DEBUG
-    /// builds opt out so development runs don't pollute the dashboards.
+    /// DEBUG builds opt out so development runs don't pollute the dashboards.
     private func configurePostHog() {
         let config = PostHogConfig(
             projectToken: "phc_uhYjeNJg9RpdEknMM8mNxdRqeiEtr4jqEm6zsv9TETqu",
@@ -75,9 +74,6 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         sink.register(properties: ["machine_id": MachineIdentity.id])
     }
 
-    /// Publish once from whatever lever already has on disk, then again on
-    /// every change it reports.
-    ///
     /// The settings value outlives this call by being captured in the change
     /// callback — which is also what keeps lever's client, and its stream,
     /// alive for the process.
@@ -114,11 +110,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         Messaging.messaging().apnsToken = deviceToken
     }
 
-    /// Background wake for content-available pushes (spec 0008): the backend
-    /// wake-marks mirror-visible changes so the app pulls the mirror before
-    /// the user opens it. In foreground the same alert also hits
-    /// `willPresent` — hand off to that debounced path and report no data so
-    /// the two doors can't double-refresh.
+    /// In foreground the same alert also hits `willPresent` — hand off to that
+    /// debounced path and report no data so the two doors can't double-refresh.
     func application(
         _ application: UIApplication,
         didReceiveRemoteNotification userInfo: [AnyHashable: Any]

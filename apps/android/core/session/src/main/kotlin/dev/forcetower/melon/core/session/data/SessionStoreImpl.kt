@@ -214,19 +214,15 @@ internal class SessionStoreImpl @Inject constructor(
     override suspend fun logout() =
         withContext(NonCancellable) {
             log.i { "logout start" }
-            // Wipe user-scoped local data on logout, in one transaction and
-            // before the tokens go, so a failure part-way keeps the whole
-            // session rather than handing the previous account's `User` and
-            // `Credentials` rows to the next login. `PendingMutation` is not
-            // cleared, but nothing enqueues into it yet; whatever starts writing
-            // there must clear it here or scope its rows to a user, so one
-            // account's writes never replay under another. Most deletes
+            // One transaction, before the tokens go, so a failure part-way keeps
+            // the whole session rather than handing the previous account's
+            // `User` and `Credentials` rows to the next login. `PendingMutation`
+            // is not cleared, but nothing enqueues into it yet; whatever starts
+            // writing there must clear it here or scope its rows to a user, so
+            // one account's writes never replay under another. Most deletes
             // cascade: `MessageDao.clear` takes scopes/attachments/states with
             // it, and clearing `Discipline` + `Semester` wipes the whole
-            // academic subtree (DisciplineOffer → Class → StudentClass /
-            // Lecture / Grade / ...). `credentialsDao.clear()` runs before the
-            // user row is deleted so the teardown reads top-down even though
-            // the FK cascade would also catch it.
+            // academic subtree.
             database.withWriteTransaction {
                 messageDao.clear()
                 academicDao.clearDisciplines()
@@ -239,8 +235,6 @@ internal class SessionStoreImpl @Inject constructor(
                 userSettingsDao.clear()
                 credentialsDao.clear()
                 syncStateDao.clear()
-                // The student's own calendar entries go too: the next account on this
-                // device must not inherit them.
                 personalEventDao.clear()
                 // The curriculum mirror is course-scoped and carries the student's own
                 // situation per slot, so it can't survive into the next account.

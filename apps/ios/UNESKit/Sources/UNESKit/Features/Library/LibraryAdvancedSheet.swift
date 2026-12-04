@@ -1,8 +1,7 @@
 import SwiftUI
 
-/// Advanced search: up to three scoped terms combined with E / OU / NÃO,
-/// plus up-front restrictions — broad queries expire upstream, so narrowing
-/// before searching avoids the 30 s wait.
+/// Broad queries expire upstream, so narrowing before searching avoids the
+/// 30 s wait.
 struct LibraryAdvancedSheet: View {
     var onSearch: ([LibrarySearchTerm], LibraryFacetSelection) -> Void
 

@@ -38,8 +38,7 @@ internal fun AppNavHost() {
         if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
     }
 
-    // Splash/Welcome/Sync are always-dark — force light status-bar icons
-    // while one of them is on top, theme-following icons everywhere else.
+    // Splash/Welcome/Sync are always-dark.
     val top = backStack.lastOrNull()
     SystemBarIconsEffect(
         darkChrome = top is AppRoute.Splash || top is AppRoute.Welcome || top is AppRoute.Sync,

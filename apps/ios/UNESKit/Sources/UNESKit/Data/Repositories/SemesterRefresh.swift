@@ -1,9 +1,5 @@
 import Foundation
 
-/// The semester half of a refresh, shared by the Home, Turmas, and Horário
-/// repositories: pulls the list, then the payloads that warrant it — the
-/// active semester plus any already-mirrored semester whose server `dirtyAt`
-/// moved since its payload was applied — and mirrors everything.
 /// Never-downloaded semesters are not pulled here; they keep the opt-in
 /// "Baixar" flow.
 enum SemesterRefresh {

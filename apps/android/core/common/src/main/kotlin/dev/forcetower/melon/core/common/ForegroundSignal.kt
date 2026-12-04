@@ -5,12 +5,9 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 
-// A process-wide pulse that fires when the app returns to the foreground. The
-// native shell calls `pulse()` from its foreground lifecycle. Time-derived
-// flows merge this into their ticker (see `tickerFlow`) so wall-clock state —
-// today's classes, "starts in", days-until — recomputes the instant the app
-// resumes, instead of showing the day the app was backgrounded until the next
-// delay tick fires (which is unreliable after a long OS suspension).
+// Time-derived flows merge this into their ticker (see `tickerFlow`) so
+// wall-clock state recomputes the instant the app resumes, instead of waiting
+// on the next delay tick (which is unreliable after a long OS suspension).
 interface ForegroundSignal {
     val pulses: SharedFlow<Unit>
     fun pulse()

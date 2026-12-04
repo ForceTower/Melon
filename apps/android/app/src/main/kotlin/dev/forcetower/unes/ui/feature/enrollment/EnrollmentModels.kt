@@ -11,10 +11,6 @@ import dev.forcetower.unes.mvi.UiEffect
 import dev.forcetower.unes.mvi.UiIntent
 import dev.forcetower.unes.mvi.UiState
 
-// Session model for the matrícula flow (dc `MatriculaScreen`, iOS
-// `EnrollmentSession`). The catalogue is live/uncached; picks are in-memory
-// only and become the wholesale submit payload — there is no draft endpoint.
-
 internal sealed interface EnrollmentPhase {
     data object Idle : EnrollmentPhase
     data object Loading : EnrollmentPhase
@@ -24,16 +20,11 @@ internal sealed interface EnrollmentPhase {
     ) : EnrollmentPhase
 }
 
-// Offers tree of the current window. Failed renders an inline retry instead
-// of an empty catalogue. Picks are seeded from the saved proposal whenever
-// the offers become Loaded from any other status.
 internal enum class EnrollmentOffersStatus { Pending, Loaded, Failed }
 
 internal enum class EnrollmentFilter { All, Mandatory, Optional }
 
-// One selection per discipline. `allowsOther` mirrors "aceitar outra turma";
-// `waitlist` auto-sets when a full section is picked under a queue-enabled
-// window.
+// Picks are in-memory only and become the wholesale submit payload — there is no draft endpoint.
 internal data class EnrollmentPick(
     val disciplineId: Long,
     val sectionId: Long,
@@ -54,8 +45,6 @@ internal data class EnrollmentConflictUi(
     val day: Int,
 )
 
-// A candidate section clashing with an already-picked one (gates cards in
-// the section picker).
 internal data class EnrollmentClash(
     val discipline: EnrollmentDiscipline,
     val section: EnrollmentSection,
@@ -78,8 +67,7 @@ internal sealed interface EnrollmentBlocker {
 
 internal data class EnrollmentUiState(
     val phase: EnrollmentPhase = EnrollmentPhase.Idle,
-    // Null after a Loaded phase means "no enrollment right now" (the
-    // moon-zzz empty state).
+    // Null after a Loaded phase means "no enrollment right now".
     val window: EnrollmentWindow? = null,
     val offersStatus: EnrollmentOffersStatus = EnrollmentOffersStatus.Pending,
     val disciplines: List<EnrollmentDiscipline> = emptyList(),
@@ -91,17 +79,14 @@ internal data class EnrollmentUiState(
     val filter: EnrollmentFilter = EnrollmentFilter.All,
     val submitting: Boolean = false,
     val submitError: EnrollmentError? = null,
-    // "Reabrir matrícula": re-enables editing + resubmission after the
-    // window closed for this student. Session-local — the backend reopens
-    // the step automatically on the next submit, which replaces the saved
-    // proposal wholesale.
+    // Session-local — the backend reopens the step automatically on the next
+    // submit, which replaces the saved proposal wholesale.
     val reopened: Boolean = false,
     // Refreshed at entry and submit; the hero countdown does not tick live.
     val referenceNowMillis: Long = 0L,
 ) : UiState {
 
-    // Picks joined to catalogue rows in selection order; picks whose rows
-    // vanished from a refreshed catalogue silently drop out.
+    // Picks whose rows vanished from a refreshed catalogue silently drop out.
     val resolvedPicks: List<ResolvedPick>
         get() = picks.mapNotNull { pick ->
             val discipline = disciplines.find { it.id == pick.disciplineId } ?: return@mapNotNull null
@@ -115,7 +100,6 @@ internal data class EnrollmentUiState(
 
     val allowsOtherCount: Int get() = resolvedPicks.count { it.allowsOther }
 
-    // Every clashing pair among the current picks.
     val conflicts: List<EnrollmentConflictUi>
         get() {
             val list = resolvedPicks
@@ -129,8 +113,8 @@ internal data class EnrollmentUiState(
             return out
         }
 
-    // Ordered by severity; drives `canSubmit`. Prerequisites are surfaced as
-    // a warning banner only, never a blocker (the backend pre-filters offers).
+    // Ordered by severity. Prerequisites are surfaced as a warning banner
+    // only, never a blocker (the backend pre-filters offers).
     val blockers: List<EnrollmentBlocker>
         get() {
             if (picks.isEmpty()) return listOf(EnrollmentBlocker.Empty)
@@ -146,12 +130,10 @@ internal data class EnrollmentUiState(
             return out
         }
 
-    // Closed = the student already finalized (or the window ended). Every
-    // screen goes read-only until "Reabrir matrícula" flips `reopened`.
+    // Closed = the student already finalized (or the window ended).
     val isReadonly: Boolean
         get() = window?.state == EnrollmentWindowState.Closed && !reopened
 
-    // Picks may only mutate while the window is open or explicitly reopened.
     val canEdit: Boolean
         get() = window?.state == EnrollmentWindowState.Open ||
             (window?.state == EnrollmentWindowState.Closed && reopened)
@@ -173,7 +155,6 @@ internal data class EnrollmentUiState(
         return disciplineById(disciplineId)?.sections?.find { it.id == pick.sectionId }
     }
 
-    // First pick of a *different* discipline clashing with a candidate section.
     fun clashFor(
         discipline: EnrollmentDiscipline,
         section: EnrollmentSection,
@@ -188,8 +169,6 @@ internal data class EnrollmentUiState(
 }
 
 internal sealed interface EnrollmentIntent : UiIntent {
-    // Status screen mount: re-anchors the countdown clock, full-loads on
-    // first entry, silently refreshes the catalogue afterwards.
     data object Enter : EnrollmentIntent
     data object Retry : EnrollmentIntent
     data class QueryChanged(
@@ -209,8 +188,6 @@ internal sealed interface EnrollmentIntent : UiIntent {
         val disciplineId: Long,
         val value: Boolean,
     ) : EnrollmentIntent
-
-    // "Reabrir matrícula" on the closed status hub.
     data object Reopen : EnrollmentIntent
     data object Submit : EnrollmentIntent
     data object DismissSubmitError : EnrollmentIntent
@@ -220,10 +197,7 @@ internal sealed interface EnrollmentEffect : UiEffect {
     data object Submitted : EnrollmentEffect
 }
 
-// ───────── pure section/slot helpers (mirror iOS `Enrollment.swift`) ─────────
-
-// "13:30" or "13:30:00" → minutes since midnight; malformed slots collapse
-// to 0 and are dropped by `hasSchedule` upstream when empty.
+// "13:30" or "13:30:00" → minutes since midnight; malformed slots collapse to 0.
 internal fun slotMinutes(time: String): Int {
     val parts = time.split(':')
     val hours = parts.getOrNull(0)?.toIntOrNull() ?: return 0
@@ -245,7 +219,6 @@ internal fun slotsOverlap(
         slotMinutes(a.start) < slotMinutes(b.end) &&
         slotMinutes(b.start) < slotMinutes(a.end)
 
-// First weekday where any pair of slots overlaps, else null.
 internal fun conflictDay(
     a: EnrollmentSection,
     b: EnrollmentSection,
@@ -284,8 +257,6 @@ internal fun groupedByPeriod(list: List<EnrollmentDiscipline>): List<EnrollmentP
         .map { (period, items) -> EnrollmentPeriodGroup(period, items) }
         .sortedWith(compareBy({ it.period == 0 }, { it.period }))
 
-// Single source of pick defaults: `allowsOther` seeds from the section flag,
-// `waitlist` auto-sets when picking a full section under a queue window.
 internal fun makePick(
     window: EnrollmentWindow?,
     discipline: EnrollmentDiscipline,
@@ -298,9 +269,7 @@ internal fun makePick(
         waitlist = section.seats.isFull && window?.useQueue == true,
     )
 
-// Resume mechanism: rebuild picks from sections flagged `selected` by the
-// backend. The wire doesn't carry saved toggle values, so they reset to
-// defaults.
+// The wire doesn't carry saved toggle values, so they reset to defaults.
 internal fun preseedPicks(
     window: EnrollmentWindow?,
     disciplines: List<EnrollmentDiscipline>,

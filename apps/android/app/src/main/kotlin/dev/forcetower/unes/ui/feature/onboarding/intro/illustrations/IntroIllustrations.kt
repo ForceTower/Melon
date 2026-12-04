@@ -54,11 +54,6 @@ import dev.forcetower.unes.designsystem.theme.MelonMotion
 import dev.forcetower.unes.designsystem.theme.melon
 import kotlinx.coroutines.delay
 
-// Slide illustrations for the intro carousel (dc `UNES Onboarding - Android`).
-// All mock content lives in strings.xml; colors come from the theme.
-
-// ──────────────── 1 · Horário (mini timetable) ────────────────
-
 private val ScheduleRowHeight = 50.dp
 private val ScheduleGap = 6.dp
 
@@ -207,8 +202,6 @@ private fun ScheduleBlock(
     }
 }
 
-// ──────────────── 2 · Notas (coefficient + bars) ────────────────
-
 private data class GradeBar(
     val labelRes: Int,
     val height: Dp,
@@ -317,8 +310,6 @@ private fun GrowingBar(
             .background(color),
     )
 }
-
-// ──────────────── 3 · Recados (inbox cards) ────────────────
 
 @Composable
 internal fun MessagesIllustration() {
@@ -439,8 +430,6 @@ private fun MessageCard(
         }
     }
 }
-
-// ──────────────── 4 · Notificações (lockscreen stack) ────────────────
 
 @Composable
 internal fun NotificationsIllustration() {

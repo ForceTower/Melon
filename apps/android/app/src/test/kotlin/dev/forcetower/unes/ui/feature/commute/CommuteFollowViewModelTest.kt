@@ -28,7 +28,6 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 
-// Following the bus in notifications from "Seguindo o 087".
 @OptIn(ExperimentalCoroutinesApi::class)
 internal class CommuteFollowViewModelTest {
     private val now = Instant.parse("2026-10-02T09:50:00Z")

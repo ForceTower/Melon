@@ -6,9 +6,6 @@ import dev.forcetower.melon.core.sync.domain.model.SyncError
 import dev.forcetower.melon.core.sync.domain.repository.MirrorRepository
 import javax.inject.Inject
 
-// Pulls a single page of the inbox and applies it to the local mirror.
-// First-page-only is the caller's choice (pass `cursor = null`); for full
-// pagination, the caller chains invocations using each result's nextCursor.
 class SyncMessagesUseCase @Inject internal constructor(
     private val mirror: MirrorRepository,
 ) {

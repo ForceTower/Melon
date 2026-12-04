@@ -102,11 +102,6 @@ import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.delay
 
-// Paginated results (dc `BibliotecaScreen` "resultados" scenarios): server
-// total + aggregate freshness, degradation banners, sort/facet chips, and the
-// edge-to-edge list fed by androidx.paging — each row consults availability
-// lazily as it becomes visible. Also owns the "busca ampla" and "nada
-// encontrado" guard states and the Refinar sheet.
 @Composable
 internal fun LibraryResultsScreen(
     query: String,
@@ -228,8 +223,6 @@ internal fun LibraryResultsScreen(
     }
 }
 
-// The query pill (back + query/scope + close, all routes back to the entry
-// screen) and the tune button carrying the active-filter badge.
 @Composable
 private fun ResultsTopBar(
     query: String,
@@ -346,8 +339,7 @@ private fun ResultsTopBar(
     }
 }
 
-// One display entry of the list: a type-group header or a loaded row (its
-// paging index keeps append triggering even in grouped/filtered modes).
+// A loaded row's paging index keeps append triggering even in grouped/filtered modes.
 private sealed interface ResultEntry {
     data class Header(
         val type: LibraryWorkType,
@@ -531,12 +523,10 @@ private fun ResultsList(
             entries.isEmpty() && !loading && !appendLoading &&
             (session.onlyAvailable || session.activeFacetCount > 0)
         ) {
-            // Refine dead-end: the query has results, the filters hide all of
-            // them (or nothing available survived the availability filter).
             item(key = "refine-dead-end") {
                 // Touching the last loaded index keeps append moving even
                 // though no row is rendered — later pages may still contain
-                // works that pass the filter (same as the iOS sentinel).
+                // works that pass the filter.
                 if (pagingItems.itemCount > 0 && !endReached) {
                     pagingItems[pagingItems.itemCount - 1]
                 }
@@ -769,8 +759,6 @@ private fun SortAndFacetChips(
     }
 }
 
-// One catalogue row: spine mark, type/year/edition strip, title, subtitle,
-// authors, and the availability line. `onShown` fires the lazy consultation.
 @Composable
 private fun WorkRow(
     work: LibraryWork,

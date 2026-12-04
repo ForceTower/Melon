@@ -18,9 +18,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Polls `api/me/status` and writes the answer into the session store, so the
- * banner is driven by persisted state rather than by whoever happens to be on
- * screen. Failures are silent: the last known answer stands.
+ * Writes the answer into the session store, so the banner is driven by
+ * persisted state rather than by whoever happens to be on screen. Failures are
+ * silent: the last known answer stands.
  */
 class RefreshCredentialStatusUseCase @Inject internal constructor(
     private val service: CredentialStatusService,
@@ -54,7 +54,6 @@ class RefreshCredentialStatusUseCase @Inject internal constructor(
     }
 }
 
-/** Reactive banner state, persisted so it survives a cold start offline. */
 class ObserveCredentialHealthUseCase @Inject internal constructor(
     private val sessionStore: SessionStore,
 ) {
@@ -64,8 +63,8 @@ class ObserveCredentialHealthUseCase @Inject internal constructor(
 }
 
 /**
- * Submits a new portal password. The username is never sent — the server takes
- * it off the stored row, so this can't re-link a different account.
+ * The username is never sent — the server takes it off the stored row, so this
+ * can't re-link a different account.
  */
 class ReauthenticateUpstreamUseCase @Inject internal constructor(
     private val service: CredentialStatusService,

@@ -3,22 +3,13 @@ import GRDB
 
 private let log = Log.scoped("WatchStore")
 
-/// The watch's structured cache of everything the phone pushes: a slim GRDB
-/// database (schedule pattern, disciplines, grades, one status row) applied
-/// as a full transactional replace per push. Views observe it through
-/// `updates()`, so every landed push re-renders every screen reactively —
-/// the same ValueObservation pattern the phone tabs use over their mirror.
-///
-/// The file lives in the watch's App Group container so the watch widget
-/// extension can read the same data when building complication timelines.
 struct WatchStore: Sendable {
     var writer: any DatabaseWriter
 
     // MARK: Write path (the WatchConnectivity receiver is the only caller)
 
-    /// Replaces the whole cache with the pushed payload; nil (signed out)
-    /// leaves the tables empty. The local read overlay survives pushes —
-    /// only rows for messages that left the payload (or a sign-out) go.
+    /// The local read overlay survives pushes — only rows for messages that
+    /// left the payload (or a sign-out) go.
     func apply(_ snapshot: WatchSnapshot?) async throws {
         try await writer.write { db in
             try WatchStatusRecord.deleteAll(db)
@@ -130,8 +121,6 @@ struct WatchStore: Sendable {
 
     // MARK: Read path
 
-    /// Emits the whole cached dataset on subscription and again after every
-    /// applied push; nil while signed out (or never synced).
     func updates() -> AsyncValueObservation<WatchSnapshot?> {
         ValueObservation
             .tracking { db in try Self.snapshot(db) }
@@ -139,7 +128,6 @@ struct WatchStore: Sendable {
             .values(in: writer)
     }
 
-    /// One-shot read for widget timeline providers.
     func current() throws -> WatchSnapshot? {
         try writer.unsafeReentrantRead { db in try Self.snapshot(db) }
     }
@@ -242,8 +230,8 @@ struct WatchStore: Sendable {
 // MARK: - Database bootstrap
 
 extension WatchStore {
-    /// Opens (or creates) the on-disk store in the App Group container, so
-    /// the watch app and its widget extension read the same file.
+    /// Lives in the App Group container so the watch app and its widget
+    /// extension read the same file.
     static func onDisk() throws -> WatchStore {
         let folder = FileManager.default
             .containerURL(forSecurityApplicationGroupIdentifier: WidgetSnapshotStore.appGroupId)?
@@ -257,7 +245,6 @@ extension WatchStore {
         try self.init(migrating: DatabaseQueue(path: path))
     }
 
-    /// In-memory store for previews and tests.
     static func inMemory() throws -> WatchStore {
         try WatchStore(migrating: DatabaseQueue())
     }

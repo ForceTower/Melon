@@ -10,9 +10,8 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import javax.inject.Inject
 
-// Device acks for read/star state — the local overlay is the source of truth
-// and flips first; these calls just replay the state server-side so other
-// devices see it. Mirrors the ack trio in iOS `MessagesRepository+Live.swift`.
+// The local overlay is the source of truth and flips first; these calls just
+// replay the state server-side so other devices see it.
 internal class MessagesApi @Inject constructor(
     private val client: HttpClient,
 ) {

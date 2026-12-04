@@ -32,9 +32,6 @@ import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 
 /**
- * Tonal inline callout: a tinted plate carrying an icon, a bold title and a
- * one-line detail, optionally tappable.
- *
  * Pass the tint from the theme — `MaterialTheme.melon.status.warn` for
  * attention, `.status.bad` for a hard failure, `colorScheme.primary` for
  * neutral announcements.

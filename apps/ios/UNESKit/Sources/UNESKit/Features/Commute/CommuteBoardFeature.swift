@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// "Meu trajeto": the saved stop's next buses ("Meu ponto" on the way in,
-/// "Saindo da UEFS" on the way out), polled while on screen.
 @Reducer
 struct CommuteBoardFeature {
     @ObservableState
@@ -10,12 +8,10 @@ struct CommuteBoardFeature {
         var plan: CommutePlan
         var direction: TransitDirection
         var board: TransitStopBoard?
-        /// When the board arrived on this device, so a dead connection can't
-        /// keep a countdown running.
+        /// So a dead connection can't keep a countdown running.
         var boardReceivedAt: Date?
         var network: TransitNetwork?
         var loadFailed = false
-        /// The arrival "Como calculamos" explains.
         var explained: TransitArrival?
         var isExplainerPresented = false
 

@@ -43,14 +43,10 @@ interface SessionStore : AuthTokenSource {
     suspend fun currentAuthState(): AuthState
 
     /**
-     * Persists session tokens and the authenticated user.
-     *
      * `username` and `password` are the upstream (Snowpiercer) credentials —
      * they're cached in plain text so background syncs can re-authenticate
      * without prompting the user. Pass `null` for both when the login path
-     * doesn't yield upstream credentials (e.g. passkey assertion). Background
-     * Snowpiercer re-auth will be unavailable for that session until the user
-     * logs in again with username + password.
+     * doesn't yield upstream credentials (e.g. passkey assertion).
      */
     suspend fun persist(
         accessToken: String,
@@ -87,11 +83,9 @@ interface SessionStore : AuthTokenSource {
     fun observeCredentials(): Flow<UserCredentials?>
 
     /**
-     * Upserts only the cached upstream (Snowpiercer) credentials for the
-     * currently authenticated user. Used after a passkey login to backfill
-     * the credentials row from the server during the initial mirror sync,
-     * so background syncs have something to re-authenticate with. No-op if
-     * there is no current user (called outside an authenticated session).
+     * Used after a passkey login to backfill the credentials row from the
+     * server during the initial mirror sync, so background syncs have
+     * something to re-authenticate with.
      */
     suspend fun updateUpstreamCredentials(
         username: String,

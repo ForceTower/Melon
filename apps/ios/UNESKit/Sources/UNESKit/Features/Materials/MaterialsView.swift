@@ -86,7 +86,6 @@ struct MaterialsView: View {
         .padding(.horizontal, 4)
     }
 
-    /// Faint warm mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .warm, intensity: 0.5)
             .frame(height: 300)
@@ -109,8 +108,6 @@ struct MaterialsView: View {
 
 // MARK: - Hero
 
-/// The dark mesh hero selling contribution, with the saved-shelf chip once
-/// anything is bookmarked.
 private struct MaterialsHubHero: View {
     var savedCount: Int
     var onContribute: () -> Void
@@ -249,7 +246,6 @@ private struct MaterialsDisciplineCard: View {
         .materialsCard()
     }
 
-    /// Per-type mini counts with colored dots.
     private var tally: some View {
         FlowLayout(spacing: 10, lineSpacing: 4) {
             ForEach(MaterialType.allCases.filter { discipline.count(of: $0) > 0 }, id: \.self) { type in

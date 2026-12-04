@@ -2,7 +2,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The watch "Semana" screen: the weekly pattern day by day, Monday-first.
 struct WatchWeekView: View {
     let store: StoreOf<WatchAppFeature>
 

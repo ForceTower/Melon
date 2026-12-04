@@ -36,34 +36,25 @@ import dev.forcetower.unes.mvi.UiEffect
 import dev.forcetower.unes.mvi.UiIntent
 import dev.forcetower.unes.mvi.UiState
 
-// State/intents for the whole Biblioteca stack (entry, results, work detail),
-// held by the shared activity-scoped `LibraryViewModel`, plus the small
-// presentation mappings (type glyphs/hues, scope/sort/facet labels) the
-// screens share.
-
 internal data class LibraryUiState(
-    // Search entry (`api/library/overview`).
     val overview: LibraryOverview? = null,
     val overviewLoading: Boolean = false,
     val overviewFailed: Boolean = false,
     val recentsCleared: Boolean = false,
-    // Results sessions keyed by the id carried in the `LibraryResults` route —
-    // each pushed results screen keeps its own query state, like iOS's
-    // per-push `LibraryResultsFeature`.
+    // Keyed by the id carried in the `LibraryResults` route — each pushed
+    // results screen keeps its own query state.
     val sessions: Map<Int, LibrarySearchSession> = emptyMap(),
     // Availability readings and the live copies that superseded the scrape-time
     // ones, both keyed by work id and shared by rows and the detail screen.
     val readings: Map<String, LibraryReading> = emptyMap(),
     val liveCopies: Map<String, List<LibraryCopy>> = emptyMap(),
-    // An "Atualizar" pass is re-consulting the rows on screen.
     val refreshing: Boolean = false,
     // Works handed off in-memory to the detail push (route carries only the id).
     val works: Map<String, LibraryWork> = emptyMap(),
 ) : UiState
 
-// One results screen worth of query state. Terms/sort/facets are the pager
-// identity (changing them rebuilds the source); `onlyAvailable` and
-// `groupByType` are presentation-only and leave the loaded pages alone.
+// Terms/sort/facets are the pager identity (changing them rebuilds the source);
+// `onlyAvailable` and `groupByType` are presentation-only and leave the loaded pages alone.
 internal data class LibrarySearchSession(
     val id: Int,
     val terms: List<LibrarySearchTerm>,
@@ -75,7 +66,7 @@ internal data class LibrarySearchSession(
     val groupByType: Boolean = false,
 ) {
     // Pergamum gives up after 30s on unrestricted single-letter sweeps, so the
-    // client refuses to even ask — same guard as iOS `isTooBroad`.
+    // client refuses to even ask.
     val isTooBroad: Boolean
         get() = terms.size == 1 && terms.first().query.trim().length <= 2 && facets.isEmpty()
 
@@ -106,26 +97,18 @@ internal sealed interface LibraryIntent : UiIntent {
         val sessionId: Int,
         val enabled: Boolean,
     ) : LibraryIntent
-
-    // A results row composed on screen — kicks the lazy availability check.
     data class RowShown(
         val workId: String,
     ) : LibraryIntent
-
-    // Detail `.task` — check unless a reading already exists.
     data class EnsureReading(
         val workId: String,
     ) : LibraryIntent
-
-    // "Atualizar" — re-consults the rows already carrying a reading.
     data class RefreshReadings(
         val workIds: List<String>,
     ) : LibraryIntent
 }
 
 internal sealed interface LibraryEffect : UiEffect
-
-// ───────── presentation mappings ─────────
 
 @Composable
 internal fun LibraryWorkType.icon(): ImageVector =
@@ -140,7 +123,7 @@ internal fun LibraryWorkType.icon(): ImageVector =
     }
 
 // Books are the overwhelming majority, so they read neutral; the regional and
-// academic tail gets the palette accents (mirrors the dc type hue map).
+// academic tail gets the palette accents.
 @Composable
 internal fun LibraryWorkType.hue(): Color =
     when (this) {
@@ -210,9 +193,6 @@ internal fun LibraryFacetGroup.labelRes(): Int =
         LibraryFacetGroup.Year -> R.string.library_facet_year
     }
 
-// Facet value labels: type and year resolve to localized bucket names,
-// branches resolve through the known-branch registry, and free-text groups
-// (subject/author/language) trust the server label — same rules as iOS.
 @Composable
 internal fun facetValueLabel(
     group: LibraryFacetGroup,
@@ -244,7 +224,6 @@ internal fun LibraryYearBucket.labelRes(): Int =
         LibraryYearBucket.Unknown -> R.string.library_year_none
     }
 
-// Preview fixture — the design's flagship record (Anton's Cálculo), trimmed.
 internal fun libraryPreviewWork(): LibraryWork =
     LibraryWork(
         id = "4278",

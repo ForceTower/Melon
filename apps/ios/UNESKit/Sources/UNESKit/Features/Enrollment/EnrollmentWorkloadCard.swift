@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The workload meter: hours picked against the window's min–max band, with
-/// the status chip and the tick-marked track.
 struct EnrollmentWorkloadCard: View {
     var totalHours: Int
     var minHours: Int
@@ -90,7 +88,6 @@ struct EnrollmentWorkloadCard: View {
                 RoundedRectangle(cornerRadius: 4, style: .continuous)
                     .fill(UNESColor.surface3)
 
-                // The allowed min–max band.
                 Rectangle()
                     .fill(EnrollmentTone.ok.opacity(0.2))
                     .frame(width: position(maxHours) - position(minHours))

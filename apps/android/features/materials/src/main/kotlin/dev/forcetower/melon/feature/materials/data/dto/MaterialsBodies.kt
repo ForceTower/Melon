@@ -9,8 +9,7 @@ import dev.forcetower.melon.feature.materials.domain.model.MaterialUploader
 import dev.forcetower.melon.feature.materials.domain.model.MaterialsDiscipline
 import kotlinx.serialization.Serializable
 
-// Wire bodies for `api/materials/*`. Field names/optionality mirror the iOS
-// DTOs in `MaterialsRepository+Live.swift` — that file defined the contract
+// The iOS DTOs in `MaterialsRepository+Live.swift` defined this contract
 // client-first, so both platforms must decode the same shapes.
 
 @Serializable
@@ -125,9 +124,8 @@ internal data class MaterialSubmitRequest(
     val pages: Int,
 )
 
-// ───────── wire → domain ─────────
-// Unknown enum raw values drop the whole element (same `compactMap` posture
-// as iOS) so a future server-side type never renders as garbage.
+// Unknown enum raw values drop the whole element so a future server-side type
+// never renders as garbage.
 
 internal fun MaterialBody.toDomain(): Material? {
     val type = MaterialType.fromWire(type) ?: return null

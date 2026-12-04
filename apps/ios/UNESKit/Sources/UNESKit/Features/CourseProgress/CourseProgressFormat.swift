@@ -6,7 +6,6 @@ enum CourseProgressFormat {
         .localized(.courseProgressHours(count(value, locale: locale)))
     }
 
-    /// Grouped integer — "4.040" / "4,040".
     static func count(_ value: Int, locale: Locale = .autoupdatingCurrent) -> String {
         value.formatted(.number.grouping(.automatic).locale(locale))
     }

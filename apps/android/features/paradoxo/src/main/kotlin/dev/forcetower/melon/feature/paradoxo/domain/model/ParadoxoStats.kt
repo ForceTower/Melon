@@ -3,9 +3,6 @@ package dev.forcetower.melon.feature.paradoxo.domain.model
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
-// Grade-severity band keyed by a 0–10 mean. Thresholds mirror iOS
-// `ParadoxoTier(mean:)` — the labels (generoso/justo/equilibrado/exigente/
-// rigoroso) and tones live on the presentation side.
 enum class ParadoxoTier {
     Generous,
     Fair,
@@ -34,15 +31,9 @@ enum class ParadoxoShapeKind {
     Regular,
 }
 
-// Client-side statistics over the server aggregates. Everything else
-// (pulse selection, rankings, myPercentile) is server-computed. Mirrors
-// iOS `ParadoxoStats`.
 object ParadoxoStats {
 
-    // Classifies an 11-bucket (grade 0…10) share distribution by where its
-    // mass sits: two interior peaks above 8% → bimodal; single peak at the
-    // low/high end → strict/lenient; weighted mean in the 6–7.5 band →
-    // balanced; anything else → regular.
+    // Expects an 11-bucket (grade 0…10) share distribution.
     fun shapeKind(distribution: List<Double>): ParadoxoShapeKind {
         if (distribution.size < 3) return ParadoxoShapeKind.Regular
         var peaks = 0
@@ -75,9 +66,6 @@ object ParadoxoStats {
         return (below * 100).roundToInt()
     }
 
-    // Semester-to-semester steadiness: 100 at zero deviation, hitting 0 once
-    // the population stddev of the means reaches 2.5 grade points. Null when
-    // there aren't at least two semesters to compare.
     fun consistency(history: List<Double>): Int? {
         if (history.size < 2) return null
         val mean = history.sum() / history.size

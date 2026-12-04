@@ -1,9 +1,8 @@
 import Foundation
 
-/// One semester's mirrored scope, in record form. Both the wire payload
-/// (`SemesterPayloadDTO.snapshot`) and the local mirror (`MirrorStore`)
-/// produce this shape, so the Home and Ready mappings cannot drift between
-/// the network and database paths.
+/// Both the wire payload (`SemesterPayloadDTO.snapshot`) and the local mirror
+/// (`MirrorStore`) produce this shape, so the Home and Ready mappings cannot
+/// drift between the network and database paths.
 struct SemesterSnapshot: Equatable, Sendable {
     var semester: SemesterRecord
     var disciplines: [DisciplineRecord] = []

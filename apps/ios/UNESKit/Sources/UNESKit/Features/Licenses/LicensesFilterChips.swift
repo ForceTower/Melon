@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The horizontally scrolling family filter pills: "Todos" plus one chip
-/// per license family, tinted with the family tone while active.
 struct LicensesFilterChips: View {
     var active: LicenseFamily?
     var onChange: (LicenseFamily?) -> Void

@@ -46,8 +46,6 @@ import dev.forcetower.unes.designsystem.foundation.fadeUpOnAppear
 import dev.forcetower.unes.designsystem.foundation.scaleInOnAppear
 import dev.forcetower.unes.designsystem.theme.melon
 
-// One schedule activity: category hero, description, signup notice, hosts
-// and the venue link. Mirrors iOS `CampusEventActivityScreen`.
 @Composable
 internal fun CampusEventActivityScreen(
     activityId: String,

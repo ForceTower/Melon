@@ -8,11 +8,8 @@ import dev.forcetower.melon.feature.library.domain.model.LibrarySearchRequest
 import dev.forcetower.melon.feature.library.domain.model.LibraryWork
 import dev.forcetower.melon.feature.library.domain.usecase.SearchLibraryUseCase
 
-// Offset-keyed source over `api/library/search`. The server owns sorting,
-// faceting and the total; each load is one page of 25. The result set can
-// shift between pages when the server-side cache refreshes mid-scroll, so ids
-// already emitted by this source instance are dropped — same posture as the
-// iOS append filter.
+// The result set can shift between pages when the server-side cache refreshes
+// mid-scroll, so ids already emitted by this source instance are dropped.
 internal class LibraryPagingSource(
     private val search: SearchLibraryUseCase,
     private val request: LibrarySearchRequest,

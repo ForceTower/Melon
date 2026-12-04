@@ -31,9 +31,9 @@ import dev.forcetower.unes.designsystem.components.MelonPrimaryButton
 import dev.forcetower.unes.designsystem.theme.melon
 
 /**
- * Explains why Home stopped syncing while the network re-signs the API's TLS
- * (campus Fortinet, antivirus HTTPS inspection). Nothing here can fix it; the
- * retry only checks whether the student already moved to another network.
+ * Nothing here can fix the interception (campus Fortinet, antivirus HTTPS
+ * inspection); the retry only checks whether the student already moved to
+ * another network.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

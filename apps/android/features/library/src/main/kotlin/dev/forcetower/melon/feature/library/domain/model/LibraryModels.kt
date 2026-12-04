@@ -2,17 +2,13 @@ package dev.forcetower.melon.feature.library.domain.model
 
 import kotlin.time.Instant
 
-// Biblioteca — the university library catalogue (Pergamum). Ports the iOS
-// domain in `UNESKit/Domain/Models/Library.swift`, which defined the model
-// client-first. The catalogue's raw strings are dirty (titles carry editions
-// and trailing junk, the year is text, the ISBN field mixes notes with the
-// number), so parsing happens at the edge and the UI stays honest about what
-// the catalogue actually holds.
+// The catalogue's raw strings are dirty (titles carry editions and trailing
+// junk, the year is text, the ISBN field mixes notes with the number), so
+// parsing happens at the edge and the UI stays honest about what the catalogue
+// actually holds.
 
 enum class LibraryError { Connection }
 
-// / Work types as the catalogue classifies them. Books are the overwhelming
-// / majority, so an unmapped upstream type reads as the neutral case.
 enum class LibraryWorkType(
     val wire: String,
 ) {
@@ -31,22 +27,18 @@ enum class LibraryWorkType(
     }
 }
 
-// / A campus library. The backend maps upstream branches to the known slugs
-// / where it can; anything it cannot map still arrives with its code and name,
-// / so this is a data class rather than a closed enum.
+// The backend maps upstream branches to the known slugs where it can; anything
+// it cannot map still arrives with its code and name, so this is a data class
+// rather than a closed enum.
 data class LibraryBranch(
     /** Stable identity — the app slug when known, else the upstream code. */
     val id: String,
     val sigla: String,
     val name: String,
     val campus: String?,
-    /**
-     * On the student's own campus — an available copy here means "walk over
-     * and pick it up today".
-     */
+    /** On the student's own campus. */
     val isNear: Boolean,
 ) {
-    /** Compact label for refine rows. */
     val shortName: String get() = shortNames[id] ?: name
 
     companion object {
@@ -79,7 +71,7 @@ data class LibraryBranch(
             isNear = false,
         )
 
-        /** The mapped campus libraries, in display order. */
+        /** In display order. */
         val known = listOf(central, health, lencois, santoAntonio)
 
         private val shortNames = mapOf(
@@ -91,7 +83,6 @@ data class LibraryBranch(
     }
 }
 
-// / One physical copy's circulation status.
 sealed interface LibraryCopyStatus {
     data object Available : LibraryCopyStatus
 
@@ -121,15 +112,14 @@ data class LibraryCopy(
     val status: LibraryCopyStatus,
 )
 
-// / One label/value row of the catalogue record ("ficha"). Labels come from
-// / the catalogue itself — an ordered listing, not a schema.
+// Labels come from the catalogue itself — an ordered listing, not a schema.
 data class LibraryRecordField(
     val label: String,
     val value: String,
 )
 
-// / The `obra` string decomposed: title, subtitle, inline edition, and the
-// / trailing "/ 0000" junk the catalogue appends.
+// The `obra` string decomposed: title, subtitle, inline edition, and the
+// trailing "/ 0000" junk the catalogue appends.
 data class LibraryWorkTitle(
     val title: String,
     val subtitle: String? = null,
@@ -138,7 +128,7 @@ data class LibraryWorkTitle(
     val junkYear: String? = null,
 )
 
-// / `ano_publicacao` is text in the source; sometimes it isn't a year at all.
+// `ano_publicacao` is text in the source; sometimes it isn't a year at all.
 sealed interface LibraryYear {
     data class Year(
         val text: String,
@@ -158,7 +148,6 @@ data class LibraryIsbn(
     val note: String?,
 )
 
-// / One catalogue work, keeping the record's dirty raw strings.
 data class LibraryWork(
     /** The catalogue's `cod_acervo`. */
     val id: String,
@@ -202,13 +191,9 @@ data class LibraryWork(
     val isbn: LibraryIsbn?
         get() = rawIsbn?.takeIf { it.isNotEmpty() }?.let(::parseIsbn)
 
-    /**
-     * Edition for the meta line — the one parsed out of the title wins over
-     * the (rarer) dedicated field.
-     */
+    /** The one parsed out of the title wins over the (rarer) dedicated field. */
     val edition: String? get() = parsedTitle.edition
 
-    /** Numeric year for sorting; unparseable years read as 0. */
     val sortYear: Int
         get() = (year as? LibraryYear.Year)?.text?.toIntOrNull() ?: 0
 
@@ -338,9 +323,8 @@ data class LibraryWork(
     }
 }
 
-// / Copy counts with missing copies excluded from every denominator: a title
-// / with 122 catalogued copies and 22 missing reads "51 de 100", never
-// / "51 de 122".
+// Missing copies are excluded from every denominator: a title with 122
+// catalogued copies and 22 missing reads "51 de 100", never "51 de 122".
 data class LibraryAvailability(
     val available: Int,
     val onLoan: Int,
@@ -363,17 +347,11 @@ data class LibraryAvailability(
         val areas: List<String>,
     )
 
-    /** Copies that circulate at all — local-use ones never leave the building. */
     val lendable: Int get() = total - localUse
 
     enum class Verdict {
-        /** At least one copy free on a shelf. */
         Available,
-
-        /** Every circulating copy is out. */
         AllOnLoan,
-
-        /** Nothing circulates — reference-only material. */
         LocalUseOnly,
     }
 
@@ -384,14 +362,12 @@ data class LibraryAvailability(
             else -> Verdict.AllOnLoan
         }
 
-    /** A free copy on the student's own campus. */
     val hasNearAvailable: Boolean
         get() = branches.any { it.branch.isNear && it.available > 0 }
 }
 
-// / One consultation of the circulation system. The catalogue itself is
-// / reliable; the copy counts are only as good as the last time Pergamum
-// / answered — the UI always says when that was.
+// The catalogue itself is reliable; the copy counts are only as good as the
+// last time Pergamum answered — the UI always says when that was.
 sealed interface LibraryReading {
     data class Fresh(
         val checkedAt: Instant,
@@ -406,7 +382,6 @@ sealed interface LibraryReading {
     data object Unavailable : LibraryReading
 }
 
-// / The availability endpoint's answer: the reading plus the live copies.
 data class LibraryAvailabilitySnapshot(
     val reading: LibraryReading,
     val copies: List<LibraryCopy>,
@@ -428,8 +403,7 @@ enum class LibrarySearchScope(
     }
 }
 
-// / How an advanced-search term joins the one before it — E / OU / NÃO.
-// / Wire values are the contract.
+// How a term joins the one before it — E / OU / NÃO. Wire values are the contract.
 enum class LibrarySearchOperator(
     val wire: String,
 ) {
@@ -438,8 +412,7 @@ enum class LibrarySearchOperator(
     Not("not"),
 }
 
-// / One term of a (possibly boolean) catalogue search. A plain search is a
-// / single term; the advanced sheet sends up to three.
+// A plain search is a single term; the advanced sheet sends up to three.
 data class LibrarySearchTerm(
     val query: String,
     val scope: LibrarySearchScope,
@@ -447,7 +420,7 @@ data class LibrarySearchTerm(
     val op: LibrarySearchOperator = LibrarySearchOperator.And,
 )
 
-// / Compact one-line rendering — "cálculo + guidorizzi − geometria".
+// "cálculo + guidorizzi − geometria"
 fun List<LibrarySearchTerm>.displayQuery(): String {
     val first = firstOrNull() ?: return ""
     return drop(1).fold(first.query) { text, term ->
@@ -485,18 +458,16 @@ enum class LibraryFacetGroup(
     }
 }
 
-// / One refine option with its count over the unfiltered result set.
+// `count` is over the unfiltered result set.
 data class LibraryFacetValue(
     val key: String,
     val label: String,
     val count: Int,
 )
 
-// / Selected facet keys per group. Within a group selections add up (OR);
-// / across groups they narrow (AND).
+// Within a group selections add up (OR); across groups they narrow (AND).
 typealias LibraryFacetSelection = Map<LibraryFacetGroup, Set<String>>
 
-// / Publication-decade buckets for the year facet.
 enum class LibraryYearBucket(
     val wire: String,
 ) {
@@ -513,9 +484,9 @@ enum class LibraryYearBucket(
     }
 }
 
-// / One page of a search response. Sorting, faceting and pagination run
-// / server-side over the full result set; [facets] counts the unfaceted set
-// / and is identical on every page of the same query.
+// Sorting, faceting and pagination run server-side over the full result set;
+// `facets` counts the unfaceted set and is identical on every page of the
+// same query.
 data class LibrarySearchPage(
     val works: List<LibraryWork>,
     val total: Int,
@@ -523,7 +494,6 @@ data class LibrarySearchPage(
     val facets: Map<LibraryFacetGroup, List<LibraryFacetValue>>,
 )
 
-// / One search call: the terms plus the server-side page/sort/facet options.
 data class LibrarySearchRequest(
     val terms: List<LibrarySearchTerm>,
     val sort: LibrarySort = LibrarySort.Relevance,
@@ -540,8 +510,6 @@ data class LibraryRecentSearch(
     val id: String get() = "${scope.wire}|$query"
 }
 
-// / The search-entry payload: recent searches plus the "novas no acervo"
-// / shelf (which arrives in the degraded record shape).
 data class LibraryOverview(
     val recents: List<LibraryRecentSearch>,
     val newAcquisitions: List<LibraryWork>,

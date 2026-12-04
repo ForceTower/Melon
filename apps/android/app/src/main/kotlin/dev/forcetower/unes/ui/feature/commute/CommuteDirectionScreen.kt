@@ -47,9 +47,6 @@ import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.mvi.collectAsEffect
 
-// Setup, step 1: which trips the student wants help with. Also the way back
-// into setup from "Meu trajeto", where it offers removing the plan (dc
-// `MeuTrajetoScreen` · Direção; iOS `CommuteDirectionView`).
 @Composable
 internal fun CommuteDirectionScreen(
     onBack: () -> Unit,
@@ -180,8 +177,6 @@ internal fun CommuteDirectionContent(
     }
 }
 
-// A direction card: tonal icon tile, title + body, and an M3 checkbox — the
-// design's "checkbox for what can be more than one".
 @Composable
 private fun DirectionOption(
     direction: TransitDirection,

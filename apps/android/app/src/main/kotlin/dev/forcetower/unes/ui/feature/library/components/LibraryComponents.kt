@@ -56,10 +56,6 @@ import dev.forcetower.unes.ui.feature.library.icon
 import dev.forcetower.unes.ui.feature.library.labelRes
 import kotlin.time.Instant
 
-// Shared chrome for the Biblioteca screens: the spine mark that stands in for
-// covers (Pergamum provides none), availability rendering, the freshness
-// stamp, and the small plates/notes the three screens share.
-
 @Composable
 internal fun LibraryBackButton(
     onBack: () -> Unit,
@@ -74,8 +70,6 @@ internal fun LibraryBackButton(
     }
 }
 
-// Scope/restrict chip in the design's accent treatment: selected = soft
-// accent-tinted container with accent label + check, unselected = outlined.
 // M3 FilterChip defaults would pull the magenta secondaryContainer instead.
 @Composable
 internal fun LibraryFilterChip(
@@ -152,7 +146,6 @@ internal fun LibrarySectionLabel(
     )
 }
 
-// Tinted info plate — the catalogue disclaimers.
 @Composable
 internal fun LibraryInfoNote(
     text: String,
@@ -181,8 +174,6 @@ internal fun LibraryInfoNote(
     }
 }
 
-// The spine mark standing in for a cover: type stripe + glyph and the
-// classification split into its big first token ("515") and the cutter tail.
 // The catalogue's occasional T/C/P prefixes are shelf-area markers, not part
 // of the classification the student walks to.
 @Composable
@@ -247,7 +238,6 @@ internal fun LibraryWorkMark(
     }
 }
 
-// Uppercase type chip — "LIVRO", "CORDEL" — in the type hue.
 @Composable
 internal fun LibraryTypeTag(
     work: LibraryWork,
@@ -284,8 +274,7 @@ internal fun LibraryAvailability.verdictTone(): LibraryVerdictTone =
         LibraryAvailability.Verdict.LocalUseOnly -> LibraryVerdictTone.Other
     }
 
-// Verdict headline — "51 de 100 disponíveis" / "Nenhum disponível" /
-// "Só consulta local". Missing copies are already outside the denominator.
+// Missing copies are already outside the denominator.
 @Composable
 internal fun LibraryAvailability.verdictHead(): String =
     when (verdict) {
@@ -297,9 +286,6 @@ internal fun LibraryAvailability.verdictHead(): String =
             stringResource(R.string.library_availability_local)
     }
 
-// The one-line availability slot on a result row: shimmer while consulting,
-// an honest "couldn't read it" when Pergamum is down, or the verdict dot +
-// counts + where.
 @Composable
 internal fun LibraryRowAvailability(
     work: LibraryWork,
@@ -386,8 +372,7 @@ internal fun LibraryRowAvailability(
     }
 }
 
-// "Verificado há 2 min" / "Última leitura conhecida" / "Pergamum não
-// respondeu" + the Atualizar action. `reading` is the screen's aggregate.
+// `reading` is the screen's aggregate.
 @Composable
 internal fun LibraryFreshnessRow(
     reading: LibraryReading?,
@@ -453,7 +438,6 @@ internal fun LibraryFreshnessRow(
     }
 }
 
-// Tappable suggestion plate for the "busca ampla" / "nada encontrado" states.
 @Composable
 internal fun LibrarySuggestionRow(
     icon: ImageVector,

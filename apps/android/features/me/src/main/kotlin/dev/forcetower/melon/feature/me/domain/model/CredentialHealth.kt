@@ -20,9 +20,7 @@ data class CredentialHealth(
     val username: String?,
 )
 
-/** Why a re-auth submission failed, so the sheet can pick the right message. */
 sealed interface ReauthError {
-    /** The portal rejected the password. */
     data object InvalidPassword : ReauthError
 
     /** Upstream is down or unreachable — worth retrying, password untouched. */

@@ -102,7 +102,6 @@ struct ScheduleView: View {
         }
     }
 
-    /// The accent week line under the system large title.
     private func eyebrow(_ overview: ScheduleOverview) -> some View {
         Text(weekLabel(overview))
             .textCase(.uppercase)
@@ -139,7 +138,6 @@ struct ScheduleView: View {
         .padding(EdgeInsets(top: 14, leading: 20, bottom: 12, trailing: 20))
     }
 
-    /// Dark pill jumping the strip back to today.
     private var todayButton: some View {
         Button {
             store.send(.todayTapped)
@@ -198,7 +196,6 @@ struct ScheduleView: View {
         .frame(maxHeight: .infinity)
     }
 
-    /// Faint warm mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .warm, intensity: 0.5)
             .frame(height: 300)

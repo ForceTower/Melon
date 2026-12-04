@@ -192,7 +192,6 @@ struct EnrollmentSessionTests {
 }
 
 extension EnrollmentSession {
-    /// Test helper: swap a discipline's picked section keeping the toggles.
     fileprivate mutating func setSection(_ sectionId: Int64, forDiscipline disciplineId: Int64) {
         guard let index = picks.firstIndex(where: { $0.disciplineId == disciplineId }) else { return }
         picks[index].sectionId = sectionId

@@ -37,30 +37,21 @@ import dev.forcetower.melon.feature.courseprogress.domain.model.CurriculumEntryS
 import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 
-// How a slot's outline is drawn. The design's rule is that a situation is
-// never carried by color alone: each one pairs a distinct glyph with a
-// distinct edge treatment, so the grid stays readable in greyscale and for
-// color-blind readers.
+// A situation is never carried by color alone: each one pairs a distinct glyph with a
+// distinct edge treatment, so the grid stays readable in greyscale and for color-blind readers.
 internal enum class CurriculumStatusEdge { Solid, Thick, Dashed, Hatch, Faint }
 
 @Immutable
 internal data class CurriculumStatusStyle(
     val tone: Color,
-    // Fraction of `tone` washed behind the slot; 0 leaves it on the card.
     val fillAlpha: Float,
     val edge: CurriculumStatusEdge,
     val icon: ImageVector,
     val label: String,
-    // Abbreviated for chips and grid cells.
     val shortLabel: String,
-    // "Cumprida" is the only one that reads as a finished, filled mark.
     val filled: Boolean,
 )
 
-// Situation → theme tone. Every color routes through an existing token:
-// approval/failure ride the semantic status trio, "cursando" and "apto" take
-// palette hues already used elsewhere in the app, and the two inert
-// situations fall back to the neutral outlines so they recede.
 @Composable
 @ReadOnlyComposable
 internal fun curriculumStatusTone(status: CurriculumEntryStatus): Color =
@@ -123,11 +114,8 @@ private fun curriculumStatusShortLabelRes(status: CurriculumEntryStatus): Int =
         else -> curriculumStatusLabelRes(status)
     }
 
-// Paints a slot's plate: the tonal wash plus the edge treatment its situation
-// owns. `Modifier.border` would cover the plain outlines, but dashed and
-// hatched need their own passes — and those two are the whole point of the
-// treatment, reading as "interrupted" and "paused" at a glance. Callers clip
-// to the same corner so the hatch stays inside the slot.
+// `Modifier.border` would cover the plain outlines, but dashed and hatched need their own
+// passes. Callers clip to the same corner so the hatch stays inside the slot.
 internal fun Modifier.curriculumSlotSurface(
     style: CurriculumStatusStyle,
     corner: Dp,
@@ -164,7 +152,6 @@ internal fun Modifier.curriculumSlotSurface(
 
 private val DashedEdge = PathEffect.dashPathEffect(floatArrayOf(9f, 7f))
 
-// 45° stripes — the "trancada" treatment.
 private fun DrawScope.drawHatch(color: Color) {
     val step = 9.dp.toPx()
     var x = -size.height
@@ -180,8 +167,6 @@ private fun DrawScope.drawHatch(color: Color) {
     }
 }
 
-// The square glyph that stands for a slot everywhere: períodos rows, the map,
-// the grid cells and the detail sheet. Always icon + shape, never color alone.
 @Composable
 internal fun CurriculumStatusBadge(
     status: CurriculumEntryStatus,

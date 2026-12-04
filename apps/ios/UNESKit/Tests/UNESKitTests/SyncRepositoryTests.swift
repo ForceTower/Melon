@@ -4,7 +4,6 @@ import Testing
 
 @testable import UNESKit
 
-/// The live backfill against a stubbed wire and a real in-memory mirror.
 struct SyncRepositoryTests {
     private let now = Date(timeIntervalSince1970: 1_790_946_000)
 

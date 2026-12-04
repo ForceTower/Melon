@@ -1,14 +1,13 @@
 import SwiftUI
 
-/// The user avatar circle: profile picture when one is set, the gradient
-/// monogram otherwise. The monogram stays underneath as the loading/error
-/// fallback — the photo simply paints over it once it arrives.
+/// The monogram stays underneath as the loading/error fallback — the photo
+/// simply paints over it once it arrives.
 struct UNESAvatar: View {
     var name: String?
     var imageUrl: String?
     var size: CGFloat
     var fontSize: CGFloat
-    /// Monogram backdrop; defaults to the identity gradient the Eu hero uses.
+    /// Defaults to the identity gradient the Eu hero uses.
     var stops: [Gradient.Stop] = [
         .init(color: UNESColor.amber, location: 0),
         .init(color: UNESColor.coral, location: 0.55),

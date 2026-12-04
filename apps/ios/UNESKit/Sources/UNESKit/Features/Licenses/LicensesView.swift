@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Licenças, end to end: the always-dark distribution hero, search + family
-/// filter, the grouped dependency cards with expandable rows, and the SBOM
-/// footer. The inline nav title fades in as the large header scrolls away.
 struct LicensesView: View {
     let store: StoreOf<LicensesFeature>
     @State private var titleProgress: CGFloat = 0
@@ -142,7 +139,6 @@ struct LicensesView: View {
         }
     }
 
-    /// Faint warm mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .warm, intensity: 0.5)
             .frame(height: 320)

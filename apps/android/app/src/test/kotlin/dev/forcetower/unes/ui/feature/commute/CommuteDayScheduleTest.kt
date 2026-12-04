@@ -8,7 +8,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-// Which leg the Hoje line asks about: in until the first class, home after.
 internal class CommuteDayScheduleTest {
     private val toCampus = CommuteLeg("3203", "Av. Maria Quitéria, 3203", "Queimadinha", listOf("087"), 5)
     private val fromCampus = CommuteLeg("2452", "Av. Transnordestina", "Novo Horizonte (Saída)", listOf("087"), 3)

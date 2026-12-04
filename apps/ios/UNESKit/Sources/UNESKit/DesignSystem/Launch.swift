@@ -23,9 +23,8 @@ struct LaunchTile: View {
     }
 }
 
-/// What blooms in behind the tile once the app is live: the warm mesh under
-/// the splash scrim. Layered over `UNESColor.darkBg`, which the launch
-/// screen's `LaunchBackground` color mirrors.
+/// Layered over `UNESColor.darkBg`, which the launch screen's
+/// `LaunchBackground` color mirrors.
 struct LaunchBackdrop: View {
     var body: some View {
         ZStack {

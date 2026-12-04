@@ -3,8 +3,6 @@ import Foundation
 
 private let log = Log.scoped("Spotlight")
 
-/// Keeps the on-device Spotlight index fed: observes the mirror's Spotlight
-/// projection and applies coalesced diffs through the app target's writer.
 @DependencyClient
 struct SpotlightSyncClient: Sendable {
     /// Runs for the app's whole lifetime; cancelling the task stops it.
@@ -32,8 +30,8 @@ extension DependencyValues {
     }
 }
 
-/// One kind's worth of items to write. The loop sends one kind per call so
-/// a failed write only holds back that kind's ledger update.
+/// The loop sends one kind per call so a failed write only holds back that
+/// kind's ledger update.
 public struct SpotlightIndexBatch: Sendable {
     public var disciplines: [SpotlightDiscipline] = []
     public var messages: [SpotlightMessage] = []
@@ -43,7 +41,6 @@ public struct SpotlightIndexBatch: Sendable {
     public var personalEvents: [SpotlightPersonalEvent] = []
 }
 
-/// Entity identifiers to remove, per kind.
 public struct SpotlightDeleteBatch: Sendable {
     public var disciplineIds: [String] = []
     public var messageIds: [String] = []
@@ -53,9 +50,8 @@ public struct SpotlightDeleteBatch: Sendable {
     public var personalEventIds: [String] = []
 }
 
-/// The `CSSearchableIndex` boundary, implemented by the app target (the
-/// `AppEntity` types live there next to the app's catalog); UNESKit owns
-/// everything up to it — observation, coalescing, diffing, the ledger.
+/// Implemented by the app target: the `AppEntity` types live there next to
+/// the app's catalog.
 public protocol SpotlightIndexWriter: Sendable {
     func index(_ batch: SpotlightIndexBatch) async throws
     func delete(_ batch: SpotlightDeleteBatch) async throws
@@ -66,8 +62,6 @@ public protocol SpotlightIndexWriter: Sendable {
     func disciplinesDidChange() async
 }
 
-/// Everything the app target needs from the package for Spotlight: the
-/// indexer installation and the entity-query lookups.
 public enum SpotlightSupport {
     /// Called once from `AppDelegate.didFinishLaunching`, before any scene
     /// task reads dependencies.
@@ -86,7 +80,6 @@ public enum SpotlightSupport {
             .spotlightDisciplines(ids: identifiers, now: date.now)) ?? []
     }
 
-    /// Active semester's disciplines in Turmas order.
     public static func suggestedDisciplines() async -> [SpotlightDiscipline] {
         @Dependency(\.database) var database
         @Dependency(\.date) var date
@@ -118,7 +111,6 @@ public enum SpotlightSupport {
             .spotlightEvaluations(ids: identifiers, now: date.now)) ?? []
     }
 
-    /// Scheduled pending evaluations, soonest first.
     public static func suggestedEvaluations() async -> [SpotlightEvaluation] {
         @Dependency(\.database) var database
         @Dependency(\.date) var date
@@ -133,7 +125,6 @@ public enum SpotlightSupport {
             .spotlightLectures(ids: identifiers, now: date.now)) ?? []
     }
 
-    /// The most recently dated lectures.
     public static func suggestedLectures() async -> [SpotlightLecture] {
         @Dependency(\.database) var database
         @Dependency(\.date) var date
@@ -148,7 +139,6 @@ public enum SpotlightSupport {
             .spotlightSessions(ids: identifiers, now: date.now)) ?? []
     }
 
-    /// Every weekly session of the active semester, Sunday first.
     public static func suggestedSessions() async -> [SpotlightSession] {
         @Dependency(\.database) var database
         @Dependency(\.date) var date
@@ -156,8 +146,6 @@ public enum SpotlightSupport {
             .spotlightSuggestedSessions(now: date.now)) ?? []
     }
 
-    /// Which calendar-shaped kind an entity identifier names; nil for the
-    /// other kinds.
     public static func eventKind(of identifier: String) -> SpotlightEventKind? {
         SpotlightEntityID.eventKind(of: identifier)
     }
@@ -167,7 +155,6 @@ public enum SpotlightSupport {
         return (try? await MirrorStore(writer: database).spotlightPersonalEvents(ids: identifiers)) ?? []
     }
 
-    /// The student's own entries, earliest first.
     public static func suggestedPersonalEvents() async -> [SpotlightPersonalEvent] {
         @Dependency(\.database) var database
         return (try? await MirrorStore(writer: database).spotlightSuggestedPersonalEvents()) ?? []
@@ -299,8 +286,8 @@ public enum SpotlightSupport {
         return next
     }
 
-    /// Writes one kind's upserts (chunked) and deletes; false when any
-    /// write failed, so the caller leaves that kind's ledger untouched.
+    /// False when any write failed, so the caller leaves that kind's ledger
+    /// untouched.
     private static func applyKind<Item>(
         _ kind: String,
         _ items: [Item],
@@ -323,9 +310,9 @@ public enum SpotlightSupport {
         }
     }
 
-    /// The mirror's projection stream, coalesced: emissions settle for the
-    /// quiet period before delivery, so a backfill burst (semester by
-    /// semester, message pages in a loop) applies once, not per write.
+    /// Emissions settle for the quiet period before delivery, so a backfill
+    /// burst (semester by semester, message pages in a loop) applies once,
+    /// not per write.
     static func updates(quiet: Duration = .seconds(2)) -> AsyncStream<SpotlightSnapshot?> {
         AsyncStream { continuation in
             let task = Task {

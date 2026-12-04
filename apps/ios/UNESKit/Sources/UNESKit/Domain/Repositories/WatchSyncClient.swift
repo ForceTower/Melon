@@ -1,9 +1,6 @@
 import ComposableArchitecture
 
-/// Keeps the paired watch fed: observes the mirrored watch payload,
-/// republishes it over WatchConnectivity whenever it changes, and re-sends
-/// the latest payload when the session (re)activates. No-op on platforms
-/// without a paired watch.
+/// No-op on platforms without a paired watch.
 @DependencyClient
 struct WatchSyncClient: Sendable {
     /// Runs for the app's whole lifetime; cancelling the task stops it.

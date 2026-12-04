@@ -45,10 +45,9 @@ import dev.forcetower.unes.designsystem.components.MelonPrimaryButton
 import dev.forcetower.unes.designsystem.theme.melon
 
 /**
- * Portal-password sheet. Sibling of [SessionExpiredSheet] and deliberately
- * separate: that one re-runs the Melon login, this one replaces the SAGRES
- * credential the *server* syncs with. The username is read-only — this can't
- * re-link a different account.
+ * Deliberately separate from [SessionExpiredSheet]: that one re-runs the Melon
+ * login, this one replaces the SAGRES credential the *server* syncs with. The
+ * username is read-only — this can't re-link a different account.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

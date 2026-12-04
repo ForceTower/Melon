@@ -61,8 +61,6 @@ import dev.forcetower.unes.ui.feature.disciplines.Discipline
 import dev.forcetower.unes.ui.feature.disciplines.attachmentsForGroup
 import dev.forcetower.unes.ui.feature.disciplines.classesForGroup
 
-// M3 secondary tabs closing the detail screen — "Materiais" (files published
-// by the teacher on SAGRES) and "Aulas" (the lesson plan timeline).
 @Composable
 internal fun DisciplineDetailTabs(
     discipline: Discipline,
@@ -112,8 +110,6 @@ internal fun DisciplineDetailTabs(
         }
     }
 }
-
-// ── Materiais (teacher-published lecture files) ──────────────────────────────
 
 @Composable
 private fun MateriaisTab(
@@ -253,10 +249,7 @@ private val AttachmentKind.icon: ImageVector
         AttachmentKind.Other -> Icons.AutoMirrored.Filled.InsertDriveFile
     }
 
-// ── Aulas (lesson plan timeline) ─────────────────────────────────────────────
-
-// Collapsed by default to a window around today (1 past + current + 3
-// upcoming); "Ver todas as N aulas" expands the full plan.
+// 1 past + current + 3 upcoming.
 private const val CollapsedWindow = 5
 
 @Composable
@@ -360,8 +353,7 @@ private fun AulasTab(
     }
 }
 
-// 1 past + the current lecture + 3 upcoming. All-past plans (semester over)
-// fall back to the most recent entries.
+// All-past plans (semester over) fall back to the most recent entries.
 private fun windowAroundCurrent(classes: List<ClassEntry>): List<ClassEntry> {
     if (classes.size <= CollapsedWindow) return classes
     val anchor = classes.indexOfFirst { it.isNext }
@@ -467,8 +459,6 @@ private fun AulaRow(
     }
 }
 
-// Timeline spine: done lectures get a filled subject dot, the next one an
-// accent dot with a halo, future ones a hollow outline.
 @Composable
 private fun TimelineDot(
     subject: Color,

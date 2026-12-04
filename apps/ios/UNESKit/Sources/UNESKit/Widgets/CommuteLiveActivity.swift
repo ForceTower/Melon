@@ -3,9 +3,8 @@ import ActivityKit
 import SwiftUI
 import WidgetKit
 
-/// "Seguindo o 087" outside the app: the lock-screen banner and the Dynamic
-/// Island in its three sizes. Never seconds. A bus that lost its signal, or an
-/// activity no push reached for a while, stops counting down and says so.
+/// Never seconds. A bus that lost its signal, or an activity no push reached
+/// for a while, stops counting down and says so.
 public struct CommuteLiveActivityWidget: Widget {
     public init() {}
 
@@ -43,11 +42,9 @@ public struct CommuteLiveActivityWidget: Widget {
     }
 }
 
-/// Everything the presentations read off one update.
 struct CommuteActivitySnapshot {
     var attributes: CommuteActivityAttributes
     var state: CommuteActivityAttributes.ContentState
-    /// No push reached the device for a while.
     var isStale: Bool
     var now: Date
 
@@ -102,8 +99,6 @@ private struct CommuteActivityLineName: View {
     }
 }
 
-/// The estimate to the stop (or the departure, boarding where the line
-/// starts), the campus arrival beside it, and the route line underneath.
 /// The system clips a Live Activity past 160pt, and the island's bottom
 /// region gets well under that, so there the route drops its stop names.
 struct CommuteActivityBody: View {

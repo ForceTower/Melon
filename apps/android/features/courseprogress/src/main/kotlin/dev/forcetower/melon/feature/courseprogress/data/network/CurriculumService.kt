@@ -27,19 +27,9 @@ import javax.inject.Inject
 import kotlin.time.Instant
 import kotlinx.serialization.Serializable
 
-// `GET api/curriculum` — the whole progress payload in one shot: the version
-// the student is bound to, the headline hours, the per-nature breakdown, and
-// the full grid with its prerequisite edges. Mirrors iOS
-// `CourseProgressRepository+Live.swift`.
-//
 // Everything past `summary` is optional on the wire: the portal can answer
 // with hours and no grid (an unmapped curriculum) or with a grid and no
 // breakdown, and both are screens the design has copy for.
-//
-// The version endpoints (`PUT`/`DELETE api/curriculum/version`) bind the
-// student to one of `availableVersions` by hand, or hand the binding back to
-// the server's resolution; both answer with the rebuilt payload, so a pick is
-// mirrored the same way a refresh is.
 internal class CurriculumService @Inject constructor(
     private val client: HttpClient,
 ) {

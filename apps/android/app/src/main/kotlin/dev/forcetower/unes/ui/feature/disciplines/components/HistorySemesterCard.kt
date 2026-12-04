@@ -61,9 +61,6 @@ import dev.forcetower.unes.ui.feature.disciplines.status
 import dev.forcetower.unes.ui.feature.disciplines.tinted
 import java.util.Locale
 
-// Accordion card of the Histórico tab — semester header (term, discipline
-// count, mean + approvals, per-discipline hue dots) that expands into one row
-// per discipline with the final grade and verdict.
 @Composable
 internal fun HistorySemesterCard(
     semester: Semester,
@@ -292,9 +289,7 @@ private fun VerdictColumn(discipline: Discipline) {
 private fun dotColor(discipline: Discipline): Color =
     if (discipline.approved == false) MaterialTheme.melon.status.bad else discipline.color
 
-// Hours-weighted mean of the semester's final grades — the same weighting the
-// lifetime CR uses, scoped to one semester. Falls back to equal weights when
-// hour counts are missing.
+// The same weighting the lifetime CR uses, scoped to one semester.
 private fun semesterMean(disciplines: List<Discipline>): Double? {
     var weightedSum = 0.0
     var weightSum = 0.0

@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// The pinned shortcut tiles. Three equal-width columns wrapping into rows,
-/// and every tile stretches to match the tallest in its row so each row
-/// reads as a uniform grid.
 struct MeShortcutGrid: View {
     var shortcuts: [MeShortcut] = MeShortcut.allCases
     var onOpen: (MeShortcut) -> Void
@@ -150,7 +147,6 @@ extension MeShortcut {
     }
 }
 
-/// The v2 `.eu-press` treatment: tiles settle to 97%.
 struct TilePressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label

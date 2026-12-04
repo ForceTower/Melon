@@ -1,8 +1,8 @@
 import ComposableArchitecture
 
-/// Build / device metadata for the about sheet. `current` answers
-/// synchronously with the release defaults; `resolved` refines the channel
-/// through StoreKit so TestFlight installs get the right label.
+/// `current` answers synchronously with the release defaults; `resolved`
+/// refines the channel through StoreKit so TestFlight installs get the right
+/// label.
 @DependencyClient
 struct AppInfoClient: Sendable {
     var current: @Sendable () -> AppInfo = { .preview }

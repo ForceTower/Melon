@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The student groups behind (and around) the event.
 @Reducer
 struct CampusEventOrganizationsFeature {
     @ObservableState

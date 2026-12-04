@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// The semester scorecard atop Turmas: partial mean, discipline count, one
-/// equalizer bar per discipline, and an attention line when something needs
-/// care. Bars grow in with a stagger on first appearance.
 struct ScoreHeroCard: View {
     let semester: SemesterDisciplines
 
@@ -81,7 +78,6 @@ struct ScoreHeroCard: View {
         return (DisciplinesFormat.signedDelta(delta), delta >= 0)
     }
 
-    /// Soft accent glow bleeding in from the top-right corner.
     private var accentWash: some View {
         EllipticalGradient(
             stops: [
@@ -126,8 +122,6 @@ struct ScoreHeroCard: View {
     }
 }
 
-/// One discipline's bar: value on top, tinted bar, code underneath. Released
-/// averages grow from the 6pt stub; unreleased render as a dashed ghost.
 private struct EqualizerBar: View {
     var average: Double?
     var code: String

@@ -89,8 +89,7 @@ import dev.forcetower.unes.ui.feature.settings.components.SettingsSegmentedRow
 import kotlin.time.Clock
 import kotlin.time.Instant
 
-// The departure the student tapped, handed to the follow screen in-memory so
-// it opens with the board's number.
+// Handed to the follow screen in-memory so it opens with the board's number.
 internal data class CommuteFollowSeed(
     val arrival: TransitArrival,
     val direction: TransitDirection,
@@ -98,10 +97,6 @@ internal data class CommuteFollowSeed(
     val receivedAt: Instant,
 )
 
-// "Meu trajeto": the saved stop's next buses ("Meu ponto" on the way in,
-// "Saindo da UEFS" on the way out), the first-use intro when nothing is saved
-// (dc `MeuTrajetoScreen` · Meu ponto / Saída / Primeiro uso; iOS
-// `CommuteBoardView`).
 @Composable
 internal fun CommuteBoardScreen(
     direction: TransitDirection?,
@@ -453,8 +448,6 @@ private fun ArrivalsSection(
     }
 }
 
-// One departure: the badge, the band, the detail line and the chips that say
-// what the band rests on. Tapping follows that bus.
 @Composable
 internal fun CommuteArrivalRow(
     arrival: TransitArrival,
@@ -632,8 +625,6 @@ private fun DepartureRow(
     }
 }
 
-// What a bus leaving campus is doing right now: already at the stop, still
-// coming from the Terminal, or only its usual time.
 @Composable
 internal fun DepartureChip(
     arrival: TransitArrival,
@@ -675,8 +666,6 @@ internal fun DepartureChip(
         )
     }
 }
-
-// ───────── Hoje ─────────
 
 @Composable
 private fun TodaySection(board: TransitStopBoard) {
@@ -794,8 +783,6 @@ private fun TodayTile(slot: TransitTodaySlot) {
     }
 }
 
-// ───────── Edge states ─────────
-
 @Composable
 private fun CommuteNoServiceCard(
     board: TransitStopBoard,
@@ -865,7 +852,6 @@ private fun CommuteNoServiceCard(
     Spacer(Modifier.height(18.dp))
 }
 
-// First use: what the screen will show, and the way into setup.
 @Composable
 internal fun CommuteIntro(onStart: () -> Unit) {
     Column(modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 18.dp)) {

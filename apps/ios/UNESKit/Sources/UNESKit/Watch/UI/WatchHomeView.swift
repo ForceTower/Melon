@@ -2,7 +2,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The watch "Hoje" screen: the next-class mesh hero and the day's schedule.
 struct WatchHomeView: View {
     let store: StoreOf<WatchAppFeature>
 
@@ -92,8 +91,6 @@ struct WatchHomeView: View {
         }
     }
 
-    /// The latest message as a mesh hero plus the way into the full list;
-    /// absent entirely until the phone pushes a first message.
     @ViewBuilder
     private func messagesSection(_ messages: [WatchSnapshot.Message], now: Date) -> some View {
         if let latest = messages.first {
@@ -174,8 +171,6 @@ struct WatchHomeView: View {
     }
 }
 
-/// The next-class hero: live countdown, running progress, or the day-done
-/// wind-down, on the schedule's cool mesh.
 struct WatchHeroCard: View {
     var status: NextClassStatus
     var now: Date

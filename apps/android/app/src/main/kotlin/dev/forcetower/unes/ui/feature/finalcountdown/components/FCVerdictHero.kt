@@ -45,9 +45,6 @@ import dev.forcetower.unes.ui.feature.finalcountdown.FCVerdictFamily
 import dev.forcetower.unes.ui.feature.finalcountdown.FCVerdictStyle
 import dev.forcetower.unes.ui.feature.finalcountdown.FinalCountdownMath
 
-// Verdict hero — an always-dark mesh card tinted by the outcome family, with
-// the drawn average ring on the right and the stat/detail strip at the bottom.
-// Mirrors the dc `FinalCountdownScreen` hero block.
 @Composable
 internal fun FCVerdictHero(
     verdict: FCVerdict,
@@ -85,7 +82,6 @@ internal fun FCVerdictHero(
             .background(tokens.night),
     ) {
         Mesh(colors = palette.blobs, modifier = Modifier.matchParentSize())
-        // Diagonal legibility scrim over the blobs (dc: 155°, 12% → 64%).
         Box(
             modifier = Modifier
                 .matchParentSize()
@@ -241,8 +237,6 @@ internal fun FCVerdictHero(
     }
 }
 
-// dc hero ring: a 74% arc opening at the bottom, track at 14% white, fill
-// proportional to média/10, the truncated average + "média" in the middle.
 @Composable
 private fun AverageRing(
     avg: Double?,
@@ -260,8 +254,7 @@ private fun AverageRing(
             val inset = 4.dp.toPx()
             val arcSize = Size(size.width - inset * 2, size.height - inset * 2)
             val topLeft = Offset(inset, inset)
-            // Arc covers 74% of the circle; the 26% gap is centered at the
-            // bottom (dc: rotate 90° plus half the gap).
+            // The 26% gap is centered at the bottom: rotate 90° plus half the gap.
             val gapSweep = 0.26f * 360f
             val start = 90f + gapSweep / 2f
             val fullSweep = 360f - gapSweep
@@ -311,9 +304,6 @@ private fun AverageRing(
     }
 }
 
-// Prova Final difficulty scale (Final verdict only): a green→amber→ember
-// gradient rail with a white marker at the needed grade, captioned
-// fácil/cruel/brutal.
 @Composable
 private fun FinalScale(
     need: Double,

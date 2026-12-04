@@ -1,7 +1,5 @@
 import Foundation
 
-// Preview / test fixture: Psicologia 20232, a 3rd-período student — the data
-// set the design was drawn against.
 extension CourseProgress {
     static func preview(
         curriculum: Bool = true,
@@ -45,8 +43,6 @@ extension CourseProgress {
         )
     }
 
-    /// Psicologia's succession: 20232 (current) ← 20122 ← 20051. `bound`
-    /// is the source stamped on 20232, nil when nothing is bound.
     private static func previewVersions(stale: Bool, bound: CurriculumBindingSource?) -> [CurriculumVersion] {
         [
             CurriculumVersion(

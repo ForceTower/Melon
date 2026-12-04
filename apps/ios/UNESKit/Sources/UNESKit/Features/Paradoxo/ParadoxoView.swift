@@ -161,7 +161,6 @@ struct ParadoxoView: View {
         .padding(.vertical, 56)
     }
 
-    /// Faint cool mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .cool, intensity: 0.5)
             .frame(height: 300)

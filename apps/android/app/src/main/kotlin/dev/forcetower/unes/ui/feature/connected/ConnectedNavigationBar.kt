@@ -37,9 +37,6 @@ import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Native Material 3 bottom navigation for the Connected shell (2026 redesign)
-// — opaque `surfaceContainer` plate with a hairline top border, accent pill
-// indicator, and an unread badge on Mensagens.
 @Composable
 internal fun ConnectedNavigationBar(
     active: ConnectedTab,

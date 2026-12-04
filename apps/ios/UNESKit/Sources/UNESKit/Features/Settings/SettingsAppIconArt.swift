@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// A rounded miniature of one app icon, rendered from its `icon.*` imageset
-/// (compiled `.icon` bundles can't be loaded as images at runtime).
+/// Rendered from its `icon.*` imageset (compiled `.icon` bundles can't be
+/// loaded as images at runtime).
 struct SettingsAppIconArt: View {
     var icon: AppIcon
     var size: CGFloat

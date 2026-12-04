@@ -30,8 +30,6 @@ import dev.forcetower.melon.feature.enrollment.domain.model.EnrollmentWindow
 import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Resolved meter palette for a given hour total — shared by the workload
-// card and the action dock so both read the same signal.
 internal data class WorkloadSignal(
     val color: Color,
     val statusText: String,
@@ -64,8 +62,6 @@ internal fun workloadSignal(
     )
 }
 
-// Carga-horária meter card (status + review): big hour readout, status chip
-// and the min/max band track (dc `MatriculaScreen` workload block).
 @Composable
 internal fun EnrollmentWorkloadCard(
     totalHours: Int,
@@ -161,8 +157,6 @@ internal fun EnrollmentWorkloadCard(
     }
 }
 
-// The min→max valid band sits tinted on the track with tick marks at both
-// bounds; the fill bar is the current total.
 @Composable
 private fun WorkloadTrack(
     totalHours: Int,

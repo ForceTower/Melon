@@ -77,10 +77,6 @@ import dev.forcetower.unes.ui.feature.materials.upload.MaterialsUploadSheet
 import dev.forcetower.unes.ui.feature.materials.upload.MaterialsUploadViewModel
 import dev.forcetower.unes.ui.feature.overview.ColorFor
 
-// One discipline's shelf (dc `MateriaisScreen` list state): search + type
-// chips over the published acervo, the student's own submissions under "Meus
-// envios", and the pinned Contribuir CTA. Directly pushable — the route only
-// needs a discipline id (code/name seeds are optional first-frame sugar).
 @Composable
 internal fun MaterialsListScreen(
     disciplineId: String,
@@ -123,7 +119,6 @@ internal fun MaterialsListScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.surface),
     ) {
-        // Discipline-tinted wash pinned behind the header (dc `list.wash`).
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -136,8 +131,6 @@ internal fun MaterialsListScreen(
                 ),
         )
 
-        // The app bar stays pinned; the headline and the shelf scroll
-        // beneath it.
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -239,7 +232,6 @@ internal fun MaterialsListScreen(
             }
         }
 
-        // Pinned Contribuir pill over a surface fade (dc bottom CTA).
         if (details != null && !state.isEmpty) {
             Box(
                 modifier = Modifier
@@ -463,7 +455,6 @@ private fun TypeFilterChip(
     )
 }
 
-// Empty shelf → the mesh pitch card (dc list empty state).
 @Composable
 private fun ListEmptyHero(
     disciplineName: String,

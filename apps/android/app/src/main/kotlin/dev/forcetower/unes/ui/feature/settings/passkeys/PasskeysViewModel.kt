@@ -26,11 +26,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// Drives the "Chaves de acesso" screen (dc `PasskeysScreen`). Registration is
-// a two-legged WebAuthn dance — fetch server options, hand them to the system
-// CredentialManager sheet, then verify the attestation — bracketed by the
-// Choose → Auth → Success sheet steps. List/rename/delete are single calls that
-// optimistically re-list afterward. Toasts auto-dismiss on a timer.
 @HiltViewModel
 internal class PasskeysViewModel @Inject constructor(
     private val listPasskeys: ListPasskeysUseCase,
@@ -95,8 +90,8 @@ internal class PasskeysViewModel @Inject constructor(
         }
     }
 
-    // Dismissed before the server accepted the new key, the add is abandoned
-    // (like iOS `addDismissed`). Past that, it only finishes its bookkeeping.
+    // Dismissed before the server accepted the new key, the add is abandoned.
+    // Past that, it only finishes its bookkeeping.
     private fun closeSheet() {
         if (currentState.addStep == AddStep.Auth) addJob?.cancel()
         setState {

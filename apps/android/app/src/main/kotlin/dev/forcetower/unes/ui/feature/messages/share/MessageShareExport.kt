@@ -18,7 +18,7 @@ import androidx.core.content.FileProvider
 import androidx.core.content.getSystemService
 import java.io.File
 
-// 1080 px wide, matching the dc grid the card is drawn on.
+// Matches the grid the card is drawn on.
 private const val ExportWidthPx = 1080
 private const val ShareDirectory = "share"
 private const val ShareFileName = "mensagem-unes.png"
@@ -35,8 +35,8 @@ internal fun Modifier.recordShareCard(layer: GraphicsLayer): Modifier =
         drawLayer(layer)
     }
 
-// The dp width to lay the card out at so its pixel size lands on the dc's 1080
-// grid — makes the export a 1:1 rasterization rather than a resample.
+// Lands the card's pixel size on the 1080 grid — makes the export a 1:1
+// rasterization rather than a resample.
 internal fun exportCardWidth(density: Float): Float = ExportWidthPx / density
 
 internal suspend fun GraphicsLayer.toShareBitmap(): Bitmap? =

@@ -9,12 +9,8 @@ import javax.inject.Inject
 import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 
-// Local-first: records the flipped star as pending in the device DB
-// (preserving `readAt`), then acks the backend (`POST api/sync/messages/star`)
-// so other devices see it. A pending change wins over the mirrored server
-// value until the server acknowledges it; one the server never took is
-// replayed by the next inbox sync. Mirrors `setStarred` in iOS
-// `MessagesRepository+Live.swift`.
+// A pending change wins over the mirrored server value until the server
+// acknowledges it; one the server never took is replayed by the next inbox sync.
 class ToggleMessageStarUseCase @Inject internal constructor(
     private val messageDao: MessageDao,
     private val api: MessagesApi,

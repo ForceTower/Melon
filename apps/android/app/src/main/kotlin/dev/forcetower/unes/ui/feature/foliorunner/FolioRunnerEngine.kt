@@ -19,13 +19,9 @@ import dev.forcetower.unes.designsystem.components.drawFolio
 import kotlin.math.min
 import kotlin.random.Random
 
-// Engine state for the Chrome-dino style runner. Mirrors the iOS
-// `FolioRunnerEngine` — a plain class (not @Stable-derived) whose Compose-
-// observed surface is just three values: phase, score, bestScore. Per-frame
-// kinematics live in plain Float fields and are mutated from `advance`, which
-// the screen calls from a `withFrameNanos` loop. `sceneTick` is bumped each
-// advance so the Canvas (whose draw closure has no other observable state to
-// read) re-runs every frame.
+// Per-frame kinematics live in plain Float fields mutated from `advance`.
+// `sceneTick` is bumped each advance so the Canvas (whose draw closure has no
+// other observable state to read) re-runs every frame.
 @Stable
 internal class FolioRunnerEngine(
     initialBest: Int,
@@ -41,9 +37,9 @@ internal class FolioRunnerEngine(
     var sceneTick by mutableIntStateOf(0)
         private set
 
-    // Folio kinematics — y is vertical offset above the ground in dp,
-    // velocity is in dp/second. The screen scales the canvas by density before
-    // drawing so the engine never has to know about pixel density.
+    // y is vertical offset above the ground in dp, velocity is in dp/second.
+    // The screen scales the canvas by density before drawing so the engine
+    // never has to know about pixel density.
     private var folioY = 0f
     private var folioVelocity = 0f
     private var isDucking = false
@@ -64,8 +60,6 @@ internal class FolioRunnerEngine(
     ) {
         enum class Kind { Books, Plane }
     }
-
-    // MARK: Input
 
     fun tap() {
         when (phase) {
@@ -112,8 +106,6 @@ internal class FolioRunnerEngine(
         runFrame = false
         runFlipIn = 0.13
     }
-
-    // MARK: Tick
 
     fun advance(
         dtSeconds: Double,
@@ -163,7 +155,6 @@ internal class FolioRunnerEngine(
         score = (elapsed * 12).toInt()
     }
 
-    // Linear ramp from 230dp/s → ~545dp/s over 90s, then flat.
     private fun currentSpeed(): Float = 230f + min(elapsed, 90.0).toFloat() * 3.5f
 
     private fun spawnObstacle(size: Size) {
@@ -189,8 +180,6 @@ internal class FolioRunnerEngine(
         }
         restartLockUntilMs = System.currentTimeMillis() + 600L
     }
-
-    // MARK: Geometry
 
     private fun groundLine(size: Size): Float = size.height * 0.78f
 
@@ -222,8 +211,6 @@ internal class FolioRunnerEngine(
         }
     }
 
-    // MARK: Render
-
     // `tick` isn't used by the renderer — it's read by the caller inside the
     // Canvas draw block so the snapshot system observes `sceneTick` and
     // reschedules a redraw on each advance. Forwarding it through the call
@@ -237,7 +224,6 @@ internal class FolioRunnerEngine(
         val footY = groundLine(size)
         drawClouds(scope, size)
 
-        // Ground line.
         scope.drawLine(
             color = FolioPalette.ink.copy(alpha = 0.35f),
             start = Offset(0f, footY),
@@ -245,8 +231,6 @@ internal class FolioRunnerEngine(
             strokeWidth = 1f,
         )
 
-        // Hash marks below the ground line — the dino-game scrolling texture.
-        // Each tick is 8dp wide on a 24dp cycle.
         var x = -groundOffset
         while (x < size.width) {
             scope.drawLine(
@@ -259,8 +243,7 @@ internal class FolioRunnerEngine(
             x += 24f
         }
 
-        // Sparse pebbles, scrolled slightly faster than the hash marks for a
-        // parallax cue.
+        // Pebbles scroll slightly faster than the hash marks for a parallax cue.
         val pebbleSpan = size.width + 60f
         for (i in 0 until 4) {
             var px = (i * 180f - groundOffset * 3.2f) % pebbleSpan
@@ -305,9 +288,6 @@ internal class FolioRunnerEngine(
         scope: DrawScope,
         size: Size,
     ) {
-        // Two slow-moving paper-cutout clouds. The shape is a single bumpy
-        // curve closed along the bottom — cheap and reads as a friendly cloud
-        // at small sizes.
         val span = size.width + 120f
         var ax = (140f - cloudOffset) % span
         if (ax < -60f) ax += span
@@ -348,8 +328,6 @@ internal class FolioRunnerEngine(
         val inkStroke = Stroke(width = 1.5f, join = StrokeJoin.Round)
         when (obs.kind) {
             Obstacle.Kind.Books -> {
-                // A small stack of textbooks in the brand palette — each
-                // slightly narrower than the one below it.
                 val books = listOf(
                     Triple(Rect(obs.x - 16f, footY - 14f, obs.x + 16f, footY), 32f, FolioPalette.coral),
                     Triple(Rect(obs.x - 14f, footY - 28f, obs.x + 14f, footY - 14f), 28f, FolioPalette.amber),
@@ -369,7 +347,6 @@ internal class FolioRunnerEngine(
                         cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f),
                         style = inkStroke,
                     )
-                    // Thin accent stripe near the spine for a book-cover cue.
                     scope.drawLine(
                         color = FolioPalette.cream.copy(alpha = 0.7f),
                         start = Offset(rect.left + 4f, rect.top + 4f),
@@ -380,7 +357,6 @@ internal class FolioRunnerEngine(
                 }
             }
             Obstacle.Kind.Plane -> {
-                // Paper airplane gliding nose-left.
                 val baseY = footY - 78f
                 val body = Path().apply {
                     moveTo(obs.x - 18f, baseY + 9f)

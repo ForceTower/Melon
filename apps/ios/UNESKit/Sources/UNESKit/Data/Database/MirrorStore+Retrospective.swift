@@ -10,11 +10,8 @@ extension MirrorStore {
     /// …and closes a week later. A moment, not a season.
     static let retrospectiveClosesAfterDays = 14
 
-    /// The semester whose window is open right now — the most recently
-    /// ended one, past the grade-posting buffer, inside its window, with at
-    /// least half its results decided (a story of pending grades isn't
-    /// worth telling). Nil keeps every entry point hidden; no per-semester
-    /// flag flipping needed.
+    /// Needs at least half its results decided (a story of pending grades
+    /// isn't worth telling).
     func retrospectiveWindowCode(now: Date) async throws -> String? {
         try await writer.read { db in try Self.retrospectiveWindowCode(db: db, now: now) }
     }
@@ -48,8 +45,6 @@ extension MirrorStore {
         return ended.code
     }
 
-    /// Nil when the semester isn't mirrored or has no enrollments — the
-    /// entry points hide themselves then, even with the flag on.
     func retrospective(semesterCode: String, now: Date) async throws -> RetrospectiveDeck? {
         try await writer.read { db in try Self.retrospective(semesterCode: semesterCode, db: db, now: now) }
     }
@@ -100,7 +95,7 @@ extension MirrorStore {
         return "\(code.prefix(4)).\(code.suffix(1))"
     }
 
-    /// The closing card's hand-off: "20261" → "2026.2", "20252" → "2026.1".
+    /// "20261" → "2026.2", "20252" → "2026.1".
     static func nextSemesterLabel(code: String) -> String {
         guard code.count == 5, code.allSatisfy(\.isNumber),
               let year = Int(code.prefix(4)), let half = Int(code.suffix(1))

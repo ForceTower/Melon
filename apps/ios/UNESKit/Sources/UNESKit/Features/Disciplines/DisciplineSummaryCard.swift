@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// One current-semester discipline: code + status, grade ring, one chip per
-/// evaluation, absence bar, and the next-evaluation countdown. Tapping pushes
-/// the discipline detail.
 struct DisciplineSummaryCard: View {
     let discipline: DisciplineSummary
     var onTap: () -> Void = {}
@@ -212,8 +209,6 @@ struct StatusPill: View {
 
 // MARK: - Evaluation chip
 
-/// "AV1 8,3" — released chips sit on a filled pill; pending ones on a
-/// hairline outline with "—" once the date has passed and "·" before it.
 struct EvalChip: View {
     let grade: DisciplineGrade
     let accent: Color
@@ -258,8 +253,6 @@ struct EvalChip: View {
 
 // MARK: - Absence bar
 
-/// Segmented meter of the allowed absences, capped at 12 ticks, with the
-/// remaining class-hours alongside.
 struct AbsenceBar: View {
     let used: Int
     let allowed: Int
@@ -303,7 +296,6 @@ struct AbsenceBar: View {
 
 // MARK: - Grade ring
 
-/// Circular partial-average gauge; the arc sweeps in on first appearance.
 struct GradeRing: View {
     var score: Double?
     var color: Color

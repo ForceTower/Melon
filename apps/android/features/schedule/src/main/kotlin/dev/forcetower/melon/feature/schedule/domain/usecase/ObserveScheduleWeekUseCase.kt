@@ -24,14 +24,8 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 
-// Drives the week-focused Schedule view. Pipeline:
-//   (semester list, ticker) → pick semester active for today (falling back
-//   to the most recent past when nothing is currently running), anchor on
-//   today's Monday — or on the fallback semester's final week — →
-//   resubscribe (flatMapLatest) to the semester's allocations + the week's
-//   lectures → bucket into 7 days.
-// Ticker fires every 60s; the real work only resubscribes on day-roll or
-// semester-change thanks to distinctUntilChanged on the key.
+// The real work only resubscribes on day-roll or semester-change thanks to
+// distinctUntilChanged on the key.
 @OptIn(ExperimentalCoroutinesApi::class)
 class ObserveScheduleWeekUseCase @Inject internal constructor(
     private val clock: AppClock,
@@ -50,8 +44,8 @@ class ObserveScheduleWeekUseCase @Inject internal constructor(
             // Between semesters the view still shows the last one the student
             // attended (so the column reflects real allocations instead of
             // being empty), but the week itself always stays anchored on
-            // today's real Mon-Sun — matching iOS, which never jumps the date
-            // rail to a past semester's final week.
+            // today's real Mon-Sun — the date rail never jumps to a past
+            // semester's final week.
             val semester = running ?: semesters
                 .filter { runCatching { LocalDate.parse(it.endDate) }.isSuccess }
                 .maxByOrNull { it.endDate }
@@ -83,9 +77,7 @@ class ObserveScheduleWeekUseCase @Inject internal constructor(
     )
 }
 
-// Hoisted out for unit testing. The function is pure: given allocations,
-// lectures, and the calendar frame, it deterministically produces the 7-day
-// bucketed view.
+// Hoisted out for unit testing.
 internal fun buildScheduleWeek(
     semester: SemesterEntity,
     allocations: List<SemesterAllocationRow>,
@@ -128,8 +120,6 @@ internal fun buildScheduleWeek(
     )
 }
 
-// Populated week with 7 empty days anchored on today's Mon-Sun. Used when no
-// semester is active so the view still renders a valid frame.
 internal fun emptyWeek(
     today: LocalDate,
     monday: LocalDate,
@@ -148,10 +138,8 @@ internal fun emptyWeek(
     )
 }
 
-// Week count since semester.startDate, 1-based. The reference date is
-// clamped into the semester window so the fallback between-semesters path
-// (where the anchor sits at the semester's final week) still reports a
-// meaningful week number instead of 0.
+// 1-based. The reference date is clamped into the semester window so the
+// between-semesters fallback still reports a meaningful week number instead of 0.
 internal fun weekOfSemester(
     semester: SemesterEntity,
     reference: LocalDate,

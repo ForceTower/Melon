@@ -1,10 +1,7 @@
 import SwiftUI
 
-/// Signed-in cold start: holds the system launch image over the tab shell
-/// while it mounts, then dissolves into it. The mesh blooms in behind the
-/// tile, which lifts slightly as the cover fades — the same exit the Android
-/// splash plays. `onFinished` removes the cover from the hierarchy so the
-/// mesh stops drawing once it is gone.
+/// `onFinished` removes the cover from the hierarchy so the mesh stops
+/// drawing once it is gone.
 struct LaunchCover: View {
     var onFinished: () -> Void
 

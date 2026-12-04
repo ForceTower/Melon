@@ -2,15 +2,12 @@ import Foundation
 
 private let log = Log.scoped("WidgetSnapshotStore")
 
-/// Widget kinds registered by the UNESWidgets extension, shared so the app
-/// can reload exactly the timelines it feeds.
 enum UNESWidgetKind {
     static let nextClass = "NextClassWidget"
 }
 
-/// The weekly class pattern the app publishes to the shared App Group
-/// container. The widget materializes concrete occurrences from the pattern
-/// at timeline time, so it stays correct across days without the app opening.
+/// The widget materializes concrete occurrences from the weekly pattern at
+/// timeline time, so it stays correct across days without the app opening.
 /// Like the app, the pattern repeats regardless of the semester's dates —
 /// `active(today:)` already falls back to the most recent semester, and the
 /// widget must show whatever Home shows.
@@ -19,7 +16,7 @@ struct WidgetScheduleSnapshot: Codable, Equatable, Sendable {
     var sessions: [Session] = []
     var topics: [Topic] = []
 
-    /// One merged class block on a weekday (0 = Sunday, as upstream).
+    /// `day` is 0 = Sunday, as upstream.
     struct Session: Codable, Equatable, Sendable {
         var classId: String
         var day: Int
@@ -30,12 +27,10 @@ struct WidgetScheduleSnapshot: Codable, Equatable, Sendable {
         var room: String?
         var teacherName: String?
         var colorIndex: Int
-        /// Links the session to its `WatchSnapshot.Discipline` for the watch
-        /// drill-down; optional so pre-existing published JSON still decodes.
+        /// Optional so pre-existing published JSON still decodes.
         var disciplineId: String?
     }
 
-    /// Subject of a lecture posted for a near-term date.
     struct Topic: Codable, Equatable, Sendable {
         var classId: String
         /// yyyy-MM-dd.
@@ -44,7 +39,6 @@ struct WidgetScheduleSnapshot: Codable, Equatable, Sendable {
     }
 }
 
-/// One concrete class block on a specific day, ready for a widget timeline.
 struct ClassOccurrence: Equatable, Sendable {
     var classId: String
     var code: String
@@ -79,8 +73,7 @@ struct ClassOccurrence: Equatable, Sendable {
 }
 
 extension WidgetScheduleSnapshot {
-    /// Concrete occurrences ordered by start, covering `days` days beginning
-    /// at the day containing `from`.
+    /// Covers `days` days beginning at the day containing `from`.
     func occurrences(from: Date, days: Int, calendar: Calendar = .current) -> [ClassOccurrence] {
         var result: [ClassOccurrence] = []
         let firstDay = calendar.startOfDay(for: from)
@@ -115,8 +108,7 @@ extension WidgetScheduleSnapshot {
     }
 }
 
-/// Reads and writes the snapshot JSON in the shared App Group container —
-/// the app is the only writer, the widget extension the main reader.
+/// The app is the only writer, the widget extension the main reader.
 enum WidgetSnapshotStore {
     static let appGroupId = "group.dev.forcetower.unes.ios"
 

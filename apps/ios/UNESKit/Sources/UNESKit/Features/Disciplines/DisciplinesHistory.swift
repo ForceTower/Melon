@@ -2,8 +2,6 @@ import SwiftUI
 
 // MARK: - Past semester (collapsible)
 
-/// One closed semester in the Histórico: header with the mean, approval
-/// tally, and per-discipline dots; expands into one row per discipline.
 struct PastSemesterCard: View {
     let semester: SemesterDisciplines
     var initiallyExpanded = false
@@ -109,8 +107,6 @@ struct PastSemesterCard: View {
     }
 }
 
-/// One discipline of a closed semester: final grade + verdict. Tapping
-/// pushes the discipline detail.
 struct PastDisciplineRow: View {
     let discipline: DisciplineSummary
     var onTap: () -> Void = {}
@@ -170,8 +166,6 @@ struct PastDisciplineRow: View {
 
 // MARK: - Pending semester (downloadable)
 
-/// A semester known upstream but not mirrored yet — tapping pulls its
-/// payload and folds it into the Histórico.
 struct DownloadSemesterCard: View {
     let semester: PendingSemester
     var isDownloading: Bool

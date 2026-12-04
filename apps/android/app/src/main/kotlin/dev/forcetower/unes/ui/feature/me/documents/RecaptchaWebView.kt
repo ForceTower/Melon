@@ -11,10 +11,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 
-// Google reCAPTCHA v2 in a WebView. The widget is rendered explicitly with
-// the site key remote config delivered, on a page anchored to the portal's
-// login origin — the key belongs to the portal, so Google checks its domain
-// allow-list against that origin. Mirrors iOS `RecaptchaView`.
+// The page is anchored to the portal's login origin — the key belongs to the
+// portal, so Google checks its domain allow-list against that origin.
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 internal fun RecaptchaWebView(

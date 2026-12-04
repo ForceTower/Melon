@@ -4,7 +4,6 @@ import Foundation
 
 private let log = Log.scoped("AppIntents")
 
-/// How many grades the spoken summary names before "e mais N".
 private let spokenGradeCap = 3
 
 // MARK: - Discipline-scoped answers (Phase 4)
@@ -20,11 +19,9 @@ extension IntentSupport {
         public let card: IntentGradesCardView?
     }
 
-    /// Answers "quando / onde é minha aula de X?" — and "qual o professor?",
-    /// since the same sentence names them all. The occurrence set is the
-    /// widget snapshot filtered to the discipline, run through the exact
-    /// `NextClassStatus` rules, so Siri, the widget, and Hoje agree on what
-    /// "next" means.
+    /// The occurrence set is the widget snapshot filtered to the discipline,
+    /// run through the exact `NextClassStatus` rules, so Siri, the widget,
+    /// and Hoje agree on what "next" means.
     public static func disciplineClass(
         semesterId: String,
         disciplineId: String,
@@ -59,8 +56,6 @@ extension IntentSupport {
         )
     }
 
-    /// The discipline's next occurrence classified for speech. Pure over
-    /// the already-filtered occurrences.
     static func disciplineClassVerdict(
         now: Date,
         occurrences: [ClassOccurrence],
@@ -126,10 +121,6 @@ extension IntentSupport {
         }
     }
 
-    /// Answers "qual minha nota em X?" from the mirrored detail feed —
-    /// the released grades, then the mean the detail screen shows (the
-    /// closing mean once upstream closed the discipline, the partial mean
-    /// otherwise).
     public static func disciplineGrades(semesterId: String, disciplineId: String) async -> DisciplineGradesAnswer {
         @ComposableArchitecture.Dependency(\.disciplinesRepository) var disciplinesRepository
         @ComposableArchitecture.Dependency(\.date) var date
@@ -169,9 +160,6 @@ extension IntentSupport {
         )
     }
 
-    /// What the grades answer speaks: every released grade (the Prova
-    /// Final row included once it has a value) and the mean the detail
-    /// screen leads with. Pure over the detail.
     static func gradesSummary(detail: DisciplineDetail) -> GradesSummary {
         let grades = detail.grades(forGroup: nil)
         var released = grades.compactMap { grade in
@@ -180,7 +168,6 @@ extension IntentSupport {
         if let finalExam = detail.finalExam, let value = finalExam.value {
             released.append(GradesSummary.Item(title: finalExam.title, value: value))
         }
-        // Upstream closed the discipline: its posted mean is the answer.
         // While the finals are still pending `finalGrade` is a live mean
         // (never a verdict), so only `approved` marks the closed state.
         let closed = detail.approved != nil && detail.finalGrade != nil
@@ -192,14 +179,11 @@ extension IntentSupport {
     }
 }
 
-/// The discipline's next class, mapped 1:1 onto the intent's dialog cases.
 enum DisciplineClassVerdict: Equatable, Sendable {
     case inClass(ClassOccurrence)
     case today(ClassOccurrence)
     case tomorrow(ClassOccurrence)
     case weekday(ClassOccurrence)
-    /// Nothing within the nine-day horizon — the pattern has no session
-    /// for this discipline (or the semester ran out).
     case none
 
     var occurrence: ClassOccurrence? {
@@ -212,7 +196,6 @@ enum DisciplineClassVerdict: Equatable, Sendable {
         }
     }
 
-    /// Log-safe outcome kind.
     var kindLabel: String {
         switch self {
         case .inClass: "inClass"
@@ -234,6 +217,5 @@ struct GradesSummary: Equatable, Sendable {
     var released: [Item]
     /// Nil until at least one grade is released.
     var average: Double?
-    /// Upstream posted the closing mean and verdict.
     var closed: Bool
 }

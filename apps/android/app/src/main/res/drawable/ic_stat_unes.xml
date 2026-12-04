@@ -1,8 +1,7 @@
-<!-- Notification small icon. Same artwork as `ic_launcher_monochrome`, but on
-     the 24dp status-bar canvas instead of the 108dp adaptive-icon one: the
-     launcher monochrome parks the glyph inside the adaptive safe zone, which
-     leaves it covering ~37% of the width and renders as a speck up here. The
-     group below re-fits the same paths to a 2dp inset of the 24dp box.
+<!-- Same artwork as `ic_launcher_monochrome`, but re-fit to a 2dp inset of the
+     24dp status-bar canvas: the launcher monochrome parks the glyph inside the
+     adaptive safe zone, which leaves it covering ~37% of the width and renders
+     as a speck up here.
 
      The platform reads only the alpha channel and applies its own tint, so the
      fills are flat white — never color this. -->

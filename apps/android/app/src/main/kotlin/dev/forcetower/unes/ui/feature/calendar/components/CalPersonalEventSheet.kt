@@ -67,9 +67,6 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 import java.util.UUID
 
-// "Novo evento" / "Editar evento" composer: title, kind, dates, an optional
-// class tag, a reminder and notes. Mirrors iOS `CalendarPersonalEventSheet`
-// and the dc `CalUserFormSheet`.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CalPersonalEventSheet(
@@ -207,7 +204,6 @@ internal fun CalPersonalEventSheet(
         val initial = if (target == DateTarget.Start) start else (end ?: start.plusDays(2))
         DatePickerSheet(
             initial = initial,
-            // The end date can never precede the start.
             minimum = if (target == DateTarget.End) start.plusDays(1) else null,
             onDismiss = { picking = null },
             onPick = { picked ->
@@ -599,7 +595,6 @@ private fun DeleteButton(onClick: () -> Unit) {
     }
 }
 
-// Inset-grouped section: uppercase caption over one rounded card.
 @Composable
 private fun FormGroup(
     label: String,
@@ -627,7 +622,6 @@ private fun FormGroup(
     }
 }
 
-// One labelled row: tinted glyph tile, title, trailing control.
 @Composable
 private fun FormRow(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
@@ -736,5 +730,4 @@ private fun transparentFieldColors() =
         unfocusedContainerColor = Color.Transparent,
     )
 
-// The composer seeds "today" when opened from the app bar.
 internal fun personalEventSeedDay(): LocalDate = CalendarMath.today

@@ -1,9 +1,6 @@
 package dev.forcetower.unes.ui.feature.disciplines
 
-// Preview/sample data for the Disciplinas screen — mirrors the mock payload of
-// the dc prototype (`UNES Disciplinas - Android.dc.html`) so previews render
-// the same composition the design was approved on. Colors are left
-// `Unspecified`; previews resolve them via `tinted(MaterialTheme.melon.palette)`.
+// Colors are left `Unspecified`; previews resolve them via `tinted(MaterialTheme.melon.palette)`.
 internal object DisciplinesFixtures {
 
     val CURRENT = Semester(

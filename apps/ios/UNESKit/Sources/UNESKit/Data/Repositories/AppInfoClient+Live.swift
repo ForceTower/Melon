@@ -26,8 +26,6 @@ extension AppInfoClient: DependencyKey {
         #endif
     }
 
-    /// Distinguishes TestFlight from the App Store through the StoreKit
-    /// receipt; falls back to the release default when it is unavailable.
     private static func resolvedChannel() async -> Channel {
         #if DEBUG
         return ("desenvolvimento", "Xcode")

@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// The dark mesh centerpiece: eyebrow + mode chip, verdict headline beside
-/// the grade ring, and the stat + explainer footer. The `final` verdict adds
-/// the 0–10 difficulty strip with a marker at the needed grade.
 struct FCVerdictHero: View {
     let verdict: FCVerdict
     let style: FCVerdictStyle
@@ -119,7 +116,6 @@ struct FCVerdictHero: View {
         }
     }
 
-    /// "fácil · 0 — cruel · 5 — brutal · 10" with the needed grade marked.
     private func difficultyStrip(need: Double) -> some View {
         VStack(spacing: 6) {
             GeometryReader { geometry in
@@ -166,8 +162,6 @@ struct FCVerdictHero: View {
 
 // MARK: - Ring
 
-/// The 0–10 verdict arc: a track opening at the bottom, the average filling
-/// it in the verdict hue, and a fixed tick at the 7,0 pass mark.
 struct FCVerdictRing: View {
     var avg: Double?
     var hue: Color

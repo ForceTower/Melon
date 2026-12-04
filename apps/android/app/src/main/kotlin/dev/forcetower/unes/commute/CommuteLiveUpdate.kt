@@ -13,8 +13,7 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Instant
 import kotlinx.serialization.Serializable
 
-// The followed departure behind the ongoing notification — one at a time, as
-// on iOS. Kept on disk so a push, a stale alarm or a stop tapped on the
+// One at a time. Kept on disk so a push, a stale alarm or a stop tapped on the
 // notification can redraw or end it after the process died.
 @Serializable
 internal data class CommuteLiveRecord(
@@ -32,8 +31,6 @@ internal data class CommuteLiveRecord(
     val update: Update,
     // Server time of the update on screen, Unix seconds; an older push is dropped.
     val updatedAt: Long,
-    // The FCM token the backend pushes this follow to; null until a
-    // registration goes through.
     val registeredToken: String? = null,
     // Unix seconds. Past it the follow ends even if the backend's end never
     // arrived, as ActivityKit ends a Live Activity on its own. A record written
@@ -99,8 +96,6 @@ internal data class CommuteLiveRecord(
     val untilDeparture: Boolean
         get() = mineIndex == 0 && direction == TransitDirection.FromCampus.wire
 
-    // What a tap on the notification opens the follow screen with; null once
-    // the bus passed and there is nothing left to follow.
     fun followSeed(): CommuteFollowSeed? {
         val arrival = update.toDomain().arrival(arrivalId, lineNumber) ?: return null
         return CommuteFollowSeed(
@@ -147,11 +142,9 @@ internal data class CommuteLiveRecord(
     }
 }
 
-// What the notification says, decided apart from the strings that say it.
 internal sealed interface CommuteLiveView {
     data class Following(
         val estimate: CommuteEstimate,
-        // The status-bar chip: the estimate when it fits, its digits otherwise.
         val chip: CommuteEstimate,
         val untilDeparture: Boolean,
         val degraded: Degraded?,
@@ -165,10 +158,7 @@ internal sealed interface CommuteLiveView {
     data object NoEstimate : CommuteLiveView
 
     enum class Degraded {
-        // The bus stopped reporting its position.
         SignalLost,
-
-        // No push reached the device for a while.
         Offline,
     }
 }
@@ -210,8 +200,7 @@ internal fun commuteLiveView(
     )
 }
 
-// The route line as the platform's progress track wants it: lengths and
-// positions in metres from the first stop.
+// Lengths and positions in metres from the first stop.
 internal data class CommuteLiveTrack(
     // One per stop-to-stop span, so the gaps between them mark the stops.
     val segments: List<Int>,

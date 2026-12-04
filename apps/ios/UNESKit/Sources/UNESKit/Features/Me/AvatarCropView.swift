@@ -2,10 +2,6 @@
 import SwiftUI
 import UIKit
 
-/// Fullscreen circular crop — dc `EuScreen` "Ajustar foto" step, the same
-/// math as Android's `ProfilePhotoCrop`. Pinch/drag position the photo under
-/// a fixed circle mask, the slider mirrors the pinch zoom, and Concluir bakes
-/// the circle's content into a square JPEG handed back to the reducer.
 struct AvatarCropView: View {
     let sourceData: Data
     var onCancel: () -> Void
@@ -49,8 +45,6 @@ struct AvatarCropView: View {
 
     // MARK: Stage
 
-    /// The mask's diameter in px and the zoom-1 "cover" scale (photo's
-    /// shorter side spans the circle) — shared by the gestures and the export.
     private var circle: CGFloat {
         min(stageSize.width, stageSize.height) * Self.circleFraction
     }
@@ -89,7 +83,6 @@ struct AvatarCropView: View {
         .gesture(dragGesture.simultaneously(with: pinchGesture))
     }
 
-    /// Veil with the circle punched out, plus the hairline ring.
     private var scrim: some View {
         ZStack {
             Rectangle()
@@ -213,10 +206,8 @@ struct AvatarCropView: View {
 
     // MARK: Export
 
-    /// The circle's content baked into a square JPEG. The circle's center
-    /// sits at `imageCenter - offset/scale` in image coordinates; its
-    /// diameter covers `circle/scale` source points — same recipe as
-    /// Android's `exportCrop`.
+    /// The circle's center sits at `imageCenter - offset/scale` in image
+    /// coordinates; its diameter covers `circle/scale` source points.
     private func exportCrop() -> Data? {
         guard let image, circle > 0 else { return nil }
         let scale = baseScale(for: image) * zoom

@@ -3,8 +3,6 @@ import Testing
 
 @testable import UNESKit
 
-/// Mapping of mirrored message rows into the Mensagens inbox: origin
-/// resolution, the local read/star overlay, date buckets, and time labels.
 struct MessagesMappingTests {
     let calendar = Calendar.current
 

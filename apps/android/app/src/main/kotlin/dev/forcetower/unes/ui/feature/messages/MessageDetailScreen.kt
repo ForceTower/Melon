@@ -74,13 +74,6 @@ import dev.forcetower.unes.ui.feature.messages.share.MessageShareOutcome
 import dev.forcetower.unes.ui.feature.messages.share.MessageShareSheet
 import kotlinx.coroutines.launch
 
-// Route adapter sitting between the Messages tab's `MessageDetail` NavKey
-// and the pure detail screen below. Owns the open/close lifecycle of the
-// detail subscription on `MessagesViewModel`: opens on enter (using the
-// seed already in the inbox flow), closes on dispose. Falls back through
-// `openDetail` → `openSeed` → `rawItems` so the screen renders something
-// even when the route is restored after process death and the inbox flow
-// hasn't landed yet.
 @Composable
 internal fun MessageDetailRoute(
     id: String,
@@ -91,7 +84,6 @@ internal fun MessageDetailRoute(
     val state by vm.state.collectAsStateWithLifecycle()
     val roles = rememberMessageRoleStrings()
 
-    // Re-open on (re-)compose if the VM isn't already tracking this id.
     // Re-fires when `rawItems` lands so the seed is available after
     // process-death restoration; the `openMessageId == id` guard makes
     // subsequent inbox emits no-ops.
@@ -106,10 +98,7 @@ internal fun MessageDetailRoute(
 
     DisposableEffect(id) {
         onDispose {
-            // Tear down the detail subscription when the entry leaves
-            // composition (popped from the stack OR tab switched away).
-            // Guarded so we don't clobber a different detail that's now
-            // active.
+            // Guarded so we don't clobber a different detail that's now active.
             if (vm.state.value.openMessageId == id) {
                 vm.onIntent(MessagesIntent.CloseMessage)
             }
@@ -174,10 +163,6 @@ private fun MessageDetailLoading(
     }
 }
 
-// Full message detail — 2026 redesign (dc `UNES Mensagens - Android`): small
-// top app bar with back + star (save) toggle, the category-tinted sender
-// header card, the timestamp row, the body paragraphs with linkified URLs,
-// the attachment tiles, and the "salva" note pill when starred.
 @Composable
 internal fun MessageDetailScreen(
     message: Message,
@@ -466,10 +451,6 @@ private fun SavedNote(modifier: Modifier = Modifier) {
     }
 }
 
-// Build an annotated body where URL-like tokens are tinted in the category
-// accent color, underlined, and clickable. `Text` routes `LinkAnnotation.Url`
-// clicks through the ambient `UriHandler`, which hands off to the system
-// browser.
 private val UrlPattern = Regex(
     "(https?://[^\\s]+|www\\.[^\\s]+|[a-z0-9.-]+\\.(?:br|com|org|edu|net|io)/[^\\s]*)",
     RegexOption.IGNORE_CASE,

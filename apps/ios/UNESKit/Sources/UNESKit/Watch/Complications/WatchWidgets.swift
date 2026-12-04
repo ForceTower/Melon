@@ -2,11 +2,6 @@
 import SwiftUI
 import WidgetKit
 
-// The watch complication set: the next-class hero plus the three status
-// cards (Score, next exam, attendance) the Smart Stack rotates through.
-// All read the structured store the phone feeds over WatchConnectivity;
-// the receiver reloads every timeline when a push lands.
-
 extension UNESWidgetKind {
     static let watchNextClass = "WatchNextClassWidget"
     static let watchCoefficient = "WatchCoefficientWidget"

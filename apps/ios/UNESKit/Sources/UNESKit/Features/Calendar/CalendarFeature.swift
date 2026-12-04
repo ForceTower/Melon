@@ -1,13 +1,8 @@
 import ComposableArchitecture
 import Foundation
 
-/// The academic calendar — every UEFS date the student should know about
-/// (deadlines, exams, holidays) plus the entries they add themselves, as an
-/// agenda or a month grid. Pushed from the "Calendário" shortcut in the Eu hub.
 @Reducer
 struct CalendarFeature {
-    /// How the body renders. Persisted so the screen reopens the way the
-    /// student left it.
     enum ViewMode: String, Equatable, Sendable {
         case agenda, grid
 
@@ -16,11 +11,9 @@ struct CalendarFeature {
         }
     }
 
-    /// Where the academic feed stands. Personal entries are local, so they
-    /// show in every state but `loading`.
+    /// Personal entries are local, so they show in every state but `loading`.
     enum Feed: Equatable, Sendable {
         case loading
-        /// `fetchedAt` drives the sync footer.
         case loaded(fetchedAt: Date)
         case failed
     }
@@ -29,23 +22,19 @@ struct CalendarFeature {
     struct State: Equatable {
         var events: [CalendarEvent] = []
         var personalEvents: [PersonalEvent] = []
-        /// Class picker choices for the composer, from the running semester.
         var disciplines: [PersonalEventDisciplineOption] = []
         var category: CalendarCategoryFilter = .all
         var scopeFilter: CalendarScopeFilter = .all
         /// Local midnight — statuses and countdowns are derived against it.
         /// Resolved on `task`; the placeholder keeps `State()` deterministic.
         var today = Date.distantPast
-        /// The grid's focused day.
         var selectedDay = Date.distantPast
         var feed: Feed = .loading
-        /// Presents the detail sheet while non-nil.
         var detail: CalendarEvent?
         @Presents var composer: CalendarPersonalEventFeature.State?
         @Presents var confirmDelete: ConfirmationDialogState<Action.Delete>?
         @Shared(.appStorage("calendarViewMode")) var viewMode: ViewMode = .agenda
 
-        /// Both feeds on one timeline.
         var allEvents: [CalendarEvent] {
             (events + personalEvents.compactMap { CalendarEvent($0) })
                 .sorted { ($0.start, $0.title) < ($1.start, $1.title) }
@@ -55,7 +44,6 @@ struct CalendarFeature {
             allEvents.filter { category.matches($0) && scopeFilter.matches($0) }
         }
 
-        /// Agenda body: hide what's over, keep multi-day events still running.
         var agendaGroups: [CalendarMonthGroup] {
             filtered
                 .filter { CalendarMath.status($0, today: today) != .past }
@@ -70,7 +58,6 @@ struct CalendarFeature {
             CalendarMath.events(on: selectedDay, in: filtered)
         }
 
-        /// Drives the header subtitle.
         var upcomingPersonalCount: Int {
             personalEvents
                 .compactMap { CalendarEvent($0) }
@@ -306,7 +293,6 @@ struct CalendarFeature {
 }
 
 extension DisciplinesOverview {
-    /// The running semester's disciplines as class-picker choices.
     var composerOptions: [PersonalEventDisciplineOption] {
         (current?.disciplines ?? []).map { discipline in
             PersonalEventDisciplineOption(

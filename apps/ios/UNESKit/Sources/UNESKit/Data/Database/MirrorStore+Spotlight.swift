@@ -4,12 +4,11 @@ import GRDB
 // MARK: - Mirror → Spotlight projection
 
 extension MirrorStore {
-    /// Emits the Spotlight projection on subscription and again after every
-    /// write that feeds it; nil until the first successful refresh lands (or
-    /// after a full wipe), so the indexer can empty the index. The read/star
-    /// overlay is deliberately not part of the projection: `messageStates`
-    /// is never read, and the re-fetch a star toggle triggers (it also flips
-    /// `messages.starred`) dies in `removeDuplicates()`.
+    /// Nil until the first successful refresh lands (or after a full wipe), so
+    /// the indexer can empty the index. The read/star overlay is deliberately
+    /// not part of the projection: `messageStates` is never read, and the
+    /// re-fetch a star toggle triggers (it also flips `messages.starred`) dies
+    /// in `removeDuplicates()`.
     func spotlightUpdates(now: @escaping @Sendable () -> Date) -> AsyncValueObservation<SpotlightSnapshot?> {
         ValueObservation
             .tracking { db in try Self.spotlightSnapshot(db, now: now()) }
@@ -17,9 +16,7 @@ extension MirrorStore {
             .values(in: writer)
     }
 
-    /// Emits the pending-evaluation projection on subscription and again
-    /// after every write that feeds it — the reminder scheduler's input.
-    /// Empties on logout wipe, so the scheduler also cancels everything.
+    /// Empties on logout wipe, so the reminder scheduler also cancels everything.
     func evaluationReminderUpdates(now: @escaping @Sendable () -> Date) -> AsyncValueObservation<[SpotlightEvaluation]> {
         ValueObservation
             .tracking { db in try Self.spotlightEvaluations(db, now: now()) }
@@ -36,7 +33,6 @@ extension MirrorStore {
         }
     }
 
-    /// Active semester's disciplines in Turmas order — the Shortcuts picker.
     func spotlightSuggestedDisciplines(now: Date) async throws -> [SpotlightDiscipline] {
         try await writer.read { db in try Self.spotlightDisciplines(db, now: now) }
     }
@@ -74,7 +70,6 @@ extension MirrorStore {
         }
     }
 
-    /// Scheduled pending evaluations, soonest first — the Shortcuts picker.
     func spotlightSuggestedEvaluations(now: Date) async throws -> [SpotlightEvaluation] {
         try await writer.read { db in try Self.spotlightEvaluations(db, now: now) }
     }
@@ -86,7 +81,6 @@ extension MirrorStore {
         }
     }
 
-    /// The most recently dated lectures — the Shortcuts picker.
     func spotlightSuggestedLectures(now: Date, limit: Int) async throws -> [SpotlightLecture] {
         try await writer.read { db in
             let lectures = try Self.activeSpotlightScope(db, now: now)?.spotlightLectures() ?? []
@@ -148,10 +142,9 @@ extension MirrorStore {
         return try spotlightScope(for: record, db: db)
     }
 
-    /// Like `snapshot(for:db:)` minus materials. Grade rows are in scope
-    /// since Phase 3 — the evaluation projection needs their names and
-    /// dates — but grade *values* still never reach a projection; the
-    /// projection tests pin that. Lectures joined in Phase 4.
+    /// Grade rows are in scope — the evaluation projection needs their names
+    /// and dates — but grade *values* never reach a projection; the
+    /// projection tests pin that.
     private static func spotlightScope(for semester: SemesterRecord, db: Database) throws -> SemesterSnapshot {
         func scoped<R: FetchableRecord & TableRecord>(_ type: R.Type) throws -> [R] {
             try R.filter(Column("semesterId") == semester.id).orderByPrimaryKey().fetchAll(db)
@@ -243,8 +236,8 @@ extension MirrorStore {
         )
     }
 
-    /// The body collapsed to one line and capped — enough to tell results
-    /// apart in the Spotlight list, not a second body copy.
+    /// Capped — enough to tell results apart in the Spotlight list, not a
+    /// second body copy.
     private static func snippet(of body: String) -> String? {
         let collapsed = body.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         guard !collapsed.isEmpty else { return nil }
@@ -270,8 +263,6 @@ extension MirrorStore {
 // MARK: - Semester snapshot → [SpotlightDiscipline]
 
 extension SemesterSnapshot {
-    /// One entry per enrolled discipline, merged per offer — exactly the
-    /// Turmas cards — with the weekly line denormalized for the index.
     func spotlightDisciplines(calendar: Calendar = .current) -> [SpotlightDiscipline] {
         let index = SnapshotIndex(snapshot: self)
 
@@ -350,9 +341,6 @@ extension SemesterSnapshot {
 // MARK: - Semester snapshot → [SpotlightSession]
 
 extension SemesterSnapshot {
-    /// One entry per merged weekly session of an enrolled class, Sunday
-    /// first — the rows the Horário rail draws, carrying the room, the
-    /// teacher, and the semester window for the calendar recurrence.
     func spotlightSessions() -> [SpotlightSession] {
         let index = SnapshotIndex(snapshot: self)
         var sessions: [SpotlightSession] = []
@@ -391,10 +379,8 @@ extension SemesterSnapshot {
 // MARK: - Semester snapshot → [SpotlightLecture]
 
 extension SemesterSnapshot {
-    /// One entry per lecture with a posted subject in an enrolled class,
-    /// chronological (undated last) — the class content students search
-    /// for before a test. Placeholder rows without a subject are dropped,
-    /// as the detail screen drops them.
+    /// Placeholder rows without a subject are dropped, as the detail screen
+    /// drops them.
     func spotlightLectures(
         calendar: Calendar = .current,
         locale: Locale = .autoupdatingCurrent
@@ -429,11 +415,10 @@ extension SemesterSnapshot {
 // MARK: - Semester snapshot → [SpotlightEvaluation]
 
 extension SemesterSnapshot {
-    /// One entry per scheduled, still-pending evaluation, soonest first —
-    /// the calendar-shaped data. The backend replicates the discipline-level
-    /// grade set onto every group row, so rows deduplicate by upstream grade
-    /// id (`platformId ?? id`). Carries the evaluation name,
-    /// date, and discipline linkage only — never a value.
+    /// The backend replicates the discipline-level grade set onto every group
+    /// row, so rows deduplicate by upstream grade id (`platformId ?? id`).
+    /// Carries the evaluation name, date, and discipline linkage only — never
+    /// a value.
     func spotlightEvaluations(
         now: Date,
         calendar: Calendar = .current,

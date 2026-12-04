@@ -7,9 +7,6 @@ import java.time.LocalDate
 import kotlinx.datetime.LocalDate as KmpLocalDate
 import kotlinx.datetime.number
 
-// Projects the domain `CalendarEventFeed` into the Android `CalendarEvent` so the
-// agenda / hero / filter code never has to deal with the shared-layer shapes.
-// Mirrors iOS `CalendarMapping`.
 internal fun mapCalendarEvent(feed: KmpEvent): CalendarEvent =
     CalendarEvent(
         id = feed.id,

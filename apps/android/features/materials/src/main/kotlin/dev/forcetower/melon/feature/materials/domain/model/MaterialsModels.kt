@@ -1,10 +1,5 @@
 package dev.forcetower.melon.feature.materials.domain.model
 
-// Materiais — the collaborative study-materials shelf. Online-only by design:
-// every screen fetches live from `api/materials/*` and nothing is persisted on
-// device ("Salvar" is a server-side bookmark). Mirrors iOS
-// `Domain/Models/Materials.swift`; raw values are the wire contract.
-
 enum class MaterialType(
     val wire: String,
 ) {
@@ -83,8 +78,7 @@ data class Material(
     val note: String?,
     val isMine: Boolean,
     val status: MaterialStatus,
-    // Present when `status == Rejected` — the moderation note shown on the
-    // student's own submission.
+    // Present when `status == Rejected`.
     val rejectionReason: String?,
     val isUseful: Boolean,
     val isSaved: Boolean,
@@ -114,11 +108,9 @@ data class MaterialsDisciplineDetails(
 ) {
     val published: List<Material> get() = materials.filter { it.status == MaterialStatus.Published }
 
-    // The student's own uploads still in moderation (pending/rejected).
     val mine: List<Material> get() = materials.filter { it.isMine && it.status != MaterialStatus.Published }
 }
 
-// Upload payload before it's split into presigned slot + metadata calls.
 // The client always produces PDF bytes (file picker is PDF-restricted and
 // camera scans are flattened into a PDF), so `fileKind` is Pdf today; Photo
 // exists for server-returned materials.
@@ -134,8 +126,6 @@ class MaterialSubmission(
     val bytes: ByteArray,
 )
 
-// A downloaded material file, ready to be written to a temp location and
-// handed to the platform viewer.
 class FetchedMaterialFile(
     val bytes: ByteArray,
     val fileName: String,

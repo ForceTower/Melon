@@ -1,8 +1,5 @@
 import Foundation
 
-/// Everything the Eu screen derives from the local mirror: the identity
-/// garnishes, the hero stat row, the semester progress widget, and the
-/// Final Countdown teaser.
 struct MeOverview: Equatable, Sendable {
     /// Raw upstream code, e.g. "20261" — display through
     /// `DisciplinesFormat.semesterLabel`.
@@ -10,9 +7,8 @@ struct MeOverview: Equatable, Sendable {
     /// "Campus · Módulo" where the student's classes most often meet.
     var campus: String?
     var coefficient: CoefficientSummary?
-    /// Every program the student has a coefficient in, newest first. One
-    /// entry for nearly everyone; a second appears when they take up a
-    /// mestrado or another program on its own calendar.
+    /// Newest first. One entry for nearly everyone; a second appears when
+    /// they take up a mestrado or another program on its own calendar.
     var coefficientPrograms: [ProgramCoefficient] = []
     var attendancePercent: Int?
     var progress: SemesterProgress?
@@ -21,14 +17,11 @@ struct MeOverview: Equatable, Sendable {
     static let empty = MeOverview()
 }
 
-/// A Me snapshot served from the local mirror, stamped with the moment of
-/// the refresh that produced it.
 struct CachedMeOverview: Equatable, Sendable {
     var overview: MeOverview
     var syncedAt: Date
 }
 
-/// Where the running semester sits between its start and end dates.
 struct SemesterProgress: Equatable, Sendable {
     /// 1-based, clamped to `1...totalWeeks`.
     var week: Int
@@ -40,8 +33,6 @@ struct SemesterProgress: Equatable, Sendable {
     var endStamp: String
 }
 
-/// The Final Countdown teaser: how much semester is left, counted a few
-/// different ways.
 struct SemesterCountdown: Equatable, Sendable {
     /// Whole calendar days from today to the semester's end date.
     var daysLeft: Int

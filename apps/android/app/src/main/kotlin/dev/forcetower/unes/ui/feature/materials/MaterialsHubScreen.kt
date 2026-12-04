@@ -72,9 +72,6 @@ import dev.forcetower.unes.ui.feature.materials.upload.MaterialsUploadSheet
 import dev.forcetower.unes.ui.feature.materials.upload.MaterialsUploadViewModel
 import dev.forcetower.unes.ui.feature.overview.ColorFor
 
-// Materiais hub (dc `MateriaisScreen` hub state): mesh hero pitching the
-// collaborative shelf + one card per current-semester discipline with its
-// per-type tallies. Pushed from the "Materiais" shortcut on the Me hub.
 @Composable
 internal fun MaterialsHubScreen(
     onBack: () -> Unit,
@@ -97,7 +94,6 @@ internal fun MaterialsHubScreen(
     val scrollState = rememberScrollState()
     val scrolled by remember { derivedStateOf { scrollState.value > 0 } }
 
-    // The app bar stays pinned; the headline and the shelf scroll beneath it.
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -224,8 +220,6 @@ private fun HubContent(
     }
 }
 
-// The "feito por estudantes" pitch card with the Contribuir CTA and the
-// saved-bookmarks count.
 @Composable
 private fun HubHero(
     savedCount: Int,

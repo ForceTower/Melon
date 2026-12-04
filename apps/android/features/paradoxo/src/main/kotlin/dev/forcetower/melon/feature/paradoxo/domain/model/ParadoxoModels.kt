@@ -1,9 +1,7 @@
 package dev.forcetower.melon.feature.paradoxo.domain.model
 
-// Paradoxo — the grade-statistics explorer. All data is server-aggregated
-// (student_offers rollups) and fetched live per screen; the values change
-// once a semester, so a session-scoped fetch beats a mirror table. Mirrors
-// iOS `Paradoxo.swift`.
+// All data is server-aggregated and fetched live per screen; the values change
+// once a semester, so a session-scoped fetch beats a mirror table.
 
 sealed interface ParadoxoRef {
     data class Discipline(
@@ -24,8 +22,8 @@ enum class ParadoxoPulseKind {
     Signature,
 }
 
-// One curated headline for the rotating hero. Selection and ordering are
-// server-side; the client only renders what the overview returns.
+// Selection and ordering are server-side; the client only renders what the
+// overview returns.
 data class ParadoxoPulseFact(
     val id: String,
     val kind: ParadoxoPulseKind,
@@ -56,9 +54,8 @@ data class ParadoxoRanking(
     val entries: List<ParadoxoRankingEntry>,
 )
 
-// A discipline the student is (or was) enrolled in, with its historical
-// all-students mean. `myPercentile` is server-computed from the student's
-// own final grade against the distribution.
+// `myPercentile` is server-computed from the student's own final grade
+// against the distribution.
 data class ParadoxoMyDiscipline(
     val id: String,
     val code: String,
@@ -79,8 +76,6 @@ data class ParadoxoOverview(
     fun ranking(kind: ParadoxoExploreKind): ParadoxoRanking? = rankings.firstOrNull { it.kind == kind }
 }
 
-// Flat search catalogue — every discipline and teacher with published
-// aggregates. Filtering happens client-side against this list.
 data class ParadoxoIndexEntry(
     val ref: ParadoxoRef,
     val name: String,

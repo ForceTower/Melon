@@ -45,9 +45,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.minutes
 
-// "Como calculamos": plain language, the example's own numbers, and a tiny
-// distribution of past trips with the shown band highlighted. An M3 bottom
-// sheet over the board or the follow screen (iOS `CommuteHowSheet`).
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CommuteHowSheet(
@@ -128,8 +125,6 @@ internal fun CommuteHowSheet(
     }
 }
 
-// One bar per histogram bin; the bins inside the shown band take the line's
-// color, the rest stay quiet. Axes are implied by the three labels below.
 @Composable
 private fun Distribution(
     basis: TransitEstimateBasis,

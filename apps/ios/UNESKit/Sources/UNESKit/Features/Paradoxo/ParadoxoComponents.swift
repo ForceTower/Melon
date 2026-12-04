@@ -70,7 +70,6 @@ extension ParadoxoPulseFact.Kind {
     }
 }
 
-/// Grade-severity tone, shared by tiles, charts and chips.
 func paradoxoTone(_ mean: Double) -> Color {
     ParadoxoTier(mean: mean).tone
 }
@@ -78,8 +77,6 @@ func paradoxoTone(_ mean: Double) -> Color {
 // MARK: - Card chrome
 
 extension View {
-    /// The standard v2 card: white/dark card fill, hairline border, soft
-    /// shadow.
     func paradoxoCard() -> some View {
         background(UNESColor.card)
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
@@ -91,7 +88,6 @@ extension View {
     }
 }
 
-/// Section title with an optional supporting note, aligned with the cards.
 struct ParadoxoSectionHeader: View {
     var title: LocalizedStringResource
     var note: LocalizedStringResource?
@@ -120,7 +116,6 @@ struct ParadoxoSectionHeader: View {
 
 // MARK: - Score tile
 
-/// Rounded square carrying the mean, tinted by severity.
 struct ParadoxoScoreTile: View {
     var score: Double
     var size: CGFloat = 46

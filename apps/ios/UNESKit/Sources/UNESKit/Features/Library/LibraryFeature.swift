@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// The Biblioteca entry: search box with field scopes, the advanced-search
-/// sheet, recent searches, and the "novas no acervo" shelf. The catalogue
-/// answers questions; borrowing still happens at the counter.
 @Reducer
 struct LibraryFeature {
     @ObservableState

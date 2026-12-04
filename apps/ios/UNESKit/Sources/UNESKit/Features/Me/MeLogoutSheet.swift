@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The logout confirmation: data-removal warning plus the destructive action.
 struct MeLogoutSheet: View {
     var userName: String?
     var onCancel: () -> Void

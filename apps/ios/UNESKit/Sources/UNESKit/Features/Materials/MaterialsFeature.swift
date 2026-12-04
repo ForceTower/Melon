@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// The Materiais hub: current disciplines with their material tallies, the
-/// contribution hero, and the entry to the saved shelf.
 @Reducer
 struct MaterialsFeature {
     @ObservableState

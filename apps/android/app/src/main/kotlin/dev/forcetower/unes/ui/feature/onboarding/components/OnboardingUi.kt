@@ -44,16 +44,9 @@ import androidx.core.view.WindowCompat
 import dev.forcetower.unes.designsystem.theme.LocalMelonDarkTheme
 import dev.forcetower.unes.designsystem.theme.MelonMotion
 
-// Shared visual vocabulary for the redesigned onboarding flow
-// (dc `UNES Onboarding - Android`): 56-dp pill CTAs built on the native M3
-// Button, the pulsing "live" dot, and the status-bar chrome flip for the
-// always-dark steps.
-
 /**
- * Drives status/navigation bar icon appearance: light icons while an
- * always-dark step (splash/welcome/sync) is on top, theme-following icons
- * otherwise. Lives at the nav-host level — per-screen save/restore effects
- * race with Nav3's enter-before-dispose ordering and leak the wrong chrome.
+ * Lives at the nav-host level — per-screen save/restore effects race with
+ * Nav3's enter-before-dispose ordering and leak the wrong chrome.
  */
 @Composable
 internal fun SystemBarIconsEffect(darkChrome: Boolean) {
@@ -71,7 +64,6 @@ internal fun SystemBarIconsEffect(darkChrome: Boolean) {
     }
 }
 
-/** 56-dp pill CTA — design-spec sizing over the native M3 [Button]. */
 @Composable
 internal fun OnboardingPillButton(
     text: String,
@@ -103,7 +95,6 @@ internal fun OnboardingPillButton(
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
             contentColor = contentColor,
-            // The design dims the whole pill to 45% while keeping its colors.
             disabledContainerColor = containerColor.copy(alpha = containerColor.alpha * 0.45f),
             disabledContentColor = contentColor.copy(alpha = 0.65f),
         ),
@@ -153,7 +144,6 @@ internal fun OnboardingPillButton(
     }
 }
 
-/** Pulsing "live" dot — the CSS `livePulse` expanding box-shadow ring. */
 @Composable
 internal fun LivePulseDot(
     color: Color,

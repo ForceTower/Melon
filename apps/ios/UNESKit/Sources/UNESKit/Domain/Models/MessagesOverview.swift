@@ -1,7 +1,6 @@
 import Foundation
 
-/// The Mensagens inbox, newest first, computed from the mirrored messages
-/// plus the local read/star overlay.
+/// Newest first.
 struct MessagesOverview: Equatable, Sendable {
     var messages: [MessageItem] = []
     var syncedAt: Date?
@@ -17,11 +16,11 @@ struct MessagesOverview: Equatable, Sendable {
     }
 }
 
-/// Where a message came from, resolved from its source + scope rows the same
-/// way Android's `MessageOriginResolver` does: app-authored messages are always
-/// `.app`; otherwise the most specific scope wins (class → discipline,
-/// personal → direct, coordination → secretariat, course/university → campus,
-/// list → app) and scopeless upstream messages fall back to `.campus`.
+/// Resolved from its source + scope rows the same way Android's
+/// `MessageOriginResolver` does: app-authored messages are always `.app`;
+/// otherwise the most specific scope wins (class → discipline, personal →
+/// direct, coordination → secretariat, course/university → campus, list →
+/// app) and scopeless upstream messages fall back to `.campus`.
 enum MessageOrigin: String, Codable, Equatable, Sendable {
     case discipline
     case secretariat
@@ -30,7 +29,6 @@ enum MessageOrigin: String, Codable, Equatable, Sendable {
     case direct
 }
 
-/// The digest-hero categories: each origin folds into one composition slice.
 enum MessageCategory: Equatable, Sendable, CaseIterable {
     case disciplines
     case university
@@ -65,7 +63,6 @@ struct MessageItem: Equatable, Sendable, Identifiable {
         }
     }
 
-    /// The body flattened to one paragraph for list rows.
     var preview: String {
         body
             .components(separatedBy: .newlines)
@@ -93,7 +90,6 @@ struct MessageAttachment: Equatable, Sendable, Identifiable {
     var name: String?
     var url: String
 
-    /// "drive.google.com" — the subtitle for link tiles.
     var host: String? {
         URL(string: url)?.host() ?? url.split(separator: "/").first.map(String.init)
     }

@@ -2,8 +2,6 @@ import Foundation
 
 // MARK: - Lookup tables shared by the snapshot → domain mappings
 
-/// Joins over the snapshot's flat record arrays, built once per mapping pass
-/// and shared by the Home and Schedule overviews.
 struct SnapshotIndex {
     let enrolledClassIds: Set<String>
     let spacesById: [String: SpaceRecord]
@@ -66,7 +64,6 @@ struct SnapshotIndex {
         return String(discipline.name.prefix(4)).uppercased()
     }
 
-    /// Subject of the lecture posted for `date`, when the plan is filled in.
     func topic(forClass classId: String, on date: String) -> String? {
         snapshot.lectures
             .first {
@@ -76,7 +73,6 @@ struct SnapshotIndex {
             .subject
     }
 
-    /// Plain mean of the grades posted across every class of the discipline.
     func partialGrade(forDiscipline disciplineId: String) -> Double? {
         let offerIds = Set(snapshot.disciplineOffers.filter { $0.disciplineId == disciplineId }.map(\.id))
         let classIds = Set(snapshot.classes.filter { offerIds.contains($0.offerId) }.map(\.id))
@@ -91,7 +87,6 @@ struct SnapshotIndex {
 
 // MARK: - Day sessions
 
-/// One merged block of a class on a given weekday.
 struct DaySession {
     var allocationId: String
     var classId: String

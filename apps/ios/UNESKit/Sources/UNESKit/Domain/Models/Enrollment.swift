@@ -1,10 +1,8 @@
 import Foundation
 import Sharing
 
-// The matrícula domain: the enrollment window published by SAGRES, the
-// offered disciplines tree, and the student's in-progress proposal. Offers
-// change by the second upstream, so nothing here touches the mirror — the
-// session lives in memory for the duration of the flow.
+// Offers change by the second upstream, so nothing here touches the mirror —
+// the session lives in memory for the duration of the flow.
 
 // MARK: - Window
 
@@ -40,13 +38,11 @@ struct EnrollmentDiscipline: Equatable, Sendable, Identifiable {
     var mandatory: Bool
     /// Curriculum period; 0 marks optativas/eletivas.
     var gradePeriod: Int
-    /// Suggested by the course for the student's current period.
     var suggestion: Bool
     /// Info-only: the live backend always reports prerequisites as met, since
     /// SAGRES pre-filters offers to what the student can request.
     var prereqs: [EnrollmentPrerequisite]
     var sections: [EnrollmentSection]
-    /// Stable slot into the discipline tint palette, assigned at load.
     var colorIndex: Int
 
     var hasUnmetPrereq: Bool { prereqs.contains { !$0.met } }
@@ -62,8 +58,7 @@ struct EnrollmentPrerequisite: Equatable, Sendable {
     var met: Bool
 }
 
-/// A turma the student can request — what SAGRES calls a "turma de
-/// matrícula" item. Its id is the one the submit endpoint expects.
+/// Its id is the one the submit endpoint expects.
 struct EnrollmentSection: Equatable, Sendable, Identifiable {
     let id: Int64
     /// "T01", "T01P01" — theory and practice bundle into one section.
@@ -75,7 +70,6 @@ struct EnrollmentSection: Equatable, Sendable, Identifiable {
     var proposalsCount: Int
     /// Seeds the "aceitar outra turma" toggle.
     var allowsOtherDefault: Bool
-    /// Students already queued for a seat.
     var waitlistCount: Int
     /// Part of the proposal saved upstream — the resume mechanism.
     var selected: Bool
@@ -87,7 +81,6 @@ struct EnrollmentSection: Equatable, Sendable, Identifiable {
     var seats: EnrollmentSeats { EnrollmentSeats(filled: proposalsCount, total: vacancies) }
     var shift: EnrollmentShift { meetings.first?.shift ?? .undefined }
 
-    /// First weekday where this section overlaps `other`, or nil when they fit.
     func conflictDay(with other: EnrollmentSection) -> Int? {
         for a in slots {
             for b in other.slots where a.overlaps(b) {
@@ -114,7 +107,6 @@ enum EnrollmentShift: String, Equatable, Sendable {
     case undefined = "UNDEFINED"
 }
 
-/// One meeting stream of a section (the theory or the practice class).
 struct EnrollmentMeeting: Equatable, Sendable {
     /// "Teórica" / "Prática" as SAGRES sends it.
     var kind: String
@@ -124,7 +116,7 @@ struct EnrollmentMeeting: Equatable, Sendable {
     var slots: [EnrollmentSlot]
 }
 
-/// A weekly time block, in minutes so "13:30" and "13:30:00" compare alike.
+/// In minutes so "13:30" and "13:30:00" compare alike.
 struct EnrollmentSlot: Equatable, Hashable, Sendable {
     /// Upstream weekday: 0 = Sunday … 6 = Saturday.
     var day: Int
@@ -138,19 +130,16 @@ struct EnrollmentSlot: Equatable, Hashable, Sendable {
 
 // MARK: - Proposal draft
 
-/// One desired section plus its per-pick toggles — at most one per discipline.
+/// At most one per discipline.
 struct EnrollmentPick: Equatable, Sendable, Identifiable {
     var disciplineId: Int64
     var sectionId: Int64
-    /// "Sem vaga nesta turma? Me matricule em outra do mesmo componente."
     var allowsOther: Bool
-    /// Queue for a seat when the section is full.
     var waitlist: Bool
 
     var id: Int64 { disciplineId }
 }
 
-/// A pick joined back to its catalogue rows, for display.
 struct EnrollmentResolvedPick: Equatable, Sendable, Identifiable {
     var discipline: EnrollmentDiscipline
     var section: EnrollmentSection
@@ -168,7 +157,6 @@ struct EnrollmentConflict: Equatable, Sendable {
     var day: Int
 }
 
-/// Another discipline's pick clashing with a candidate section.
 struct EnrollmentClash: Equatable, Sendable {
     var discipline: EnrollmentDiscipline
     var section: EnrollmentSection
@@ -183,7 +171,7 @@ struct EnrollmentSelection: Equatable, Sendable {
     var waitlist: Bool
 }
 
-/// Everything gating the submit button, ordered by severity.
+/// Ordered by severity.
 enum EnrollmentBlocker: Equatable, Sendable {
     case deadlinePassed
     case conflicts(Int)
@@ -192,7 +180,6 @@ enum EnrollmentBlocker: Equatable, Sendable {
     case empty
 }
 
-/// Why an enrollment call failed, in terms the screens can phrase.
 enum EnrollmentFailure: Error, Equatable {
     case sessionExpired
     case network
@@ -201,8 +188,6 @@ enum EnrollmentFailure: Error, Equatable {
 
 // MARK: - Session
 
-/// The whole flow's shared state: window, catalogue, and the draft picks
-/// every screen reads and edits.
 struct EnrollmentSession: Equatable, Sendable {
     var window: EnrollmentWindow?
     var disciplines: [EnrollmentDiscipline] = []
@@ -213,12 +198,10 @@ struct EnrollmentSession: Equatable, Sendable {
     /// the saved proposal wholesale.
     var reopened = false
 
-    /// Closed and not reopened — every screen renders as the comprovante.
     var isReadonly: Bool {
         window?.state == .closed && !reopened
     }
 
-    /// Picks may only mutate while the window is open or explicitly reopened.
     var canEdit: Bool {
         window?.state == .open || (window?.state == .closed && reopened)
     }
@@ -231,8 +214,7 @@ struct EnrollmentSession: Equatable, Sendable {
         picks.first { $0.disciplineId == disciplineId }
     }
 
-    /// Picks joined to the catalogue, in selection order. Picks whose rows
-    /// vanished from a re-fetched catalogue drop out silently.
+    /// Picks whose rows vanished from a re-fetched catalogue drop out silently.
     var resolvedPicks: [EnrollmentResolvedPick] {
         picks.compactMap { pick in
             guard let discipline = discipline(pick.disciplineId),
@@ -255,7 +237,6 @@ struct EnrollmentSession: Equatable, Sendable {
         resolvedPicks.count(where: \.waitlist)
     }
 
-    /// Every clashing pair among the picks.
     var conflicts: [EnrollmentConflict] {
         let resolved = resolvedPicks
         var out: [EnrollmentConflict] = []
@@ -274,8 +255,6 @@ struct EnrollmentSession: Equatable, Sendable {
         return out
     }
 
-    /// The pick of another discipline clashing with `section`, if any —
-    /// what blocks a section card in the picker.
     func clash(with section: EnrollmentSection, excluding disciplineId: Int64) -> EnrollmentClash? {
         for pick in resolvedPicks where pick.discipline.id != disciplineId {
             if let day = section.conflictDay(with: pick.section) {
@@ -308,8 +287,6 @@ struct EnrollmentSession: Equatable, Sendable {
 
     // MARK: Mutations
 
-    /// Picks `section`, replacing the discipline's previous pick. Full
-    /// sections queue automatically when the window runs a waitlist.
     mutating func select(_ discipline: EnrollmentDiscipline, section: EnrollmentSection) {
         let pick = makePick(disciplineId: discipline.id, section: section)
         if let index = picks.firstIndex(where: { $0.disciplineId == discipline.id }) {
@@ -333,9 +310,8 @@ struct EnrollmentSession: Equatable, Sendable {
         picks[index].waitlist = value
     }
 
-    /// Rebuilds the picks from the sections upstream marked as saved, so a
-    /// returning student resumes their current proposal. The wire doesn't
-    /// carry the saved toggle values, so they reset to their defaults.
+    /// The wire doesn't carry the saved toggle values, so they reset to their
+    /// defaults.
     mutating func preseedFromSavedProposal() {
         picks = disciplines.compactMap { discipline in
             guard let saved = discipline.sections.first(where: \.selected) else { return nil }
@@ -356,8 +332,7 @@ struct EnrollmentSession: Equatable, Sendable {
 }
 
 extension SharedKey where Self == InMemoryKey<EnrollmentSession>.Default {
-    /// The one in-memory session every step of the matrícula flow shares —
-    /// a typed key so a screen can't silently bind to a misspelled store.
+    /// A typed key so a screen can't silently bind to a misspelled store.
     static var enrollmentSession: Self {
         Self[.inMemory("enrollmentSession"), default: EnrollmentSession()]
     }
@@ -365,8 +340,7 @@ extension SharedKey where Self == InMemoryKey<EnrollmentSession>.Default {
 
 // MARK: - Catalogue grouping
 
-/// One "Nº período" section of the offers list; period 0 renders last as
-/// "Optativas".
+/// Period 0 renders last as "Optativas".
 struct EnrollmentPeriodGroup: Equatable, Sendable, Identifiable {
     var period: Int
     var disciplines: [EnrollmentDiscipline]

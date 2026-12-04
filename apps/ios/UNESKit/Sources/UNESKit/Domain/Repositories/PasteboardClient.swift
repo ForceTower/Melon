@@ -1,6 +1,5 @@
 import ComposableArchitecture
 
-/// System clipboard — write-only, for the credential copy buttons.
 @DependencyClient
 struct PasteboardClient: Sendable {
     var copy: @Sendable (String) async -> Void

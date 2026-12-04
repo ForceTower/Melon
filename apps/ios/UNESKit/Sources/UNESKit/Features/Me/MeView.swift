@@ -197,7 +197,6 @@ struct MeView: View {
             .padding(EdgeInsets(top: 14, leading: 16, bottom: 4, trailing: 16))
     }
 
-    /// Faint rose mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .rose, intensity: 0.55)
             .frame(height: 320)

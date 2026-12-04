@@ -7,12 +7,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.datetime.LocalDateTime
 
-// Emits the current LocalDateTime immediately, then every `periodMs`, and again
-// whenever `resume` fires. Time-derived flows combine with this so derived
-// state (today's classes, "starts in", days-until) refreshes on a tick even
-// when the DB hasn't changed — and, via `resume`, the instant the app returns
-// to the foreground rather than waiting on the delay timer, which doesn't
-// reliably fire after a long OS suspension. See [ForegroundSignal].
+// `resume` refreshes derived state the instant the app returns to the
+// foreground rather than waiting on the delay timer, which doesn't reliably
+// fire after a long OS suspension.
 fun tickerFlow(
     periodMs: Long,
     resume: Flow<Unit>,

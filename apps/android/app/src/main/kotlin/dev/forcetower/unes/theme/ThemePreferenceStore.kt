@@ -10,9 +10,8 @@ import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-// How the app resolves light/dark (dc `SettingsScreen` "Tema" segmented
-// control). Device-local by design — unlike `user_settings` this never syncs:
-// the same account on phone and tablet can disagree about darkness.
+// Device-local by design — unlike `user_settings` this never syncs: the same
+// account on phone and tablet can disagree about darkness.
 internal enum class ThemeMode(
     val storageKey: String,
 ) {

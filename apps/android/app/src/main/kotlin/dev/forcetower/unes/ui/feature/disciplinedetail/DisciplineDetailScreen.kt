@@ -52,11 +52,6 @@ import dev.forcetower.unes.ui.feature.disciplines.Discipline
 import dev.forcetower.unes.ui.feature.disciplines.isAwaitingFinal
 import java.util.Locale
 
-// Detalhe da disciplina — the dc `DisciplineDetailScreen` as one scroll: M3
-// top bar, headline (code chip / teachers / group filter), média-parcial hero,
-// Notas list with the Prova Final section, carga horária, the finals callout,
-// frequência, ementa, the Colaborativo banner into Materiais, and the
-// Materiais/Aulas secondary tabs.
 @Composable
 internal fun DisciplineDetailScreen(
     discipline: Discipline,
@@ -80,7 +75,6 @@ internal fun DisciplineDetailScreen(
         }
     }
 
-    // The top bar stays pinned; the headline and the cards scroll beneath it.
     Column(
         modifier = modifier
             .fillMaxSize()

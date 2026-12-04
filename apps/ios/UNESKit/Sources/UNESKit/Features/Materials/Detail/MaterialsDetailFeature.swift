@@ -1,17 +1,12 @@
 import ComposableArchitecture
 import Foundation
 
-/// One material: preview, actions (útil / salvar / denunciar), metadata and
-/// the semi-anonymous uploader. The student's own pending/rejected uploads
-/// render the moderation status screen instead.
 @Reducer
 struct MaterialsDetailFeature {
     @ObservableState
     struct State: Equatable {
         var material: Material
-        /// Streaming the file into the temp slot for QuickLook.
         var isOpening = false
-        /// Non-nil hands the temp file to QuickLook.
         var previewURL: URL?
         var isReportPresented = false
         var reportReason: MaterialReportReason?
@@ -30,7 +25,6 @@ struct MaterialsDetailFeature {
             case openFailed
         }
 
-        /// Own uploads outside the public shelf show the status screen.
         var showsModerationStatus: Bool {
             material.isMine && material.status != .published
         }
@@ -73,8 +67,6 @@ struct MaterialsDetailFeature {
                 return .none
 
             case .usefulTapped:
-                // Optimistic: flip locally, reconcile with the server count,
-                // roll back if the vote never landed.
                 let wasUseful = state.material.isUseful
                 let previousCount = state.material.usefulCount
                 state.material.isUseful = !wasUseful

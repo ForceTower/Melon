@@ -68,10 +68,6 @@ import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.mvi.collectAsEffect
 
-// Setup, step 2 (going in only): where the student actually boards. Search
-// by name, tap a stop on the schematic map, or sort by distance after an
-// explicit location request (dc `MeuTrajetoScreen` · Ponto; iOS
-// `CommuteStopPickerView`). The radio says one stop, as the design asks.
 @Composable
 internal fun CommuteStopPickerScreen(
     onBack: () -> Unit,
@@ -346,8 +342,6 @@ private fun StopRow(
     }
 }
 
-// M3 filled search field — the `LicensesSearchBar` recipe with the stop
-// placeholder: a pill with a leading magnifier and a trailing clear button.
 @Composable
 private fun StopSearchBar(
     query: String,

@@ -4,8 +4,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-// Same examples as iOS `FinalCountdownMathTests`: averages floor to a tenth,
-// "needed" grades ceil to a tenth, as the university records them.
+// Averages floor to a tenth, "needed" grades ceil to a tenth, as the
+// university records them.
 internal class FinalCountdownMathTest {
     @Test
     fun directPassWhenEverythingClearsSeven() {

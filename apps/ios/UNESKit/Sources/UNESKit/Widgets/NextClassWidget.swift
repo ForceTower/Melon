@@ -2,8 +2,6 @@
 import SwiftUI
 import WidgetKit
 
-/// "Próxima aula" — the Home v2 hero, adapted to every widget surface:
-/// mesh hero before/during class, calm card once the day is done.
 public struct NextClassWidget: Widget {
     public init() {}
 
@@ -40,8 +38,8 @@ struct NextClassWidgetView: View {
         }
     }
 
-    /// Home-screen families: the mesh hero stays dark in any theme (like a
-    /// photo widget); the day-done card follows the system theme.
+    /// The mesh hero stays dark in any theme (like a photo widget); the
+    /// day-done card follows the system theme.
     @ViewBuilder private var systemContent: some View {
         switch entry.status {
         case let .upcoming(occurrence):
@@ -77,8 +75,6 @@ struct NextClassWidgetView: View {
 
 // MARK: - Hero surface
 
-/// The signature always-dark "Próxima aula" backdrop — same DNA as the Home
-/// v2 hero: cool mesh over the dark base, under a diagonal scrim.
 private struct HeroBackground: View {
     var body: some View {
         ZStack {
@@ -95,7 +91,6 @@ private struct HeroBackground: View {
     }
 }
 
-/// The cool-mesh accent used by chips and highlights over the hero.
 private let heroCyan = Color(hex: 0x7FD4E0)
 private let heroCyanBright = Color(hex: 0x9FE0EA)
 
@@ -150,7 +145,6 @@ private struct HeroMeta: View {
     }
 }
 
-/// The room · professor line closing the medium and large heroes.
 private struct HeroFooter: View {
     var occurrence: ClassOccurrence
     var teacherTitle = false
@@ -192,8 +186,6 @@ private struct TopicLine: View {
     }
 }
 
-/// The right-hand time block of the medium/large heroes: big countdown with
-/// a ticking "em MM:SS" line, or the absolute start farther out.
 private struct HeroCountdown: View {
     var occurrence: ClassOccurrence
     var date: Date
@@ -371,7 +363,6 @@ private struct LargeUpcomingView: View {
     }
 }
 
-/// The translucent "Seu dia" timeline on the large hero.
 private struct DayStrip: View {
     var today: [ClassOccurrence]
     var date: Date
@@ -463,7 +454,6 @@ private struct SmallInClassView: View {
     }
 }
 
-/// "10:20 · iniciada" / "12:00 · fim" around a self-updating progress bar.
 private struct ClassProgress: View {
     var occurrence: ClassOccurrence
 
@@ -647,7 +637,7 @@ private struct DayDoneView: View {
         }
     }
 
-    /// "amanhã, 08:00" / "segunda, 08:00" — matching the design's accent span.
+    /// "amanhã, 08:00" / "segunda, 08:00".
     private func untilLabel(for next: ClassOccurrence, calendar: Calendar = .current) -> String {
         if let tomorrow = calendar.date(byAdding: .day, value: 1, to: entry.date),
            calendar.isDate(next.start, inSameDayAs: tomorrow) {
@@ -657,7 +647,6 @@ private struct DayDoneView: View {
     }
 }
 
-/// The "Seu dia" strip restyled for the light day-done card.
 private struct CardDayStrip: View {
     var today: [ClassOccurrence]
 

@@ -10,9 +10,6 @@ import io.ktor.http.contentType
 import javax.inject.Inject
 import kotlinx.serialization.Serializable
 
-// `GET api/me/status` is the polled health signal for the SAGRES credentials
-// the server syncs with; `POST api/me/credentials` replaces the password after
-// it stops working. Mirrors iOS `CredentialStatusRepository`.
 internal class CredentialStatusService @Inject constructor(
     private val client: HttpClient,
 ) {

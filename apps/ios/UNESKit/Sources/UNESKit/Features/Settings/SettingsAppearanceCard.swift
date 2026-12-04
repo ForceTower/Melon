@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The Aparência card — the first (and only) writer of the shared theme.
+/// The first (and only) writer of the shared theme.
 struct SettingsAppearanceCard: View {
     var theme: AppTheme
     var onSelect: (AppTheme) -> Void

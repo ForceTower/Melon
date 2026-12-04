@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The v2 inline search field: accent border while focused, clear button
-/// while anything is typed.
 struct SearchField: View {
     var placeholder: LocalizedStringResource
     var query: String

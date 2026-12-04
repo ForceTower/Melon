@@ -3,9 +3,6 @@ import Testing
 
 @testable import UNESKit
 
-/// The pure half of the reminder scheduler: which evaluations earn an
-/// evening-before request, when it fires, and the identifier that keeps a
-/// reminder attached to its evaluation across full-scope mirror rewrites.
 struct EvaluationReminderSchedulerTests {
     let calendar = Calendar.current
 

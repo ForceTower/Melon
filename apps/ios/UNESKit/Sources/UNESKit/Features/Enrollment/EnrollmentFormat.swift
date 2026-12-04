@@ -1,6 +1,5 @@
 import Foundation
 
-/// Locale-aware display strings for the matrícula flow.
 enum EnrollmentFormat {
     private static let locale = Locale.autoupdatingCurrent
 
@@ -12,14 +11,12 @@ enum EnrollmentFormat {
         return calendar
     }()
 
-    /// "Seg" / "Mon" — abbreviated weekday, capitalized, no trailing dot.
     static func dayShort(_ day: Int) -> String {
         guard calendar.shortWeekdaySymbols.indices.contains(day) else { return "?" }
         let symbol = calendar.shortWeekdaySymbols[day].replacingOccurrences(of: ".", with: "")
         return symbol.prefix(1).uppercased() + symbol.dropFirst()
     }
 
-    /// "segunda" / "monday" — wide weekday, lowercased, without the pt-BR "-feira" tail.
     static func dayFull(_ day: Int) -> String {
         guard calendar.weekdaySymbols.indices.contains(day) else { return "?" }
         return calendar.weekdaySymbols[day]
@@ -27,13 +24,11 @@ enum EnrollmentFormat {
             .lowercased()
     }
 
-    /// "15 jun" — pt-BR month abbreviation without the trailing period.
     static func dayLabel(_ date: Date?) -> String {
         guard let date else { return "—" }
         return string(from: date, format: "d MMM").replacingOccurrences(of: ".", with: "")
     }
 
-    /// "22 jun · 23h59" (pt-BR) / "22 Jun · 23:59" for the window's end bound.
     static func endLabel(_ date: Date?) -> String {
         guard let date else { return "—" }
         // pt-BR writes the deadline time as "23h59"; other locales use "23:59".
@@ -95,7 +90,6 @@ enum EnrollmentFormat {
         }
     }
 
-    /// One line per distinct time band: ("Seg, Qua", "13:30–15:30").
     static func scheduleLines(for section: EnrollmentSection) -> [(days: String, time: String)] {
         var order: [String] = []
         var daysByTime: [String: [Int]] = [:]
@@ -112,13 +106,11 @@ enum EnrollmentFormat {
 }
 
 extension EnrollmentWindow {
-    /// Whole days until the window closes, floored at zero.
     func daysLeft(now: Date) -> Int {
         guard let endDate else { return 0 }
         return max(0, Int(ceil(endDate.timeIntervalSince(now) / 86_400)))
     }
 
-    /// Share of the window still ahead, 0…1 — the countdown ring's fill.
     func remainingFraction(now: Date) -> Double {
         guard let startDate, let endDate, endDate > startDate else { return 0 }
         let fraction = endDate.timeIntervalSince(now) / endDate.timeIntervalSince(startDate)

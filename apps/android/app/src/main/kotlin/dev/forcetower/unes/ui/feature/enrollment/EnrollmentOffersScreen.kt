@@ -67,9 +67,6 @@ import dev.forcetower.unes.ui.feature.enrollment.components.workloadSignal
 import dev.forcetower.unes.ui.feature.overview.ColorFor
 import java.text.Normalizer
 
-// Ofertadas catalogue (dc `MatriculaScreen` offers view): search pill, M3
-// filter chips, disciplines grouped by curriculum period with the optativas
-// section last, selection state inline on each card.
 @Composable
 internal fun EnrollmentOffersScreen(
     onBack: () -> Unit,

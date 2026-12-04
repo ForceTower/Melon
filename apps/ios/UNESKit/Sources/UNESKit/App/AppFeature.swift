@@ -364,9 +364,8 @@ struct AppFeature {
             .cancellable(id: CancelID.ping, cancelInFlight: true)
     }
 
-    /// Fires `screen_view` for the five tab roots — initial mount and every
-    /// selection change, deduped against the previous tab so an unrelated
-    /// re-entry into the same tab (e.g. a delegate action) can't double-fire.
+    /// Deduped against the previous tab so an unrelated re-entry into the same
+    /// tab (e.g. a delegate action) can't double-fire.
     private func reportTabScreen(_ tab: Tab, previous: Tab? = nil) {
         guard tab != previous else { return }
         analytics.screen(screenName(for: tab))

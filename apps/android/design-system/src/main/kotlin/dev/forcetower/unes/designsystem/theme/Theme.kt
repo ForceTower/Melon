@@ -74,10 +74,9 @@ private val MelonDarkColors = darkColorScheme(
     outlineVariant = Ink4Dark,
 )
 
-// Resolved darkness of the active MelonTheme. The Configurações screen lets
-// the user pin Claro/Escuro regardless of the OS setting, so anything that
-// needs "is the app dark right now" (system-bar chrome, lock-screen mocks)
-// must read this instead of `isSystemInDarkTheme()`.
+// The Configurações screen lets the user pin Claro/Escuro regardless of the
+// OS setting, so anything that needs "is the app dark right now" (system-bar
+// chrome, lock-screen mocks) must read this instead of `isSystemInDarkTheme()`.
 val LocalMelonDarkTheme = staticCompositionLocalOf { false }
 
 @Composable

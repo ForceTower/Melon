@@ -4,14 +4,10 @@ import dev.forcetower.melon.feature.transit.domain.model.CommutePlan
 import dev.forcetower.melon.feature.transit.domain.model.TransitDirection
 import java.time.LocalTime
 
-// Today's class span, in minutes into the day — what decides whether the
-// hero asks about getting to campus or going home (iOS `CommuteDaySchedule`).
+// Today's class span, in minutes into the day.
 internal data class CommuteDaySchedule(
     val firstStartMinute: Int? = null,
 ) {
-    // The leg the student needs next: getting in until the first class starts
-    // (or noon on a day without classes), going home after that. A plan with
-    // one leg always answers that leg.
     fun direction(
         plan: CommutePlan,
         now: LocalTime,

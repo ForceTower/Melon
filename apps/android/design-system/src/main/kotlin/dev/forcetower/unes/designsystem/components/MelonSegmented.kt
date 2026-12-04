@@ -23,13 +23,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Compact full-width segmented control — tonal track with a raised card
-// thumb, mirroring the dc segmented rows (Calendário categories, campus-event
-// audience filter). Deliberately NOT the M3 SegmentedButton: the design wants
-// the iOS-style track/thumb look, `surfaceContainerHigh` so the track reads
-// against the page in both themes, and a ~35dp height (plain clickable rows
-// skip the 48dp minimum-touch-target inflation `Surface(onClick)` applies —
-// the segments stay comfortably tappable at full width).
+// Deliberately NOT the M3 SegmentedButton: the design wants the iOS-style
+// track/thumb look, `surfaceContainerHigh` so the track reads against the page
+// in both themes, and a ~35dp height (plain clickable rows skip the 48dp
+// minimum-touch-target inflation `Surface(onClick)` applies — the segments
+// stay comfortably tappable at full width).
 @Composable
 fun <T> MelonSegmentedRow(
     options: List<T>,
@@ -37,7 +35,6 @@ fun <T> MelonSegmentedRow(
     onSelect: (T) -> Unit,
     label: (T) -> String,
     modifier: Modifier = Modifier,
-    // Optional leading tint dot per option; return null to omit.
     dot: ((option: T, active: Boolean) -> Color?)? = null,
 ) {
     Row(

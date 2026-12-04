@@ -1,6 +1,5 @@
 import Foundation
 
-/// Wire shape of `GET api/me/events` (subset — decoding ignores the rest).
 struct EventListDTO: Decodable {
     let events: [EventDTO]
 }

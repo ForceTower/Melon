@@ -18,12 +18,10 @@ import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.minus
 import kotlinx.serialization.json.Json
 
-// Keeps the personal-entry reminder snapshot and its alarm honest: collects the
-// student's entries from the database, so composer writes, check-offs and the
-// logout wipe all republish through one collector, in order. Unlike the
-// evaluation reminders there is no global switch to gate on: a reminder exists
-// only because the student picked one on that entry. `start()` is called from
-// `MelonApp` and is idempotent.
+// Collects the student's entries from the database, so composer writes,
+// check-offs and the logout wipe all republish through one collector, in order.
+// Unlike the evaluation reminders there is no global switch to gate on: a
+// reminder exists only because the student picked one on that entry.
 @Singleton
 internal class PersonalEventReminderScheduler @Inject constructor(
     @param:ApplicationContext private val context: Context,

@@ -38,11 +38,6 @@ import dev.forcetower.unes.designsystem.foundation.MeshVariant
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.paradoxo.ParadoxoFormat
 
-// Tone + copy mappings and the small shared pieces (score tile, tier chip,
-// outcomes bar, card chrome, loading/failure). Mirrors iOS
-// `ParadoxoComponents.swift` with the dc `ParadoxoScreen` visuals.
-
-// Grade-severity tone, shared by tiles, charts and chips.
 @Composable
 internal fun paradoxoTone(mean: Double): Color =
     when (ParadoxoTier.of(mean)) {
@@ -110,8 +105,6 @@ internal fun paradoxoPulseMesh(kind: ParadoxoPulseKind): MeshVariant =
         ParadoxoPulseKind.Rising -> MeshVariant.Cool
     }
 
-// Colored square with the truncated mean — the visual anchor of every list
-// row (dc `tileStyle`: radius 28% of the side, white bold grade).
 @Composable
 internal fun ParadoxoScoreTile(
     mean: Double,
@@ -189,7 +182,6 @@ internal fun ParadoxoShapeChip(
     )
 }
 
-// Stacked approval/failure/quit bar + the three dotted counts underneath.
 @Composable
 internal fun ParadoxoOutcomes(
     approved: Int,
@@ -270,7 +262,6 @@ private fun RowScope.OutcomeCount(
     }
 }
 
-// Standard card plate (dc: card bg, hairline border, radius 22).
 @Composable
 internal fun ParadoxoCard(
     modifier: Modifier = Modifier,

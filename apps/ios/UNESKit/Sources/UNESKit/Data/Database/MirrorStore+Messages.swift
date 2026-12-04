@@ -3,7 +3,6 @@ import GRDB
 
 private let log = Log.scoped("MirrorStore")
 
-/// One `api/sync/messages` page as mirror rows.
 struct MessageMirrorPage: Sendable {
     var messages: [MessageRecord]
     var scopes: [MessageScopeRecord]
@@ -15,10 +14,9 @@ extension MirrorStore {
 
     // MARK: Write path
 
-    /// Upserts a fetched page, replacing each message's scope and attachment
-    /// rows. `messageStates` (the local read/star overlay) is deliberately
-    /// left alone so sync never resurrects an unread dot, and a star toggle
-    /// the server hasn't acknowledged keeps its local value over the page's.
+    /// `messageStates` (the local read/star overlay) is deliberately left alone
+    /// so sync never resurrects an unread dot, and a star toggle the server
+    /// hasn't acknowledged keeps its local value over the page's.
     func upsertMessages(_ page: MessageMirrorPage, syncedAt: Date) async throws {
         do {
             try await writer.write { db in
@@ -111,7 +109,6 @@ extension MirrorStore {
 
     // MARK: Server acks
 
-    /// Overlay rows holding a read or star the server hasn't acknowledged.
     func unacknowledgedMessageStates() async throws -> [MessageStateRecord] {
         try await writer.read { db in
             try MessageStateRecord
@@ -150,13 +147,10 @@ extension MirrorStore {
 
     // MARK: Read path
 
-    /// The inbox as mirrored on disk; nil until a first page has landed.
     func cachedMessagesOverview(now: Date) async throws -> MessagesOverview? {
         try await writer.read { db in try Self.cachedMessagesOverview(db, now: now) }
     }
 
-    /// Emits the mirrored inbox on subscription and again after every write
-    /// that feeds it — message pages, read/star overlays.
     func messagesOverviewUpdates(now: @escaping @Sendable () -> Date) -> AsyncValueObservation<MessagesOverview?> {
         ValueObservation
             .tracking { db in try Self.cachedMessagesOverview(db, now: now()) }
@@ -254,9 +248,6 @@ extension MirrorStore {
         )
     }
 
-    /// Android's `MessageOriginResolver` rule: app-authored messages are always
-    /// `.app`; scopeless upstream ones fall back to `.campus`; otherwise the
-    /// most specific scope decides.
     static func resolveOrigin(source: String?, scopes: [MessageScopeRecord]) -> MessageOrigin {
         guard source != "app" else { return .app }
         let winner = scopes.min { priority($0.scope) < priority($1.scope) }
@@ -282,9 +273,8 @@ extension MirrorStore {
         }
     }
 
-    /// Tint indexes of the active semester's disciplines, keyed by uppercased
-    /// code — the same locale-aware name order `SnapshotIndex` uses, so an
-    /// inbox swatch matches the discipline's card in Turmas.
+    /// The same locale-aware name order `SnapshotIndex` uses, so an inbox
+    /// swatch matches the discipline's card in Turmas.
     private static func disciplineColorIndexByCode(_ db: Database, today: String) throws -> [String: Int] {
         let semesters = try SemesterRecord.order(Column("startDate").desc).fetchAll(db)
         guard let active = semesters.map(\.domain).active(today: today) else { return [:] }

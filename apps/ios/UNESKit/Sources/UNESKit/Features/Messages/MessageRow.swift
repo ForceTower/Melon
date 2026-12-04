@@ -3,7 +3,6 @@ import SwiftUI
 // MARK: - Origin colors
 
 extension MessageItem {
-    /// The origin accent driving the avatar, role line, and detail tint.
     var accentColor: Color {
         switch origin {
         case .discipline:
@@ -28,9 +27,6 @@ extension MessageCategory {
 
 // MARK: - Row
 
-/// One inbox row: origin avatar, sender + time line, role line, optional
-/// subject, preview, and the attachment/star footer. Unread rows carry the
-/// accent tint and rail.
 struct MessageRow: View {
     var message: MessageItem
     var relativeTime: String
@@ -127,7 +123,6 @@ struct MessageRow: View {
     }
 }
 
-/// Rows tint accent-6% while unread and highlight like a table cell on press.
 private struct MessageRowPressStyle: ButtonStyle {
     var unread: Bool
     var selected: Bool
@@ -147,8 +142,6 @@ private struct MessageRowPressStyle: ButtonStyle {
 
 // MARK: - Avatar
 
-/// The 44pt origin swatch: disciplines get their tinted code block, direct
-/// messages a person ring, and the rest a tinted symbol tile.
 struct MessageOriginAvatar: View {
     var message: MessageItem
     var size: CGFloat = 44
@@ -205,7 +198,7 @@ struct MessageOriginAvatar: View {
 
 // MARK: - Attachment hint
 
-/// "📎 2 · 🖼 1" — compact counts under the preview.
+/// "📎 2 · 🖼 1"
 struct MessageAttachmentHint: View {
     var attachments: [MessageAttachment]
 

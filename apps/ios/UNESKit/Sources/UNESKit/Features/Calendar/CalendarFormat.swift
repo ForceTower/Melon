@@ -1,7 +1,6 @@
 import Foundation
 
-/// Locale-aware display strings for the Calendário screen. Built on
-/// `FormatStyle` (Sendable) rather than fixed pt-BR arrays.
+/// Built on `FormatStyle` (Sendable) rather than fixed pt-BR arrays.
 enum CalendarFormat {
     private static let locale = Locale.autoupdatingCurrent
 
@@ -63,18 +62,14 @@ enum CalendarFormat {
         date.formatted(.dateTime.day().month(.wide).locale(locale))
     }
 
-    /// "1 evento" / "12 eventos"
     static func eventCount(_ count: Int) -> String {
         .localized(.calendarEventCount(count))
     }
 
-    /// "Dia único" / "5 dias" — the detail sheet's Duração cell.
     static func duration(days: Int) -> String {
         days <= 1 ? .localized(.calendarDurationSingleDay) : .localized(.calendarDurationDays(days))
     }
 
-    /// "Sincronizado com o SAGRES · há 4 min" — relative to when the feed
-    /// actually landed, not the prototype's hardcoded stamp.
     static func syncLabel(fetchedAt: Date, now: Date) -> String {
         let seconds = max(0, now.timeIntervalSince(fetchedAt))
         switch seconds {

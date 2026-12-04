@@ -3,8 +3,6 @@ import Testing
 
 @testable import UNESKit
 
-/// The cross-semester coefficient: hours-weighted mean of every discipline
-/// taken, one cumulative spark point per semester.
 struct CoefficientHistoryTests {
     private func semester(
         _ id: String,

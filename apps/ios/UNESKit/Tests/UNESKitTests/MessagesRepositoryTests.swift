@@ -4,8 +4,6 @@ import Testing
 
 @testable import UNESKit
 
-/// The live inbox repository over a real in-memory mirror, against a fake
-/// server that applies the read and star acks it accepts.
 struct MessagesRepositoryTests {
     private let now = Date(timeIntervalSince1970: 1_790_946_000)
 
@@ -68,8 +66,6 @@ struct MessagesRepositoryTests {
     }
 }
 
-/// One message, `m1`, whose read and star flags follow the acks the server
-/// accepted.
 private struct FakeInbox {
     var read = false
     var starred: Bool

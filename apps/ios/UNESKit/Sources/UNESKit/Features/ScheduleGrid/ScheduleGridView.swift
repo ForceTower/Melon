@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The week-grid Horário: the whole week as one proportional time grid with
-/// the agenda list beneath it — or facing it, on a spread. Swapped with
-/// `ScheduleView` by a settings flag at runtime.
 struct ScheduleGridView: View {
     @Bindable var store: StoreOf<ScheduleGridFeature>
     @Environment(\.pageLayout) private var scenePageLayout
@@ -70,8 +67,6 @@ struct ScheduleGridView: View {
 
     // MARK: Content
 
-    /// The accent week-and-today line under the system large title — the
-    /// same eyebrow treatment as the day-list Horário.
     private func eyebrow(_ overview: ScheduleOverview, todayIndex: Int?) -> some View {
         let label: String = if let todayIndex {
             .localized(.scheduleWeekNumberRange(
@@ -91,7 +86,6 @@ struct ScheduleGridView: View {
             .padding(EdgeInsets(top: 2, leading: 20, bottom: 4, trailing: 20))
     }
 
-    /// What both pages derive from the week and the current minute.
     private struct Week {
         let overview: ScheduleOverview
         let layout: ScheduleGridLayout

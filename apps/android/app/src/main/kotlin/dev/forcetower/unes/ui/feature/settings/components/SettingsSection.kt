@@ -30,10 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Section furniture for Configurações (dc `SettingsScreen`): the uppercase
-// accent eyebrow with an optional right-aligned meta, the icon-headed option
-// card, and the native M3 segmented row used for Tema and Privacidade.
-
 @Composable
 internal fun SettingsSectionLabel(
     label: String,
@@ -70,8 +66,6 @@ internal fun SettingsSectionLabel(
     }
 }
 
-// Tinted icon chip + title/subtitle header shared by the option cards (dc
-// "Tema", "Visão do horário", and "Privacidade das notas" groups).
 @Composable
 internal fun SettingsOptionHeader(
     icon: ImageVector,
@@ -118,8 +112,6 @@ internal fun SettingsOptionHeader(
     }
 }
 
-// Card with the tinted icon chip + title/subtitle header and a free-form
-// body (dc "Tema" and "Privacidade das notas" cards).
 @Composable
 internal fun SettingsOptionCard(
     icon: ImageVector,
@@ -144,8 +136,6 @@ internal fun SettingsOptionCard(
     }
 }
 
-// Native M3 segmented buttons themed to the dc spec: accent-tonal selected
-// segment, hairline ink border, 44-dp tap targets.
 @Composable
 internal fun <T> SettingsSegmentedRow(
     options: List<T>,

@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// The widget-style inbox digest: unread headline (or the all-clear check),
-/// total count, a category composition bar with legend, and the
-/// mark-all-read action while anything is unread.
 struct MessagesDigestHero: View {
     var messages: [MessageItem]
     var onMarkAllRead: () -> Void
@@ -110,7 +107,6 @@ struct MessagesDigestHero: View {
         }
     }
 
-    /// Category shares as proportional rounded segments.
     private var compositionBar: some View {
         GeometryReader { geometry in
             let visible = slices.filter { $0.count > 0 }
@@ -146,7 +142,6 @@ struct MessagesDigestHero: View {
         }
     }
 
-    /// The faint accent glow bleeding from the top-right corner.
     private var accentWash: some View {
         EllipticalGradient(
             stops: [
@@ -161,7 +156,6 @@ struct MessagesDigestHero: View {
     }
 }
 
-/// The v2 `.m-press` treatment: settles to 98% on a filled neutral pill.
 private struct DigestActionStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label

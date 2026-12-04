@@ -1,7 +1,5 @@
 import Foundation
 
-/// Wire shape of the `settings` object on `GET api/sync/profile` and on the
-/// `PATCH api/me/settings` response.
 struct UserSettingsDTO: Decodable {
     let gradeSpoiler: Int
     let notifMsgBroadcast: Bool
@@ -35,7 +33,6 @@ extension UserSettingsDTO {
     }
 }
 
-/// `GET api/sync/profile`, the slice Settings needs: identity + settings.
 struct SettingsProfileDTO: Decodable {
     let user: ProfileDTO.UserDTO
     let course: ProfileDTO.CourseDTO?
@@ -51,8 +48,8 @@ extension SettingsProfileDTO {
     }
 }
 
-/// `PATCH api/me/settings` body. Only the changed field is non-nil; the
-/// synthesized encoder omits nil fields, which is what the API expects.
+/// Only the changed field is non-nil; the synthesized encoder omits nil
+/// fields, which is what the API expects.
 struct UserSettingsPatchDTO: Encodable {
     var gradeSpoiler: Int?
     var notifMsgBroadcast: Bool?
@@ -91,7 +88,6 @@ extension UserSettingsPatchDTO {
     }
 }
 
-/// `PATCH api/me/settings` response payload.
 struct UpdateSettingsDTO: Decodable {
     let settings: UserSettingsDTO
 }

@@ -18,10 +18,9 @@ import dev.forcetower.unes.R
 import javax.inject.Inject
 import kotlinx.serialization.json.Json
 
-// Fires the reminders the student set on their own calendar entries and
-// re-arms the next alarm. Also the boot/clock-change hook: RTC alarms don't
-// survive a reboot and are pinned to wall-clock time. It needs only the
-// snapshot file and system services — no database.
+// RTC alarms don't survive a reboot and are pinned to wall-clock time, so boot
+// and clock changes re-arm too. It needs only the snapshot file and system
+// services — no database.
 @AndroidEntryPoint
 internal class PersonalEventReminderReceiver : BroadcastReceiver() {
 

@@ -1,10 +1,8 @@
 import AppIntentsTesting
 import XCTest
 
-/// Drives the installed UNES app's intents and entities out of process,
-/// the way Siri and Shortcuts do, and asserts what the app declares and
-/// returns. No doubles: data comes from the app's own mirror, so the
-/// data-dependent checks skip on a signed-out simulator.
+/// No doubles: data comes from the app's own mirror, so the data-dependent
+/// checks skip on a signed-out simulator.
 @MainActor
 final class UNESIntentDefinitionTests: XCTestCase {
     private let definitions = IntentDefinitions(bundleIdentifier: "dev.forcetower.unes.ios")

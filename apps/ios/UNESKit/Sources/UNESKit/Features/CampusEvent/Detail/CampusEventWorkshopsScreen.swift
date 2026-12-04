@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Hands-on workshops, grouped by audience.
 @Reducer
 struct CampusEventWorkshopsFeature {
     @ObservableState
@@ -65,7 +64,6 @@ struct CampusEventWorkshopsView: View {
         .task { await store.send(.task).finish() }
     }
 
-    /// Freshmen first, then veterans, then shared — skipping empty groups.
     private var groups: [(audience: CampusEventAudience, workshops: [CampusEventWorkshop])] {
         [CampusEventAudience.freshmen, .veterans, .everyone].compactMap { audience in
             let workshops = store.workshops.filter { $0.audience == audience }

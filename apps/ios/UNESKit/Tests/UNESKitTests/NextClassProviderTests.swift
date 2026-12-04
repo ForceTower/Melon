@@ -4,8 +4,6 @@ import WidgetKit
 
 @testable import UNESKit
 
-/// State selection of the "Próxima aula" widget timeline.
-///
 /// Fixture week: April 16, 2026 is a Thursday (upstream day 4).
 /// - ALGI: Thursday 08:00–10:00 and Friday 08:00–10:00
 /// - CALC: Thursday 10:20–12:00 (the day's last class)

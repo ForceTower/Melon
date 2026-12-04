@@ -53,7 +53,6 @@ internal class DeepLinkNavigationTest {
         )
     }
 
-    // Like iOS `intentRoute`, a tab link only brings the tab forward.
     @Test
     fun tabAndReauthLinksSwitchTabsWithoutResettingThem() {
         navigator.open(DeepLinkTarget.Message("m1"))

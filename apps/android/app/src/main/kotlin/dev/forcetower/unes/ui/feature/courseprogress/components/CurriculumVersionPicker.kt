@@ -53,14 +53,6 @@ import dev.forcetower.unes.ui.feature.courseprogress.AUTOMATIC_VERSION_SWITCH
 import dev.forcetower.unes.ui.feature.courseprogress.CourseProgressFormat
 import dev.forcetower.unes.ui.feature.courseprogress.CourseProgressPreviewData
 
-// The curriculum picker (iOS `CurriculumVersionPicker`): the entry row on the
-// progress screen saying which version the numbers are computed on, and the
-// sheet listing every version of the course, each scored against the
-// student's own history — so "which grid is mine?" is answerable from the
-// numbers rather than from memory.
-
-// ───────── Standing vocabulary ─────────
-
 @Composable
 private fun CurriculumStanding.shortLabel(): String =
     stringResource(
@@ -72,13 +64,10 @@ private fun CurriculumStanding.shortLabel(): String =
         },
     )
 
-// The grid taking entrants today is "live"; everything else is history.
 @Composable
 private fun CurriculumStanding.tone(): Color =
     if (this == CurriculumStanding.Current) MaterialTheme.melon.status.ok else MaterialTheme.colorScheme.outline
 
-// "VIGENTE" / "ANTERIOR" — the standing as a capsule tag; the current
-// version's is tinted, every other one reads as history.
 @Composable
 private fun CurriculumStandingChip(
     standing: CurriculumStanding,
@@ -101,10 +90,6 @@ private fun CurriculumStandingChip(
     )
 }
 
-// ───────── Entry row on the progress screen ─────────
-
-// Which curriculum the numbers below are computed on, and the door into the
-// picker. Only shown when there is something to pick between.
 @Composable
 internal fun CurriculumVersionButton(
     progress: CourseProgress,
@@ -192,12 +177,6 @@ internal fun CurriculumVersionButton(
     }
 }
 
-// ───────── Picker sheet ─────────
-
-// Every version of the course, each scored against the student's own history.
-// Picking one re-binds server-side and the screen behind re-renders from the
-// rebuilt payload. `switchingVersionId` is the version whose switch is in
-// flight (or [AUTOMATIC_VERSION_SWITCH]) — the sheet locks and spins on it.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CurriculumVersionPickerSheet(
@@ -292,8 +271,6 @@ internal fun CurriculumVersionPickerSheet(
     }
 }
 
-// One version: code, its place in the succession, the student's numbers
-// against it, and how much of their history it accounts for.
 @Composable
 private fun CurriculumVersionRow(
     version: CurriculumVersion,
@@ -448,8 +425,6 @@ private fun CurriculumVersionRow(
     }
 }
 
-// A thin filled track — the row's own gauge, tinted down on the versions the
-// student is not on.
 @Composable
 private fun CurriculumMeter(
     fraction: Float,
@@ -497,8 +472,6 @@ private fun versionHint(
         }
         CurriculumStanding.Unplaced -> stringResource(R.string.course_progress_version_hint_unplaced)
     }
-
-// ───────── Previews ─────────
 
 @Preview
 @Composable

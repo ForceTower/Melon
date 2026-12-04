@@ -4,10 +4,8 @@ import androidx.room3.Entity
 import androidx.room3.ForeignKey
 import androidx.room3.PrimaryKey
 
-// Single-row store for the upstream login credentials the user typed in. The
-// row is upserted by `SessionStore.persist` and wiped on logout. PK doubles as
-// the FK to `User.id` with cascading delete so wiping the user row also drops
-// the credentials, keeping logout teardown order-independent.
+// PK doubles as the FK to `User.id` with cascading delete so wiping the user
+// row also drops the credentials, keeping logout teardown order-independent.
 @Entity(
     tableName = "Credentials",
     foreignKeys = [

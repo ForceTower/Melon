@@ -2,10 +2,8 @@ package dev.forcetower.unes.ui.feature.settings
 
 import dev.forcetower.melon.feature.settings.domain.model.UserSettings as KmpUserSettings
 
-// `UserSettings` snapshot → presentation state. Mirrors iOS
-// `SettingsViewModel.applySnapshot`: every field is overwritten with the
-// canonical server value (no-op for booleans, defensive for the spoiler
-// integer in case the server ever clamps it to a different range).
+// Every field is overwritten with the canonical server value (defensive for
+// the spoiler integer in case the server ever clamps it to a different range).
 internal fun SettingsUiState.applySnapshot(snapshot: KmpUserSettings): SettingsUiState =
     copy(
         spoiler = SpoilerMode.fromServerInt(snapshot.gradeSpoiler) ?: spoiler,

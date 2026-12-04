@@ -34,19 +34,9 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-// One activity-scoped ViewModel for the whole Biblioteca stack (search entry,
-// results, work detail). Nav3 entries all resolve the same instance — same
-// trick as `ParadoxoViewModel` — so pushed screens keep their data on back
-// navigation and availability readings are shared between the rows and the
-// detail card. Mirrors iOS `LibraryFeature`/`LibraryResultsFeature`/
-// `LibraryWorkDetailFeature` folded into one store: each pushed results
-// screen owns a session (keyed by the id its route carries), like iOS's
-// per-push feature state.
-//
-// Results ride androidx.paging: `pagingWorks(sessionId)` rebuilds whenever
-// that session's query identity changes (terms, sort, facets) and appends
-// pages of 25 as the list scrolls; the per-work availability consultation
-// stays outside paging, triggered by row visibility.
+// Activity-scoped: Nav3 entries all resolve the same instance, so pushed screens
+// keep their data on back navigation and availability readings are shared
+// between the rows and the detail card.
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 internal class LibraryViewModel @Inject constructor(
@@ -62,8 +52,7 @@ internal class LibraryViewModel @Inject constructor(
     private val checking = mutableSetOf<String>()
     private val pagers = mutableMapOf<Int, Flow<PagingData<LibraryWork>>>()
 
-    // The slice of a session that identifies a pager — presentation toggles
-    // (grouping, availability filter) deliberately excluded.
+    // Presentation toggles (grouping, availability filter) are deliberately excluded.
     private data class PagerIdentity(
         val terms: List<LibrarySearchTerm>,
         val sort: LibrarySort,
@@ -170,8 +159,7 @@ internal class LibraryViewModel @Inject constructor(
         viewModelScope.launch { clearRecents.invoke() }
     }
 
-    // Creates the session a results push will render and returns the id its
-    // route must carry. Not an intent because the caller needs the id back.
+    // Not an intent because the caller needs the id back.
     fun startSearch(
         terms: List<LibrarySearchTerm>,
         initialFacets: LibraryFacetSelection = emptyMap(),
@@ -212,8 +200,6 @@ internal class LibraryViewModel @Inject constructor(
         }
     }
 
-    // "Buscar em todos os campos" — the empty-state broaden suggestion:
-    // widens the primary term's scope in place, which rebuilds the pager.
     fun broadenScope(sessionId: Int) {
         updateSession(sessionId) {
             val first = terms.firstOrNull() ?: return@updateSession this
@@ -244,9 +230,8 @@ internal class LibraryViewModel @Inject constructor(
         }
     }
 
-    // Called by the paging source as each page lands: the total and the facet
-    // counts are identical on every page of the same query, so last-write-wins
-    // is safe; every served work seeds the in-memory record map for detail.
+    // The total and the facet counts are identical on every page of the same
+    // query, so last-write-wins is safe.
     private fun onPageLoaded(
         sessionId: Int,
         page: LibrarySearchPage,
@@ -269,9 +254,8 @@ internal class LibraryViewModel @Inject constructor(
         }
     }
 
-    // One consultation per work: skip if a reading exists or one is in
-    // flight. `checkAvailability` never throws — Pergamum going quiet comes
-    // back as `Unavailable`, which the rows narrate.
+    // `checkAvailability` never throws — Pergamum going quiet comes back as
+    // `Unavailable`, which the rows narrate.
     private fun ensureReading(
         workId: String,
         force: Boolean,
@@ -299,9 +283,6 @@ internal class LibraryViewModel @Inject constructor(
         }
     }
 
-    // "Atualizar" — re-consult only the rows already carrying a reading. The
-    // old readings stay on screen while the pass runs; `refreshing` drives the
-    // spinner in the freshness row.
     private fun refreshReadings(workIds: List<String>) {
         val toRefresh = workIds.filter { currentState.readings.containsKey(it) && checking.add(it) }
         if (toRefresh.isEmpty()) return
@@ -328,8 +309,6 @@ internal class LibraryViewModel @Inject constructor(
         }
     }
 
-    // Hands the full record to the detail push (the route carries only the
-    // id) and reports the selection.
     fun openWork(work: LibraryWork) {
         setState { copy(works = works + (work.id to work)) }
         analytics.selectContent(contentType = ContentTypes.LIBRARY_WORK, itemId = work.id)

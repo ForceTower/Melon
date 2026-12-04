@@ -4,7 +4,6 @@ import SwiftUI
 // These shims no-op the iOS-only chrome there.
 
 extension View {
-    /// Swipeable pages without the system page dots.
     @ViewBuilder
     func pagedTabViewStyle() -> some View {
         #if os(iOS)
@@ -14,7 +13,6 @@ extension View {
         #endif
     }
 
-    /// Transparent, inline navigation bar.
     @ViewBuilder
     func bareNavigationBar() -> some View {
         #if os(iOS)
@@ -25,7 +23,6 @@ extension View {
         #endif
     }
 
-    /// Inline navigation bar keeping the system's scroll-edge glass.
     @ViewBuilder
     func inlineNavigationBar() -> some View {
         #if os(iOS)
@@ -45,8 +42,6 @@ extension View {
         #endif
     }
 
-    /// Navigation bar hidden or shown by a flag — for a stack whose root
-    /// draws its own header while pushed screens keep the system bar.
     @ViewBuilder
     func navigationBarHiddenCompat(_ hidden: Bool) -> some View {
         #if os(iOS)
@@ -56,7 +51,6 @@ extension View {
         #endif
     }
 
-    /// Fully hidden navigation bar (root screens with their own chrome).
     @ViewBuilder
     func hiddenNavigationBar() -> some View {
         #if os(iOS)
@@ -66,8 +60,6 @@ extension View {
         #endif
     }
 
-    /// Hides the tab bar while a pushed flow owns the whole screen
-    /// (bottom-docked actions would collide with it).
     @ViewBuilder
     func hiddenTabBar() -> some View {
         #if os(iOS)
@@ -77,7 +69,6 @@ extension View {
         #endif
     }
 
-    /// `presentationCornerRadius` is iOS-only; the package also builds for macOS.
     @ViewBuilder
     func presentationCornerRadiusCompat(_ radius: CGFloat) -> some View {
         #if os(iOS)
@@ -87,8 +78,6 @@ extension View {
         #endif
     }
 
-    /// Hides the status bar and home indicator for an immersive full-screen
-    /// scene. iOS-only; the package also builds for macOS.
     @ViewBuilder
     func immersiveChromeHidden() -> some View {
         #if os(iOS)
@@ -99,8 +88,7 @@ extension View {
         #endif
     }
 
-    /// A full-screen modal on iOS; falls back to a sheet on macOS, which has
-    /// no `fullScreenCover`.
+    /// macOS has no `fullScreenCover`.
     @ViewBuilder
     func fullScreenCoverCompat(
         isPresented: Binding<Bool>,
@@ -142,7 +130,6 @@ extension View {
         #endif
     }
 
-    /// Decimal-pad keyboard for grade inputs.
     @ViewBuilder
     func decimalKeyboard() -> some View {
         #if os(iOS)
@@ -152,8 +139,8 @@ extension View {
         #endif
     }
 
-    /// The iOS grouped-list look. `.insetGrouped` is iOS-only and macOS no
-    /// longer offers `.grouped`, so the host build settles for `.inset`.
+    /// `.insetGrouped` is iOS-only and macOS no longer offers `.grouped`, so
+    /// the host build settles for `.inset`.
     @ViewBuilder
     func insetGroupedListStyle() -> some View {
         #if os(iOS)

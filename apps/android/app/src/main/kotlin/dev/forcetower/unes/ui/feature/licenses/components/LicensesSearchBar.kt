@@ -43,11 +43,8 @@ import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.MelonMotion
 import dev.forcetower.unes.designsystem.theme.melon
 
-// M3 filled search field — a `surface2` pill with a leading magnifier and a
-// trailing clear button. Mirrors the dc `LicensesScreen` search bar. Built on
-// `BasicTextField` because the stock outlined/filled `TextField` chrome can't
-// collapse into a borderless pill; the border lifts from the hairline to the
-// muted ink tone on focus for feedback.
+// Built on `BasicTextField` because the stock outlined/filled `TextField`
+// chrome can't collapse into a borderless pill.
 @Composable
 internal fun LicensesSearchBar(
     query: String,

@@ -5,8 +5,8 @@ private let log = Log.scoped("MirrorStore")
 
 // MARK: - Course progress (curriculum mirror)
 
-/// One curriculum version of the student's course, in the server's order
-/// (newest first). The bound one is named by `CurriculumProgressRecord`.
+/// Kept in the server's order (newest first). The bound one is named by
+/// `CurriculumProgressRecord`.
 struct CurriculumVersionRecord: Codable, Equatable, Sendable, FetchableRecord, PersistableRecord {
     static let databaseTableName = "curriculumVersions"
     var id: String
@@ -58,9 +58,8 @@ struct CurriculumVersionRecord: Codable, Equatable, Sendable, FetchableRecord, P
     }
 }
 
-/// The student's headline numbers plus the payload-level facts that aren't
-/// about any one entry. Single row keyed by `current`; `curriculumId` is nil
-/// when no curriculum is held for the course (hours with no denominator).
+/// `curriculumId` is nil when no curriculum is held for the course (hours with
+/// no denominator).
 struct CurriculumProgressRecord: Codable, Equatable, Sendable, FetchableRecord, PersistableRecord {
     static let databaseTableName = "curriculumProgress"
     static let currentKey = "current"
@@ -187,8 +186,8 @@ struct CurriculumEntryRecord: Codable, Equatable, Sendable, FetchableRecord, Per
     }
 }
 
-/// One edge of the grid: `entryCode` needs `requiresCode` first
-/// (`prerequisite`) or alongside (`corequisite`).
+/// `entryCode` needs `requiresCode` first (`prerequisite`) or alongside
+/// (`corequisite`).
 struct CurriculumPrerequisiteRecord: Codable, Equatable, Sendable, FetchableRecord, PersistableRecord {
     static let databaseTableName = "curriculumPrerequisites"
     static let prerequisiteKind = "prerequisite"
@@ -202,8 +201,7 @@ struct CurriculumPrerequisiteRecord: Codable, Equatable, Sendable, FetchableReco
 }
 
 extension MirrorStore {
-    /// Replaces the mirrored curriculum with one refresh result, whole and in
-    /// one transaction: a mid-run failure leaves the previous payload intact,
+    /// One transaction: a mid-run failure leaves the previous payload intact,
     /// never a half-written grid.
     func applyCourseProgress(_ progress: CourseProgress) async throws {
         do {
@@ -254,13 +252,10 @@ extension MirrorStore {
         }
     }
 
-    /// The mirrored progress; nil until the first successful refresh lands.
     func cachedCourseProgress() async throws -> CourseProgress? {
         try await writer.read { db in try Self.courseProgress(db) }
     }
 
-    /// Emits the mirrored progress on subscription and again after every
-    /// write that changes it — refreshes and the logout wipe.
     func courseProgressUpdates() -> AsyncValueObservation<CourseProgress?> {
         ValueObservation
             .tracking { db in try Self.courseProgress(db) }

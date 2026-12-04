@@ -1,7 +1,5 @@
 import Foundation
 
-/// Everything the Horário screen renders: the calendar week containing the
-/// refresh moment, one entry per day, with each day's merged class sessions.
 struct ScheduleOverview: Equatable, Sendable {
     var semesterId: String?
     var semesterCode: String?
@@ -12,8 +10,7 @@ struct ScheduleOverview: Equatable, Sendable {
 
     static let empty = ScheduleOverview()
 
-    /// Index into `days` of the day containing `now`; nil once the mirrored
-    /// week has gone stale.
+    /// Nil once the mirrored week has gone stale.
     func todayIndex(now: Date) -> Int? {
         days.firstIndex { $0.dayStamp == now.dayStamp }
     }
@@ -22,14 +19,13 @@ struct ScheduleOverview: Equatable, Sendable {
 struct ScheduleDay: Equatable, Sendable, Identifiable {
     /// yyyy-MM-dd — the day's identity.
     var dayStamp: String
-    /// Day of month, for the week strip.
+    /// Day of month.
     var dayNumber: Int
     var classes: [ScheduleClass] = []
 
     var id: String { dayStamp }
 }
 
-/// One merged session on the weekly timetable.
 struct ScheduleClass: Equatable, Sendable, Identifiable {
     var id: String
     var classId: String
@@ -42,18 +38,15 @@ struct ScheduleClass: Equatable, Sendable, Identifiable {
     var startMinute: Int
     var endMinute: Int?
     var teacherName: String?
-    /// Subject of the lecture posted for this week's date, when filled in.
     var topic: String?
     /// Building/module label — a short code ("MT") or descriptive prose
     /// ("Pavilhão de aula padrão 2° andar").
     var modulo: String?
-    /// Room number/code within the module.
     var room: String?
     var campus: String?
     var colorIndex: Int
 }
 
-/// Where a session stands relative to now, on the selected day.
 enum ScheduleClassState: Equatable, Sendable {
     case done, now, next, later, future
 }
@@ -76,8 +69,7 @@ extension ScheduleClass {
 }
 
 enum ScheduleWeek {
-    /// Monday-first dates of the calendar week containing `now`, regardless
-    /// of the device's first-weekday setting.
+    /// Monday-first, regardless of the device's first-weekday setting.
     static func dates(containing now: Date, calendar: Calendar = .current) -> [Date] {
         let start = calendar.startOfDay(for: now)
         let offsetFromMonday = (calendar.component(.weekday, from: now) + 5) % 7

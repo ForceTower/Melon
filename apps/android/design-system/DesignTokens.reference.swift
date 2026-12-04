@@ -1,13 +1,10 @@
-// Reference only — not compiled. Design tokens from the original iOS app
-// (deleted; replaced by the TCA rewrite); this Android design system mirrors them.
+// Reference only — not compiled.
 
 import SwiftUI
 import UIKit
 
 enum UNESColor {
     // MARK: Neutrals (adaptive)
-    // Light values match the `:root` CSS tokens; dark values match
-    // `:root[data-theme="dark"]` from `styles.css`.
     static let ink       = dynamic(light: hex(0x1A, 0x14, 0x20),
                                    dark:  hex(0xF5, 0xEF, 0xE6))
     static let ink2      = dynamic(light: hex(0x3A, 0x2F, 0x42),
@@ -35,13 +32,10 @@ enum UNESColor {
     static let pageBg    = dynamic(light: hex(0xED, 0xE7, 0xDD),
                                    dark:  hex(0x0C, 0x08, 0x10))
 
-    /// Flat dark background used by screens that are intentionally dark in
-    /// both modes (splash, welcome, sync). Not adaptive.
+    /// For screens that are intentionally dark in both modes (splash, welcome, sync).
     static let darkBg    = Color(red: 0x1A / 255, green: 0x0F / 255, blue: 0x28 / 255)
 
-    /// Fixed-value neutrals for use on the always-dark screens, so they don't
-    /// flip with system appearance (splash/welcome/sync always render light
-    /// type on a dark mesh).
+    /// Fixed so they don't flip with system appearance on the always-dark screens.
     static let surfaceLight = Color(red: 0xFB / 255, green: 0xF7 / 255, blue: 0xF2 / 255)
     static let inkFixed     = Color(red: 0x1A / 255, green: 0x14 / 255, blue: 0x20 / 255)
 
@@ -62,7 +56,6 @@ enum UNESColor {
     static let transit003     = dynamic(light: hex(0x2D, 0x1B, 0x4E), dark: hex(0x7A, 0x5B, 0xC0))
     static let transit087     = dynamic(light: hex(0xB2, 0x3A, 0x7A), dark: hex(0xD8, 0x60, 0x9E))
     static let transit088     = dynamic(light: hex(0xE8, 0x5D, 0x4E), dark: hex(0xF0, 0x7C, 0x6E))
-    /// "Aguardando saída" — the design's readable magenta.
     static let transitWaiting = dynamic(light: hex(0xB2, 0x3A, 0x7A), dark: hex(0xD8, 0x60, 0x9E))
 
     static func transitLine(_ number: String) -> Color {
@@ -91,9 +84,6 @@ enum UNESColor {
 }
 
 enum UNESFont {
-    /// Design selection: "Fraunces" for serif moments (from Tweaks panel).
-    /// Falls back to system `.serif` design (New York on Apple platforms) if
-    /// the font file isn't bundled.
     private static let serifFamily = "Fraunces"
     private static let sansFamily  = "Inter"
 

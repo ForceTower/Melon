@@ -35,25 +35,18 @@ import dev.forcetower.unes.designsystem.theme.MelonMotion
 import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Skeleton shimmer — a plate fill with a highlight band that sweeps across it
-// while content loads.
-//
+val SkeletonShape: Shape = RoundedCornerShape(percent = 50)
+
+// Fraction of the root width; the sweep travels one band past each edge so
+// it enters and exits fully.
+private const val SheenWidthFraction = 0.55f
+private const val SheenTilt = 0.35f
+
 // The band lives in *root* coordinates and is clocked off the shared frame
 // time, so every shimmering element on screen shows the same single sheen
 // passing left-to-right at once, no matter when each one was composed. That
 // is what makes a list of skeleton rows read as one loading surface instead
 // of a field of independently blinking capsules.
-//
-// Previews render the resting plate with no motion.
-
-/** Capsule ends — the default for text-line placeholders. */
-val SkeletonShape: Shape = RoundedCornerShape(percent = 50)
-
-// Sheen band width as a fraction of the root width; the sweep travels one
-// band past each edge so it enters and exits fully.
-private const val SheenWidthFraction = 0.55f
-private const val SheenTilt = 0.35f
-
 fun Modifier.shimmer(shape: Shape = SkeletonShape): Modifier =
     composed {
         val plate = MaterialTheme.melon.surface.skeletonPlate
@@ -101,7 +94,6 @@ fun Modifier.shimmer(shape: Shape = SkeletonShape): Modifier =
             }
     }
 
-/** A fixed-size shimmering capsule standing in for a line of text or a thumbnail. */
 @Composable
 fun SkeletonBar(
     width: Dp,

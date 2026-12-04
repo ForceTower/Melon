@@ -4,11 +4,10 @@ import android.content.Context
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-// Reads `artifacts.json` from the APK assets — the file is emitted by the
-// Licensee Gradle plugin (see `apps/android/app/build.gradle.kts`) and copied
-// into assets via `androidComponents.onVariants`. If the asset is missing
-// (e.g. a fresh checkout that hasn't run the build) we degrade to an empty
-// list rather than crash; the screen handles the empty state explicitly.
+// `artifacts.json` is emitted by the Licensee Gradle plugin (see
+// `apps/android/app/build.gradle.kts`) and copied into assets via
+// `androidComponents.onVariants`. If the asset is missing (e.g. a fresh
+// checkout that hasn't run the build) we degrade to an empty list rather than crash.
 internal object LicensesAssetLoader {
     private const val ASSET_NAME = "artifacts.json"
 
@@ -25,10 +24,8 @@ internal object LicensesAssetLoader {
         return artifacts.mapNotNull { it.toPackage() }.distinctBy { it.coordinates }
     }
 
-    // Raw bytes of the bundled `artifacts.json` — the license manifest the
-    // "Baixar manifesto" action exports verbatim (so what the user saves is
-    // exactly what shipped in the APK, not a re-serialisation). `null` when the
-    // asset is missing (fresh checkout before the Licensee task has run).
+    // Exported verbatim so what the user saves is exactly what shipped in the
+    // APK, not a re-serialisation.
     fun rawManifest(context: Context): ByteArray? =
         runCatching {
             context.assets.open(ASSET_NAME).use { it.readBytes() }
@@ -59,9 +56,6 @@ internal object LicensesAssetLoader {
     }
 }
 
-// Exact shape Licensee writes — we only consume a subset, the rest is ignored
-// via `ignoreUnknownKeys`. Kept private so the screen never sees the raw
-// artifact tree.
 @Serializable
 private data class LicenseeArtifact(
     val groupId: String? = null,

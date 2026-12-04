@@ -3,9 +3,8 @@ import Foundation
 
 @Reducer
 struct MessagesFeature {
-    /// How many rows the inbox renders before parking the rest; scrolling
-    /// near the end reveals another step. Bounds the build cost of a
-    /// ~300-message mirror to what the user actually scrolls through.
+    /// Bounds the build cost of a ~300-message mirror to what the user
+    /// actually scrolls through.
     static let revealStep = 40
 
     @ObservableState
@@ -160,8 +159,6 @@ struct MessagesFeature {
         .forEach(\.path, action: \.path)
     }
 
-    /// The reactive backbone: every mirror write (sync refresh from any tab,
-    /// read/star overlays) lands here as a fresh inbox.
     private func observeMirror() -> Effect<Action> {
         .run { send in
             for await overview in messagesRepository.observe() {
@@ -171,8 +168,7 @@ struct MessagesFeature {
         .cancellable(id: CancelID.observation, cancelInFlight: true)
     }
 
-    /// Rewrites the mirror from upstream; the fresh inbox arrives through
-    /// the observation.
+    /// The fresh inbox arrives through the observation.
     private func refresh() -> Effect<Action> {
         .run { [log] send in
             do {

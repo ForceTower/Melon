@@ -2,9 +2,6 @@ import Foundation
 import Lever
 import UNESKit
 
-/// Our remote config (https://github.com/ForceTower/lever), and the only source
-/// every gate resolves against.
-///
 /// Reads are synchronous and total: a key lever has not published resolves to
 /// the type's empty value (`false` / `""`), which is the floor every gate is
 /// written against — a feature stays off and the captcha pair stays empty until
@@ -28,9 +25,7 @@ nonisolated struct RemoteSettings: Sendable {
     }
 
     /// The client fetches from the moment it is constructed, so there is
-    /// nothing to kick off — only its activations to listen for. One stream
-    /// carries the launch fetch, the foreground refresh, the polling floor, and
-    /// the SSE nudge that lands a console publish while the app is open.
+    /// nothing to kick off — only its activations to listen for.
     ///
     /// `onChange` arrives off the main actor.
     func start(onChange: @escaping @Sendable () -> Void) {
@@ -49,9 +44,8 @@ nonisolated struct RemoteSettings: Sendable {
 }
 
 extension RemoteSettings {
-    /// The production client. The base URL is lever's API origin; the dashboard
-    /// is a separate deployment at rc.forcetower.dev and is not what clients
-    /// talk to.
+    /// The base URL is lever's API origin; the dashboard is a separate
+    /// deployment at rc.forcetower.dev and is not what clients talk to.
     ///
     /// The `pk_` key is a public client identifier by design: it authorizes
     /// reading one environment's resolved values, which every user of the app

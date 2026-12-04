@@ -330,7 +330,6 @@ struct SettingsFeatureTests {
             $0.$announcedSecretIcons.withLock { $0.insert(.baseSans) }
         }
 
-        // Once unlocked, the footer just reminds it already happened.
         await store.send(.versionTapped) {
             $0.toast = .secretsAlreadyUnlocked
         }

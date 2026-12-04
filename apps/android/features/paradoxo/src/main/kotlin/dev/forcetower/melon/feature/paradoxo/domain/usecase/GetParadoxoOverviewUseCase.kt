@@ -6,8 +6,6 @@ import dev.forcetower.melon.feature.paradoxo.domain.model.ParadoxoError
 import dev.forcetower.melon.feature.paradoxo.domain.model.ParadoxoOverview
 import javax.inject.Inject
 
-// Home payload: curated pulse facts, the student's own disciplines with
-// historical means, the explore rankings, and the footer totals.
 class GetParadoxoOverviewUseCase @Inject internal constructor(
     private val service: ParadoxoService,
 ) {

@@ -19,21 +19,15 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-// Drives the Final Countdown screen. Mirrors iOS `FinalCountdownFeature`: the
-// picker choices come from the current semester of the same disciplines flow
-// the Disciplinas tab uses; picking one seeds the editable rows from its
-// released grades (Prova Final rows excluded — they never average in). A null
-// `discipline` is "modo livre": blank rows, pure hypotheticals.
 internal data class FinalCountdownUiState(
     val rows: List<FCRow> = freeRows(),
     val weighted: Boolean = false,
+    // Null is "modo livre": blank rows, pure hypotheticals.
     val discipline: FCDiscipline? = null,
     val choices: List<FCDiscipline> = emptyList(),
-    // "2026.2" — feeds the failed verdict's "Volta em …" lead.
     val nextSemesterLabel: String? = null,
 ) : UiState {
     companion object {
-        // Blank trio for modo livre — labels match the dc default rows.
         fun freeRows(): List<FCRow> =
             listOf(
                 FCRow(label = "VA1"),
@@ -67,9 +61,6 @@ internal sealed interface FinalCountdownIntent : UiIntent {
     data class PickDiscipline(
         val offerId: String?,
     ) : FinalCountdownIntent
-
-    // Route payload — pre-selects a discipline when the screen is pushed from
-    // a context that already has one (e.g. a discipline detail CTA).
     data class SeedFromRoute(
         val offerId: String?,
     ) : FinalCountdownIntent
@@ -195,8 +186,6 @@ private val FinalCountdownIntent.editsRows: Boolean
     get() = this !is FinalCountdownIntent.PickDiscipline &&
         this !is FinalCountdownIntent.SeedFromRoute
 
-// ───────── Domain → UI projection + seeding ─────────
-
 internal fun mapChoice(
     raw: KmpListItem,
     semesterLabel: String,
@@ -229,12 +218,9 @@ private fun seededRows(choice: FCDiscipline): List<FCRow> {
     }
 }
 
-// "Limpar tudo" with a discipline attached keeps its evaluation structure
-// (labels + weights) and clears only the typed scores.
 private fun blankSeededRows(choice: FCDiscipline): List<FCRow> = seededRows(choice).map { it.copy(scoreText = "") }
 
-// "20261" → "2026.2", "20262" → "2027.1". Mirrors iOS
-// `FCDiscipline.nextSemesterLabel`.
+// "20261" → "2026.2", "20262" → "2027.1".
 private fun nextSemesterLabel(code: String): String? {
     if (code.length != 5 || !code.all { it.isDigit() }) return null
     val year = code.take(4).toInt()

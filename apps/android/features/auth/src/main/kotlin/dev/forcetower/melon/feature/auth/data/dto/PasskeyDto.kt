@@ -47,8 +47,6 @@ internal data class PasskeyAuthVerifyRequest(
     val response: PasskeyAssertionPayload,
 )
 
-// ── Registration & management ──
-
 // Flat wire format for `POST api/passkey/register/verify`; the server reshapes
 // it into the nested W3C `RegistrationResponseJSON` before verifying.
 @Serializable

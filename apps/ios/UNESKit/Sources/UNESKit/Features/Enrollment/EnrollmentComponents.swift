@@ -1,9 +1,5 @@
 import SwiftUI
 
-// Shared primitives of the matrícula screens: the card chrome, code chips,
-// pill badges, banners, seat meters and schedule lines every step reuses.
-
-/// Status tones of the flow — the shared banner palette under a local name.
 enum EnrollmentTone {
     static let danger = UNESBannerTone.danger
     static let warn = UNESBannerTone.warn
@@ -32,7 +28,6 @@ private struct EnrollmentCardModifier: ViewModifier {
 }
 
 extension View {
-    /// The grouped-card treatment shared by every matrícula surface.
     func enrollmentCard(radius: CGFloat = 20) -> some View {
         modifier(EnrollmentCardModifier(radius: radius))
     }
@@ -40,8 +35,6 @@ extension View {
 
 // MARK: - Ambient wash
 
-/// Faint mesh washing down from behind the large title — the shared backdrop
-/// of every matrícula screen.
 struct EnrollmentAmbientWash: View {
     var variant: MeshView.Variant
     var opacity: Double
@@ -224,7 +217,6 @@ struct EnrollmentSeatMeter: View {
 
 // MARK: - Schedule lines
 
-/// "Seg, Qua  13:30–15:30" rows, or the "a definir" placeholder.
 struct EnrollmentScheduleLines: View {
     var section: EnrollmentSection
 

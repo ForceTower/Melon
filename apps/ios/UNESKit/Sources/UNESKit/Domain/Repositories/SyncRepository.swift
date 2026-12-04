@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// The backend's initial-sync surface: session ping, backfill status
-/// polling, and the active-semester snapshot the Ready screen presents.
 @DependencyClient
 struct SyncRepository: Sendable {
     var ping: @Sendable () async throws -> Void

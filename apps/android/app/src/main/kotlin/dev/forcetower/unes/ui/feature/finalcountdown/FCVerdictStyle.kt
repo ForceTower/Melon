@@ -13,9 +13,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import dev.forcetower.unes.R
 
-// Everything the verdict hero renders for one outcome. Copy ported from iOS
-// `FCVerdict.style(nextSemesterLabel:)`; layout slots mirror the dc verdict
-// map (eyebrow chip · title · lead · stat label/value · detail · final scale).
 internal data class FCVerdictStyle(
     val eyebrow: String,
     val title: String,

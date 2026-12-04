@@ -12,9 +12,6 @@ import kotlinx.coroutines.flow.map
 
 private val Context.campusEventDataStore by preferencesDataStore(name = "campus_event_preferences")
 
-// Which event edition already played its fullscreen welcome reveal —
-// device-local, like iOS's `@Shared(.appStorage) welcomeSeenEventId`. A new
-// edition (new event id) plays the reveal again.
 @Singleton
 internal class CampusEventWelcomeStore @Inject constructor(
     @ApplicationContext context: Context,

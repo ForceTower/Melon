@@ -2,8 +2,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// One message on the watch: the sender hero on the origin mesh, then the
-/// subject, the full pushed body, and its attachments.
 struct WatchMessageDetailView: View {
     let store: StoreOf<WatchAppFeature>
     var messageId: String
@@ -91,8 +89,6 @@ struct WatchMessageDetailView: View {
         }
     }
 
-    /// Attachments open in the watch's web viewer when the URL parses; the
-    /// phone keeps the richer preview/download version.
     @ViewBuilder
     private func attachmentTile(_ attachment: MessageAttachment, accent: Color) -> some View {
         if let url = URL(string: attachment.url) {

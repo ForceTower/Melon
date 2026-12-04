@@ -1,11 +1,10 @@
 import ComposableArchitecture
 import Foundation
 
-/// The key backing `sessionInvalid`. Features observe it as
-/// `@Shared(.appStorage(SessionInvalidation.storageKey))`; the token refresher
-/// writes it from outside the reducer world, so the write side is a client.
-/// No periods — `@Shared(.appStorage)` falls back to notification-center
-/// observation for keys key-value observing can't handle.
+/// Features observe it as `@Shared(.appStorage(SessionInvalidation.storageKey))`;
+/// the token refresher writes it from outside the reducer world, so the write
+/// side is a client. No periods — `@Shared(.appStorage)` falls back to
+/// notification-center observation for keys key-value observing can't handle.
 extension SessionInvalidation {
     static let storageKey = "session_invalid"
 }

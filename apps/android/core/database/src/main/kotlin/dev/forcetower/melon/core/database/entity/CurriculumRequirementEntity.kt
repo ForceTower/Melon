@@ -4,10 +4,8 @@ import androidx.room3.Entity
 import androidx.room3.ForeignKey
 import androidx.room3.Index
 
-// One hour-type bucket ("natureza") of the curriculum with the student's
-// progress against it — núcleo comum, estágios, optativas, atividades
-// complementares. `position` preserves the order the portal listed them in,
-// which is the order the screen renders.
+// `position` preserves the order the portal listed them in, which is the order
+// the screen renders.
 @Entity(
     tableName = "CurriculumRequirement",
     primaryKeys = ["curriculumId", "code"],

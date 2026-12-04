@@ -43,10 +43,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.me.MeFixtures
 import dev.forcetower.unes.ui.feature.me.ProfileIdentity
 
-// Semester week counter as an M3-style linear progress card — dc `EuScreen`
-// "Semana X de Y" block. Header carries the accent week number, the "Última"
-// flag chip on the closing week, and the elapsed percent; the bar fills in
-// on entrance; the footer pins the semester's start/end dates.
 @Composable
 internal fun SemesterProgressCard(
     identity: ProfileIdentity,
@@ -138,8 +134,7 @@ private fun LastWeekChip() {
 @Composable
 private fun ProgressBar(percent: Int) {
     val accent = MaterialTheme.colorScheme.primary
-    // Fill sweeps in from zero on entrance (dc `barFill`), delayed so it
-    // starts once the card itself has landed.
+    // Delayed so the fill starts once the card itself has landed.
     val fill = remember { Animatable(0f) }
     LaunchedEffect(percent) {
         fill.animateTo(

@@ -1,9 +1,5 @@
 import SwiftUI
 
-/// "Você foi para a prova final" — the amber banner shown while the Prova
-/// Final grade hasn't been published: what happened, the minimum needed on
-/// the exam, and the 0,6/0,4 closing formula. Disappears once the result
-/// lands (the grade then joins its own section in the grades block).
 struct DisciplineFinalsCard: View {
     let detail: DisciplineDetail
 
@@ -16,8 +12,6 @@ struct DisciplineFinalsCard: View {
         )
     }
 
-    /// Minimum Prova Final grade to close at 5 — rounded up, like every
-    /// other "needed" value, and clamped to the 0–10 grade scale.
     private var needed: Double {
         min(10, max(0, DisciplineRules.ceilToTenth(DisciplineRules.neededFinal(avg: average))))
     }
@@ -87,8 +81,6 @@ struct DisciplineFinalsCard: View {
         .foregroundStyle(UNESColor.ink3)
     }
 
-    /// The big needed value with its plain-words explanation, next to the
-    /// target glyph.
     private var neededBox: some View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
@@ -134,7 +126,6 @@ struct DisciplineFinalsCard: View {
         }
     }
 
-    /// "média sem. | prova final → média final".
     private var formulaStrip: some View {
         HStack(spacing: 0) {
             formulaCell(value: formatGrade(average), label: .disciplinesFinalsFormulaSemester)

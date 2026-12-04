@@ -1,8 +1,7 @@
 import Foundation
 
-/// The hero clock, by distance: a live minute countdown inside the final
-/// stretch, absolute times beyond it (the widget cannot tick hour-long
-/// countdowns the way the in-app hero does).
+/// A live minute countdown inside the final stretch, absolute times beyond it
+/// (the widget cannot tick hour-long countdowns the way the in-app hero does).
 enum HeroClock {
     case minutes(big: String, unit: String?)
     case sameDay(time: String)

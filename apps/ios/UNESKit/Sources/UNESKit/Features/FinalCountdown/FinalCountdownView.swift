@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The Final Countdown calculator: discipline context, the verdict hero,
-/// composition breakdown, and the editable evaluation sandbox. The ambient
-/// wash and hero mesh retint as the verdict changes.
 struct FinalCountdownView: View {
     @Bindable var store: StoreOf<FinalCountdownFeature>
     @State private var titleProgress: CGFloat = 0
@@ -207,7 +204,6 @@ struct FinalCountdownView: View {
             .padding(EdgeInsets(top: 16, leading: 16, bottom: 4, trailing: 16))
     }
 
-    /// Ambient wash tinted to the verdict, bleeding down from the top.
     private func ambientWash(_ variant: MeshView.Variant) -> some View {
         MeshView(variant: variant, intensity: 0.5)
             .frame(height: 320)

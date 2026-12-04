@@ -4,7 +4,6 @@ import Testing
 
 @testable import UNESKit
 
-/// The live repository against a stubbed wire and a real in-memory mirror.
 struct HomeRepositoryTests {
     let calendar = Calendar.current
 

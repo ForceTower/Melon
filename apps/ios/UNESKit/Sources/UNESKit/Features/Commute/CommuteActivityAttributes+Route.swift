@@ -1,7 +1,6 @@
 import Foundation
 
 extension CommuteActivityAttributes {
-    /// Nil when `stopId` is not on the route.
     init?(arrival: TransitArrival, route: TransitRoute, lineName: String, stopId: String) {
         guard let mine = route.index(of: stopId) else { return nil }
         let end: Int

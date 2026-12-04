@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// The HIG segmented control over categories — pills on the translucent gray
-/// track, each led by its category dot. The track scrolls: the personal kinds
-/// push it past what fits at once.
+/// The track scrolls: the personal kinds push it past what fits at once.
 struct CalendarCategorySegments: View {
     var selected: CalendarCategoryFilter
     var onSelect: (CalendarCategoryFilter) -> Void
@@ -54,7 +52,6 @@ struct CalendarCategorySegments: View {
     }
 }
 
-/// The scope row underneath — ink-filled pill when active, card otherwise.
 struct CalendarScopePills: View {
     var selected: CalendarScopeFilter
     var onSelect: (CalendarScopeFilter) -> Void

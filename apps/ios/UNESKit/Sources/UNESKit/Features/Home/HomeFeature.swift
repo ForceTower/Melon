@@ -22,12 +22,9 @@ struct HomeFeature {
         /// Raised by the token refresher when the refresh token is spent — the
         /// mirror stays readable, but nothing syncs until the user signs in.
         @Shared(.appStorage(SessionInvalidation.storageKey)) var isSessionInvalid = false
-        /// Raised when the server reports the stored portal password stopped
-        /// working. Independent of the session flag — different fix, different
-        /// sheet.
+        /// Independent of the session flag — different fix, different sheet.
         @Shared(.appStorage(CredentialInvalidation.storageKey)) var areCredentialsInvalid = false
-        /// Server-reported SAGRES username, persisted so the sheet can show it
-        /// on a cold start with no network.
+        /// Persisted so the sheet can show it on a cold start with no network.
         @Shared(.appStorage(CredentialInvalidation.usernameKey)) var upstreamUsername = ""
         /// Set by `APIClient` while the network re-signs the API's TLS; the
         /// next response that gets through clears it.
@@ -36,8 +33,7 @@ struct HomeFeature {
         @Shared(.appStorage(FeatureFlags.retrospectiveEnabledKey)) var isRetrospectiveEnabled = false
         @Shared(.appStorage(RetrospectiveFeature.seenSemesterKey)) var retrospectiveSeenSemester = ""
         @Shared(.appStorage("retrospective_banner_dismissed_semester")) var retrospectiveDismissedSemester = ""
-        /// The semester whose window the mirror says is open — auto-detected,
-        /// nil outside the window (or while grades are still landing).
+        /// Nil outside the window (or while grades are still landing).
         var retrospectiveSemester: String?
 
         var isRetrospectiveSeen: Bool {
@@ -319,9 +315,6 @@ struct HomeFeature {
         .forEach(\.path, action: \.path)
     }
 
-    /// Campus-event screens fan out from the hub (and the activity detail
-    /// links back to the venues), so their pushes route here on the host
-    /// stack.
     private func routeCampusEvent(_ action: Path.Action, state: inout State) -> Effect<Action> {
         switch action {
         case let .campusEvent(.delegate(delegate)):
@@ -345,8 +338,6 @@ struct HomeFeature {
         return .none
     }
 
-    /// Discipline detail's Materiais entry pushes the shelf (and its
-    /// material screens) on this stack.
     private func routeMaterials(_ action: Path.Action, state: inout State) -> Effect<Action> {
         switch action {
         case let .detail(.delegate(.openMaterials(discipline))):
@@ -359,8 +350,6 @@ struct HomeFeature {
         return .none
     }
 
-    /// Saving replaces the setup steps with the board, and removing the plan
-    /// returns to Hoje; the hero takes the change at once either way.
     private func routeCommute(_ action: Path.Action, state: inout State) -> Effect<Action> {
         guard case let .commute(action) = action, let route = CommutePath.route(action) else { return .none }
         switch route {
@@ -387,9 +376,6 @@ struct HomeFeature {
         }
     }
 
-    /// The reactive backbone: every mirror write (sync refresh, message
-    /// read/star, semester download — from any tab) lands here as a fresh
-    /// overview.
     private func observeMirror() -> Effect<Action> {
         .run { send in
             for await cached in homeRepository.observe() {
@@ -399,8 +385,7 @@ struct HomeFeature {
         .cancellable(id: CancelID.observation, cancelInFlight: true)
     }
 
-    /// Rewrites the mirror from upstream; the fresh snapshot arrives through
-    /// the observation.
+    /// The fresh snapshot arrives through the observation.
     private func refresh() -> Effect<Action> {
         .run { [log] send in
             do {
@@ -454,9 +439,7 @@ struct HomeFeature {
         .cancellable(id: CancelID.campusEventObservation, cancelInFlight: true)
     }
 
-    /// Rewrites the event mirror from upstream; the result (including
-    /// un-featuring) lands through the observation. Failures keep the stale
-    /// payload for offline access and never surface.
+    /// Failures keep the stale payload for offline access and never surface.
     private func refreshCampusEvent(_ state: State) -> Effect<Action> {
         guard state.isCampusEventEnabled else { return .none }
         return .run { _ in
@@ -465,8 +448,6 @@ struct HomeFeature {
         .cancellable(id: CancelID.campusEventRefresh, cancelInFlight: true)
     }
 
-    /// Asks the mirror which semester's window is open (if any) — the
-    /// banner fronts only a story the mirror can actually tell.
     private func checkRetrospective(_ state: State) -> Effect<Action> {
         guard state.isRetrospectiveEnabled else { return .none }
         return .run { [now] send in

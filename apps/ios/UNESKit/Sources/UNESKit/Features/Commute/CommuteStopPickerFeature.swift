@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// Setup, step 2 (going in only): where the student actually boards. Search
-/// by name, tap a stop on the map, or sort by distance after an explicit
-/// location request.
 @Reducer
 struct CommuteStopPickerFeature {
     @ObservableState

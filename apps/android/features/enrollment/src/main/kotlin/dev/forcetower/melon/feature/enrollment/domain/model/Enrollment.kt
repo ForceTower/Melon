@@ -1,9 +1,5 @@
 package dev.forcetower.melon.feature.enrollment.domain.model
 
-// Domain models consumed by the enrollment flow. The ViewModel maps these into
-// its presentation state (deriving colors, seat meters, schedule conflicts and
-// labels on-device).
-
 data class EnrollmentAvailability(
     val available: Boolean,
     val window: EnrollmentWindow?,

@@ -61,10 +61,9 @@ import dev.forcetower.unes.ui.feature.paradoxo.components.ParadoxoFailure
 import dev.forcetower.unes.ui.feature.paradoxo.components.ParadoxoLoading
 import dev.forcetower.unes.ui.feature.paradoxo.components.ParadoxoScoreTile
 
-// Explore ranking — one "Explorar" category rendered as a ranked list
-// (mirrors iOS `ParadoxoExploreView`). Rankings ride along on the overview
-// payload, so this screen reads from the shared ViewModel and only triggers
-// a load when the user landed here without the home screen having fetched.
+// Rankings ride along on the overview payload, so this screen reads from the
+// shared ViewModel and only triggers a load when the user landed here without
+// the home screen having fetched.
 @Composable
 internal fun ParadoxoExploreScreen(
     kind: ParadoxoExploreKind,
@@ -105,8 +104,6 @@ internal fun ParadoxoExploreScreen(
     val scrollState = rememberScrollState()
     val scrolled by remember { derivedStateOf { scrollState.value > 0 } }
 
-    // The app bar stays pinned; the category header and the ranking scroll
-    // beneath it.
     Column(
         modifier = modifier
             .fillMaxSize()

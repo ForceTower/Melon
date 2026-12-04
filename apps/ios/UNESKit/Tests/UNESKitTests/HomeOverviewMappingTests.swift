@@ -3,8 +3,6 @@ import Testing
 
 @testable import UNESKit
 
-/// Mapping of the semester snapshot into the Home overview.
-///
 /// Fixture week: April 16, 2026 is a Thursday (upstream day 4).
 /// - ALGI (c1): Thursday 08:00–10:00, Friday 08:00–10:00, 60h
 /// - CALC (c2): Thursday 10:20–11:10 + 11:10–12:00 (split slots), 60h

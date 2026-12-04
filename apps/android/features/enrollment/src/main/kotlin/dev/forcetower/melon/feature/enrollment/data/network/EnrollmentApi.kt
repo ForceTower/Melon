@@ -10,8 +10,6 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import javax.inject.Inject
 
-// The bearer token is attached by the shared client's AuthInterceptor, so these
-// need no auth handling. Paths are relative to the configured base URL.
 internal class EnrollmentApi @Inject constructor(
     private val client: HttpClient,
 ) {

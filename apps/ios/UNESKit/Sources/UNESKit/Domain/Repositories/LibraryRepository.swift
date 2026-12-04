@@ -1,26 +1,23 @@
 import ComposableArchitecture
 import Foundation
 
-/// One circulation consultation for a title: the freshness verdict plus the
-/// copies it carried. `copies` is empty when the reading is `.unavailable`.
+/// `copies` is empty when the reading is `.unavailable`.
 struct LibraryAvailabilitySnapshot: Equatable, Sendable {
     var reading: LibraryReading
     var copies: [LibraryCopy]
 }
 
-/// The library catalogue (Pergamum, via `api/library/*`). Two-phase by
-/// design: the catalogue search answers fast and is reliable; the per-title
-/// availability reading is a separate, slower consultation that can degrade
-/// or fail — screens render the catalogue immediately and fill circulation
-/// in as it lands.
+/// Two-phase by design: the catalogue search answers fast and is reliable;
+/// the per-title availability reading is a separate, slower consultation that
+/// can degrade or fail — screens render the catalogue immediately and fill
+/// circulation in as it lands.
 @DependencyClient
 struct LibraryRepository: Sendable {
     var overview: @Sendable () async throws -> LibraryOverview
-    /// Up to three boolean terms; a plain search is a single term. Sorting,
-    /// faceting and pagination happen server-side — one call, one page.
+    /// Sorting, faceting and pagination happen server-side — one call, one
+    /// page.
     var search: @Sendable (_ request: LibrarySearchRequest) async throws -> LibrarySearchPage
-    /// Consults circulation for one title. Never throws — degradation is a
-    /// state the UI narrates, not an error.
+    /// Never throws — degradation is a state the UI narrates, not an error.
     var checkAvailability: @Sendable (_ workId: String) async -> LibraryAvailabilitySnapshot = { _ in
         LibraryAvailabilitySnapshot(reading: .unavailable, copies: [])
     }
@@ -31,7 +28,6 @@ extension LibraryRepository: TestDependencyKey {
     static let testValue = LibraryRepository()
     static let previewValue = LibraryRepository.mock(instant: true)
 
-    /// Fixture-backed implementation for previews and offline development.
     static func mock(instant: Bool = false) -> LibraryRepository {
         LibraryRepository(
             overview: {
@@ -91,7 +87,6 @@ extension LibraryRepository: TestDependencyKey {
         )
     }
 
-    /// Case- and diacritic-insensitive containment over the scope's fields.
     private static func matches(
         _ work: LibraryWork,
         query: String,

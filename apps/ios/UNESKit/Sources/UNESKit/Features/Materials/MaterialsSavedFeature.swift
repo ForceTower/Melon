@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// The student's bookmarked materials, across every discipline.
 @Reducer
 struct MaterialsSavedFeature {
     @ObservableState
@@ -10,7 +9,7 @@ struct MaterialsSavedFeature {
         var isLoading = false
         var loadFailed = false
 
-        /// Grouped by discipline, following the server order.
+        /// Follows the server order.
         var groups: [(discipline: MaterialDisciplineRef, materials: [Material])] {
             var order: [String] = []
             var byDiscipline: [String: [Material]] = [:]

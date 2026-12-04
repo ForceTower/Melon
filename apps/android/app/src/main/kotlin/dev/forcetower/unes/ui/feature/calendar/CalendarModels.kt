@@ -5,8 +5,6 @@ import dev.forcetower.unes.R
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
-// Audience the event reaches. Mirrors the upstream `scope` field returned by
-// the academic-calendar feed (domain `CalendarFeedScope`).
 internal enum class CalendarScope(
     @StringRes val labelRes: Int,
 ) {
@@ -17,8 +15,6 @@ internal enum class CalendarScope(
     Campus(R.string.calendar_scope_campus),
 }
 
-// How the event ended up in the calendar — combined with `closed` to derive
-// the visual category.
 internal enum class CalendarOrigin {
     Manual,
     Evaluation,
@@ -27,8 +23,7 @@ internal enum class CalendarOrigin {
     SecondEpoch,
 }
 
-// Visual category derived from `closed` + `origin`, or straight from the
-// student's own kind. The last three only ever come from personal entries.
+// The last three only ever come from personal entries.
 internal enum class CalendarCategory(
     @StringRes val labelRes: Int,
 ) {
@@ -42,8 +37,6 @@ internal enum class CalendarCategory(
 
 internal enum class CalendarStatus { Past, Active, Future }
 
-// Agenda (month-grouped list) vs Grade (month grid + selected day) — the app
-// bar toggle.
 internal enum class CalendarViewMode { Agenda, Grid }
 
 internal data class CalendarEvent(
@@ -52,14 +45,12 @@ internal data class CalendarEvent(
     val start: LocalDate,
     // Null for single-day events.
     val end: LocalDate?,
-    // Repeats every year — surfaces an "anual" tag on the row.
+    // Repeats every year.
     val fixed: Boolean,
-    // "Closed" days where the campus is shut. Holiday cards render filled.
+    // Days where the campus is shut.
     val closed: Boolean,
     val scope: CalendarScope,
     val origin: CalendarOrigin,
-    // Set when the row came from the student's own entries — it's editable
-    // then, and carries the extras (class tag, reminder, notes).
     val personal: PersonalEntry? = null,
 ) {
     val isPersonal: Boolean get() = personal != null
@@ -121,8 +112,8 @@ internal object CalendarMath {
         }
     }
 
-    // Hero countdown — split into a big number and a tail label so the card
-    // can typeset them at different sizes. Mirrors iOS `countdownParts`.
+    // Split into a big number and a tail label so the hero card can typeset
+    // them at different sizes.
     fun countdownParts(
         ev: CalendarEvent,
         today: LocalDate = this.today,
@@ -146,8 +137,7 @@ internal object CalendarMath {
         }
     }
 
-    // Fraction of an active window already elapsed, or null when the event is
-    // not an in-progress range — drives the hero progress bar.
+    // Fraction (0…1) of an active window already elapsed.
     fun progress(
         ev: CalendarEvent,
         today: LocalDate = this.today,
@@ -158,7 +148,6 @@ internal object CalendarMath {
         return (elapsed.toFloat() / total.toFloat()).coerceIn(0f, 1f)
     }
 
-    // Inclusive length of the event in days — 1 for single-day events.
     fun spanDays(ev: CalendarEvent): Int = if (ev.end == null) 1 else daysBetween(ev.start, ev.end) + 1
 
     fun occursOn(
@@ -166,8 +155,6 @@ internal object CalendarMath {
         date: LocalDate,
     ): Boolean = !date.isBefore(ev.start) && !date.isAfter(ev.endOrStart)
 
-    // Pick the most actionable card for the hero. Active deadlines (closing
-    // soonest) win, else the nearest upcoming event.
     fun nextDeadline(
         events: List<CalendarEvent>,
         today: LocalDate = this.today,
@@ -263,8 +250,6 @@ internal fun List<CalendarEvent>.groupedByMonth(): List<CalendarMonthGroup> {
         }
 }
 
-// pt-BR formatting helpers — mirrors iOS `CalendarFormat` so date strings
-// stay identical across platforms.
 internal object CalendarFormat {
     val monthsShort: List<String> = listOf(
         "jan", "fev", "mar", "abr", "mai", "jun",
@@ -287,7 +272,7 @@ internal object CalendarFormat {
         "dom",
     )
 
-    // Month-grid column headers, sunday-first — matches the dc grid layout.
+    // Sunday-first.
     val weekdayInitials: List<String> = listOf("D", "S", "T", "Q", "Q", "S", "S")
 
     fun dateShort(d: LocalDate): String = "%02d %s".format(d.dayOfMonth, monthsShort[d.monthValue - 1])

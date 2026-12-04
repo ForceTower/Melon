@@ -1,8 +1,5 @@
 import ComposableArchitecture
 
-/// Keeps the evening-before evaluation reminders honest: observes the
-/// mirror's pending-evaluation projection and reconciles the scheduled
-/// local notifications against it.
 @DependencyClient
 struct EvaluationReminderClient: Sendable {
     /// Runs for the app's whole lifetime; cancelling the task stops it.

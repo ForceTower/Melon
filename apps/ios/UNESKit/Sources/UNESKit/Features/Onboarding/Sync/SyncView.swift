@@ -122,7 +122,6 @@ struct SyncView: View {
         .animation(UNESMotion.settle(0.6), value: store.completedSteps)
     }
 
-    /// The slowly revolving dashed halo around the ring.
     private struct OrbitingDashes: View {
         @State private var spinning = false
         @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -197,7 +196,6 @@ struct SyncView: View {
     }
 }
 
-/// Accent-filled circle whose checkmark draws itself on appear.
 struct DrawnCheck: View {
     var size: CGFloat = 20
     var color: Color = UNESColor.accent
@@ -227,7 +225,6 @@ struct DrawnCheck: View {
     }
 }
 
-/// The v2 checkmark glyph, normalized to its container.
 struct CheckShape: Shape {
     func path(in rect: CGRect) -> Path {
         Path { path in

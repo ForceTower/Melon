@@ -21,11 +21,8 @@ private fun OnboardingInitialStatusDto.toDomain(): OnboardingStatus.InitialStatu
         appliedSemesters = appliedSemesters,
     )
 
-// Pre-split servers don't send `initial`. Fall back to the derived
-// activeSemesterReady flag so gating logic still makes a correct call:
-// ready → treat Phase 1 as done; not ready → still waiting.
-// appliedSemesters defaults to 0 on old servers; the gate will treat
-// them as "not yet applied" and keep polling.
+// Pre-split servers don't send `initial`. appliedSemesters defaults to 0 on
+// them; the gate treats that as "not yet applied" and keeps polling.
 private fun fallbackInitialStatus(activeSemesterReady: Boolean): OnboardingStatus.InitialStatus =
     OnboardingStatus.InitialStatus(
         state = if (activeSemesterReady) {

@@ -4,12 +4,10 @@ import Testing
 
 @testable import UNESKit
 
-/// Fixture tuned for the detail screen: a multi-group discipline with
-/// replicated grades, a lecture timeline with placeholder rows, and lecture
-/// materials. `distinctPracticeGrades` flips the practice group to its own
-/// grade set (distinct platform ids) — the rarer upstream shape.
-/// `withFinalExam` appends the replicated Prova Final row ("Notas
-/// Complementares" upstream), graded with `finalExamValue`.
+/// `distinctPracticeGrades` flips the practice group to its own grade set
+/// (distinct platform ids) — the rarer upstream shape. `withFinalExam`
+/// appends the replicated Prova Final row ("Notas Complementares" upstream),
+/// graded with `finalExamValue`.
 private func detailPayload(
     distinctPracticeGrades: Bool = false,
     withFinalExam: Bool = false,

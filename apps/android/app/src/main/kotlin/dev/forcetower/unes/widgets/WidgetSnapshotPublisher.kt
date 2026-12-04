@@ -27,19 +27,9 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.json.Json
 
-// Subscribes to the schedule flows (current week for today's classes,
-// `ObserveNextClassDayUseCase` for the first future day with classes) and
-// writes a JSON snapshot to internal storage, then asks AppWidgetManager
-// to refresh the "Próxima aula" widget.
-//
-// Two flows on purpose, mirroring iOS: the week flow drives today's strip,
-// while the next-class-day flow looks past the current week so Friday →
-// Tuesday (with no Sat/Sun classes in between) still surfaces real data.
-//
-// The widget recomputes time-derived state (running / upcoming / dayDone,
-// countdowns) on every render, so a stale snapshot still renders correctly.
-// `start()` is called from `ConnectedViewModel` once the user lands on the
-// authenticated shell.
+// Two flows on purpose: the week flow drives today's strip, while the
+// next-class-day flow looks past the current week so Friday → Tuesday (with
+// no Sat/Sun classes in between) still surfaces real data.
 @Singleton
 internal class WidgetSnapshotPublisher @Inject constructor(
     @param:ApplicationContext private val context: Context,
@@ -97,10 +87,8 @@ internal class WidgetSnapshotPublisher @Inject constructor(
             }
     }
 
-    // The widget host pulls our composition on the next AppWidgetProvider
-    // update broadcast — send one explicitly here so the widget reflects the
-    // new snapshot within seconds of a schedule flow tick rather than waiting on
-    // the per-minute AlarmManager beat.
+    // Sent explicitly so the widget reflects the new snapshot within seconds of
+    // a schedule flow tick rather than waiting on the per-minute AlarmManager beat.
     private fun broadcastUpdate() {
         val mgr = AppWidgetManager.getInstance(context)
         val component = ComponentName(context, NextClassWidgetReceiver::class.java)
@@ -152,7 +140,6 @@ internal class WidgetSnapshotPublisher @Inject constructor(
             endTime = c.endTime?.let(::trim),
         )
 
-    // `ScheduleClass` carries times as "HH:mm" or "HH:mm:ss" depending on upstream — same
-    // fixup the iOS publisher does (`String(value.prefix(5))`).
+    // `ScheduleClass` carries times as "HH:mm" or "HH:mm:ss" depending on upstream.
     private fun trim(value: String): String = if (value.length > 5) value.substring(0, 5) else value
 }

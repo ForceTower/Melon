@@ -1,10 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Portal-password sheet: the SAGRES username is read-only, only the password
-/// is editable. Sibling of `SessionExpiredSheet`, deliberately kept separate —
-/// that one re-runs the Melon login, this one replaces the credential the
-/// server syncs with.
 struct ReauthSheet: View {
     @Bindable var store: StoreOf<ReauthFeature>
 

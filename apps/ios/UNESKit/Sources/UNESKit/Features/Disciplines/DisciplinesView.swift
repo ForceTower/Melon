@@ -88,7 +88,6 @@ struct DisciplinesView: View {
         }
     }
 
-    /// The accent semester line under the system large title.
     private func eyebrow(code: String) -> some View {
         Text(.disciplinesSemesterEyebrow(DisciplinesFormat.semesterLabel(code)))
             .textCase(.uppercase)
@@ -135,7 +134,6 @@ struct DisciplinesView: View {
         .padding(.top, 80)
     }
 
-    /// Faint warm mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .warm, intensity: 0.5)
             .frame(height: 300)
@@ -179,7 +177,6 @@ struct DisciplinesView: View {
     }
 }
 
-/// "── HISTÓRICO ──" — hairlines flanking an uppercase label.
 struct DividerLabel: View {
     var text: LocalizedStringResource
 

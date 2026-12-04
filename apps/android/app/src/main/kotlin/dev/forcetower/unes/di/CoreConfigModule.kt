@@ -19,14 +19,10 @@ import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.datetime.TimeZone
 
-// The values the core modules need from the app: build config and the
-// Firebase/PostHog implementations they deliberately don't depend on.
 @Module
 @InstallIn(SingletonComponent::class)
 internal object CoreConfigModule {
 
-    // Prod origin by default; debug builds can point at a local API with
-    // `-Pmelon.apiBaseUrl=…` (see app/build.gradle.kts).
     @Provides
     fun provideBaseUrl(): BaseUrl = BaseUrl(BuildConfig.API_BASE_URL)
 
@@ -38,12 +34,10 @@ internal object CoreConfigModule {
             enableCrashReporting = !BuildConfig.SCENARIO,
         )
 
-    // Routes logger non-fatals and breadcrumbs into Crashlytics.
     @Provides
     @Singleton
     fun provideCrashReporter(): CrashReporter = if (BuildConfig.SCENARIO) NoopCrashReporter else FirebaseCrashReporter()
 
-    // The PostHog SDK is initialized in MelonApp; this wrapper forwards typed events.
     @Provides
     @Singleton
     fun provideAnalytics(): Analytics = if (BuildConfig.SCENARIO) NoOpAnalytics else PostHogAnalytics()

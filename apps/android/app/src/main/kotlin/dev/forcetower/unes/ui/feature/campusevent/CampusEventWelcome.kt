@@ -51,10 +51,6 @@ import dev.forcetower.unes.designsystem.foundation.scaleInOnAppear
 import dev.forcetower.unes.designsystem.theme.melon
 import kotlin.time.Instant
 
-// Fullscreen always-dark reveal shown the first time an event edition is
-// opened: staggered identity lockup over the warm mesh, then a phase-aware
-// middle block (countdown / live day / thanks) and the enter button.
-// Mirrors iOS `CampusEventWelcomeView`.
 @Composable
 internal fun CampusEventWelcome(
     event: CampusEvent,

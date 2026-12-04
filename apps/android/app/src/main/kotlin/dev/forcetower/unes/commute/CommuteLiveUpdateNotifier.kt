@@ -28,11 +28,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Instant
 
-// Draws the followed bus as an ongoing notification. On Android 16 it asks to
-// be promoted to a Live Update: pinned at the top of the shade and the lock
-// screen, the estimate in a status-bar chip, the route line as the progress
-// track with the bus riding it. Earlier versions show the same notification
-// with a plain progress bar.
+// On Android 16 it asks to be promoted to a Live Update; earlier versions show
+// the same notification with a plain progress bar.
 @Singleton
 internal class CommuteLiveUpdateNotifier @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -71,8 +68,8 @@ internal class CommuteLiveUpdateNotifier @Inject constructor(
     }
 
     // Past this without a push the band freezes on the clock and says the
-    // connection is gone, like the iOS stale date. Inexact on purpose: it
-    // only has to be right by the time someone looks.
+    // connection is gone. Inexact on purpose: it only has to be right by the
+    // time someone looks.
     fun scheduleStale(
         activityId: String,
         at: Instant,

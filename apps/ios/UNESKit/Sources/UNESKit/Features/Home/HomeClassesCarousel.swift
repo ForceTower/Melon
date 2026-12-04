@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// "Turmas" — horizontally scrolling discipline cards with partial grades.
 struct HomeClassesCarousel: View {
     let disciplines: [DisciplineCard]
     var onSeeAll: () -> Void

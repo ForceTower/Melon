@@ -69,11 +69,6 @@ import dev.forcetower.unes.ui.feature.finalcountdown.components.FCDisciplineSele
 import dev.forcetower.unes.ui.feature.finalcountdown.components.FCGradeList
 import dev.forcetower.unes.ui.feature.finalcountdown.components.FCVerdictHero
 
-// "Final Countdown" — the approval calculator, rebuilt to the dc
-// `FinalCountdownScreen` spec: discipline row + selector sheet, mesh verdict
-// hero with the drawn average ring, composição bars, weighted-mode switch,
-// fully editable evaluation list, reset, and the rules info card. Everything
-// recomputes live via `FinalCountdownMath`.
 @Composable
 internal fun FinalCountdownScreen(
     onBack: () -> Unit,
@@ -112,8 +107,6 @@ private fun FinalCountdownContent(
     val scrollState = rememberScrollState()
     val scrolled by remember { derivedStateOf { scrollState.value > 0 } }
 
-    // The app bar stays pinned; the headline and the calculator scroll
-    // beneath it.
     Column(
         modifier = modifier
             .fillMaxSize()

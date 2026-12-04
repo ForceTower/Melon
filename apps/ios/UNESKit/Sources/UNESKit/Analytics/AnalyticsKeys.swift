@@ -5,7 +5,6 @@
 // verbatim so the two platforms never drift; add new values there first.
 
 enum Screens {
-    // Onboarding (outer nav)
     static let welcome = "welcome"
     static let intro = "intro"
     static let login = "login"
@@ -13,14 +12,12 @@ enum Screens {
     static let ready = "ready"
     static let folioRunner = "folio_runner"
 
-    // Tab roots
     static let overview = "overview"
     static let disciplines = "disciplines"
     static let schedule = "schedule"
     static let messages = "messages"
     static let me = "me"
 
-    // Pushed screens
     static let disciplineDetail = "discipline_detail"
     static let messageDetail = "message_detail"
     static let settings = "settings"

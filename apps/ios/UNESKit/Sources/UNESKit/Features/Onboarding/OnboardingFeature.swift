@@ -94,7 +94,6 @@ struct OnboardingFeature {
 
             case .path(.element(id: _, action: .sync(.delegate(.authFailed)))):
                 log.warn("onboarding sync auth failed, returning to login")
-                // Sync hit a 401 — back to login with an explanation.
                 state.path.removeLast()
                 if let id = state.path.ids.last, case .login(var login) = state.path[id: id] {
                     login.errorMessage = String.localized(.onboardingLoginSessionExpired)

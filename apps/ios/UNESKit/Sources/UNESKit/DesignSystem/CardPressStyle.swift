@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Tappable cards press to 98.5% — the v2 `.t-card:active` behavior.
 struct CardPressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label

@@ -10,10 +10,8 @@ import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.number
 
-// Locale-aware display strings for campus events, the Android analogue of
-// iOS `CampusEventFormat`. Every date renders in the event's time zone so
-// the schedule reads the same for a student traveling outside the campus
-// zone.
+// Every date renders in the event's time zone so the schedule reads the same
+// for a student traveling outside the campus zone.
 internal object CampusEventFormat {
 
     fun zoneId(identifier: String?): ZoneId =
@@ -34,13 +32,12 @@ internal object CampusEventFormat {
             .replace(".", "")
             .replaceFirstChar { it.titlecase(Locale.getDefault()) }
 
-    // "Segunda-feira" / "Monday" — the schedule day heading.
+    // "Segunda-feira" / "Monday".
     fun weekdayLong(date: LocalDate): String =
         DateTimeFormatter.ofPattern("EEEE", Locale.getDefault())
             .format(date.toJava())
             .replaceFirstChar { it.titlecase(Locale.getDefault()) }
 
-    // "04" — the day-tab number.
     fun dayNumber(date: LocalDate): String = "%02d".format(date.day)
 
     // "6 de agosto" / "August 6".
@@ -49,8 +46,7 @@ internal object CampusEventFormat {
         zone: ZoneId,
     ): String = format(instant, zone, bestPattern("dMMMM"))
 
-    // "4 – 8 de agosto" / "August 4 – 8"; `withYear` adds it for the welcome
-    // footer. Locale-composed by `DateUtils`, rendered in the event zone.
+    // "4 – 8 de agosto" / "August 4 – 8".
     fun dateRange(
         context: Context,
         start: Instant,
@@ -70,13 +66,12 @@ internal object CampusEventFormat {
         ).toString()
     }
 
-    // "08:00" / "8:00 AM" — locale-preferred hour cycle.
+    // "08:00" / "8:00 AM".
     fun time(
         instant: Instant,
         zone: ZoneId,
     ): String = format(instant, zone, bestPattern("jm"))
 
-    // "08:00 – 09:30", or just the start for open-ended activities.
     fun timeRange(
         start: Instant,
         end: Instant?,

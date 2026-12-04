@@ -12,9 +12,6 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 
-// The estimate rules every commute surface shares: a minute band on the
-// way, a clock band while waiting or when the signal is gone, an approximate
-// time from history or far out, and the "frozen" board that must not count.
 internal class CommuteFormatTest {
     private val now = Instant.parse("2026-10-02T09:50:00Z")
 

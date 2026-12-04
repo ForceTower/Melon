@@ -5,12 +5,9 @@ import GeoToolbox
 import LinkPresentation
 import UNESKit
 
-/// The Apple Intelligence schema entities — what lets Siri AI understand
-/// *what kind of thing* a class session, an evaluation, a personal entry, or
-/// an institutional message is, not just its title. All iOS 27: the
-/// `calendar` domain and entity-only `messages` adoption exist only there.
-/// Below 27 the plain entities in `UNESEntities.swift` keep serving
-/// Spotlight and Shortcuts.
+/// All iOS 27: the `calendar` domain and entity-only `messages` adoption
+/// exist only there. Below 27 the plain entities in `UNESEntities.swift` keep
+/// serving Spotlight and Shortcuts.
 ///
 /// Shapes come from the toolchain's schema catalog (research §9): every
 /// property the schema lists must exist with its exact type, the
@@ -20,7 +17,6 @@ import UNESKit
 
 // MARK: - Calendar domain
 
-/// The one calendar every academic event belongs to.
 @available(iOS 27, *)
 @AppEntity(schema: .calendar.calendar)
 struct UNESCalendarEntity {
@@ -120,11 +116,8 @@ enum AcademicEventAlarm {
     case date(Date)
 }
 
-/// Every calendar-shaped thing UNES knows, as one event entity: a weekly
-/// class session (recurring, room as location, teacher as organizer), a
-/// scheduled evaluation (all-day), or the student's own entry (all-day).
-/// The identifier's kind tells them apart. All of them stay visible in
-/// Spotlight: on the iOS 27.0 RC a `hideInSpotlight` entity also vanished
+/// The identifier's kind tells the three calendar-shaped kinds apart. All of
+/// them stay visible in Spotlight: on the iOS 27.0 RC a `hideInSpotlight` entity also vanished
 /// from Siri AI's semantic index (E6), so sessions earn their rows with a
 /// weekday · time · room subtitle next to the discipline's own row.
 @available(iOS 27, *)
@@ -141,8 +134,6 @@ struct AcademicEventEntity: IndexedEntity {
             return sessions + evaluations + personal
         }
 
-        /// Evaluations soonest first, then the weekly sessions, then the
-        /// student's own entries.
         func suggestedEntities() async throws -> [AcademicEventEntity] {
             let evaluations = await SpotlightSupport.suggestedEvaluations().compactMap(AcademicEventEntity.init)
             let sessions = await SpotlightSupport.suggestedSessions().compactMap(AcademicEventEntity.init)
@@ -186,8 +177,8 @@ struct AcademicEventEntity: IndexedEntity {
         return attributes
     }
 
-    /// A weekly session. Nil when the semester window can't be parsed — no
-    /// event without a real first occurrence.
+    /// Nil when the semester window can't be parsed — no event without a real
+    /// first occurrence.
     init?(projection: SpotlightSession) {
         let calendar = Calendar.current
         guard let semesterStart = AcademicDates.day(projection.semesterStart, calendar: calendar),
@@ -231,8 +222,6 @@ struct AcademicEventEntity: IndexedEntity {
         virtualLocation = nil
     }
 
-    /// A scheduled, still-pending evaluation — the iOS 27 shape of
-    /// `EvaluationEntity`, visible in Spotlight like the plain entity.
     init?(projection: SpotlightEvaluation) {
         guard let day = AcademicDates.day(projection.dateStamp, calendar: .current) else { return nil }
         id = projection.id
@@ -255,7 +244,7 @@ struct AcademicEventEntity: IndexedEntity {
         virtualLocation = nil
     }
 
-    /// The student's own calendar entry; taps land on Calendário.
+    /// Taps land on Calendário.
     init?(projection: SpotlightPersonalEvent) {
         let calendar = Calendar.current
         guard let start = AcademicDates.day(projection.start, calendar: calendar) else { return nil }
@@ -285,9 +274,7 @@ struct AcademicEventEntity: IndexedEntity {
 
 // MARK: - Messages domain
 
-/// An institutional message as a messages-schema entity — the shape WWDC26
-/// shows for "messages about X" semantic questions. On iOS 27 this is the
-/// message's only index entry: body words never matched lexically on any
+/// On iOS 27 this is the message's only index entry: body words never matched lexically on any
 /// path (E3), and a hidden twin beside a classic item stays out of Siri
 /// AI's index (E6), so the visible schema entity carries the Spotlight row
 /// and the tap-through as well.

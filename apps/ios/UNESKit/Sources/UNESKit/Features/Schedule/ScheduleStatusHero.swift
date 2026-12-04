@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// Live status card for today: the class in progress (with a progress bar
-/// and time remaining) or the next one coming up, over a drifting mesh; once
-/// the day is over, a quiet "aulas encerradas" card.
 struct ScheduleStatusHero: View {
     let classes: [ScheduleClass]
     let now: Date

@@ -1,13 +1,11 @@
 import SwiftUI
 
-/// One license family the app's dependencies fall under.
 enum LicenseFamily: String, CaseIterable, Identifiable, Sendable {
     case mit = "MIT"
     case apache2 = "Apache-2.0"
 
     var id: String { rawValue }
 
-    /// The group card subtitle.
     var blurb: LocalizedStringResource {
         switch self {
         case .mit: .licensesFamilyMitBlurb
@@ -15,7 +13,6 @@ enum LicenseFamily: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// Canonical license text — the "Texto" pill opens it in the browser.
     var textURL: URL {
         switch self {
         case .mit: URL(string: "https://opensource.org/license/mit")!
@@ -38,7 +35,6 @@ enum LicenseFamily: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-/// One open-source dependency the app ships with.
 struct LicensePackage: Equatable, Identifiable, Sendable {
     let name: String
     let version: String
@@ -52,7 +48,6 @@ struct LicensePackage: Equatable, Identifiable, Sendable {
 
     var homepageURL: URL? { URL(string: "https://\(homepage)") }
 
-    /// "swift-sharing@2.9.1" — what the copy pill puts on the pasteboard.
     var pin: String { "\(name)@\(version)" }
 }
 
@@ -197,7 +192,6 @@ enum LicenseCatalog {
     }
 }
 
-/// How many packages a family covers.
 struct LicenseShare: Equatable, Identifiable, Sendable {
     let family: LicenseFamily
     let count: Int

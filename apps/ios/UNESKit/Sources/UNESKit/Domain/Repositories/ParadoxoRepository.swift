@@ -1,9 +1,9 @@
 import ComposableArchitecture
 import Foundation
 
-/// University-wide grade statistics. Everything is fetched live per screen —
-/// the data changes once a semester, so a session-scoped fetch beats a
-/// mirror table. `index` feeds the local search.
+/// Everything is fetched live per screen — the data changes once a semester,
+/// so a session-scoped fetch beats a mirror table. `index` feeds the local
+/// search.
 @DependencyClient
 struct ParadoxoRepository: Sendable {
     var overview: @Sendable () async throws -> ParadoxoOverview

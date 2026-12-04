@@ -42,9 +42,6 @@ import dev.forcetower.unes.designsystem.foundation.fadeUpOnAppear
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.enrollment.EnrollmentFormat
 
-// Status-hub mesh hero (dc `MatriculaScreen` live-activity card): always-dark
-// warm brand field, state eyebrow with the pulsing live dot, the deadline
-// headline, the days-left ring and the abertura/encerramento strip.
 @Composable
 internal fun EnrollmentHero(
     window: EnrollmentWindow,
@@ -282,8 +279,6 @@ private fun HeroDateCell(
     }
 }
 
-// dc hero ring: full circle, 6dp stroke, fill = remaining fraction of the
-// window, the big day count in the middle.
 @Composable
 private fun DaysLeftRing(
     days: Int,

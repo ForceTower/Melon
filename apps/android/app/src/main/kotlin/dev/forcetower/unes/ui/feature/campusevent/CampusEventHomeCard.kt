@@ -39,12 +39,8 @@ import dev.forcetower.unes.designsystem.foundation.MeshVariant
 import dev.forcetower.unes.designsystem.theme.melon
 import kotlin.time.Instant
 
-// The featured event card on Home: always-dark warm mesh with the event
-// identity, a phase-aware right block (countdown / day counter / ended) and
-// a date + call-to-action footer. The whole card is the tap target. Mirrors
-// iOS `CampusEventHomeCard` and the dc `SiecompScreen` home card. Carries its
-// own per-second clock (like the iOS `TimelineView`) so the phase flips the
-// moment the event starts, without ticking the rest of Hoje.
+// Carries its own per-second clock so the phase flips the moment the event
+// starts, without ticking the rest of Hoje.
 @Composable
 internal fun CampusEventHomeCard(
     event: CampusEvent,

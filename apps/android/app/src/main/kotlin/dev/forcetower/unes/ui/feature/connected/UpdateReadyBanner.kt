@@ -31,9 +31,6 @@ import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Restart prompt shown in the Connected shell when a flexible in-app update
-// finishes downloading. Accent-tinted sibling of `AttentionBanner` — same
-// plate recipe, but "action available" rather than "needs attention".
 @Composable
 internal fun UpdateReadyBanner(
     onRestart: () -> Unit,

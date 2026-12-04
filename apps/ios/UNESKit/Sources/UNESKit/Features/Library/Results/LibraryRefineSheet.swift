@@ -1,14 +1,10 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The refine sheet: display toggles plus the facet groups with their
-/// counts over the current result set.
 struct LibraryRefineSheet: View {
     @Bindable var store: StoreOf<LibraryResultsFeature>
 
-    /// Which facet groups are expanded — presentation-only state.
     @State private var expanded: Set<LibraryFacetGroup> = [.type, .branch]
-    /// Groups showing every value instead of the top five.
     @State private var showingAll: Set<LibraryFacetGroup> = []
 
     var body: some View {

@@ -1,8 +1,7 @@
 import AppIntents
 
-/// The curated Siri / Spotlight / Action Button surface. Phrases are written
-/// in pt-BR (the development language); `AppShortcuts.xcstrings` carries the
-/// English variants.
+/// Phrases are written in pt-BR (the development language);
+/// `AppShortcuts.xcstrings` carries the English variants.
 struct UNESAppShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(

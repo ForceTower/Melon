@@ -30,9 +30,6 @@ import dev.forcetower.unes.R
 import dev.forcetower.unes.ui.feature.disciplines.Discipline
 import dev.forcetower.unes.ui.feature.disciplines.hasMultipleGroups
 
-// Headline block under the top app bar — code chip + department eyebrow,
-// discipline name, one avatar row per teacher, and the M3 segmented group
-// filter on multi-group disciplines ("Tudo / Teórica / Prática").
 @Composable
 internal fun DisciplineDetailHeader(
     discipline: Discipline,
@@ -120,9 +117,7 @@ private fun CodeChip(
     }
 }
 
-// One row per teacher — initials avatar tinted with the discipline color plus
-// name and the "Professor · T01 · Teórica" meta line. Falls back to a single
-// seed-professor row while the detail payload hydrates.
+// Falls back to a single seed-professor row while the detail payload hydrates.
 @Composable
 private fun TeacherRows(
     discipline: Discipline,
@@ -203,7 +198,6 @@ private fun InitialsAvatar(
     }
 }
 
-// First letter of the first and last words — "Gabriela Ribeiro Peixoto" → "GP".
 private fun initials(name: String): String {
     val words = name.split(' ').filter { it.isNotBlank() }
     if (words.isEmpty()) return "·"

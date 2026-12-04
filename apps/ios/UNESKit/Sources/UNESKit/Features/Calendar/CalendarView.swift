@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The Calendário screen: collapsing large title, the next-deadline hero,
-/// category + scope filters, and the agenda / month-grid body.
 struct CalendarView: View {
     @Bindable var store: StoreOf<CalendarFeature>
     @State private var titleProgress: CGFloat = 0
@@ -209,7 +207,6 @@ struct CalendarView: View {
         .accessibilityLabel(Text(.calendarPersonalNewTitle))
     }
 
-    /// Faint rose mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .rose, intensity: 0.55)
             .frame(height: 320)

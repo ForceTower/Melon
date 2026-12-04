@@ -2,7 +2,6 @@ import Foundation
 
 // MARK: - Paradoxo — university-wide grade statistics
 
-/// What a Paradoxo link points at: a discipline page or a teacher page.
 enum ParadoxoEntityKind: String, Equatable, Sendable {
     case discipline, teacher
 }
@@ -12,8 +11,6 @@ struct ParadoxoEntityRef: Equatable, Hashable, Sendable {
     var id: String
 }
 
-/// The five grading-severity bands, keyed by overall mean. Display labels
-/// and tones live with the feature.
 enum ParadoxoTier: Equatable, Sendable {
     case strict, demanding, balanced, fair, generous
 
@@ -28,8 +25,8 @@ enum ParadoxoTier: Equatable, Sendable {
     }
 }
 
-/// A curated university-wide insight for the rotating hero. The title and
-/// subtitle are server-authored copy; the label comes from `kind`.
+/// The title and subtitle are server-authored copy; the label comes from
+/// `kind`.
 struct ParadoxoPulseFact: Equatable, Sendable, Identifiable {
     enum Kind: String, Equatable, Sendable {
         case brutal, kind, trend, gap, rising, surprise, signature
@@ -44,7 +41,6 @@ struct ParadoxoPulseFact: Equatable, Sendable, Identifiable {
     var ref: ParadoxoEntityRef
 }
 
-/// The four "Explorar" categories.
 enum ParadoxoExploreKind: String, Equatable, Sendable, CaseIterable {
     case brutal, kind, rising, gap
 }
@@ -68,7 +64,6 @@ struct ParadoxoRankedEntry: Equatable, Sendable, Identifiable {
     var id: String { "\(ref.kind.rawValue)-\(ref.id)" }
 }
 
-/// One of the student's current disciplines, backed by its historical stats.
 struct ParadoxoDisciplineSummary: Equatable, Sendable, Identifiable {
     var id: String
     var code: String
@@ -81,7 +76,6 @@ struct ParadoxoDisciplineSummary: Equatable, Sendable, Identifiable {
     var myPercentile: Int?
 }
 
-/// The Paradoxo landing payload.
 struct ParadoxoOverview: Equatable, Sendable {
     var pulse: [ParadoxoPulseFact]
     var myDisciplines: [ParadoxoDisciplineSummary]
@@ -94,8 +88,8 @@ struct ParadoxoOverview: Equatable, Sendable {
     }
 }
 
-/// A searchable teacher or discipline. `searchKey` is pre-folded so typing
-/// filters without re-normalizing the whole index per keystroke.
+/// `searchKey` is pre-folded so typing filters without re-normalizing the
+/// whole index per keystroke.
 struct ParadoxoIndexEntry: Equatable, Sendable, Identifiable {
     var ref: ParadoxoEntityRef
     var name: String
@@ -110,7 +104,6 @@ struct ParadoxoIndexEntry: Equatable, Sendable, Identifiable {
         text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "pt-BR"))
     }
 
-    /// Every space-separated term must appear somewhere in the key.
     func matches(_ foldedQuery: String) -> Bool {
         foldedQuery.split(separator: " ").allSatisfy { searchKey.contains($0) }
     }
@@ -171,15 +164,11 @@ struct ParadoxoTeacherDetails: Equatable, Sendable {
 
 // MARK: - Derived statistics
 
-/// How a grade distribution reads at a glance.
 enum ParadoxoShapeKind: Equatable, Sendable {
     case bimodal, strict, lenient, balanced, regular
 }
 
 enum ParadoxoStats {
-    /// Classifies an 11-bucket distribution: two separated humps read as
-    /// bimodal, a low/high peak as strict/lenient, a mid-weighted mass as
-    /// balanced.
     static func shapeKind(of distribution: [Double]) -> ParadoxoShapeKind {
         guard distribution.count >= 3, let top = distribution.max() else { return .regular }
         let peak = distribution.firstIndex(of: top) ?? 0
@@ -206,8 +195,6 @@ enum ParadoxoStats {
         return Int((below * 100).rounded())
     }
 
-    /// How steady the semester means are: 100 at zero deviation, 0 once the
-    /// standard deviation reaches 2.5 grade points.
     static func consistency(of means: [Double]) -> Int? {
         guard means.count >= 2 else { return nil }
         let average = means.reduce(0, +) / Double(means.count)

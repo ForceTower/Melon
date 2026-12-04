@@ -32,10 +32,8 @@ import dev.forcetower.unes.ui.feature.calendar.CalendarCategoryFilter
 import dev.forcetower.unes.ui.feature.calendar.CalendarScopeFilter
 import dev.forcetower.unes.ui.feature.calendar.color
 
-// Segmented control for the category filter, each option carrying its color
-// dot. Same track/thumb recipe as `MelonSegmentedRow`, but content-sized and
-// horizontally scrolling: the student's own kinds push the row past what fits
-// at equal widths on a phone.
+// Not `MelonSegmentedRow`: content-sized and horizontally scrolling, since the
+// student's own kinds push the row past what fits at equal widths on a phone.
 @Composable
 internal fun CalCategorySegmented(
     active: CalendarCategoryFilter,
@@ -96,8 +94,6 @@ internal fun CalCategorySegmented(
     }
 }
 
-// Horizontally-scrolling scope pills: active = filled ink, inactive = outlined
-// card. Mirrors the dc scope chips.
 @Composable
 internal fun CalScopeChips(
     active: CalendarScopeFilter,

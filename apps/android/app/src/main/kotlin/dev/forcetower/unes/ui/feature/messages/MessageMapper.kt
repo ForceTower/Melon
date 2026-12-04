@@ -15,18 +15,11 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import kotlin.time.Instant
 
-// Domain feed types → presentation `Message` projection. Mirrors
-// `apps/ios/UNES/Features/Messages/Models/MessageMapping.swift`. Fields the
-// DB doesn't track (moduleId, link title/host, attachment size, sender role)
-// are either left null or derived here from what we *do* have.
-//
 // `MessageOrigin.Module` is intentionally never emitted — the messages feed has
 // no module origin, but the UI keeps the case defined for future module
 // inboxes (intercâmbio, biblioteca, RU).
 
-// Pre-resolved role strings — looked up once per composition so the mapper
-// stays a pure (Context-free) function below. Discipline rows use the feed's
-// `disciplineName` directly when present and fall back to this default.
+// Looked up once per composition so the mapper stays a pure (Context-free) function.
 internal data class MessageRoleStrings(
     val disciplineDefault: String,
     val secretariat: String,
@@ -127,8 +120,7 @@ private fun mapAttachment(raw: KmpMessageFeedAttachment): MessageAttachment {
     }
 }
 
-// Fixtures carry a `.slides` kind that upstream/DB never emits. Video is
-// rare; fold into the generic file tile — matches iOS MessageMapping.
+// Video is rare; fold into the generic file tile.
 private fun mapKind(raw: KmpMessageFeedAttachmentKind): MessageAttachmentKind =
     when (raw) {
         KmpMessageFeedAttachmentKind.IMAGE -> MessageAttachmentKind.Image
@@ -167,11 +159,9 @@ private fun lastPathComponent(url: String): String? =
         URI(url).path?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
     }.getOrNull()
 
-// ISO-8601 from Postgres/Ktor comes through in two flavors: with fractional
-// seconds ("2025-11-03T14:22:18.123Z") and without ("2025-11-03T14:22:18Z").
-// `kotlinx.datetime.Instant.parse` accepts both, so a single attempt covers
-// the iOS dual-formatter fallback. On failure (truly malformed input) we
-// fall back to the current local time so the UI never crashes.
+// ISO-8601 comes through with and without fractional seconds; `Instant.parse`
+// accepts both. On failure we fall back to the current local time so the UI
+// never crashes.
 private fun parseTimestamp(iso: String): LocalDateTime {
     val instant = runCatching { Instant.parse(iso) }.getOrNull()
         ?: return LocalDateTime.now()

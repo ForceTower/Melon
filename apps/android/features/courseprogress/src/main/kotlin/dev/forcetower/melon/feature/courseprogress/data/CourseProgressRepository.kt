@@ -27,13 +27,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 
-// The curriculum mirror, read side and write side. `observe` projects the Room
-// tables into one `CourseProgress`, so the screens render offline and every
-// refresh lands through the same stream; `refresh` pulls `api/curriculum` and
-// replaces the mirror in a single transaction. `selectVersion` / `resetVersion`
-// re-bind the student server-side and mirror the rebuilt payload the same
-// way. The Android analogue of iOS `MirrorStore+CourseProgress` +
-// `CourseProgressRepository+Live`.
 @Singleton
 class CourseProgressRepository @Inject internal constructor(
     private val service: CurriculumService,
@@ -55,8 +48,6 @@ class CourseProgressRepository @Inject internal constructor(
     // error screen, and the caller decides whether to narrate the failure.
     suspend fun refresh(): Outcome<Unit, CourseProgressError> = mirror { service.curriculum(Clock.System.now()) }
 
-    // Binds the student to one of `availableVersions` by hand; the screen
-    // re-renders from the rebuilt payload.
     suspend fun selectVersion(curriculumId: String): Outcome<Unit, CourseProgressError> =
         mirror { service.selectVersion(curriculumId, Clock.System.now()) }
 
@@ -129,8 +120,6 @@ class CourseProgressRepository @Inject internal constructor(
         )
     }
 }
-
-// ───────── domain → mirror ─────────
 
 private fun CourseProgress.toProgressEntity(curriculumId: String?) =
     CurriculumProgressEntity(
@@ -221,8 +210,6 @@ private fun CurriculumEntry.edgeEntities(curriculumId: String): List<CurriculumP
             position = index,
         )
     }
-
-// ───────── mirror → domain ─────────
 
 private fun CurriculumProgressEntity.project(
     versionRows: List<CurriculumEntity>,

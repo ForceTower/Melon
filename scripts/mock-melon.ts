@@ -28,7 +28,6 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
   const unexpectedRequests: string[] = [];
   const requestCounts: Record<string, number> = {};
 
-  // ── window dates: opened 2 days ago, closes in 5 days at 23:59 local ──
   function pad(n: number) {
     return String(n).padStart(2, "0");
   }
@@ -37,7 +36,6 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
     return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(hour)}:${pad(minute)}:00-03:00`;
   }
 
-  // ── enrollment fixture state ──
   let submitted: { sectionId: number; allowsOther: boolean; waitlist: boolean }[] | null = null;
   const submissionAttempts: EnrollmentSelection[][] = [];
 
@@ -370,7 +368,6 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
     },
   ];
 
-  // ── campus-event fixture: SIECOMP-shaped, dates pinned around now ──
   // `upcoming` starts in 2 days; `live` started yesterday (today = day 2 of 5)
   // with today's schedule anchored to the current clock — two activities
   // already done, two happening right now, one later today; `ended` wrapped
@@ -636,9 +633,7 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
     ];
 
     // Live/ended phases re-anchor "today" to the current clock so the states
-    // are guaranteed whenever you test. Live: today = day 2, two done, two
-    // happening right now, one still ahead. Ended: today = day 5, the closing
-    // talk wrapped 2 hours ago.
+    // are guaranteed whenever you test.
     const anchored: Record<string, [string, string | null]> | null =
       campusPhase === "live"
         ? {
@@ -906,7 +901,6 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
     return Response.json({ ok: true, message: null, data });
   }
 
-  // ── token-refresh rehearsal ──
   // `expired` makes every session-bearing route answer 401 so the clients are
   // forced down the refresh path; `refreshMode` decides what
   // `api/auth/token/refresh` answers — a rotated pair (recovers silently), 400
@@ -921,7 +915,6 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
     return value === "rotate" || value === "reject" || value === "unavailable";
   }
 
-  // ── portal-credential re-auth rehearsal ──
   // `credentialsStatus` is what GET /api/me/status reports; `reauthMode` decides
   // how POST /api/me/credentials answers. Accepting a password flips the status
   // back to ok, so the banner clears the way it will in production.

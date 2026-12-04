@@ -1,12 +1,8 @@
 import Foundation
 
-/// The design's scenario — boarding the 087 at Av. Maria Quitéria, 3203 on a
-/// weekday morning — laid out relative to `now` for previews and the mock
-/// repository.
 enum TransitFixtures {
     enum BoardMode: Equatable, Sendable {
         case normal
-        /// The live bus stopped reporting two minutes ago.
         case signalLost
         /// A usual departure is due but no bus carries it.
         case missing

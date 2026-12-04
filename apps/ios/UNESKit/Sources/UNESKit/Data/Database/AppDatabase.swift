@@ -21,7 +21,6 @@ func appDatabase() throws -> any DatabaseWriter {
     }
 }
 
-/// A fresh, fully migrated queue for tests and previews.
 func inMemoryDatabase() throws -> any DatabaseWriter {
     do {
         let database = try DatabaseQueue()
@@ -40,7 +39,6 @@ private func migrator() -> DatabaseMigrator {
     migrator.eraseDatabaseOnSchemaChange = true
     #endif
 
-    // One table per api/sync payload array (plus messages and sync metadata).
     // Every semester-scoped table carries `semesterId` so a re-sync can
     // replace one semester's rows atomically. Disciplines, teachers, and
     // spaces are shared across semesters upstream, so their mirror rows are
@@ -144,8 +142,6 @@ private func migrator() -> DatabaseMigrator {
         }
     }
 
-    // Discipline detail: syllabus + department on disciplines, offer-level
-    // hours, lecture ordering, and the lecture materials ("Anexos") table.
     migrator.registerMigration("v2") { db in
         try db.alter(table: "disciplines") { t in
             t.add(column: "department", .text)
@@ -166,17 +162,12 @@ private func migrator() -> DatabaseMigrator {
             t.column("position", .integer)
         }
     }
-    // Schedule v2: the campus + module labels the spaces table was dropping
-    // on the way in.
     migrator.registerMigration("v3") { db in
         try db.alter(table: "spaces") { t in
             t.add(column: "campus", .text)
             t.add(column: "modulo", .text)
         }
     }
-    // Messages v2: the rest of the wire shape (source, senderType, starred),
-    // the scope rows that resolve a message's origin, attachments, and the
-    // local read/star overlay (the backend has no mutation endpoint).
     migrator.registerMigration("v4") { db in
         try db.alter(table: "messages") { t in
             t.add(column: "source", .text)
@@ -205,10 +196,9 @@ private func migrator() -> DatabaseMigrator {
             t.column("starred", .boolean).notNull().defaults(to: false)
         }
     }
-    // Spotlight v2: the index ledger moves from its pre-Phase-3 JSON file
-    // into the mirror database. Both tables deliberately survive `wipe()` —
-    // the logout wipe empties the Spotlight index through the nil-snapshot
-    // path, which needs the surviving non-empty ledger to know entries exist.
+    // Both tables deliberately survive `wipe()` — the logout wipe empties the
+    // Spotlight index through the nil-snapshot path, which needs the surviving
+    // non-empty ledger to know entries exist.
     migrator.registerMigration("v5") { db in
         try db.create(table: "spotlightLedger") { t in
             t.primaryKey("identifier", .text)
@@ -220,8 +210,6 @@ private func migrator() -> DatabaseMigrator {
             t.column("value", .text).notNull()
         }
     }
-    // Campus events: the featured event as one JSON snapshot row, so the hub
-    // works offline and observers wake on publish-driven changes only.
     migrator.registerMigration("v6") { db in
         try db.create(table: "campusEvent") { t in
             t.primaryKey("id", .text)
@@ -230,10 +218,9 @@ private func migrator() -> DatabaseMigrator {
             t.column("syncedAt", .text).notNull()
         }
     }
-    // Personal calendar entries. The only table nothing upstream writes: the
-    // student owns every row, so it has no `semesterId` scope and a re-sync
-    // never touches it. The discipline columns are denormalized on purpose
-    // (see `PersonalEvent.discipline`).
+    // The only table nothing upstream writes: the student owns every row, so
+    // it has no `semesterId` scope and a re-sync never touches it. The
+    // discipline columns are denormalized on purpose (see `PersonalEvent.discipline`).
     migrator.registerMigration("v7") { db in
         try db.create(table: "personalEvents") { t in
             t.primaryKey("id", .text)
@@ -249,27 +236,21 @@ private func migrator() -> DatabaseMigrator {
             t.column("createdAt", .text).notNull()
         }
     }
-    // Semester staleness: the server's `dirtyAt` from the list plus the one
-    // the client last applied, so refreshes can re-pull a mirrored semester
-    // whose data moved server-side after it was downloaded.
+    // The server's `dirtyAt` from the list plus the one the client last
+    // applied, so refreshes can re-pull a mirrored semester whose data moved
+    // server-side after it was downloaded.
     migrator.registerMigration("v8") { db in
         try db.alter(table: "semesters") { t in
             t.add(column: "dirtyAt", .text)
             t.add(column: "appliedDirtyAt", .text)
         }
     }
-    // App-message attribution: the admin behind a comunicado, shown under the
-    // sender name. Nullable — older rows and upstream messages have none.
+    // Nullable — older rows and upstream messages have none.
     migrator.registerMigration("v9") { db in
         try db.alter(table: "messages") { t in
             t.add(column: "authorName", .text)
         }
     }
-    // Course progress: the student's curriculum ("matriz curricular") as
-    // real rows — the version, its hour-type buckets, every grid slot with
-    // the student's status, and the prerequisite edges — plus one summary
-    // row. Only ever one curriculum at a time (the binding), replaced whole
-    // on every refresh so the fluxograma and progress screen work offline.
     migrator.registerMigration("v10") { db in
         try db.create(table: "curricula") { t in
             t.primaryKey("id", .text)
@@ -330,10 +311,7 @@ private func migrator() -> DatabaseMigrator {
             t.primaryKey(["curriculumId", "entryCode", "requiresCode", "kind"])
         }
     }
-    // Curriculum picker: every version on file for the student's course
-    // (bound one included), each scored against their own history, replaces
-    // the single-row `curricula` table. Nothing to carry over — the next
-    // refresh rewrites the whole payload anyway.
+    // Nothing to carry over — the next refresh rewrites the whole payload anyway.
     migrator.registerMigration("v11") { db in
         try db.drop(table: "curricula")
         try db.alter(table: "curriculumProgress") { t in
@@ -366,16 +344,13 @@ private func migrator() -> DatabaseMigrator {
             t.add(column: "manuallyCompletedHours", .integer).notNull().defaults(to: 0)
         }
     }
-    // The program a semester belongs to. Backfilled by the next refresh —
-    // existing rows read as the undergrad calendar until then, which is what
-    // they were being treated as anyway.
+    // Backfilled by the next refresh — existing rows read as the undergrad
+    // calendar until then, which is what they were being treated as anyway.
     migrator.registerMigration("v13") { db in
         try db.alter(table: "semesters") { t in
             t.add(column: "track", .text)
         }
     }
-    // Meu trajeto: one row per saved direction, mirrored from the server's
-    // `api/transit/plan`. Only server answers write it.
     migrator.registerMigration("v14") { db in
         try db.create(table: "commuteLegs") { t in
             t.primaryKey("direction", .text)
@@ -386,7 +361,6 @@ private func migrator() -> DatabaseMigrator {
             t.column("walkMinutes", .integer).notNull()
         }
     }
-    // Personal entries can be checked off. Existing rows read as pending.
     migrator.registerMigration("v15") { db in
         try db.alter(table: "personalEvents") { t in
             t.add(column: "completedAt", .text)

@@ -1,12 +1,7 @@
 package dev.forcetower.unes.ui.feature.overview
 
-// UI projection types for the "Hoje" screen (2026 redesign — dc project
-// `UNES Home - Android`). The screen maps raw domain payloads into these; the
-// same types feed Compose previews on the components via `OverviewFixtures`.
-
-// Class payload shared by the hero's upcoming/live states.
 internal data class OverviewHeroClass(
-    // Null only for fixture/pre-sync data — the CTA renders non-tappable.
+    // Null only for fixture/pre-sync data.
     val offerId: String?,
     val code: String,
     val title: String,
@@ -15,8 +10,6 @@ internal data class OverviewHeroClass(
     val timeRange: String,
 )
 
-// The three hero states from the design: 3a (live), 3b (day done) and the
-// default "Próxima aula" card.
 internal sealed interface OverviewHeroState {
     data class Upcoming(
         val klass: OverviewHeroClass,
@@ -32,21 +25,21 @@ internal sealed interface OverviewHeroState {
 
     data class DayDone(
         val classCount: Int,
-        // Null when tomorrow has no classes — the "Amanhã" block is hidden.
+        // Null when tomorrow has no classes.
         val tomorrow: OverviewTomorrowUi?,
     ) : OverviewHeroState
 }
 
 internal data class OverviewTomorrowUi(
     val title: String,
-    // "08:00" — the time chip splits it into hour + minute lines.
+    // "08:00"
     val startTime: String,
     val room: String?,
     val extraCount: Int,
 )
 
-// "Reta final" card — the exam variant wins whenever an evaluation is
-// scheduled; otherwise the card counts down to the semester end.
+// The exam variant wins whenever an evaluation is scheduled; otherwise the
+// card counts down to the semester end.
 internal sealed interface OverviewFinalStretch {
     data class Exam(
         val label: String,
@@ -77,12 +70,11 @@ internal data class OverviewMessagePreview(
     val unreadCount: Int,
     val sender: String,
     val preview: String,
-    // Relative label ("2h") — null hides the chip.
+    // Relative label ("2h").
     val timeLabel: String?,
 )
 
-// Minimal seed handed back to the Connected shell when a class row/CTA is
-// tapped; the detail screen hydrates the full payload from `offerId`.
+// Minimal seed — the detail screen hydrates the full payload from `offerId`.
 internal data class OverviewDiscipline(
     val code: String,
     val title: String,

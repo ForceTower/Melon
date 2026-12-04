@@ -143,8 +143,6 @@ struct LibraryResultsView: View {
         .padding(EdgeInsets(top: 0, leading: 2, bottom: 8, trailing: 0))
     }
 
-    /// The next-page sentinel: materializing it is the "reached the bottom"
-    /// signal.
     private var loadMoreRow: some View {
         SpinnerRing(size: 16, color: UNESColor.ink3, trackColor: UNESColor.surface3)
             .frame(maxWidth: .infinity)
@@ -200,8 +198,6 @@ struct LibraryResultsView: View {
         return "\(works) \(context)"
     }
 
-    /// The availability degradation banner — catalogue stays trustworthy,
-    /// the copy counts don't.
     private var degradationBanner: LibraryNote? {
         switch store.aggregatedReading {
         case .unavailable:
@@ -417,9 +413,8 @@ extension LibrarySort {
 // MARK: - Card segments
 
 extension View {
-    /// One row of a results card. The card chrome (fill, hairline, corners)
-    /// is painted per row so rows can be independent lazy items instead of
-    /// children of one giant card view.
+    /// The card chrome (fill, hairline, corners) is painted per row so rows
+    /// can be independent lazy items instead of children of one giant card view.
     func cardSegment(isFirst: Bool, isLast: Bool) -> some View {
         background(UNESColor.card)
             .clipShape(CardSegmentShape(isFirst: isFirst, isLast: isLast))
@@ -439,7 +434,6 @@ extension View {
 
 private let cardSegmentRadius: CGFloat = 20
 
-/// The slice of the card a single row owns — corners only on the outer rows.
 private struct CardSegmentShape: Shape {
     var isFirst: Bool
     var isLast: Bool
@@ -457,8 +451,6 @@ private struct CardSegmentShape: Shape {
     }
 }
 
-/// The card hairline as one row sees it: the sides, plus the rounded top or
-/// bottom cap on the outer rows — never a line where two rows meet.
 private struct CardSegmentBorder: Shape {
     var isFirst: Bool
     var isLast: Bool

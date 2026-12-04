@@ -3,9 +3,8 @@ import Testing
 
 @testable import UNESKit
 
-/// The mirror-backed Spotlight ledger: round-trips, the wipe signals, and
-/// the legacy JSON-file marker. Serialized because one test plants the
-/// legacy marker file in the shared Application Support directory.
+/// Serialized because one test plants the legacy marker file in the shared
+/// Application Support directory.
 @Suite(.serialized)
 struct SpotlightLedgerStoreTests {
     private var populated: SpotlightIndexLedger {

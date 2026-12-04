@@ -3,8 +3,7 @@ import Foundation
 import PDFKit
 #endif
 
-/// Reads a picker-provided PDF into upload-ready form. The URL is
-/// security-scoped — access must be bracketed.
+/// The URL is security-scoped — access must be bracketed.
 enum MaterialFileReader {
     struct ReadFailed: Error {}
 

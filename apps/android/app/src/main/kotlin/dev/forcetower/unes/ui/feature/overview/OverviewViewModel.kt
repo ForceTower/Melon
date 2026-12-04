@@ -85,16 +85,12 @@ internal data class OverviewUiState(
     val timeZone: TimeZone = TimeZone.currentSystemDefault(),
     val locale: Locale = Locale.getDefault(),
 ) : UiState {
-    // Both gates must open, exactly like iOS: the Remote Config flag AND a
-    // non-null featured event from the server.
     val campusEvent: CampusEvent?
         get() = campusEventRaw.takeIf { campusEventEnabled }
 
     val firstName: String?
         get() = userName?.trim()?.substringBefore(' ')?.takeIf { it.isNotBlank() }
 
-    // "MA" — first letter of the first and last name parts, mirroring the
-    // design's two-letter monogram. Single-word names fall back to one letter.
     val avatarInitials: String?
         get() {
             val parts = userName?.trim()?.split(Regex("\\s+"))?.filter { it.isNotBlank() }
@@ -114,20 +110,15 @@ internal data class OverviewUiState(
             }
         }
 
-    // "Ter, 11 mar" — rendered uppercase by the header per the design spec.
     val dateEyebrow: String
         get() = formatDayEyebrow(localDate(clock, timeZone), locale)
 
-    // Weekday name for the "Seu dia" summary ("Terça · 4 aulas").
     val weekdayLabel: String
         get() = formatWeekday(localDate(clock, timeZone), locale)
 
-    // Tomorrow's eyebrow inside the day-done hero ("Qua, 12 mar").
     val tomorrowEyebrow: String
         get() = formatDayEyebrow(localDate(clock, timeZone).plusDays(1), locale)
 
-    // Days until the active semester ends — the "Reta final" countdown. Null
-    // until the profile lands or once the end date has passed.
     val semesterDaysLeft: Int?
         get() {
             val endIso = semesterEndIso ?: return null
@@ -216,8 +207,7 @@ internal class OverviewViewModel @Inject constructor(
         viewModelScope.launch {
             observeCampusEvent().collect { value -> setState { copy(campusEventRaw = value) } }
         }
-        // The refresh only fires while the flag is on, mirroring iOS
-        // `HomeFeature.refreshCampusEvent`; failures keep the stale snapshot.
+        // Failures keep the stale snapshot.
         viewModelScope.launch {
             featureFlags.gates
                 .map { it.campusEvent }
@@ -228,8 +218,7 @@ internal class OverviewViewModel @Inject constructor(
                 }
         }
         // Re-fetch on background → foreground so mid-event edits land without
-        // a pull — the campus analogue of the ConnectedViewModel foreground
-        // sync; the result flows in through the observe stream above.
+        // a pull; the result flows in through the observe stream above.
         viewModelScope.launch {
             foregroundSignal.pulses.collect {
                 if (currentState.campusEventEnabled) refreshCampusEvent()
@@ -253,8 +242,8 @@ internal class OverviewViewModel @Inject constructor(
         viewModelScope.launch {
             foregroundSignal.pulses.collect { refreshCredentialStatus() }
         }
-        // Clock ticker — refreshes greeting/eyebrow/countdown labels without
-        // forcing the use case flows to re-emit. Mirrors iOS `runClockTicker`.
+        // Refreshes greeting/eyebrow/countdown labels without forcing the use
+        // case flows to re-emit.
         viewModelScope.launch {
             while (isActive) {
                 setState { copy(clock = appClock.now(), timeZone = appClock.timeZone, locale = Locale.getDefault()) }
@@ -274,8 +263,8 @@ internal class OverviewViewModel @Inject constructor(
                 setState { copy(reauthErrorRes = null) }
                 emitEffect(OverviewEffect.ShowReauth)
             }
-            // The dismissed sheet's attempt goes with it (as on iOS), so its
-            // late reply can't land on the next sheet.
+            // The dismissed sheet's attempt goes with it, so its late reply
+            // can't land on the next sheet.
             OverviewIntent.ReauthDismissed -> {
                 reauthJob?.cancel()
                 setState { copy(reauthErrorRes = null, reauthLoading = false) }
@@ -360,9 +349,8 @@ private fun localDate(
         .atZone(ZoneId.of(timeZone.id))
         .toLocalDate()
 
-// "ter, 11 mar" in pt-BR — device-locale formatted; the header renders it
-// uppercase ("TER, 11 MAR") per the design. Abbreviation dots are dropped to
-// match the design's compact eyebrow.
+// "ter, 11 mar" in pt-BR. Abbreviation dots are dropped to match the design's
+// compact eyebrow.
 private fun formatDayEyebrow(
     date: LocalDate,
     locale: Locale,
@@ -371,7 +359,7 @@ private fun formatDayEyebrow(
         .format(date)
         .replace(".", "")
 
-// "Terça-feira" — capitalized full weekday for the "Seu dia" summary.
+// "Terça-feira"
 private fun formatWeekday(
     date: LocalDate,
     locale: Locale,

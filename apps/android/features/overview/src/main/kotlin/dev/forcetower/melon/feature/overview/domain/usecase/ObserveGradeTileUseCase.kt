@@ -14,14 +14,12 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.datetime.toLocalDateTime
 
-// Lifetime CR for the grade tile, plus a delta showing how much the active
-// semester is moving it. The delta is `overall − overall capped at the active
-// semester start` — i.e. the contribution of in-progress final grades.
-// `comparisonSemesterCode` is the most recent semester strictly before the
-// active one. The math mirrors CalculateOverallScoreUseCase; the helper is
-// duplicated here on purpose (cross-feature `internal` doesn't carry, and
-// the codebase already prefers small local copies over a shared module),
-// but both read a discipline's grade through `coefficientGrade`.
+// Lifetime CR. The delta is `overall − overall capped at the active semester
+// start` — i.e. the contribution of in-progress final grades. The math mirrors
+// CalculateOverallScoreUseCase; the helper is duplicated here on purpose
+// (cross-feature `internal` doesn't carry, and the codebase already prefers
+// small local copies over a shared module), but both read a discipline's grade
+// through `coefficientGrade`.
 //
 // Everything is scoped to the active semester's program (its track), so a
 // student in a mestrado is not shown it averaged with the graduação they
@@ -67,8 +65,6 @@ internal fun buildTile(
     )
 }
 
-// The program the tile speaks for: the active semester's track, or — with no
-// active semester — the track of the newest semester holding enrollments.
 private fun currentTrack(
     semesters: List<SemesterEntity>,
     enrollments: List<EnrolledDisciplineRow>,

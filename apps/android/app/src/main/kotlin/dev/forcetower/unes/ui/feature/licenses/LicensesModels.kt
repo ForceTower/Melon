@@ -1,15 +1,5 @@
 package dev.forcetower.unes.ui.feature.licenses
 
-// Domain shapes for the Licenças screen. The bytes that drive everything come
-// from `artifacts.json` — generated at build time by the Licensee Gradle
-// plugin and bundled as an asset. The loader parses that JSON into
-// `LicensePackage`; the screen never touches the raw artifact shape.
-//
-// Mirrors `apps/ios/UNES/Features/Licenses/LicensesView.swift` data layout:
-// per-family normalisation in `LicenseFamily`, breakdown rows for the summary
-// card, group rows for the list. Where iOS reads from a plist (title +
-// identifier + body), Licensee gives us coordinates + license + scm URL — no
-// body text, but a real homepage to link to.
 internal data class LicensePackage(
     val coordinates: String,
     val artifact: String,
@@ -21,10 +11,9 @@ internal data class LicensePackage(
     val scmUrl: String?,
 )
 
-// Canonical license family. Licensee's `spdxLicenses[].identifier` is usually
-// strict SPDX, but the unknown-licenses bucket and the occasional declared
-// "Apache 2" / "BSD 3-Clause" variant still leak through, so we normalise the
-// same way iOS does.
+// Licensee's `spdxLicenses[].identifier` is usually strict SPDX, but the
+// unknown-licenses bucket and the occasional declared "Apache 2" /
+// "BSD 3-Clause" variant still leak through, so we normalise.
 internal enum class LicenseFamily(
     val displayName: String,
     val blurb: String,
@@ -74,7 +63,6 @@ internal data class LicenseGroup(
     val items: List<LicensePackage>,
 )
 
-// "todos" or one specific family. Mirrors iOS `LicenseFilter`.
 internal sealed interface LicenseFilter {
     data object All : LicenseFilter
     data class Family(

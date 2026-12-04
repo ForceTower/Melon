@@ -5,10 +5,9 @@ import UserNotifications
 
 private let log = Log.scoped("WatchNotifications")
 
-/// Watch-side notification tap handling. Mirrored iPhone notifications carry
-/// the same userInfo as the originals (the FCM `data` keys, including `url`),
-/// so a tap rides the shared `Deeplinks` grammar and the buffered
-/// `IntentRouter` hub — the same cold-launch-safe path the phone uses.
+/// Mirrored iPhone notifications carry the same userInfo as the originals
+/// (the FCM `data` keys, including `url`), so a tap rides the shared
+/// `Deeplinks` grammar and the buffered `IntentRouter` hub.
 public enum WatchNotifications {
     /// Call from `App.init` so the delegate is in place before launch
     /// completes — required for a tap that cold-starts the app.

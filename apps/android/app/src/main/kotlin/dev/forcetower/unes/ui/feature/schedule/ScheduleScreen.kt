@@ -41,14 +41,6 @@ import dev.forcetower.unes.ui.feature.schedule.components.ScheduleHeader
 import dev.forcetower.unes.ui.feature.schedule.components.ScheduleTimeline
 import dev.forcetower.unes.ui.feature.schedule.components.ScheduleWeekRail
 
-// "Horário" tab inside `ConnectedScreen` — 2026 redesign (dc project `UNES
-// Horário - Android`): M3 large-style app bar with the week eyebrow, the
-// tonal week date rail, the selected-day header with the meta chip, and a
-// connected timeline of tonal per-discipline cards with expandable quick
-// actions. A "Hoje" FAB jumps back to today whenever another day is
-// selected. Free days keep the Folio mascot (long-press opens the runner
-// easter egg). The `ScheduleViewModel` owns the schedule flow; this composable
-// maps the raw domain payload into the local UI projection types.
 @Composable
 internal fun ScheduleScreen(
     modifier: Modifier = Modifier,
@@ -103,8 +95,7 @@ private fun ScheduleContent(
             activeIdx = state.todayIdx.coerceAtLeast(0)
         }
     }
-    // Expanded quick-actions card, keyed "<code>-<index>"; empty = none.
-    // Collapses when another day is picked, same as the dc prototype.
+    // Keyed "<code>-<index>"; empty = none.
     var expandedId by rememberSaveable { mutableStateOf("") }
 
     val resolvedActive = activeIdx.coerceAtLeast(0)
@@ -114,8 +105,6 @@ private fun ScheduleContent(
     val scrollState = rememberScrollState()
     val scrolled by remember { derivedStateOf { scrollState.value > 0 } }
 
-    // Header + week rail stay pinned (matching iOS); only the day header and
-    // the timeline scroll beneath them.
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -159,8 +148,7 @@ private fun ScheduleContent(
                 meta = dayMeta(classes),
             )
             // Keying on the active day remounts the timeline so the row enter
-            // animation re-runs on each rail tap — same trick the dc
-            // prototype uses by re-rendering the `sc-for`.
+            // animation re-runs on each rail tap.
             key(resolvedActive) {
                 if (classes.isEmpty()) {
                     ScheduleEmptyDay(onLongPress = onOpenFolioRunner)
@@ -177,8 +165,6 @@ private fun ScheduleContent(
         }
     }
 }
-
-// ───────── formatting helpers ─────────
 
 @Composable
 private fun dayMeta(classes: List<ScheduleClass>): String {

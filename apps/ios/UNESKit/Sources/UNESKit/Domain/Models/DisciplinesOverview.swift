@@ -1,8 +1,5 @@
 import Foundation
 
-/// Everything the Turmas screen renders: the semester containing today (with
-/// full per-discipline detail), the downloaded past semesters, and the
-/// semesters known upstream whose payload hasn't been pulled yet.
 struct DisciplinesOverview: Equatable, Sendable {
     var current: SemesterDisciplines?
     var past: [SemesterDisciplines] = []
@@ -14,7 +11,6 @@ struct DisciplinesOverview: Equatable, Sendable {
         current == nil && past.isEmpty && pending.isEmpty
     }
 
-    /// The raw code ("20261") of a mirrored semester, current or past.
     func semesterCode(for id: String) -> String? {
         if current?.id == id { return current?.code }
         return past.first { $0.id == id }?.code
@@ -29,16 +25,14 @@ struct SemesterDisciplines: Equatable, Sendable, Identifiable {
     var disciplines: [DisciplineSummary] = []
 }
 
-/// A semester the student is enrolled in upstream but whose payload was never
-/// mirrored. Rendered as a "Baixar" card.
 struct PendingSemester: Equatable, Sendable, Identifiable {
     var id: String
     var code: String
     var disciplineCount: Int?
 }
 
-/// One discipline card: every group (theory/practice) of the same offer
-/// merged into a single entry, grades deduplicated across groups.
+/// Every group (theory/practice) of the same offer merged into a single
+/// entry, grades deduplicated across groups.
 struct DisciplineSummary: Equatable, Sendable, Identifiable {
     var id: String
     /// Analytics identity when the discipline has a single offer; nil for
@@ -64,9 +58,7 @@ struct DisciplineSummary: Equatable, Sendable, Identifiable {
     /// Authoritative pass/fail from upstream; nil until posted.
     var approved: Bool?
     var wentToFinals: Bool = false
-    /// The Prova Final row is listed but its grade hasn't landed.
     var finalExamPending: Bool = false
-    /// The next unreleased evaluation with a scheduled future date.
     var nextEvaluation: UpcomingEvaluation?
     /// Index into `UNESColor.disciplinePalette` — same name-sorted assignment
     /// Home uses, so a discipline keeps its color across tabs.
@@ -123,15 +115,12 @@ extension DisciplineSummary {
         )
     }
 
-    /// Pass/fail for history rows; nil when upstream never posted a result.
     var passed: Bool? {
         if let approved { return approved }
         guard let finalGrade else { return nil }
         return wentToFinals ? finalGrade >= 5 : finalGrade >= 7
     }
 
-    /// The card asks for attention when absences are piling up or the
-    /// partial mean sits below a comfortable pass trajectory.
     var needsAttention: Bool {
         if absenceRisk != .ok { return true }
         if let partialAverage, partialAverage < 6 { return true }
@@ -142,14 +131,12 @@ extension DisciplineSummary {
 }
 
 extension SemesterDisciplines {
-    /// Plain mean of the per-discipline partial averages.
     var partialMean: Double? {
         let averages = disciplines.compactMap(\.partialAverage)
         guard !averages.isEmpty else { return nil }
         return averages.reduce(0, +) / Double(averages.count)
     }
 
-    /// Plain mean of the posted final grades.
     var finalMean: Double? {
         let finals = disciplines.compactMap(\.finalGrade)
         guard !finals.isEmpty else { return nil }
@@ -160,8 +147,6 @@ extension SemesterDisciplines {
 
     var attentionCount: Int { disciplines.count(where: \.needsAttention) }
 
-    /// Movement between the two most recently released grades in the
-    /// semester — the hero's delta chip. Nil under two released grades.
     var lastGradeDelta: Double? {
         let released = disciplines
             .flatMap(\.grades)

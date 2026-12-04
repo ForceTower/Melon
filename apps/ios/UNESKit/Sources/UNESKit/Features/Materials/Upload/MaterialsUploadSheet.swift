@@ -2,9 +2,6 @@ import ComposableArchitecture
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The contribution wizard sheet. Steps are value-routed on the sheet's own
-/// NavigationStack, so the native pop gesture and back chevron work between
-/// them; the trailing xmark closes the whole sheet from any step.
 struct MaterialsUploadSheet: View {
     @Bindable var store: StoreOf<MaterialsUploadFeature>
 
@@ -72,8 +69,6 @@ struct MaterialsUploadSheet: View {
         }
     }
 
-    /// Shared step chrome: inline nav title (+ discipline subtitle), close
-    /// button, optional progress rail and pinned CTA.
     private func scaffold(
         title: LocalizedStringResource,
         showsDiscipline: Bool = true,
@@ -124,7 +119,6 @@ struct MaterialsUploadSheet: View {
         }
     }
 
-    /// Two segments — details, guidelines.
     private func progress(filled: Int) -> some View {
         HStack(spacing: 5) {
             ForEach(0..<2) { index in
@@ -310,8 +304,6 @@ struct MaterialsUploadSheet: View {
             }
             field(.materialsUploadFieldSemester) {
                 VStack(alignment: .leading, spacing: 10) {
-                    // Quick-picks over the student's real enrolled semesters;
-                    // absent when the server has none to offer.
                     if !store.semesterOptions.isEmpty {
                         semesterChips
                     }
@@ -718,8 +710,7 @@ struct MaterialsUploadSheet: View {
 }
 
 extension View {
-    /// The system PDF picker; absent on watchOS, where this sheet is never
-    /// mounted.
+    /// Absent on watchOS, where this sheet is never mounted.
     @ViewBuilder
     fileprivate func pdfImporter(
         isPresented: Binding<Bool>,
@@ -736,8 +727,7 @@ extension View {
         #endif
     }
 
-    /// The VisionKit scanner rides a sheet on iOS; elsewhere it's never
-    /// offered.
+    /// Only iOS has the VisionKit scanner; elsewhere it's never offered.
     @ViewBuilder
     fileprivate func scannerSheet(
         isPresented: Binding<Bool>,

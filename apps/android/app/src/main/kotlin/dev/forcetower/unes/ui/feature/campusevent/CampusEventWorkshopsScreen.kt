@@ -39,8 +39,6 @@ import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.foundation.fadeUpOnAppear
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Hands-on workshops, grouped by audience (freshmen → veterans → shared).
-// Mirrors iOS `CampusEventWorkshopsScreen`.
 @Composable
 internal fun CampusEventWorkshopsScreen(
     onBack: () -> Unit,

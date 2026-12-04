@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The always-dark confirmation: the proposal is registered upstream; seat
-/// confirmation arrives later by message. No back navigation — "Concluir"
-/// returns to the entry screen.
 struct EnrollmentSuccessView: View {
     let store: StoreOf<EnrollmentSuccessFeature>
 
@@ -144,7 +141,6 @@ struct EnrollmentSuccessView: View {
     }
 }
 
-/// The success check, stroke-drawn on appearance.
 private struct EnrollmentCheckmark: View {
     @State private var drawn = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

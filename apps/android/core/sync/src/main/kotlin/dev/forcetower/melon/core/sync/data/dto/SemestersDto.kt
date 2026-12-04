@@ -163,8 +163,7 @@ internal data class LectureDto(
 internal data class LectureMaterialDto(
     val id: String,
     val lectureId: String,
-    // Long — upstream SAGRES material ids overflow Int (e.g. 8_000_011_956).
-    // Backend column is `bigint`; mirrored here as Long to match.
+    // Upstream SAGRES material ids overflow Int (e.g. 8_000_011_956).
     val platformId: Long,
     val description: String?,
     val url: String,

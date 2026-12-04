@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// One message, end to end: sender card, subject + full timestamp, the
-/// linkified body, and attachment tiles — everything washed in the origin's
-/// accent bleeding down from the top.
 struct MessageDetailView: View {
     @Bindable var store: StoreOf<MessageDetailFeature>
 
@@ -165,7 +162,6 @@ struct MessageDetailView: View {
         }
     }
 
-    /// The origin accent washing down from behind the navigation bar.
     private func ambientTint(_ accent: Color) -> some View {
         EllipticalGradient(
             stops: [
@@ -286,9 +282,8 @@ private struct MessageAttachmentTile: View {
 // MARK: - Linkify
 
 enum MessageBodyText {
-    /// Detected links tinted in the origin accent — `NSDataDetector` instead
-    /// of the old hand-rolled TLD regex, so bare hosts like "uefs.br/…" still
-    /// resolve without an allowlist.
+    /// `NSDataDetector` so bare hosts like "uefs.br/…" still resolve without
+    /// an allowlist.
     static func linkified(_ text: String, accent: Color) -> AttributedString {
         var attributed = AttributedString(text)
         guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue) else {

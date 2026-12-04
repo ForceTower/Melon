@@ -21,7 +21,7 @@ import kotlinx.datetime.toLocalDateTime
 // flavor of absence / justified / pending. The strip shows "present vs not".
 private const val PRESENT_SITUATION = 0
 
-// Last N lecture rows used to build the strip. Matches the fixture's 14 cells.
+// Matches the fixture's 14 cells.
 private const val STRIP_SIZE = 14
 
 @OptIn(ExperimentalCoroutinesApi::class)

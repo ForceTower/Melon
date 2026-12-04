@@ -2,9 +2,6 @@ import Foundation
 
 // MARK: - Course progress ("Progresso do curso") — how much is left to graduate
 
-/// Status of one curriculum slot for the student. Raw values are the wire
-/// vocabulary of `api/curriculum`.
-///
 /// `available` / `blocked` only ever arrive when the payload says
 /// prerequisites are known; otherwise untouched slots are `notTaken`.
 enum CurriculumEntryStatus: String, Equatable, Sendable, Codable, CaseIterable {
@@ -27,21 +24,18 @@ enum CurriculumEntryStatus: String, Equatable, Sendable, Codable, CaseIterable {
     }
 }
 
-/// The stable hour-type bucket a requirement belongs to. The university's own
-/// label travels alongside it and is what the UI shows.
+/// The university's own label travels alongside it and is what the UI shows.
 enum CurriculumRequirementKind: String, Equatable, Sendable, Codable {
     case required, elective, complementary, internship, capstone, `extension`, other
 }
 
-/// How the student came to be on a curriculum version. `manual` is their
-/// own pick and outranks resolution; `resolved` is the server's guess from
-/// the entry semester; `upstream` would be SAGRES saying so (it doesn't yet).
+/// `manual` is the student's own pick and outranks resolution; `resolved` is
+/// the server's guess from the entry semester; `upstream` would be SAGRES
+/// saying so (it doesn't yet).
 enum CurriculumBindingSource: String, Equatable, Sendable, Codable {
     case resolved, manual, upstream
 }
 
-/// The version that replaced another one, and the semester new entrants
-/// moved over.
 struct CurriculumSupersession: Equatable, Sendable {
     /// SAGRES's identifier for the successor: "20232".
     var code: String
@@ -54,20 +48,14 @@ struct CurriculumSupersession: Equatable, Sendable {
     var effectiveFromLabel: String? { effectiveFrom.map(CurriculumVersion.codeLabel(for:)) }
 }
 
-/// Where a version sits in its course's succession, as the picker words it.
 enum CurriculumStanding: Equatable, Sendable {
-    /// The newest grid — what a calouro enters on today.
     case current
-    /// The grid right before the current one; students were migrated off it.
     case previous
-    /// Older than that: nobody has entered on it in a long while.
     case retired
     /// Outside the course's own list (a manual pick after a transfer).
     case unplaced
 }
 
-/// One curriculum version ("matriz curricular") of the student's course —
-/// the one they are bound to, or one they could switch to.
 struct CurriculumVersion: Equatable, Sendable, Identifiable {
     var id: String
     /// SAGRES's version identifier, a semester code: "20232".
@@ -80,7 +68,6 @@ struct CurriculumVersion: Equatable, Sendable, Identifiable {
     var maxPeriods: Int?
     /// The source document is old enough that required hours may have moved.
     var stale: Bool
-    /// The newest version of the course.
     var current = false
     /// nil on the current version; set on every older one.
     var supersededBy: CurriculumSupersession?
@@ -100,8 +87,8 @@ struct CurriculumVersion: Equatable, Sendable, Identifiable {
         try? Date(asOf, strategy: .iso8601.year().month().day())
     }
 
-    /// The version as students read it — "2024.1" for the semester code
-    /// "20241". Anything not shaped like a semester code shows verbatim.
+    /// "2024.1" for the semester code "20241". Anything not shaped like a
+    /// semester code shows verbatim.
     var codeLabel: String { Self.codeLabel(for: code) }
 
     var isManualPick: Bool { source == .manual }
@@ -112,8 +99,8 @@ struct CurriculumVersion: Equatable, Sendable, Identifiable {
     }
 }
 
-/// The headline numbers. `requiredHours` is nil only when no curriculum is
-/// held for the course — then the screen shows hours with no denominator.
+/// `requiredHours` is nil only when no curriculum is held for the course —
+/// then the screen shows hours with no denominator.
 struct CurriculumSummary: Equatable, Sendable {
     var completedHours: Int
     var requiredHours: Int?
@@ -140,12 +127,10 @@ struct CurriculumSummary: Equatable, Sendable {
     )
 }
 
-/// One hour-type bucket ("natureza") with the student's progress against it.
 struct CurriculumRequirementProgress: Equatable, Sendable, Identifiable {
     /// Stable slug, e.g. "nucleo-comum".
     var code: String
     var kind: CurriculumRequirementKind
-    /// The university's own pt-BR wording.
     var label: String
     /// Abbreviated for narrow rows; equals `label` when none was authored.
     var shortLabel: String
@@ -165,7 +150,6 @@ struct CurriculumRequirementProgress: Equatable, Sendable, Identifiable {
     }
 }
 
-/// One slot in the curriculum grid.
 struct CurriculumEntry: Equatable, Sendable, Identifiable {
     var code: String
     /// Arrives abbreviated and upper-case from the university system.
@@ -192,8 +176,7 @@ struct CurriculumEntry: Equatable, Sendable, Identifiable {
     }
 }
 
-/// The entries scheduled for one período; `period == nil` is the elective
-/// pool.
+/// `period == nil` is the elective pool.
 struct CurriculumPeriod: Equatable, Sendable, Identifiable {
     var period: Int?
     var entries: [CurriculumEntry]
@@ -210,8 +193,6 @@ struct CurriculumPeriod: Equatable, Sendable, Identifiable {
     var completedCount: Int { count(.completed) }
 }
 
-/// The one payload behind the progress screen and the fluxograma, as
-/// mirrored on disk.
 struct CourseProgress: Equatable, Sendable {
     /// nil when no curriculum is held for the student's course.
     var curriculum: CurriculumVersion?
@@ -239,9 +220,8 @@ struct CourseProgress: Equatable, Sendable {
         availableVersions.count > 1 || (curriculum == nil && !availableVersions.isEmpty)
     }
 
-    /// The version's place in the course's succession. Derived from the
-    /// list: the successor of the version right behind the current one *is*
-    /// the current one; further back it is not.
+    /// The successor of the version right behind the current one *is* the
+    /// current one; further back it is not.
     func standing(of version: CurriculumVersion) -> CurriculumStanding {
         if version.current { return .current }
         guard let successor = version.supersededBy else { return .unplaced }
@@ -251,7 +231,6 @@ struct CourseProgress: Equatable, Sendable {
     /// The total is known but the per-requirement split didn't come back.
     var hasBreakdown: Bool { !requirements.isEmpty }
 
-    /// Numbered períodos only — what the rail, map and grid lay out.
     var scheduledPeriods: [CurriculumPeriod] {
         periods.filter { $0.period != nil }
     }
@@ -276,19 +255,16 @@ struct CourseProgress: Equatable, Sendable {
         periods.first { $0.period == number }
     }
 
-    /// The período the fluxograma opens on: the student's own, else the first.
     var landingPeriod: Int {
         currentPeriod ?? scheduledPeriods.first?.period ?? 1
     }
 
-    /// Entries that list `code` as a prerequisite — what completing it unlocks.
     func unlocks(of code: String) -> [CurriculumEntry] {
         entries.filter { $0.prerequisites.contains(code) }
     }
 
-    /// Disciplines to be taken alongside `code` — its own list plus every
-    /// entry that names it, since the relation is symmetric in practice but
-    /// upstream only ever writes one side.
+    /// Its own list plus every entry that names it, since the relation is
+    /// symmetric in practice but upstream only ever writes one side.
     func corequisites(of code: String) -> [CurriculumEntry] {
         var seen: Set<String> = [code]
         var result: [CurriculumEntry] = []
@@ -301,20 +277,15 @@ struct CourseProgress: Equatable, Sendable {
         return result
     }
 
-    /// The prerequisite chain through `code`, both ways: everything it
-    /// depends on (transitively) and everything it eventually unlocks. Always
-    /// contains `code` itself.
     func trail(through code: String) -> Set<String> {
         upstream(of: code).union(downstream(of: code)).union([code])
     }
 
-    /// Everything `code` transitively depends on — what must be done first.
     func upstream(of code: String) -> Set<String> {
         let byCode = entriesByCode
         return reach(from: code) { byCode[$0]?.prerequisites ?? [] }
     }
 
-    /// Everything `code` transitively unlocks — what it eventually opens.
     func downstream(of code: String) -> Set<String> {
         var unlocksByCode: [String: [String]] = [:]
         for entry in entries {
@@ -325,7 +296,6 @@ struct CourseProgress: Equatable, Sendable {
         return reach(from: code) { unlocksByCode[$0] ?? [] }
     }
 
-    /// The chain entries in reading order: by período, then code.
     func chainEntries(_ codes: Set<String>) -> [CurriculumEntry] {
         codes.compactMap(entry).sorted { lhs, rhs in
             let l = lhs.period ?? .max, r = rhs.period ?? .max
@@ -333,7 +303,6 @@ struct CourseProgress: Equatable, Sendable {
         }
     }
 
-    /// Transitive closure from `code` along `next`, excluding `code` itself.
     private func reach(from code: String, next: (String) -> [String]) -> Set<String> {
         var visited: Set<String> = [code]
         var frontier = [code]
@@ -346,7 +315,6 @@ struct CourseProgress: Equatable, Sendable {
         return visited
     }
 
-    /// The requirement label for an entry, when the bucket is known.
     func requirementLabel(for entry: CurriculumEntry) -> String? {
         guard let code = entry.requirementCode else { return nil }
         return requirements.first { $0.code == code }?.shortLabel

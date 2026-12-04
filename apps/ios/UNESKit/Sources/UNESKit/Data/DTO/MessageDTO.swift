@@ -4,7 +4,6 @@ import Foundation
 
 struct MessageListDTO: Decodable {
     let messages: [ItemDTO]
-    /// Opaque cursor for the next page; nil on the last one.
     var nextCursor: String? = nil
 
     struct ItemDTO: Decodable {

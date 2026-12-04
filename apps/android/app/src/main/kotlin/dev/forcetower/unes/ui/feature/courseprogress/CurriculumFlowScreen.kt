@@ -50,10 +50,6 @@ import dev.forcetower.unes.ui.feature.courseprogress.components.CurriculumPeriod
 import dev.forcetower.unes.ui.feature.courseprogress.components.CurriculumPeriodsLens
 import dev.forcetower.unes.ui.feature.courseprogress.components.CurriculumTrailBanner
 
-// "Fluxograma" — the curriculum grid through three lenses (dc `ProgressoScreen`
-// tela 2, iOS `CurriculumFlowView`). Reads the same activity-scoped ViewModel
-// as the progress screen, so it opens on the mirrored payload with no fetch of
-// its own and keeps its lens/selection across a pop.
 @Composable
 internal fun CurriculumFlowScreen(
     onBack: () -> Unit,
@@ -63,7 +59,6 @@ internal fun CurriculumFlowScreen(
     val vm: CourseProgressViewModel = hiltViewModel()
     val state by vm.state.collectAsStateWithLifecycle()
 
-    // A refresh landing while the grid is open updates it in place.
     LaunchedEffect(Unit) { vm.onIntent(CourseProgressIntent.Load) }
 
     CurriculumFlowContent(

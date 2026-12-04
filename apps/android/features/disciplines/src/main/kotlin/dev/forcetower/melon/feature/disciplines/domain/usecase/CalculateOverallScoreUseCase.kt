@@ -12,16 +12,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 
-// Lifetime CR — weighted mean of every completed discipline's final grade
-// using its hour count as the weight. A discipline counts when its final
-// grade is set, regardless of approval, or as a 0 when it failed without one
-// (see `coefficientGrade`). Multi-group enrollments collapse to one
-// contribution via `offerId`.
+// A discipline counts when its final grade is set, regardless of approval, or
+// as a 0 when it failed without one (see `coefficientGrade`).
 //
 // The mean is computed per program, never across them: a student who finished
 // a graduação and moved on to a mestrado has two CRs, and blending them
-// produces a number that belongs to neither. Programs are keyed by the
-// semester track — see `ProgramScore`.
+// produces a number that belongs to neither.
 class CalculateOverallScoreUseCase @Inject internal constructor(
     private val semesterDao: SemesterDao,
     private val academicDao: AcademicDao,
@@ -34,9 +30,7 @@ class CalculateOverallScoreUseCase @Inject internal constructor(
             computeOverallScore(semesters, enrollments)
         }.distinctUntilChanged()
 
-    // One program's CR after each of its semesters that closed anything,
-    // oldest first — the sparkline series. Callers decide what to do with a
-    // series too short to draw.
+    // One program's CR after each of its semesters that closed anything, oldest first.
     fun checkpoints(track: String?): Flow<List<Double>> =
         combine(
             semesterDao.observeAll(),

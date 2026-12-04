@@ -1,8 +1,7 @@
 import SwiftUI
 
-// The story cards, one view per beat. Each re-runs its entrance
-// choreography when it becomes current — the player keys the card view
-// by index.
+// Each card re-runs its entrance choreography when it becomes current —
+// the player keys the card view by index.
 
 // MARK: - 1 · Abertura
 

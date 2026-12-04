@@ -74,7 +74,6 @@ struct TLSInterceptionTests {
     }
 }
 
-/// Fails the handshake like a re-signing middlebox while `intercepting` is set.
 private final class InterceptingURLProtocol: URLProtocol {
     static let intercepting = LockIsolated(false)
 
@@ -99,8 +98,7 @@ private final class InterceptingURLProtocol: URLProtocol {
 /// `melon.test` as a re-signing proxy presents it: a leaf valid through 2026,
 /// signed by the proxy's own CA and sent without it, like a campus FortiGate.
 private enum ProxyChain {
-    /// The leaf as the device judges it at `date`; `trustingProxyCA` stands in
-    /// for a phone that installed the network's CA.
+    /// `trustingProxyCA` stands in for a phone that installed the network's CA.
     static func trust(on date: String, trustingProxyCA: Bool = false) -> SecTrust {
         var trust: SecTrust?
         SecTrustCreateWithCertificates(certificate(leaf), SecPolicyCreateSSL(true, "melon.test" as CFString), &trust)

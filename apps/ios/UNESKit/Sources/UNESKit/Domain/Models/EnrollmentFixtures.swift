@@ -1,10 +1,5 @@
 import Foundation
 
-// Preview/test fixtures for the matrícula flow — the design project's sample
-// curriculum (Ciência da Computação · UEFS), exercising every interesting
-// state: theory+practice bundles, a full section with a waitlist, a schedule
-// clash, an "a definir" section, and an unmet prerequisite.
-
 extension EnrollmentWindow {
     static let preview = EnrollmentWindow(
         semester: "2026.2",

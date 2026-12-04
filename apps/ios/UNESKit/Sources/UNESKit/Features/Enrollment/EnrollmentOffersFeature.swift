@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// Filter segments of the offers catalogue.
 enum EnrollmentOfferFilter: String, Equatable, Sendable, CaseIterable, Identifiable {
     case all, mandatory, optional
 
@@ -16,8 +15,6 @@ enum EnrollmentOfferFilter: String, Equatable, Sendable, CaseIterable, Identifia
     }
 }
 
-/// The offers browser: search + segment filter over the shared catalogue,
-/// grouped by curriculum period.
 @Reducer
 struct EnrollmentOffersFeature {
     @ObservableState

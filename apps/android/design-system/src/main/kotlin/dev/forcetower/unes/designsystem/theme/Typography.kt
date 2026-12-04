@@ -6,13 +6,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Single-face scale (Manrope) — hierarchy comes from weight and negative
-// optical tracking, mirroring the 2026 redesign spec: display/headline roles
-// are bold with tight tracking (-0.02…-0.04em), body stays regular, labels
-// are bold micro-eyebrows with wide tracking (0.10…0.14em) meant to be
-// rendered uppercase.
 val MelonTypography = Typography(
-    // Display — stat/countdown numerals ("10 dias", "23").
     displayLarge = TextStyle(
         fontFamily = MelonSans,
         fontWeight = FontWeight.ExtraBold,
@@ -34,7 +28,6 @@ val MelonTypography = Typography(
         lineHeight = 36.sp,
         letterSpacing = (-0.96).sp,
     ),
-    // Headline — screen greetings and hero titles.
     headlineLarge = TextStyle(
         fontFamily = MelonSans,
         fontWeight = FontWeight.Bold,
@@ -56,7 +49,6 @@ val MelonTypography = Typography(
         lineHeight = 27.sp,
         letterSpacing = (-0.44).sp,
     ),
-    // Title — card titles and list-row headlines.
     titleLarge = TextStyle(
         fontFamily = MelonSans,
         fontWeight = FontWeight.Bold,
@@ -94,13 +86,13 @@ val MelonTypography = Typography(
         fontSize = 12.sp,
         lineHeight = 16.sp,
     ),
-    // Label — buttons and uppercase eyebrows.
     labelLarge = TextStyle(
         fontFamily = MelonSans,
         fontWeight = FontWeight.SemiBold,
         fontSize = 14.sp,
         lineHeight = 20.sp,
     ),
+    // Labels are micro-eyebrows whose wide tracking is meant to be rendered uppercase.
     labelMedium = TextStyle(
         fontFamily = MelonSans,
         fontWeight = FontWeight.Bold,
@@ -117,8 +109,5 @@ val MelonTypography = Typography(
     ),
 )
 
-// iOS `UNESFont.mono`: codes, versions and tabular numbers keep a role's size
-// and weight but swap in the monospaced face, e.g.
-// `typography.labelSmall.copy(fontFamily = typography.monoFontFamily)`.
 val Typography.monoFontFamily: FontFamily
     get() = MelonMono

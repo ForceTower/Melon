@@ -14,9 +14,6 @@ import dev.forcetower.melon.feature.materials.domain.model.MaterialType
 import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Fixed type → tint/icon/label mapping from the dc `MateriaisScreen` TYPES
-// table: prova=coral, lista=teal, resumo=magenta, formulário=amber. The
-// palette slots already carry the light/dark lift the design encodes by hand.
 @Composable
 @ReadOnlyComposable
 internal fun MaterialType.hue(): Color {
@@ -53,7 +50,6 @@ internal fun MaterialType.pluralLabelRes(): Int =
         MaterialType.FormulaSheet -> R.string.materials_type_formula_plural
     }
 
-// "3 provas" / "1 lista" — the lowercase tally chips on the hub cards.
 internal fun MaterialType.tallyRes(): Int =
     when (this) {
         MaterialType.Exam -> R.plurals.materials_tally_exam
@@ -63,7 +59,7 @@ internal fun MaterialType.tallyRes(): Int =
     }
 
 // Stable presentation order everywhere types are enumerated (tallies, filter
-// chips, the upload type grid) — mirrors the dc ORDER array.
+// chips, the upload type grid).
 internal val MaterialTypeOrder = listOf(
     MaterialType.Exam,
     MaterialType.SolvedList,

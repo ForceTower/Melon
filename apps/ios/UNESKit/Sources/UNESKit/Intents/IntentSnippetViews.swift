@@ -1,12 +1,10 @@
 import SwiftUI
 
-/// Static cards rendered inside the Siri / Shortcuts result sheet.
-/// Purpose-built for the snippet frame — deliberately not the widget-family
-/// views, which assume widget backgrounds and sizes.
+// Purpose-built for the snippet frame — deliberately not the widget-family
+// views, which assume widget backgrounds and sizes.
 
-/// Shared card chrome. Snippets composite onto a clear background over the
-/// sheet's blur, so without an opaque surface the content is illegible —
-/// same treatment as the widget's day-done card.
+/// Snippets composite onto a clear background over the sheet's blur, so
+/// without an opaque surface the content is illegible.
 private struct SnippetCard<Content: View>: View {
     @ViewBuilder var content: Content
 
@@ -22,7 +20,6 @@ private struct SnippetCard<Content: View>: View {
     }
 }
 
-/// One class: code, title, time range, room, and the posted topic.
 public struct IntentClassCardView: View {
     var occurrence: ClassOccurrence
 
@@ -80,8 +77,6 @@ public struct IntentClassCardView: View {
     }
 }
 
-/// The day's map — every class, past ones dimmed, like the widget's
-/// "Seu dia" strip.
 public struct IntentDayListView: View {
     var occurrences: [ClassOccurrence]
     var now: Date
@@ -121,8 +116,6 @@ public struct IntentDayListView: View {
     }
 }
 
-/// The score: big truncated value, trend sparkline, delta chip — the Me
-/// hero's stat, reshaped for the snippet frame.
 public struct IntentScoreCardView: View {
     var coefficient: CoefficientSummary
 
@@ -161,7 +154,7 @@ public struct IntentScoreCardView: View {
         }
     }
 
-    /// The Me hero's delta rule: hidden while the movement rounds to zero.
+    /// Hidden while the movement rounds to zero.
     private var delta: (text: String, rising: Bool)? {
         guard let delta = coefficient.delta, abs(delta) >= 0.1 else { return nil }
         let rising = delta >= 0
@@ -169,8 +162,6 @@ public struct IntentScoreCardView: View {
     }
 }
 
-/// The newest unread messages: sender, subject (or body preview), and a
-/// relative date per row.
 public struct IntentUnreadListView: View {
     var items: [MessageItem]
 
@@ -204,8 +195,6 @@ public struct IntentUnreadListView: View {
     }
 }
 
-/// The Prova Final verdict: the actionable number big, its meaning as the
-/// caption, and the supporting average / next-evaluation line underneath.
 public struct IntentVerdictCardView: View {
     var code: String
     var name: String
@@ -280,8 +269,6 @@ public struct IntentVerdictCardView: View {
     }
 }
 
-/// One discipline's grades: every evaluation row (pending ones with their
-/// date), then the mean the detail screen leads with.
 public struct IntentGradesCardView: View {
     var code: String
     var name: String

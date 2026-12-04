@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The agenda body: events grouped by month, headers pinned while their
-/// month scrolls by.
 struct CalendarAgendaList: View {
     let groups: [CalendarMonthGroup]
     let today: Date
@@ -28,7 +26,7 @@ struct CalendarAgendaList: View {
     }
 }
 
-/// What a row can do. Only the student's own rows use edit/delete.
+/// Only the student's own rows use edit/delete.
 struct CalendarRowActions {
     var onOpen: (CalendarEvent) -> Void
     var onEdit: (PersonalEvent) -> Void = { _ in }
@@ -37,7 +35,6 @@ struct CalendarRowActions {
     var isPersonalScope = false
 }
 
-/// "Abril · 2026 · 6 eventos" — the running month gets the accent.
 struct CalendarMonthHeader: View {
     let group: CalendarMonthGroup
     let today: Date
@@ -75,9 +72,6 @@ struct CalendarMonthHeader: View {
     }
 }
 
-/// One agenda card: date block, tone tile, category line, title, countdown.
-/// The student's own entries wear a tinted (rather than filled) tile and
-/// carry edit/delete in a long-press menu.
 struct CalendarEventRow: View {
     let event: CalendarEvent
     let today: Date
@@ -204,8 +198,6 @@ struct CalendarEventRow: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// A linked class reads as its own tinted code chip; everything else is
-    /// the plain "· âmbito" (or "· meu") caption.
     @ViewBuilder
     private var provenance: some View {
         if let discipline = event.personal?.discipline {
@@ -222,8 +214,7 @@ struct CalendarEventRow: View {
     }
 }
 
-/// Long-press edit/delete, on the student's own rows only. `contextMenu` is
-/// deprecated on watchOS, which never mounts this screen.
+/// `contextMenu` is deprecated on watchOS, which never mounts this screen.
 private struct CalendarPersonalRowMenu: ViewModifier {
     let personal: PersonalEvent?
     let actions: CalendarRowActions
@@ -253,8 +244,6 @@ private struct CalendarPersonalRowMenu: ViewModifier {
     }
 }
 
-/// Nothing matches the filters. Under "Meus" it turns into the invitation to
-/// create the first entry.
 struct CalendarEmptyState: View {
     var isPersonalScope = false
     var onAdd: (Date?) -> Void = { _ in }

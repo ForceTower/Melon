@@ -18,11 +18,8 @@ import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-// Drives one discipline's shelf. The route only carries the discipline id
-// (plus optional code/name seeds so the header renders before the fetch), so
-// the screen is directly pushable from anywhere that knows a discipline —
-// the hub today; discipline detail / schedule quick actions later. Mirrors
-// iOS `MaterialsListFeature`.
+// The route only carries the discipline id (plus optional code/name seeds so
+// the header renders before the fetch).
 internal data class MaterialsListUiState(
     val disciplineId: String = "",
     val seedCode: String = "",
@@ -39,8 +36,7 @@ internal data class MaterialsListUiState(
     val published: List<Material> get() = details?.published.orEmpty()
     val mine: List<Material> get() = details?.mine.orEmpty()
 
-    // Diacritic/case-insensitive search over title + professor, newest
-    // semester first (string compare works for "2025.2" codes).
+    // String compare sorts "2025.2" semester codes correctly.
     val filtered: List<Material>
         get() {
             val folded = query.fold()
@@ -57,18 +53,15 @@ internal data class MaterialsListUiState(
     val countsByType: Map<MaterialType, Int>
         get() = published.groupingBy { it.type }.eachCount()
 
-    // The shelf is empty-empty (no acervo AND nothing of mine) → hero pitch.
     val isEmpty: Boolean get() = details != null && published.isEmpty() && mine.isEmpty()
 }
 
 internal sealed interface MaterialsListIntent : UiIntent {
-    // Route entry — resets state when the discipline changes and refetches.
     data class Open(
         val disciplineId: String,
         val seedCode: String?,
         val seedName: String?,
     ) : MaterialsListIntent
-
     data object Reload : MaterialsListIntent
     data class QueryChanged(
         val query: String,

@@ -35,9 +35,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.finalcountdown.FCRow
 import dev.forcetower.unes.ui.feature.finalcountdown.FinalCountdownMath
 
-// "Composição" card — one bar per evaluation colored by its band (ok ≥ 7,
-// warn ≥ 3, bad < 3; hatched while pending), plus the three UEFS rule chips.
-// Mirrors the dc composition block.
 @Composable
 internal fun FCComposition(
     rows: List<FCRow>,
@@ -220,8 +217,6 @@ private fun CompositionBar(
     }
 }
 
-// 45° hatch for evaluations that haven't happened yet (dc's repeating
-// linear-gradient placeholder).
 @Composable
 private fun PendingHatch(
     color: Color,

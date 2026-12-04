@@ -40,9 +40,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-// "Baixar manifesto de licenças" — exports the bundled `artifacts.json` (the
-// Licensee manifest that drives this whole screen) through the system
-// "Salvar em…" picker, so the user gets the exact JSON that shipped in the APK.
 // Uses the Storage Access Framework, so there's no runtime permission and no
 // FileProvider to wire.
 @Composable
@@ -119,8 +116,7 @@ internal fun LicensesSbomCard(
     }
 }
 
-// Wires the SAF create-document launcher and returns the tap handler. Kept
-// separate so the card can skip it entirely under `LocalInspectionMode`.
+// Kept separate so the card can skip it entirely under `LocalInspectionMode`.
 @Composable
 private fun rememberManifestExport(): () -> Unit {
     val context = LocalContext.current
@@ -143,6 +139,5 @@ private fun rememberManifestExport(): () -> Unit {
     return { saver.launch(filename) }
 }
 
-// Whole-KB rounding for the "Licensee · JSON · N KB" meta, floored at 1 so a
-// tiny manifest never reads "0 KB".
+// Floored at 1 so a tiny manifest never reads "0 KB".
 private fun kilobytes(bytes: Int): Int = ((bytes + 512) / 1024).coerceAtLeast(1)

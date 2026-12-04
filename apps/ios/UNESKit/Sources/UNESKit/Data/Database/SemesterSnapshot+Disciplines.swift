@@ -3,9 +3,8 @@ import Foundation
 // MARK: - Semester snapshot → [DisciplineSummary]
 
 extension SemesterSnapshot {
-    /// One summary per enrolled discipline offer, in the same name-sorted
-    /// order Home uses — so index == colorIndex and a discipline keeps its
-    /// color across tabs.
+    /// The same name-sorted order Home uses — so index == colorIndex and a
+    /// discipline keeps its color across tabs.
     func disciplineSummaries(now: Date, calendar: Calendar = .current) -> [DisciplineSummary] {
         let classesById = Dictionary(classes.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let teachersById = Dictionary(teachers.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })

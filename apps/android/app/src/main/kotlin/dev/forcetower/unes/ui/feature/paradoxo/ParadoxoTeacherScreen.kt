@@ -66,10 +66,6 @@ import dev.forcetower.unes.ui.feature.paradoxo.components.ParadoxoSparkline
 import dev.forcetower.unes.ui.feature.paradoxo.components.ParadoxoTierChip
 import dev.forcetower.unes.ui.feature.paradoxo.components.paradoxoTone
 
-// Teacher detail — donut hero with the all-time mean, approval/consistency
-// stat tiles, student outcomes, the grade signature histogram and the
-// disciplines the teacher lectures (dc `ParadoxoScreen` teacher stage, iOS
-// `ParadoxoTeacherView`).
 @Composable
 internal fun ParadoxoTeacherScreen(
     id: String,
@@ -101,7 +97,6 @@ internal fun ParadoxoTeacherScreen(
         if (loaded != null) {
             ParadoxoWash(tone = paradoxoTone(loaded.mean))
         }
-        // The app bar stays pinned; the hero and the stats scroll beneath it.
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -290,7 +285,6 @@ private fun TeacherHero(
 ) {
     ParadoxoCard(modifier = modifier) {
         Box {
-            // Tonal glow bleeding from the top-right corner (dc `glowStyle`).
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)

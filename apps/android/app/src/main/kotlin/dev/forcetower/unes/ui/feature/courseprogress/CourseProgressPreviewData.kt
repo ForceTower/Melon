@@ -12,9 +12,6 @@ import dev.forcetower.melon.feature.courseprogress.domain.model.CurriculumSupers
 import dev.forcetower.melon.feature.courseprogress.domain.model.CurriculumVersion
 import kotlin.time.Instant
 
-// Preview-only fixture: three períodos of the dc Psicologia scenario, enough
-// to exercise every situation, a stale grid, and an unmeasurable bucket. The
-// live screens never touch this.
 internal object CourseProgressPreviewData {
     private fun entry(
         code: String,
@@ -38,9 +35,6 @@ internal object CourseProgressPreviewData {
         corequisites = corequisites,
     )
 
-    // Three versions of the course: the one the student is bound to (2023.2,
-    // superseded), the current 2025.1 grid, and a retired 2019.1 one — enough
-    // to exercise every standing the picker words.
     private val boundVersion = CurriculumVersion(
         id = "cur-1",
         code = "20232",

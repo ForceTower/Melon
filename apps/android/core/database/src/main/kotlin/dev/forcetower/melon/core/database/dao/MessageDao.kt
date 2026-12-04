@@ -106,8 +106,7 @@ abstract class MessageDao {
     abstract suspend fun getStates(ids: List<String>): List<MessageStateEntity>
 
     // Unread = server hasn't marked it read AND no local overlay has either
-    // (a missing MessageState row counts as unread). Matches iOS
-    // `MirrorStore.messageItem`: read != true && readAt == null.
+    // (a missing MessageState row counts as unread).
     @Query(
         """
         SELECT m.id FROM Message m
@@ -126,8 +125,8 @@ abstract class MessageDao {
     )
     abstract fun observeUnreadCount(): Flow<Int>
 
-    // Latest message head, read or unread — the Overview "recados" tile always
-    // surfaces the most recent message; the unread count drives its badge.
+    // Read or unread — the Overview "recados" tile always surfaces the most
+    // recent message; the unread count drives its badge.
     @Query(
         """
         SELECT m.senderName AS senderName,
@@ -156,10 +155,7 @@ abstract class MessageDao {
     @Upsert
     abstract suspend fun upsertStates(states: List<MessageStateEntity>)
 
-    // Atomically flips readAt to `now` for every currently-unread message,
-    // preserving each existing row's star state. Idempotent: a second
-    // call inside the same `now` window is a no-op because `unreadMessageIds`
-    // already filters them out.
+    // Preserves each existing row's star state.
     @Transaction
     open suspend fun markAllRead(now: String) {
         val ids = unreadMessageIds()

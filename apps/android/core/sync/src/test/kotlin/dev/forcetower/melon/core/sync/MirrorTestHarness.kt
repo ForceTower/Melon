@@ -32,7 +32,6 @@ internal fun contractFixture(path: String): JsonObject =
         testJson.parseToJsonElement(it.readText()).jsonObject
     }
 
-// A real MirrorRepositoryImpl over an in-memory Room mirror and a mock server.
 // The handler gets the repository so it can interleave a second sync with
 // the request it is answering.
 internal fun mirrorTest(

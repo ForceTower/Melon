@@ -21,7 +21,7 @@ internal data class MessageDto(
     // The admin behind an app message; absent for upstream messages and
     // comunicados sent before the server recorded it.
     val authorName: String? = null,
-    // ISO-8601 datetime; persisted as String in Message.timestamp.
+    // ISO-8601 datetime
     val timestamp: String,
     val createdAt: String,
     val read: Boolean,

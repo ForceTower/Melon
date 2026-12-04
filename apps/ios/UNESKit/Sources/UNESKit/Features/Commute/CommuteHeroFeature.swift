@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// Today's class span, in minutes into the day — what decides whether the
-/// hero asks about getting to campus or going home.
 struct CommuteDaySchedule: Equatable, Hashable, Sendable {
     var firstStartMinute: Int?
 
@@ -14,8 +12,6 @@ struct CommuteDaySchedule: Equatable, Hashable, Sendable {
         self.firstStartMinute = firstStartMinute
     }
 
-    /// The leg the student needs next: getting in until the first class
-    /// starts (or noon on a day without classes), going home after that.
     func direction(for plan: CommutePlan, at now: Date, calendar: Calendar = .current) -> TransitDirection? {
         let directions = plan.directions
         guard directions.count > 1 else { return directions.first }
@@ -25,8 +21,6 @@ struct CommuteDaySchedule: Equatable, Hashable, Sendable {
     }
 }
 
-/// The single line under the hero class: when the student's bus passes their
-/// stop. Polls only while Home is on screen.
 @Reducer
 struct CommuteHeroFeature {
     /// The student's own switch (in Ajustes) for those who don't take the bus.
@@ -40,8 +34,7 @@ struct CommuteHeroFeature {
         var schedule = CommuteDaySchedule()
         var direction: TransitDirection?
         var board: TransitStopBoard?
-        /// When the board arrived on this device, so a dead connection can't
-        /// keep a countdown running.
+        /// So a dead connection can't keep a countdown running.
         var boardReceivedAt: Date?
         var loadFailed = false
 
@@ -67,7 +60,6 @@ struct CommuteHeroFeature {
             if plan.isEmpty { direction = nil }
         }
 
-        /// The next arrival worth a glance, skipping buses already gone.
         func headline(now: Date) -> TransitArrival? {
             let outdated = isOutdated(at: now)
             return board?.arrivals.first { $0.latest > now || ($0.phase == .atStop && !outdated) }

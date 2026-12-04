@@ -1,10 +1,3 @@
-//
-//  UNESWatchApp.swift
-//  UNESWatch
-//
-//  Created by João Paulo Santos Sena on 04/07/26.
-//
-
 import FirebaseCore
 import FirebaseCrashlytics
 import SwiftUI
@@ -14,8 +7,7 @@ import UNESKit
 struct UNESWatchApp: App {
     init() {
         // Xcode previews can launch app entry points too — configuring
-        // Firebase there bugs Xcode out, so all of it is skipped (same
-        // guard as the iPhone AppDelegate).
+        // Firebase there bugs Xcode out, so all of it is skipped.
         let environment = ProcessInfo.processInfo.environment
         guard environment["XCODE_RUNNING_FOR_PREVIEWS"] != "1",
               environment["XCODE_RUNNING_FOR_PLAYGROUNDS"] != "1"

@@ -273,7 +273,6 @@ private final class FakeActivities: Sendable {
         entries.value.map(\.activity).filter { arrivalId == nil || $0.attributes.arrivalId == arrivalId }
     }
 
-    /// Token subscriptions still open, i.e. the coordinator still observes it.
     func observerCount(of id: String) -> Int {
         observers.value[id] ?? 0
     }

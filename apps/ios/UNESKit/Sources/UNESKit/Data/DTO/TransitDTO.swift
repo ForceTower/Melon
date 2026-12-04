@@ -1,7 +1,6 @@
 import Foundation
 
-// Wire contracts for `api/transit/*` — mirrors `packages/shared-types/src/transit.ts`
-// in unes-backrooms. Instants are ISO strings with fractional seconds.
+// Instants are ISO strings with fractional seconds.
 
 struct TransitNetworkDTO: Decodable {
     var lines: [TransitLineDTO]
@@ -141,7 +140,7 @@ struct TransitCommutePlanDTO: Decodable {
     var updatedAt: String?
 }
 
-/// `PUT api/transit/plan`. Both keys are always sent: null removes a direction.
+/// Both keys are always sent: null removes a direction.
 struct TransitCommutePlanInputDTO: Encodable, Sendable {
     struct Leg: Encodable, Sendable {
         var stopId: String

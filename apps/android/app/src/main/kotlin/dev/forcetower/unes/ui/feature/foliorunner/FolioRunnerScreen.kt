@@ -52,9 +52,6 @@ import dev.forcetower.unes.designsystem.components.FolioPalette
 import dev.forcetower.unes.designsystem.theme.monoFontFamily
 import kotlin.math.sqrt
 
-// Easter-egg Chrome-dino style runner starring Folio. Reachable from the
-// schedule's `EmptyDay` — long-press the "Nenhuma aula" mascot on a free day to
-// open it as a full-screen route. Mirrors `FolioRunnerView` on iOS.
 @Composable
 internal fun FolioRunnerScreen(
     onClose: () -> Unit,
@@ -70,20 +67,14 @@ internal fun FolioRunnerScreen(
     val duckThresholdPx = with(LocalDensity.current) { 28.dp.toPx() }
     val tapMaxMovementPx = with(LocalDensity.current) { 10.dp.toPx() }
 
-    // Persist the new best when it climbs. Re-keying on `engine.bestScore`
-    // restarts the effect on every change — the body just writes the value.
     LaunchedEffect(engine.bestScore) {
         prefs.edit { putInt(BestScoreKey, engine.bestScore) }
     }
 
-    // Viewport in dp — written by the Canvas's onSizeChanged-equivalent (read
-    // inside the draw scope, since DrawScope is the only place that knows the
-    // pixel size), read by the frame loop to advance the engine.
+    // Written from inside the draw scope, since DrawScope is the only place
+    // that knows the pixel size.
     var viewportDp by remember { mutableStateOf(Size.Zero) }
 
-    // Frame loop. `withFrameNanos` yields the next vsync; we feed dt to the
-    // engine. Engine state mutations are observable, so HUD and overlays
-    // recompose on phase/score, and the Canvas redraws when sceneTick bumps.
     LaunchedEffect(engine) {
         var lastNanos: Long? = null
         while (true) {
@@ -103,10 +94,6 @@ internal fun FolioRunnerScreen(
             .fillMaxSize()
             .background(FolioPalette.cream)
             .pointerInput(engine) {
-                // Single gesture handles both inputs: a stationary press +
-                // release is the jump tap; pulling down past the threshold
-                // puts Folio in a duck for the duration of the touch. Mirrors
-                // iOS DragGesture(minimumDistance: 0).
                 awaitEachGesture {
                     // requireUnconsumed = true so the close button's consume()
                     // properly filters its taps out of the engine's input.

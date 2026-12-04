@@ -71,11 +71,6 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.util.Locale
 
-// Academic-calendar screen — every UEFS-side date the student should know
-// about (deadlines, exams, holidays), with an Agenda / Grade toggle on the
-// app bar, a "próxima ação" mesh hero, category + scope filters, and an M3
-// bottom sheet per event. Pushed from the "Calendário" shortcut on the Me
-// hub. Mirrors the dc `UNES Calendário - Android`.
 @Composable
 internal fun CalendarScreen(
     onBack: () -> Unit,
@@ -146,8 +141,6 @@ private fun CalendarContent(
     val scrollState = rememberScrollState()
     val scrolled by remember { derivedStateOf { scrollState.value > 0 } }
 
-    // The app bar (back + view toggle) stays pinned; the headline and the
-    // agenda/grid scroll beneath it.
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -263,8 +256,6 @@ private fun CalendarContent(
     }
 }
 
-// What the composer was opened with: an entry to edit, or the day a new one
-// should start on.
 private data class ComposerRequest(
     val entry: PersonalEntry?,
     val seedDay: LocalDate,
@@ -589,8 +580,6 @@ private fun SyncFooter(modifier: Modifier = Modifier) {
     )
 }
 
-// Nothing matches the filters. Under "Meus" it turns into the invitation to
-// create the first entry.
 @Composable
 private fun EmptyState(
     isPersonalScope: Boolean,

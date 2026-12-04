@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The offers catalogue: search + segment filter, disciplines grouped by
-/// curriculum period, and the running dock into the grade and the review.
 struct EnrollmentOffersView: View {
     @Bindable var store: StoreOf<EnrollmentOffersFeature>
     @State private var titleProgress: CGFloat = 0
@@ -136,8 +134,6 @@ struct EnrollmentOffersView: View {
 
 }
 
-/// One discipline card of the catalogue: code chip, badges, name, and the
-/// hours/turmas meta line. Picking a turma raises the tinted rail.
 struct EnrollmentOfferRow: View {
     var discipline: EnrollmentDiscipline
     var pickedSection: EnrollmentSection?

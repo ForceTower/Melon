@@ -2,8 +2,7 @@
 import Foundation
 
 enum WatchFormat {
-    /// Whole calendar days from `now` to a "yyyy-MM-dd" stamp; nil when the
-    /// stamp doesn't parse.
+    /// Whole calendar days from `now` to a "yyyy-MM-dd" stamp.
     static func daysUntil(stamp: String, now: Date, calendar: Calendar = .current) -> Int? {
         let parts = stamp.split(separator: "-").compactMap { Int($0) }
         guard parts.count == 3,
@@ -16,8 +15,6 @@ enum WatchFormat {
         ).day
     }
 
-    /// How a grade row dates itself: released grades show the posted date
-    /// ("12 mar"), pending ones how close they are ("em 5 dias").
     static func gradeDate(stamp: String?, now: Date, calendar: Calendar = .current) -> String? {
         guard let stamp else { return nil }
         guard let days = daysUntil(stamp: stamp, now: now, calendar: calendar), days > 0 else {
@@ -29,8 +26,8 @@ enum WatchFormat {
         }
     }
 
-    /// "Hoje · 09:14" — the message-detail timestamp; older messages date
-    /// themselves like everywhere else ("10 abr · 08:45").
+    /// "Hoje · 09:14"; older messages date themselves like everywhere else
+    /// ("10 abr · 08:45").
     static func messageTimestamp(_ date: Date, now: Date, calendar: Calendar = .current) -> String {
         let time = date.formatted(
             .dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).locale(.autoupdatingCurrent)
@@ -58,7 +55,7 @@ enum WatchFormat {
         count == 1 ? .localized(.watchClassCountOne(count)) : .localized(.watchClassCountOther(count))
     }
 
-    /// "3 não lidos" / "Tudo em dia" — the Recados list eyebrow.
+    /// "3 não lidos" / "Tudo em dia".
     static func unreadCount(_ count: Int) -> String {
         switch count {
         case 0: .localized(.messagesDigestAllCaughtUp)

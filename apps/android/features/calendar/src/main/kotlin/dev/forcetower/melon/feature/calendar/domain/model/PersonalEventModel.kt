@@ -2,9 +2,7 @@ package dev.forcetower.melon.feature.calendar.domain.model
 
 import kotlinx.datetime.LocalDate
 
-// A calendar entry the student created themselves. Purely device-local: there
-// is no endpoint behind any of this, and it shares the Calendário timeline with
-// the academic feed.
+// Purely device-local: there is no endpoint behind any of this.
 data class PersonalEvent(
     val id: String,
     val title: String,

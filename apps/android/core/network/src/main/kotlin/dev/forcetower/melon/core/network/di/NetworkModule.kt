@@ -40,9 +40,6 @@ internal object NetworkModule {
     @Singleton
     fun engine(): HttpClientEngine =
         OkHttp.create {
-            // Production trust path is the platform default — we never install a
-            // custom X509TrustManager. The interceptor only runs AFTER OkHttp's
-            // own TLS path has already accepted or rejected the connection.
             config {
                 addInterceptor(TlsDiagnosticInterceptor())
             }
@@ -71,9 +68,8 @@ internal object NetworkModule {
             logger,
         )
 
-    // Contributes the ApiLogWriter into Kermit's writer list — lives here
-    // rather than in LoggingModule because constructing the writer needs
-    // MachineIdSource + MachineIdInterceptor, which are network concerns
+    // Lives here rather than in LoggingModule because constructing the writer
+    // needs MachineIdSource + MachineIdInterceptor, which are network concerns
     // that core/logging can't see without a dep cycle.
     @Provides
     @Singleton

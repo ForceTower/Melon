@@ -219,7 +219,6 @@ struct CourseProgressView: View {
         .padding(EdgeInsets(top: 6, leading: 12, bottom: 4, trailing: 12))
     }
 
-    /// Faint rose mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .rose, intensity: 0.5)
             .frame(height: 300)
@@ -400,8 +399,6 @@ struct CourseProgressFlowchartCard: View {
     }
 }
 
-/// One thin bar per discipline, one column per período — the whole course
-/// at a glance.
 struct CurriculumMiniMap: View {
     var progress: CourseProgress
 

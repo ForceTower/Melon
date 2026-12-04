@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The filled v2 CTA: 54pt tall, continuous 16pt corners, presses to 97%.
 struct UNESButtonStyle: ButtonStyle {
     enum Tone {
         /// Ink on surface — the standard CTA (flips in dark mode).
@@ -8,9 +7,7 @@ struct UNESButtonStyle: ButtonStyle {
         /// Fixed light paper on always-dark screens.
         case light
         case accent
-        /// Translucent blur chip on always-dark screens.
         case glass
-        /// Quiet secondary on surface screens.
         case neutral
     }
 
@@ -78,7 +75,6 @@ extension ButtonStyle where Self == UNESButtonStyle {
     static var unesNeutral: UNESButtonStyle { UNESButtonStyle(tone: .neutral) }
 }
 
-/// Standard CTA label: text with the trailing arrow.
 struct UNESButtonLabel: View {
     var text: LocalizedStringResource
 

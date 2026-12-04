@@ -35,7 +35,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.overview.OverviewFixtures
 import dev.forcetower.unes.ui.feature.overview.OverviewMessagePreview
 
-// "Mensagens" section — header with unread badge + the latest unread message.
 @Composable
 internal fun MessagesPreview(
     data: OverviewMessagePreview,

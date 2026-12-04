@@ -46,11 +46,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.designsystem.theme.monoFontFamily
 import dev.forcetower.unes.ui.feature.licenses.LicenseBreakdown
 
-// "Código aberto" hero — the M3 container that opens the screen: total package
-// count, the volunteer glyph, a one-line thank-you, then a segmented M3
-// distribution bar with a legend. Mirrors the dc `LicensesScreen` hero. The bar
-// grows in from the left on first appear (barGrow); segments are weighted by
-// each family's share of the bundled set.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun LicensesHero(
@@ -77,7 +72,6 @@ internal fun LicensesHero(
             .background(heroBg)
             .border(1.dp, line, shape),
     ) {
-        // Soft accent glow bleeding in from the top-right corner.
         Box(
             modifier = Modifier
                 .align(Alignment.TopEnd)

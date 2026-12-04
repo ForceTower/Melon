@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// One timeline row: the start/end time rail on the left and the tappable
-/// class card. The card fills with the discipline color while the class is
-/// in progress; finished classes fade out.
 struct ScheduleClassRow: View {
     let cls: ScheduleClass
     let state: ScheduleClassState

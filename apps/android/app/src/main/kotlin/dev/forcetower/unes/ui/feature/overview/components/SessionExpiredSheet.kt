@@ -52,9 +52,8 @@ import dev.forcetower.unes.ui.feature.onboarding.login.LoginIntent
 import dev.forcetower.unes.ui.feature.onboarding.login.LoginViewModel
 
 /**
- * Sign back in without losing the app: the refresh token was spent, but the
- * local mirror is intact, so this swaps the tokens in place instead of routing
- * through logout. Reuses [LoginViewModel] at sheet scale.
+ * The refresh token was spent, but the local mirror is intact, so this swaps
+ * the tokens in place instead of routing through logout.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

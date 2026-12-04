@@ -7,10 +7,9 @@ import dev.forcetower.melon.core.sync.domain.repository.MirrorRepository
 import dev.forcetower.melon.core.sync.domain.repository.SyncStateRepository
 import javax.inject.Inject
 
-// Initial / onboarding pull: profile + full semester list + every semester's
-// payload. Serial on purpose — server filters by the caller's student and
-// backfill ordering matters less than bounded concurrency at this scale.
-// Flips `onboardingComplete` on success so subsequent app launches take the
+// Serial on purpose — server filters by the caller's student and backfill
+// ordering matters less than bounded concurrency at this scale. Flips
+// `onboardingComplete` on success so subsequent app launches take the
 // incremental path via RefreshSessionUseCase.
 class FullSyncUseCase @Inject internal constructor(
     private val mirror: MirrorRepository,

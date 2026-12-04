@@ -1,15 +1,13 @@
 import ComposableArchitecture
 import Foundation
 
-/// The Home ("Hoje") screen surface. The mirror is the source of truth:
-/// `observe` streams the local snapshot on subscription and after every write
-/// that changes it, `refresh` rewrites the mirror from upstream (landing
-/// through `observe`), and `cached` is a one-shot local read for recomputing
-/// time-derived pieces while offline.
+/// The mirror is the source of truth: `observe` streams the local snapshot on
+/// subscription and after every write that changes it, `refresh` rewrites the
+/// mirror from upstream (landing through `observe`), and `cached` is a
+/// one-shot local read for recomputing time-derived pieces while offline.
 @DependencyClient
 struct HomeRepository: Sendable {
-    /// The overview as mirrored on disk; nil until the first successful
-    /// refresh lands.
+    /// Nil until the first successful refresh lands.
     var cached: @Sendable (_ now: Date) async throws -> CachedHomeOverview?
     var refresh: @Sendable (_ now: Date) async throws -> Void
     var observe: @Sendable () -> AsyncStream<CachedHomeOverview> = { .finished }

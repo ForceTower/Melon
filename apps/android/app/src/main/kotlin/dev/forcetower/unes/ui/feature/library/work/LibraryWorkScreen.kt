@@ -109,12 +109,6 @@ import kotlin.time.Instant
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// Work detail (dc `BibliotecaScreen` "detalhe" scenarios): the availability
-// answer card, where-on-the-shelf with the copyable call number, copies
-// grouped per branch+volume, the collapsible catalogue record, subject/author
-// jumps into new searches, and the ABNT reference. The record itself arrives
-// in-memory from the shared ViewModel; only the availability consultation
-// hits the network here.
 @Composable
 internal fun LibraryWorkScreen(
     workId: String,
@@ -240,7 +234,6 @@ private fun WorkContent(
             .verticalScroll(scrollState)
             .padding(bottom = bottomInset + 48.dp),
     ) {
-        // Hero
         Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
             LibraryTypeTag(work = work)
             Text(
@@ -266,7 +259,6 @@ private fun WorkContent(
             }
         }
 
-        // Author chips → new author-scoped search.
         if (work.authors.isNotEmpty()) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -306,7 +298,6 @@ private fun WorkContent(
             }
         }
 
-        // Meta line: year · edition · language.
         val year = work.year
         val meta = listOfNotNull(
             (year as? LibraryYear.Year)?.text,
@@ -326,7 +317,6 @@ private fun WorkContent(
                 .padding(top = 10.dp),
         )
 
-        // The answer card.
         Column(
             modifier = Modifier
                 .padding(horizontal = 20.dp)
@@ -342,7 +332,6 @@ private fun WorkContent(
             )
         }
 
-        // Where on the shelf.
         LibrarySectionLabel(
             text = stringResource(R.string.library_detail_where_label),
             modifier = Modifier
@@ -451,7 +440,6 @@ private fun WorkContent(
             }
         }
 
-        // Copies per branch + volume.
         Row(
             verticalAlignment = Alignment.Bottom,
             modifier = Modifier
@@ -503,7 +491,6 @@ private fun WorkContent(
             }
         }
 
-        // Catalogue record (ficha).
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
@@ -589,7 +576,6 @@ private fun WorkContent(
             }
         }
 
-        // Subjects → new subject-scoped search.
         if (work.subjects.isNotEmpty()) {
             LibrarySectionLabel(
                 text = stringResource(R.string.library_detail_subjects_label),
@@ -629,7 +615,6 @@ private fun WorkContent(
             }
         }
 
-        // ABNT reference.
         LibrarySectionLabel(
             text = stringResource(R.string.library_detail_reference_label),
             modifier = Modifier
@@ -677,7 +662,6 @@ private fun WorkContent(
             }
         }
 
-        // Identifier chips.
         Row(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier
@@ -713,7 +697,6 @@ private fun WorkContent(
             )
         }
 
-        // The honest footer about the raw record.
         Text(
             text = stringResource(R.string.library_detail_raw_note, work.rawTitle) +
                 (
@@ -730,8 +713,6 @@ private fun WorkContent(
     }
 }
 
-// The verdict card: skeleton → down / verdict + sub + stale note, with the
-// freshness stamp and Atualizar pinned to its footer.
 @Composable
 private fun AnswerCard(
     work: LibraryWork,
@@ -899,8 +880,7 @@ private fun AnswerCard(
     }
 }
 
-// Copies aggregated by branch + per-copy call number: a single title can
-// carry 122 physical copies — a flat list of 122 rows is useless.
+// A single title can carry 122 physical copies — a flat list of 122 rows is useless.
 private data class CopyGroup(
     val branch: LibraryBranch,
     val callNumber: String,

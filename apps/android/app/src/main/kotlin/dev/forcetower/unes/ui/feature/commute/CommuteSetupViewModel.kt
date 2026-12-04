@@ -24,14 +24,11 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-// The three setup steps — direction, stop, lines — share one session, the
-// Android analogue of iOS `CommuteSetupDraft` threaded through
-// `CommuteDirectionFeature` / `CommuteStopPickerFeature` / `CommuteLinesFeature`.
+// The three setup steps — direction, stop, lines — share one session.
 // Activity-scoped like the enrollment flow: the steps are sibling pushes that
 // read and write the same draft without serialized payloads.
 internal enum class CommuteLocationStatus { Idle, Locating, Denied, Unavailable }
 
-// What the lines step for one direction shows.
 internal sealed interface CommuteLinesStatus {
     data object Loading : CommuteLinesStatus
 
@@ -47,27 +44,22 @@ internal sealed interface CommuteLinesStatus {
 }
 
 internal data class CommuteSetupUiState(
-    // The saved plan being edited; empty on a first setup.
     val existing: CommutePlan = CommutePlan(),
-    // The directions chosen on the first screen, in catalog order.
+    // In catalog order.
     val directions: List<TransitDirection> = listOf(TransitDirection.ToCampus),
-    // The legs saved so far on this pass.
     val draft: CommutePlan = CommutePlan(),
     val network: TransitNetwork? = null,
     val networkFailed: Boolean = false,
-    // Stop step.
     val query: String = "",
     val selectedStopId: String? = null,
     val userLocation: GeoPoint? = null,
     val location: CommuteLocationStatus = CommuteLocationStatus.Idle,
-    // Lines step, per direction.
     val linesDirection: TransitDirection? = null,
     val linesStop: TransitStop? = null,
     val selectedLines: List<String> = emptyList(),
     val walkMinutes: Int = 5,
     val saving: Boolean = false,
     val saveFailed: Boolean = false,
-    // Removal, offered on the direction step while editing.
     val removeConfirmOpen: Boolean = false,
     val removing: Boolean = false,
     val removeFailed: Boolean = false,
@@ -79,15 +71,11 @@ internal data class CommuteSetupUiState(
             (if (TransitDirection.ToCampus in directions) 2 else 0) +
             (if (TransitDirection.FromCampus in directions) 1 else 0)
 
-    // The step number of the lines screen for `direction`.
     fun linesStep(direction: TransitDirection): Int = if (direction == TransitDirection.ToCampus) 3 else totalSteps
 
-    // The direction still waiting for its lines after `direction`, if any.
     fun directionAfter(direction: TransitDirection): TransitDirection? =
         directions.getOrNull(directions.indexOf(direction) + 1)
 
-    // Boarding stops, narrowed by the search, sorted by distance after an
-    // explicit location request and otherwise led by the saved stop.
     val stops: List<TransitStop>
         get() {
             val network = network ?: return emptyList()
@@ -107,7 +95,6 @@ internal data class CommuteSetupUiState(
     val selectedStop: TransitStop?
         get() = network?.boardingStops(TransitDirection.ToCampus)?.firstOrNull { it.id == selectedStopId }
 
-    // Lines whose route in the current lines direction stops at the stop.
     val servingLines: List<String>
         get() {
             val network = network ?: return emptyList()
@@ -159,8 +146,6 @@ internal sealed interface CommuteSetupIntent : UiIntent {
     data object RemoveDismissed : CommuteSetupIntent
     data object RemoveConfirmed : CommuteSetupIntent
     data object RemoveFailureDismissed : CommuteSetupIntent
-
-    // Stop step.
     data object OpenStop : CommuteSetupIntent
     data class QueryChanged(
         val query: String,
@@ -171,8 +156,6 @@ internal sealed interface CommuteSetupIntent : UiIntent {
     data object LocateMe : CommuteSetupIntent
     data object LocationDenied : CommuteSetupIntent
     data object ContinueFromStop : CommuteSetupIntent
-
-    // Lines step.
     data class OpenLines(
         val direction: TransitDirection,
     ) : CommuteSetupIntent
@@ -186,15 +169,11 @@ internal sealed interface CommuteSetupIntent : UiIntent {
     data object SaveFailureDismissed : CommuteSetupIntent
 }
 
-// Where the flow goes next; the shell turns these into pushes, like iOS
-// `CommutePath.route`.
 internal sealed interface CommuteSetupEffect : UiEffect {
     data object GoToStop : CommuteSetupEffect
     data class GoToLines(
         val direction: TransitDirection,
     ) : CommuteSetupEffect
-
-    // The plan was saved: the setup steps give way to its board.
     data class Finished(
         val plan: CommutePlan,
         val direction: TransitDirection,
@@ -322,8 +301,7 @@ internal class CommuteSetupViewModel @Inject constructor(
     }
 
     // Leaving campus has a single boarding stop, so that direction comes
-    // straight here. The lines prefill from this pass's draft, then the saved
-    // leg when it is for the same stop, then every line that serves it.
+    // straight here.
     private fun openLines(direction: TransitDirection) {
         setState {
             val stop = if (direction == TransitDirection.ToCampus) selectedStop else network?.campusDepartureStop

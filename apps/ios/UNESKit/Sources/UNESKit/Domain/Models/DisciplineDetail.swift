@@ -1,8 +1,7 @@
 import Foundation
 
-/// Everything the discipline detail screen renders, built from the mirrored
-/// semester snapshot. Time-derived fields (grade countdowns, past lectures)
-/// are classified at mapping time so the whole screen shares one clock.
+/// Time-derived fields (grade countdowns, past lectures) are classified at
+/// mapping time so the whole screen shares one clock.
 struct DisciplineDetail: Equatable, Sendable {
     /// Discipline id — pairs with `semesterId` to address the mirror scope.
     var id: String
@@ -12,13 +11,12 @@ struct DisciplineDetail: Equatable, Sendable {
     /// Owning department as sent upstream, e.g. "Departamento de Ciências
     /// Exatas" — display through `DisciplinesFormat.departmentLabel`.
     var department: String?
-    /// Upstream "ementa" — the syllabus text.
     var ementa: String?
     var teacherName: String?
     var hours: Int
     /// Class-hours of absence, discipline-wide (shared across groups).
     var missedHours: Int
-    /// Enrolled groups (theory first). More than one enables the group filter.
+    /// Theory first.
     var groups: [DisciplineDetailGroup] = []
     /// Grade sections after cross-group dedup: one merged section (nil
     /// `groupCode`, visible under every filter) when the groups share the
@@ -38,12 +36,10 @@ struct DisciplineDetail: Equatable, Sendable {
     var approved: Bool?
     var wentToFinals: Bool = false
     var colorIndex: Int = 0
-    /// When the mirror last applied a successful refresh.
     var syncedAt: Date?
 }
 
 struct DisciplineDetailGroup: Equatable, Sendable, Identifiable {
-    /// Class id.
     var id: String
     /// SAGRES group name, e.g. "T01" / "T01P01".
     var code: String?
@@ -78,7 +74,6 @@ struct DisciplineDetailGrade: Equatable, Sendable, Identifiable {
 
 struct DisciplineLecture: Equatable, Sendable, Identifiable {
     var id: String
-    /// Owning group code, for the group filter.
     var groupCode: String?
     /// yyyy-MM-dd; nil when not yet scheduled.
     var date: String?
@@ -91,7 +86,6 @@ struct DisciplineAttachment: Equatable, Sendable, Identifiable {
     var id: String
     var name: String
     var url: String
-    /// Owning group code, for the group filter and the group chip.
     var groupCode: String?
     /// Date of the lecture the material was posted under (yyyy-MM-dd).
     var lectureDate: String?
@@ -102,8 +96,6 @@ struct DisciplineAttachment: Equatable, Sendable, Identifiable {
 extension DisciplineDetail {
     var hasMultipleGroups: Bool { groups.count > 1 }
 
-    /// In the Prova Final window: the exam row exists but neither its grade
-    /// nor the upstream verdict landed yet — the state the finals card shows.
     var isAwaitingFinalExam: Bool {
         hasPendingFinalExam && approved == nil
     }
@@ -112,8 +104,6 @@ extension DisciplineDetail {
         finalExam != nil && finalExam?.value == nil
     }
 
-    /// Upstream closed the discipline after the Prova Final — the hero leads
-    /// with the posted closing mean and verdict instead of the partial math.
     /// Never inferred locally: upstream owns the final state (its posted
     /// `finalGrade` is a live mean even *while* the finals are pending).
     var finalsResolved: Bool {
@@ -136,8 +126,6 @@ extension DisciplineDetail {
         )
     }
 
-    /// Sections visible under a group filter; the merged section (nil
-    /// `groupCode`) shows under every filter.
     func sections(forGroup code: String?) -> [DisciplineGradeSection] {
         guard let code else { return sections }
         return sections.filter { $0.groupCode == code || $0.groupCode == nil }
@@ -157,8 +145,6 @@ extension DisciplineDetail {
         return attachments.filter { $0.groupCode == code || $0.groupCode == nil }
     }
 
-    /// True when upstream sent no usable weights or a single weight value —
-    /// the "peso igual" caption on the grades card.
     var hasEqualWeights: Bool {
         let weights = sections.flatMap(\.grades).compactMap(\.weight)
         return Set(weights).count <= 1
@@ -170,10 +156,7 @@ extension DisciplineDetail {
         )
     }
 
-    /// The mean needed on each pending evaluation for the period to close at
-    /// `target`, weight-aware. Nil when nothing was released yet or nothing
-    /// is pending; clamped at 0 once the target is already secured. Values
-    /// above 10 are unreachable — the caller decides how to say so.
+    /// Values above 10 are unreachable — the caller decides how to say so.
     static func neededOnPending(of grades: [DisciplineDetailGrade], target: Double = 7) -> Double? {
         let released = grades.filter { $0.value != nil }
         let pending = grades.filter { $0.value == nil }
@@ -279,9 +262,6 @@ extension DisciplineDetail {
         )
     }
 
-    /// A discipline in the Prova Final — the GRAFOS shape from the design.
-    /// `resolved` fills in the exam grade, the state where the finals card
-    /// gives way to the Prova Final grades section.
     static func previewFinals(now: Date = .now, resolved: Bool = false) -> DisciplineDetail {
         func stamp(daysFromNow: Int) -> String {
             Calendar.current.date(byAdding: .day, value: daysFromNow, to: now)!.dayStamp
@@ -335,8 +315,6 @@ extension DisciplineDetail {
         )
     }
 
-    /// A theory + practice discipline with genuinely distinct grade sets —
-    /// the FIS2 shape from the design.
     static func previewMultiGroup(now: Date = .now) -> DisciplineDetail {
         func stamp(daysFromNow: Int) -> String {
             Calendar.current.date(byAdding: .day, value: daysFromNow, to: now)!.dayStamp

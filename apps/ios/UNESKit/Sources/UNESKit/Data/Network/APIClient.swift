@@ -3,7 +3,6 @@ import Foundation
 
 private let log = Log.scoped("APIClient")
 
-/// Production origin of the separate Melon backend (`unes-backrooms`).
 enum MelonAPI {
     /// Debug builds honor a `debug_api_base_url` UserDefaults override so a
     /// simulator can point at a local api/proxy:
@@ -25,17 +24,12 @@ struct APIRequest: Sendable {
     var path: String
     var query: [URLQueryItem] = []
     var body: Data?
-    /// Content-Type sent alongside `body`; JSON unless a caller (multipart
-    /// upload) says otherwise.
     var contentType = "application/json"
     var authorization: APIAuthorization = .session
 }
 
-/// How a request authenticates against the Melon backend.
 enum APIAuthorization: Equatable, Sendable {
-    /// Bearer token from the persisted session — the default.
     case session
-    /// No Authorization header (login, passkey handshake).
     case unauthenticated
     /// Explicit token, for the window where a token exists but no session
     /// does yet (legacy-app migration).
@@ -47,7 +41,6 @@ struct APIClient: Sendable {
     var send: @Sendable (_ request: APIRequest) async throws -> Data
 }
 
-/// Every API response is wrapped in `{ ok, message, data, error }`.
 private struct APIEnvelope<T: Decodable>: Decodable {
     let ok: Bool
     let message: String?
@@ -81,12 +74,10 @@ extension APIClient {
         return try Self.unwrap(await send(request))
     }
 
-    /// POST without a payload on either side (e.g. `api/me/ping`).
     func post(to path: String) async throws {
         _ = try await send(APIRequest(method: "POST", path: path))
     }
 
-    /// POST whose response carries no data payload (e.g. token registration).
     func post(to path: String, query: [URLQueryItem] = [], body: some Encodable & Sendable) async throws {
         _ = try await send(APIRequest(
             method: "POST",
@@ -109,7 +100,6 @@ extension APIClient {
         return try Self.unwrap(await send(request))
     }
 
-    /// PATCH whose response carries no data payload.
     func patch(at path: String, query: [URLQueryItem] = [], body: some Encodable & Sendable) async throws {
         _ = try await send(APIRequest(
             method: "PATCH",
@@ -136,18 +126,14 @@ extension APIClient {
         try Self.unwrap(await send(APIRequest(method: "PUT", path: path)))
     }
 
-    /// DELETE whose response carries a data payload (e.g. the rebuilt
-    /// curriculum after clearing a manual version).
     func delete<T: Decodable>(_ type: T.Type = T.self, _ path: String) async throws -> T {
         try Self.unwrap(await send(APIRequest(method: "DELETE", path: path)))
     }
 
-    /// DELETE whose response carries no data payload.
     func delete(_ path: String, query: [URLQueryItem] = []) async throws {
         _ = try await send(APIRequest(method: "DELETE", path: path, query: query))
     }
 
-    /// DELETE with a request body (e.g. push identifier removal).
     func delete(_ path: String, body: some Encodable & Sendable) async throws {
         _ = try await send(APIRequest(
             method: "DELETE",

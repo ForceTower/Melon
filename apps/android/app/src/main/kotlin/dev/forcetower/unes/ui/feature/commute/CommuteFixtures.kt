@@ -23,9 +23,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 
-// The design's scenario — boarding the 087 at Av. Maria Quitéria, 3203 on a
-// weekday morning — laid out relative to `now` for previews (iOS
-// `TransitFixtures`). Every stop, id and time is invented.
+// Every stop, id and time is invented.
 internal object CommuteFixtures {
     const val MY_STOP_ID = "3203"
     const val CAMPUS_DEPARTURE_STOP_ID = "2452"

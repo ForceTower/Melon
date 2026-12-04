@@ -54,10 +54,6 @@ import dev.forcetower.unes.ui.feature.calendar.color
 import dev.forcetower.unes.ui.feature.calendar.icon
 import java.util.Locale
 
-// Tonal event card shared by the agenda list and the grid's selected-day
-// list: date gutter (agenda only) + filled category tile + eyebrow / title /
-// countdown + trailing chevron. Tapping opens the event sheet. Mirrors
-// `mkEvent` rows in the dc `CalendarScreen`.
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
 internal fun CalEventRow(
@@ -246,8 +242,6 @@ private fun DateColumn(
     }
 }
 
-// 38dp filled tile carrying the category glyph — shared shape with the sheet's
-// 42dp header tile.
 @Composable
 internal fun CategoryTile(
     event: CalendarEvent,
@@ -289,8 +283,7 @@ internal fun CategoryTile(
     }
 }
 
-// Relative sentence under the row title — "em 12 dias", "termina hoje",
-// "há 3 dias". Mirrors `countdown()` in the dc.
+// "em 12 dias", "termina hoje", "há 3 dias".
 @Composable
 internal fun eventCountdownLabel(event: CalendarEvent): String {
     val today = CalendarMath.today

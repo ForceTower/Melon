@@ -133,7 +133,6 @@ struct ReadyView: View {
     }
 }
 
-/// Check stroke that draws itself after `delay`, mirroring the CSS keyframes.
 private struct DelayedCheck: View {
     let delay: Double
     let duration: Double

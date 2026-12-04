@@ -2,12 +2,6 @@ import AppIntents
 import CoreSpotlight
 import UNESKit
 
-/// The `CSSearchableIndex` boundary — everything up to it (observation,
-/// coalescing, diffing, the persisted ledger) runs in UNESKit through
-/// `SpotlightSupport`; this type only turns projections into entities and
-/// hands them to Apple's index. On iOS 27 the calendar-shaped kinds and
-/// messages are written as schema entities (Siri AI understands those);
-/// the OS-major key in the ledger re-indexes everything after an upgrade.
 struct UNESSpotlightIndexer: SpotlightIndexWriter {
     func index(_ batch: SpotlightIndexBatch) async throws {
         let index = CSSearchableIndex.default()

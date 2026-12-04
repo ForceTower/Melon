@@ -37,7 +37,6 @@ internal class RestoreCredentialClient @Inject constructor(
             checkNotNull(response as? CreateRestoreCredentialResponse) { "unexpected ${response.type}" }.responseJson
         }
 
-    // Null when this device holds no restore key.
     suspend fun get(requestJson: String): String? =
         translated {
             val request = GetCredentialRequest(listOf(GetRestoreCredentialOption(requestJson)))
@@ -87,7 +86,6 @@ internal class RestoreCredentialClient @Inject constructor(
     sealed class RestoreCredentialException(
         cause: Throwable,
     ) : Exception(cause) {
-        // No Play services build that implements restore credentials.
         class Unsupported(
             cause: Throwable,
         ) : RestoreCredentialException(cause)

@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Configurações, end to end: the credential vault, the theme picker, grade
-/// privacy with its live lock-screen mock, and the nine notification
-/// switches. The inline nav title fades in as the large header scrolls away.
 struct SettingsView: View {
     let store: StoreOf<SettingsFeature>
     @State private var titleProgress: CGFloat = 0
@@ -245,7 +242,6 @@ struct SettingsView: View {
         )
     }
 
-    /// Faint cool mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .cool, intensity: 0.5)
             .frame(height: 320)

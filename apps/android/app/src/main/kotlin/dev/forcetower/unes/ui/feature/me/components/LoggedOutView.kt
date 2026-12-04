@@ -38,11 +38,6 @@ import dev.forcetower.unes.designsystem.foundation.fadeUpOnAppear
 import dev.forcetower.unes.designsystem.theme.melon
 import java.util.Locale
 
-// Goodbye screen rendered in place of the Me hub once the logout flow lands
-// in `LogoutStep.LoggedOut` — dc `EuScreen` "out" step. Magenta/coral mesh
-// halo bleeding off the top into the page background, accent eyebrow, bold
-// farewell with the user's first name in accent, a "dados limpos" reassurance
-// card, and an ink CTA that flips the state machine back to `Idle`.
 @Composable
 internal fun LoggedOutView(
     firstName: String,
@@ -56,8 +51,8 @@ internal fun LoggedOutView(
             .fillMaxSize()
             .background(pageBg),
     ) {
-        // Ambient mesh — bleeds off the top into the page background so
-        // there's no visible seam where the gradient stops. Behind everything.
+        // Bleeds off the top into the page background so there's no visible
+        // seam where the gradient stops.
         Box(
             modifier = Modifier
                 .fillMaxWidth()

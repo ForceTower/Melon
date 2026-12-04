@@ -1,19 +1,14 @@
 import ComposableArchitecture
 import Foundation
 
-/// The fluxograma: the curriculum grid through three lenses — one page per
-/// período (default), the whole-course map, and the side-by-side grid — plus
-/// the discipline sheet and the prerequisite trail highlight. Receives the
-/// mirrored payload from the progress screen, so it renders offline; the
-/// observation keeps it current while open.
+/// Receives the mirrored payload from the progress screen, so it renders
+/// offline; the observation keeps it current while open.
 @Reducer
 struct CurriculumFlowFeature {
     enum Lens: String, Equatable, Sendable, CaseIterable {
         case periods, map, grid
     }
 
-    /// The prerequisite chain being highlighted: everything not in `codes`
-    /// dims, `focus` gets the ring.
     struct Trail: Equatable, Sendable {
         var focus: String
         var codes: Set<String>
@@ -25,7 +20,6 @@ struct CurriculumFlowFeature {
         var lens: Lens = .periods
         var selectedPeriod: Int
         var trail: Trail?
-        /// The discipline whose sheet is open, by code.
         var presentedEntryCode: String?
         var togglingCompletionCode: String?
         @Presents var alert: AlertState<Never>?

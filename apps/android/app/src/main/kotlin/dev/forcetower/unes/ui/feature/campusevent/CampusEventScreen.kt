@@ -88,10 +88,6 @@ import java.time.ZoneId
 import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 
-// The campus-event hub (dc `SiecompScreen`, iOS `CampusEventView`): header,
-// phase-aware mesh hero, quick links into the detail screens and the
-// day-by-day schedule with an audience filter. The fullscreen welcome reveal
-// overlays everything the first time an event edition is opened.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CampusEventScreen(
@@ -167,7 +163,6 @@ internal fun CampusEventScreen(
     }
 }
 
-// Faint warm mesh washing down from behind the large title.
 @Composable
 private fun AmbientWash() {
     val background = MaterialTheme.colorScheme.background
@@ -339,10 +334,6 @@ private fun Header(
     }
 }
 
-// MARK: Hero
-
-// Phase-aware dark hero: countdown before the event, day progress and the
-// live/next activity while it runs, thanks + stats after.
 @Composable
 private fun CampusEventHubHero(
     event: CampusEvent,
@@ -528,8 +519,6 @@ private fun CampusEventHubHero(
     }
 }
 
-// MARK: Quick links
-
 @Composable
 private fun QuickLinks(
     event: CampusEvent,
@@ -636,7 +625,6 @@ private fun QuickTile(
             .campusEventCard()
             .clickable(onClick = data.onTap),
     ) {
-        // Soft tinted glow bleeding off the top-right corner.
         Box(
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -681,8 +669,6 @@ private fun Modifier.offsetGlow(tone: Color): Modifier =
                 colors = listOf(tone.copy(alpha = 0.13f), Color.Transparent),
             ),
         )
-
-// MARK: Schedule
 
 @Composable
 private fun Schedule(
@@ -811,7 +797,6 @@ private fun Schedule(
     }
 }
 
-// One pill of the day strip: weekday, day number and a today/dot marker.
 @Composable
 private fun DayTab(
     day: CampusEventDay,
@@ -916,7 +901,6 @@ private fun AudienceFilter(
     )
 }
 
-// One schedule entry: time column, category rail, badges + title + venue.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ActivityRow(
@@ -941,10 +925,8 @@ private fun ActivityRow(
                 .background(if (isNow) tone.copy(alpha = 0.07f) else Color.Transparent)
                 .alpha(if (isPast) 0.55f else 1f),
         ) {
-            // Category rail — spans the row's final height like the dc
-            // design's `align-items: stretch` bar. Drawn as an overlay
-            // because `height(IntrinsicSize.Min)` under-measured the row
-            // when the badge FlowRow wrapped, clipping the content.
+            // Category rail drawn as an overlay because `height(IntrinsicSize.Min)`
+            // under-measured the row when the badge FlowRow wrapped, clipping the content.
             Box(
                 modifier = Modifier
                     .matchParentSize()
@@ -989,8 +971,7 @@ private fun ActivityRow(
                 Spacer(Modifier.width(railWidth))
 
                 Column(modifier = Modifier.weight(1f)) {
-                    // Badges wrap like the design's `flex-wrap` row — three chips
-                    // (category + audience + AGORA) can overflow narrow rows.
+                    // Three chips (category + audience + AGORA) can overflow narrow rows.
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp),

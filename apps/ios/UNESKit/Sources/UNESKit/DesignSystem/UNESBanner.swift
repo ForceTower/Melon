@@ -1,15 +1,11 @@
 import SwiftUI
 
-/// Status tones for inline callouts — dark-readable like the discipline palette.
 enum UNESBannerTone {
     static let danger = UNESColor.readable(0xE85D4E)
     static let warn = UNESColor.readable(0xD9852E)
     static let ok = UNESColor.readable(0x2F9E5E)
 }
 
-/// Tonal inline callout: icon disc, optional title, free-form body and an
-/// optional inline action. Used for the matrícula warnings and the
-/// session-expired notice on Hoje.
 struct UNESBanner<Content: View>: View {
     enum Tone {
         case danger, warn, info, neutral
@@ -19,7 +15,6 @@ struct UNESBanner<Content: View>: View {
     var title: String?
     var action: String?
     var onAction: (() -> Void)?
-    /// Replaces the tone's default symbol.
     var symbol: String?
     @ViewBuilder var content: Content
 

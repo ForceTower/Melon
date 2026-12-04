@@ -54,10 +54,8 @@ internal class MirrorRepositoryImpl @Inject constructor(
                 is Outcome.Err -> mapped
                 is Outcome.Ok -> {
                     val payload = mapped.value
-                    // Preserve existing user row via `updateProfile` to avoid
-                    // nulling fields session wrote (e.g., imageUrl from login) if
-                    // the server later carries a null. Profile is the authority
-                    // here though, so straight upsert is acceptable too.
+                    // Profile is the authority here, so a straight upsert is
+                    // acceptable even if it nulls fields session wrote (e.g., imageUrl).
                     userDao.upsert(payload.user.toEntity())
                     payload.course?.let { studentDao.upsertCourse(it.toEntity()) }
                     studentDao.upsertStudent(payload.student.toEntity(payload.lastSyncCompletedAt))
@@ -75,11 +73,8 @@ internal class MirrorRepositoryImpl @Inject constructor(
                 is Outcome.Err -> mapped
                 is Outcome.Ok -> {
                     val items = mapped.value.semesters
-                    // Upsert the semester rows so the client has the list even
-                    // before fetching full payloads. Scoped subtree (disciplines,
-                    // classes, grades) lands on each per-semester fetch. The list
-                    // never carries `appliedDirtyAt` — keep the stamp the last
-                    // payload apply wrote.
+                    // The list never carries `appliedDirtyAt` — keep the stamp
+                    // the last payload apply wrote.
                     val appliedById = semesterDao.listAll().associate { it.id to it.appliedDirtyAt }
                     semesterDao.upsertAll(items.map { it.toEntity().copy(appliedDirtyAt = appliedById[it.id]) })
                     semesterDao.deleteMissing(items.map { it.id })
@@ -163,8 +158,7 @@ internal class MirrorRepositoryImpl @Inject constructor(
                     val attachmentsCount = page.messages.sumOf { it.attachments.size }
                     // Server-merged read/starred land on the Message row itself;
                     // the local MessageState overlay is deliberately left alone so
-                    // sync never resurrects an unread dot (matches iOS
-                    // `MirrorStore.upsertMessages`).
+                    // sync never resurrects an unread dot.
                     messageDao.applyMessagePage(
                         messages = page.messages.map { it.toEntity() },
                         scopes = page.messages.flatMap { msg -> msg.scopes.map { it.toEntity(msg.id) } },
@@ -240,15 +234,10 @@ internal class MirrorRepositoryImpl @Inject constructor(
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (ex: SerializationException) {
-            // Response envelope didn't match the expected DTO shape — most often a
-            // backend field drift that wasn't mirrored in the DTOs. Surface
-            // the concrete exception so we don't guess at the schema mismatch.
+            // Most often a backend field drift that wasn't mirrored in the DTOs.
             log.e(throwable = ex) { "$op serialization failure" }
             Outcome.Err(SyncError.Unexpected)
         } catch (ex: Throwable) {
-            // All other throwables land here as `NoConnection` — transport
-            // failures, Ktor body-parse errors, etc. Log with the real cause so
-            // failures are diagnosable from logcat.
             log.w(throwable = ex) { "$op transport failure" }
             Outcome.Err(SyncError.NoConnection)
         }
@@ -260,10 +249,8 @@ internal class MirrorRepositoryImpl @Inject constructor(
         val statusCode = response.status.value
         return when (statusCode) {
             in 200..299 -> {
-                // Body-decode failures (schema drift, type mismatch, etc.)
-                // propagate to `callNetwork`, which logs + classifies them —
-                // SerializationException → Unexpected, everything else →
-                // NoConnection. Handling this here would split the logging.
+                // Body-decode failures propagate to `callNetwork`, which logs
+                // and classifies them; handling them here would split the logging.
                 val envelope = response.body<ApiEnvelope<T>>()
                 val payload = envelope.data
                 if (payload != null) {

@@ -49,8 +49,6 @@ private val TimeGutterWidth = 42.dp
 private val TimeGutterSpacing = 7.dp
 private val DotColumnWidth = 14.dp
 
-// "Seu dia" — the vertical timeline of today's classes: time gutter, spine
-// with state dots, and one card per class.
 @Composable
 internal fun TodayTimeline(
     items: List<OverviewTodayItem>,
@@ -93,7 +91,6 @@ internal fun TodayTimeline(
         }
 
         Box {
-            // Spine behind the dots, inset from the first/last card edges.
             Box(
                 modifier = Modifier
                     .matchParentSize()
@@ -116,8 +113,6 @@ internal fun TodayTimeline(
     }
 }
 
-// Shown when the day has no scheduled classes — a quiet full-width card, like
-// the design's "Sem aulas hoje" placeholder.
 @Composable
 private fun EmptyDayCard() {
     Box(
@@ -196,8 +191,6 @@ private fun TimelineRow(
 @Composable
 private fun TimelineDot(highlighted: Boolean) {
     if (highlighted) {
-        // 11dp accent dot inside a 3dp soft ring — the design's
-        // `box-shadow: 0 0 0 3px accent22` glow.
         val accent = MaterialTheme.colorScheme.primary
         Box(
             modifier = Modifier

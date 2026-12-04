@@ -168,7 +168,7 @@ struct MaterialsDetailView: View {
         }
     }
 
-    /// Útil / Salvar pills; denunciar lives on the nav flag only.
+    /// Denunciar lives on the nav flag only.
     private var actionRow: some View {
         HStack(spacing: 8) {
             MaterialsPillAction(
@@ -397,7 +397,6 @@ extension View {
 
 // MARK: - Pill action
 
-/// One slot of the útil / salvar row — inline pill, tinted while active.
 private struct MaterialsPillAction: View {
     var icon: String
     var label: LocalizedStringResource
@@ -519,7 +518,6 @@ struct MaterialDocPreview: View {
 
 // MARK: - Report sheet
 
-/// Anonymous report: one reason, then send.
 struct MaterialsReportSheet: View {
     @Binding var reason: MaterialReportReason?
     var onConfirm: () -> Void
@@ -584,7 +582,6 @@ struct MaterialsReportSheet: View {
 
 // MARK: - Moderation status (pending / rejected uploads)
 
-/// Full-screen state for the student's own non-public upload.
 struct MaterialsModerationStatusView: View {
     var material: Material
     var onReupload: () -> Void
@@ -706,7 +703,6 @@ struct MaterialsModerationStatusView: View {
         }
     }
 
-    /// Enviado → em análise → publicado.
     private var timeline: some View {
         VStack(alignment: .leading, spacing: 0) {
             timelineStep(

@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The "Novo evento" / "Editar evento" composer: title, kind, dates, an
-/// optional class tag, a reminder and notes, on inset-grouped cards.
 struct CalendarPersonalEventSheet: View {
     @Bindable var store: StoreOf<CalendarPersonalEventFeature>
     @FocusState private var isTitleFocused: Bool
@@ -323,7 +321,6 @@ struct CalendarPersonalEventSheet: View {
 
 // MARK: - Form primitives
 
-/// An inset-grouped section: uppercase caption over one rounded card.
 struct CalendarFormGroup<Content: View>: View {
     let label: LocalizedStringResource
     @ViewBuilder var content: Content
@@ -343,7 +340,6 @@ struct CalendarFormGroup<Content: View>: View {
     }
 }
 
-/// One labelled row: tinted glyph tile, title, trailing control.
 struct CalendarFormRow<Control: View>: View {
     let icon: String
     let tint: Color
@@ -370,7 +366,6 @@ struct CalendarFormRow<Control: View>: View {
 }
 
 extension View {
-    /// The card fill + hairline the calendar's grouped rows share.
     func cardSurface(cornerRadius: CGFloat) -> some View {
         background(UNESColor.card)
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))

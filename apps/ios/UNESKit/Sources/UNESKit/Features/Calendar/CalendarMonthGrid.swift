@@ -4,8 +4,6 @@ import SwiftUI
 import UIKit
 #endif
 
-/// The grid body: the native month calendar in a card — decorated with
-/// category dots — and whatever the focused day holds underneath.
 struct CalendarMonthGridSection: View {
     let events: [CalendarEvent]
     let selectedDay: Date
@@ -90,8 +88,6 @@ struct CalendarMonthGridSection: View {
 
 #if canImport(UIKit) && !os(watchOS)
 
-/// The system month calendar, decorated with up to three category dots per
-/// day and driving single-day selection.
 private struct CalendarMonthView: UIViewRepresentable {
     let events: [CalendarEvent]
     let selectedDay: Date
@@ -151,8 +147,7 @@ private struct CalendarMonthView: UIViewRepresentable {
         Calendar.current.dateComponents([.year, .month, .day], from: date)
     }
 
-    /// Distinct dots per day, insertion-ordered, capped at three. The
-    /// student's own entries read as rings so a day tells you at a glance
+    /// The student's own entries read as rings so a day tells you at a glance
     /// whether the load is theirs or the university's.
     static func dotsByDay(for events: [CalendarEvent]) -> [DateComponents: [CalendarDayDot]] {
         let calendar = Calendar.current

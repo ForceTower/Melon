@@ -41,9 +41,6 @@ import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.designsystem.theme.monoFontFamily
 
-// Dashed placeholder card for a semester whose data hasn't been fetched yet.
-// Tapping starts `SyncSemesterUseCase`; while in flight it shows a spinning
-// indicator. Mirrors iOS `UndownloadedSemesterCard`.
 @Composable
 internal fun UndownloadedSemesterCard(
     semesterCode: String,
@@ -175,7 +172,6 @@ private fun SpinnerIcon(color: Color) {
             .rotate(rotation),
     ) {
         val stroke = 1.5.dp.toPx()
-        // Faded full ring + a 90° lifted arc tracing the spin direction.
         drawCircle(
             color = color.copy(alpha = 0.25f),
             radius = (size.minDimension - stroke) / 2f,
@@ -197,7 +193,6 @@ private fun DownloadIcon(color: Color) {
         val stroke = 1.5.dp.toPx()
         val w = size.width
         val h = size.height
-        // Down arrow + base line (matches iOS `arrow.down.to.line`).
         drawLine(
             color = color,
             start = androidx.compose.ui.geometry.Offset(w / 2f, h * 0.125f),

@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// The weekly grid preview of the current picks: conflict summary on top,
-/// Monday–Saturday columns, and a legend of the picked sections.
 @Reducer
 struct EnrollmentTimetableFeature {
     @ObservableState
@@ -53,8 +51,6 @@ struct EnrollmentTimetableFeature {
 
 // MARK: - Grid layout
 
-/// One rendered block of the weekly grid, already assigned to a lane so
-/// same-day overlaps sit side by side.
 struct EnrollmentTimetableBlock: Equatable, Identifiable {
     let id: String
     var day: Int
@@ -66,7 +62,6 @@ struct EnrollmentTimetableBlock: Equatable, Identifiable {
     var lane = 0
 }
 
-/// A day column's blocks plus how many lanes they need.
 struct EnrollmentTimetableColumn: Equatable {
     var lanes = 1
     var blocks: [EnrollmentTimetableBlock] = []
@@ -98,8 +93,6 @@ enum EnrollmentTimetableLayout {
         return blocksByDay.mapValues(layoutDay)
     }
 
-    /// Greedy first-free-lane packing, plus conflict marks between blocks of
-    /// different disciplines.
     private static func layoutDay(_ blocks: [EnrollmentTimetableBlock]) -> EnrollmentTimetableColumn {
         var sorted = blocks.sorted { $0.startMinute < $1.startMinute }
         var laneEnds: [Int] = []

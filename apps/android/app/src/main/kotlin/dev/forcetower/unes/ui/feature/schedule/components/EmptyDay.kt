@@ -26,11 +26,6 @@ import dev.forcetower.unes.designsystem.components.BlinkingFolio
 import dev.forcetower.unes.designsystem.foundation.fadeUpOnAppear
 import kotlinx.coroutines.withTimeoutOrNull
 
-// Free-day state (dc `UNES Horário - Android`, with the Folio mascot kept in
-// place of the spec's bedtime glyph). Long-pressing the mascot opens the
-// Folio runner — held distinctly longer than the system long-press (~500ms)
-// so an accidental hold won't open the easter egg; discovery should feel
-// like a deliberate secret. Mirrors iOS `DayColumn`.
 @Composable
 internal fun ScheduleEmptyDay(
     onLongPress: () -> Unit,
@@ -95,5 +90,5 @@ internal fun ScheduleEmptyDay(
 }
 
 // Held distinctly longer than the system long-press (~500ms) so an accidental
-// hold won't trip the easter egg. Matches iOS `onLongPressGesture(minimumDuration: 1.2)`.
+// hold won't trip the easter egg.
 private const val LongPressMillis = 1_200L

@@ -58,10 +58,6 @@ import dev.forcetower.unes.ui.feature.courseprogress.CourseProgressFormat
 import dev.forcetower.unes.ui.feature.courseprogress.CurriculumStatusBadge
 import dev.forcetower.unes.ui.feature.courseprogress.curriculumStatusStyle
 
-// The two modal surfaces of the feature: the "why is this 0 h" explainer for
-// buckets the portal can't measure, and the discipline sheet the fluxograma
-// opens for any slot in the grid.
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ComplementaryHoursSheet(
@@ -144,8 +140,6 @@ internal fun ComplementaryHoursSheet(
     }
 }
 
-// "Ficha da disciplina" — situation, what it depends on, what it unlocks, and
-// the entry point into the trail highlight.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CurriculumEntrySheet(
@@ -344,9 +338,6 @@ private fun CompletionToggle(
     }
 }
 
-// The one sentence that matters for this situation. Only the four situations
-// that need an explanation get one — "cumprida" and "não cursada" speak for
-// themselves.
 @Composable
 private fun EntryNotice(
     entry: CurriculumEntry,
@@ -549,7 +540,6 @@ private fun EntryRelationSection(
     }
 }
 
-// "CHF344 · 3º semestre · Cumprida" — the one line every related row carries.
 @Composable
 internal fun curriculumEntryMeta(
     entry: CurriculumEntry,

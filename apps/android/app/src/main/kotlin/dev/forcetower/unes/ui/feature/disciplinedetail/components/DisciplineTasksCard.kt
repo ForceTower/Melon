@@ -51,8 +51,6 @@ import dev.forcetower.unes.ui.feature.disciplinedetail.TaskDue
 import dev.forcetower.unes.ui.feature.disciplinedetail.taskDue
 import java.time.LocalDate
 
-// The discipline's checklist: the student's own entries tagged with it,
-// pending ones first. Tapping a row opens the composer; the ring toggles it.
 @Composable
 internal fun DisciplineTasksCard(
     tasks: List<PersonalEntry>,

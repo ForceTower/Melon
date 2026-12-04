@@ -1,11 +1,8 @@
 import CryptoKit
 import Foundation
 
-/// Stable per-install device identifier — the legacy apps' recipe: a UUID
-/// minted on first launch and persisted, exposed only as its MD5 hex digest.
-/// Shown on the Me screen (`AppInfo`) and sent as the `X-Machine-Id` header
-/// so the backend can attribute records to a device without trusting client
-/// payloads.
+/// The legacy apps' recipe: a UUID minted on first launch and persisted,
+/// exposed only as its MD5 hex digest.
 public enum MachineIdentity {
     public static var id: String {
         let defaults = UserDefaults.standard

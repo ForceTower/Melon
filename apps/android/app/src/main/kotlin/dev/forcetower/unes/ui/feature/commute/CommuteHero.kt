@@ -54,10 +54,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import kotlin.time.Clock
 import kotlin.time.Instant
 
-// The commute line inside the Hoje hero: the invitation before setup, the
-// next bus on the way in, the next departure on the way home, and the quiet
-// / offline / placeholder states between (dc `MeuTrajetoScreen` · Herói;
-// iOS `CommuteHeroLine`). Always drawn on the hero's dark mesh.
 @Composable
 internal fun CommuteHeroSection(
     vm: CommuteHeroViewModel,
@@ -454,7 +450,7 @@ private fun Small(
     )
 }
 
-// The commute line on its own dark card, for days the hero has no class.
+// For days the hero has no class.
 @Composable
 internal fun CommuteHeroCard(
     modifier: Modifier = Modifier,

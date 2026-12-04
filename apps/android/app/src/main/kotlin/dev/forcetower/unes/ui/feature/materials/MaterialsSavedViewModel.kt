@@ -15,8 +15,6 @@ import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-// The "Salvos" shelf — server-side bookmarks grouped by discipline, in server
-// order. Mirrors iOS `MaterialsSavedFeature`.
 internal data class MaterialsSavedUiState(
     val materials: List<Material>? = null,
     val isLoading: Boolean = false,

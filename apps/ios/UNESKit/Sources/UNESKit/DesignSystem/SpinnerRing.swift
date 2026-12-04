@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Arc spinner: a quarter arc revolving over a faint track ring.
 struct SpinnerRing: View {
     var size: CGFloat = 20
     var lineWidth: CGFloat = 2

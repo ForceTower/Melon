@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The matrícula entry screen: identity strip, the window hero, the running
-/// proposal tallies, and the call to action for the current window state.
 struct EnrollmentView: View {
     @Bindable var store: StoreOf<EnrollmentFeature>
     @State private var titleProgress: CGFloat = 0
@@ -271,8 +269,6 @@ struct EnrollmentView: View {
 
 }
 
-/// One row of the "Sua proposta" preview: tint rail, code + turma, name,
-/// hours and the drill-in chevron.
 struct EnrollmentProposalRow: View {
     var pick: EnrollmentResolvedPick
     var onTap: () -> Void

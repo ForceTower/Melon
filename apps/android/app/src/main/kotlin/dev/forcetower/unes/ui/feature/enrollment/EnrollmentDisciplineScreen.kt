@@ -53,9 +53,6 @@ import dev.forcetower.unes.ui.feature.enrollment.components.EnrollmentTagPill
 import dev.forcetower.unes.ui.feature.enrollment.components.workloadSignal
 import dev.forcetower.unes.ui.feature.overview.ColorFor
 
-// Turma picker for one discipline (dc `MatriculaScreen` discipline view):
-// tinted eyebrow, prereq banner, section cards with conflict/queue handling
-// and the "aceitar outra turma" toggle once a section is picked.
 @Composable
 internal fun EnrollmentDisciplineScreen(
     disciplineId: Long,
@@ -283,7 +280,6 @@ private fun EnrollmentDisciplineContent(
     }
 }
 
-// "Aceitar outra turma" — the M3 switch card shown once a section is picked.
 @Composable
 private fun AllowsOtherCard(
     sectionLabel: String,

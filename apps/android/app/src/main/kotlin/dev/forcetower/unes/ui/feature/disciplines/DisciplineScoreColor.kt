@@ -6,11 +6,6 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Score ramp used across the Disciplinas screen: teal for excellent, ink for
-// good, amber for passing-but-shaky, coral for below the cutoff. Mirrors iOS
-// `DisciplineScoreColor` — same thresholds. Adaptive: pulls from the
-// MelonPalette so the ramp lifts on dark mode the same way every other tinted
-// surface does.
 internal object DisciplineScoreColor {
     @Composable
     @ReadOnlyComposable

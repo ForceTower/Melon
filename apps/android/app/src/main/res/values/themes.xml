@@ -6,9 +6,6 @@
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
 
-    <!-- Cold-start splash (androidx.core:core-splashscreen). The launcher
-         Activity boots into this; installSplashScreen() hands off to
-         Theme.Melon once the first frame is ready. -->
     <style name="Theme.Melon.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>

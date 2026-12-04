@@ -6,7 +6,6 @@ private let log = Log.scoped("NextClassProvider")
 struct NextClassEntry: TimelineEntry {
     var date: Date
     var status: NextClassStatus
-    /// Today's occurrences, for the Large "Seu dia" strip.
     var today: [ClassOccurrence] = []
 }
 
@@ -48,7 +47,6 @@ struct NextClassProvider: TimelineProvider {
         }
 
         let occurrences = schedule.occurrences(from: now, days: 9, calendar: calendar)
-        // The class bounding this timeline window — in progress or next up.
         guard let anchor = occurrences.first(where: { now < $0.endOrEstimate }) else {
             // Weekly patterns repeat within 7 days, so an empty horizon means
             // the semester has run out.
@@ -68,9 +66,6 @@ struct NextClassProvider: TimelineProvider {
             day = midnight
         }
 
-        // Every state boundary inside the window: class starts and ends, the
-        // halfway hand-over to the next class, and the per-minute countdown
-        // ticks of any class whose final stretch overlaps the window.
         for occurrence in occurrences {
             let bandStart = occurrence.start.addingTimeInterval(-Self.countdownBand)
             if bandStart > windowEnd { break }
@@ -87,8 +82,6 @@ struct NextClassProvider: TimelineProvider {
         return Timeline(entries: entries, policy: .atEnd)
     }
 
-    /// How close a class must be before the hero switches from absolute time
-    /// to the live minute countdown ("1h10" and below).
     static let countdownBand: TimeInterval = 70 * 60
 
     private static func entry(at date: Date, occurrences: [ClassOccurrence], calendar: Calendar) -> NextClassEntry {
@@ -98,8 +91,8 @@ struct NextClassProvider: TimelineProvider {
 }
 
 extension NextClassEntry {
-    /// Whether the entry carries real content worth putting in the gallery
-    /// preview — the placeholder mock reads better than a sign-in prompt.
+    /// In the gallery preview the placeholder mock reads better than a
+    /// sign-in prompt.
     var isShowable: Bool {
         switch status {
         case .signedOut: false

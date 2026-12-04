@@ -1,29 +1,20 @@
 import ComposableArchitecture
 import Foundation
 
-/// Search results over the catalogue. The server sorts, facets and paginates;
-/// the screen accumulates pages as the student scrolls. Each row's
-/// availability is a second, per-title consultation that fires when the row
-/// becomes visible and fills in (or degrades) afterwards.
 @Reducer
 struct LibraryResultsFeature {
     static let pageSize = 25
 
     @ObservableState
     struct State: Equatable {
-        /// The boolean terms this screen answers; a plain search is one term.
         var terms: [LibrarySearchTerm]
         var facets: LibraryFacetSelection
-        /// The pages loaded so far, in server order.
         var works: [LibraryWork] = []
         /// Result count after facet filtering — the server's, not the loaded rows'.
         var total = 0
-        /// Refine options with counts over the whole result set.
         var serverFacets: [LibraryFacetGroup: [LibraryFacetValue]] = [:]
         var readings: [String: LibraryReading] = [:]
-        /// Work ids with an availability consultation in flight.
         var checking: Set<String> = []
-        /// An "Atualizar" sweep is re-consulting the rows that held readings.
         var isRefreshingReadings = false
         var phase: Phase = .loading
         var sort: LibrarySort = .relevance
@@ -54,13 +45,10 @@ struct LibraryResultsFeature {
 
         var isLoading: Bool { phase == .loading }
 
-        /// One-line rendering for the title and the empty state.
         var query: String { terms.display }
 
         var searchScope: LibrarySearchScope { terms.first?.scope ?? .all }
 
-        /// The "search every field" suggestion only makes sense for a plain
-        /// single-term search that was scoped down.
         var canBroadenScope: Bool {
             terms.count == 1 && searchScope != .all
         }
@@ -73,8 +61,8 @@ struct LibraryResultsFeature {
                 && (terms.first?.query.trimmingCharacters(in: .whitespaces).count ?? 0) <= 2
         }
 
-        /// The full-screen "nothing for this query" state. Zero rows under
-        /// active facets is the refine dead-end instead, cleared in place.
+        /// Zero rows under active facets is the refine dead-end instead,
+        /// cleared in place.
         var isEmpty: Bool {
             phase == .loaded && !isTooBroad && works.isEmpty && activeFacetCount == 0
         }
@@ -83,15 +71,12 @@ struct LibraryResultsFeature {
             facets.values.reduce(0) { $0 + $1.count }
         }
 
-        /// The loaded rows after the one filter still applied on-device:
-        /// availability is consulted lazily, so the server cannot narrow by it.
+        /// Availability is consulted lazily, so the server cannot narrow by it.
         var filtered: [LibraryWork] {
             guard onlyAvailable else { return works }
             return works.filter { $0.availability(now: now).available > 0 }
         }
 
-        /// The count the header and end line narrate — server truth unless
-        /// the local availability toggle is narrowing the loaded rows.
         var displayCount: Int {
             onlyAvailable ? filtered.count : total
         }
@@ -106,8 +91,6 @@ struct LibraryResultsFeature {
             }
         }
 
-        /// Refine options for one group — the server's counts with the keys
-        /// the client knows how to say resolved to display labels.
         func facetValues(for group: LibraryFacetGroup) -> [LibraryFacetValue] {
             (serverFacets[group] ?? []).map { value in
                 LibraryFacetValue(key: value.key, label: displayLabel(group, value), count: value.count)
@@ -127,8 +110,6 @@ struct LibraryResultsFeature {
             }
         }
 
-        /// The screen-level reading over the rows consulted so far: down or
-        /// stale as soon as any checked row is, fresh once one answered live.
         var aggregatedReading: LibraryReading? {
             let displayed = filtered.compactMap { readings[$0.id] }
             if displayed.contains(.unavailable) { return .unavailable }
@@ -292,8 +273,8 @@ struct LibraryResultsFeature {
         }
     }
 
-    /// Starts over at the first page. Until it lands, the loaded rows answer
-    /// a different query, so nothing may page past them.
+    /// Until it lands, the loaded rows answer a different query, so nothing
+    /// may page past them.
     private func reload(_ state: inout State) -> Effect<Action> {
         state.phase = .loading
         return search(state, reset: true)

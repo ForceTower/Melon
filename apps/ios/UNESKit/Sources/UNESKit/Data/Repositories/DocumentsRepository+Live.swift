@@ -3,10 +3,6 @@ import CoreGraphics
 import CoreText
 import Foundation
 
-/// `POST /api/documents/fetch` pulls the PDF fresh from the university portal
-/// (carrying the reCAPTCHA answer when one was demanded) and stores it
-/// server-side; the response is a short-lived presigned URL this client then
-/// downloads into a temp file for QuickLook.
 extension DocumentsRepository: DependencyKey {
     static let liveValue: DocumentsRepository = {
         let log = Log.scoped("DocumentsRepository")

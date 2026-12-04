@@ -1,6 +1,5 @@
 import ComposableArchitecture
 
-/// Biometric / passcode gate — stands in front of the stored password.
 @DependencyClient
 struct LocalAuthClient: Sendable {
     var authenticate: @Sendable (_ reason: String) async throws -> Bool

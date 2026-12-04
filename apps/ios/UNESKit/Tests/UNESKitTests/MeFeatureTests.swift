@@ -80,7 +80,6 @@ struct MeFeatureTests {
         #expect(store.state.shownProgram?.track == "RUE")
     }
 
-    /// A single program keeps the plain "Score" label and an inert stat.
     @Test
     func oneProgramLeavesTheScoreStatAlone() async {
         var overview = MeOverview.preview

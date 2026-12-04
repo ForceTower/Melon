@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// The agenda under the grid: one inset card per day with a row for each
-/// class, so long titles and locations stay readable at full width.
+/// A row for each class, so long titles and locations stay readable at full width.
 struct ScheduleGridAgendaList: View {
     let days: [ScheduleDay]
     let layout: ScheduleGridLayout

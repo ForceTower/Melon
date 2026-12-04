@@ -123,7 +123,6 @@ private fun SplashContent() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(22.dp, Alignment.CenterVertically),
         ) {
-            // App-icon tile — brand gradient plate with the lowercase glyph.
             Box(
                 modifier = Modifier
                     .scale(iconScale.value)

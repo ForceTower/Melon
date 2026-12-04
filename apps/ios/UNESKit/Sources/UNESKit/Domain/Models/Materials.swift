@@ -2,7 +2,7 @@ import Foundation
 
 // MARK: - Materiais — student-contributed study materials
 
-/// What kind of document a material is. Raw values are the wire contract.
+/// Raw values are the wire contract.
 enum MaterialType: String, Equatable, Sendable, CaseIterable {
     case exam
     case solvedList = "list"
@@ -15,8 +15,8 @@ enum MaterialFileKind: String, Equatable, Sendable {
     case photo
 }
 
-/// Moderation state. Everyone browses `published`; `pending` and `rejected`
-/// only ever arrive for the student's own uploads.
+/// Everyone browses `published`; `pending` and `rejected` only ever arrive
+/// for the student's own uploads.
 enum MaterialStatus: String, Equatable, Sendable {
     case published
     case pending
@@ -29,9 +29,9 @@ struct MaterialUploader: Equatable, Sendable {
     var entryYear: Int
 }
 
-/// The discipline a material belongs to, as embedded on each material so
-/// screens entered directly (saved list, future deep links) can render
-/// context without a second fetch. `colorIndex` is client-assigned.
+/// Embedded on each material so screens entered directly (saved list, future
+/// deep links) can render context without a second fetch. `colorIndex` is
+/// client-assigned.
 struct MaterialDisciplineRef: Equatable, Sendable {
     var id: String
     var code: String
@@ -52,21 +52,15 @@ struct Material: Equatable, Sendable, Identifiable {
     var usefulCount: Int
     var downloadCount: Int
     var uploader: MaterialUploader
-    /// Optional uploader-written description.
     var note: String?
-    /// Uploaded by the current student.
     var isMine: Bool
     var status: MaterialStatus
     /// Moderation copy, present when `status == .rejected`.
     var rejectionReason: String?
-    /// Whether the current student voted this material "útil".
     var isUseful: Bool
-    /// Whether the current student bookmarked it ("Salvos", server-synced).
     var isSaved: Bool
 }
 
-/// One of the student's current disciplines on the hub, with its per-type
-/// material tallies.
 struct MaterialsDiscipline: Equatable, Sendable, Identifiable {
     var id: String
     var code: String
@@ -81,29 +75,24 @@ struct MaterialsDiscipline: Equatable, Sendable, Identifiable {
     func count(of type: MaterialType) -> Int { counts[type] ?? 0 }
 }
 
-/// The Materiais landing payload.
 struct MaterialsOverview: Equatable, Sendable {
     /// Current semester label — "2025.2", or "26.2PGM" for postgrad.
     var semester: String
     var disciplines: [MaterialsDiscipline]
-    /// Materials the student bookmarked, across all disciplines.
     var savedCount: Int
 
     var totalCount: Int { disciplines.reduce(0) { $0 + $1.total } }
 }
 
-/// One discipline's shelf: published materials plus the student's own
-/// pending/rejected uploads.
 struct MaterialsDisciplineDetails: Equatable, Sendable {
     var discipline: MaterialsDiscipline
     var materials: [Material]
 
     var published: [Material] { materials.filter { $0.status == .published } }
-    /// Own uploads still outside the public shelf.
     var mine: [Material] { materials.filter { $0.isMine && $0.status != .published } }
 }
 
-/// The fixed report reasons. Raw values are the wire contract.
+/// Raw values are the wire contract.
 enum MaterialReportReason: String, Equatable, Sendable, CaseIterable {
     case illegible
     case ongoingExam = "ongoing_exam"
@@ -112,7 +101,6 @@ enum MaterialReportReason: String, Equatable, Sendable, CaseIterable {
     case other
 }
 
-/// A new upload, ready to submit for moderation.
 struct MaterialSubmission: Equatable, Sendable {
     var disciplineId: String
     var type: MaterialType

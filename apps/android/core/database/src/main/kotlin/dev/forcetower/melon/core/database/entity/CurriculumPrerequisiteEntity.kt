@@ -4,10 +4,9 @@ import androidx.room3.Entity
 import androidx.room3.ForeignKey
 import androidx.room3.Index
 
-// One edge of the curriculum graph: `entryCode` needs `requiresCode` first
-// (`prerequisite`) or alongside it (`corequisite`). Kept as rows rather than a
-// serialized list so the fluxograma's trail walk is a plain query and the
-// grid stays a real relational mirror.
+// `entryCode` needs `requiresCode` first (`prerequisite`) or alongside it
+// (`corequisite`). Kept as rows rather than a serialized list so the
+// fluxograma's trail walk is a plain query.
 //
 // The referenced code isn't a foreign key: the portal occasionally names a
 // discipline that isn't itself a slot in this curriculum, and dropping the
@@ -29,7 +28,6 @@ data class CurriculumPrerequisiteEntity(
     val curriculumId: String,
     val entryCode: String,
     val requiresCode: String,
-    // prerequisite | corequisite
     val kind: String,
     val position: Int,
 ) {

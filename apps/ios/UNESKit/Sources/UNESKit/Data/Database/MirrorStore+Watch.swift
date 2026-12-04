@@ -4,9 +4,8 @@ import GRDB
 // MARK: - Semester snapshot → watch payload
 
 extension MirrorStore {
-    /// Emits the watch payload on subscription and again after every write
-    /// that feeds it; nil until the first successful refresh lands (or after
-    /// a wipe), so the watch can show its sign-in state.
+    /// Nil until the first successful refresh lands (or after a wipe), so the
+    /// watch can show its sign-in state.
     func watchSnapshotUpdates(now: @escaping @Sendable () -> Date) -> AsyncValueObservation<WatchSnapshot?> {
         ValueObservation
             .tracking { db in try Self.watchSnapshot(db, now: now()) }

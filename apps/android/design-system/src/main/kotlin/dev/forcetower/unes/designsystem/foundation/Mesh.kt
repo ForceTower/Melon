@@ -30,28 +30,17 @@ import dev.forcetower.unes.designsystem.theme.melon
 import kotlin.math.cos
 import kotlin.math.sin
 
-// Compose port of the SwiftUI `MeshGradientView`: solid blobs softly orbiting
-// inside a contained rect, smeared by a 48dp Gaussian to give the field its
-// atmospheric, "no visible edges" feel. iOS draws solid 0.85-alpha discs then
-// applies `.blur(radius: 48)` per blob — on API 31+ we mirror that exactly
-// with `Modifier.blur`. On API 28-30 the blur modifier is a no-op, so we
-// fall back to a Gaussian-shaped multi-stop radial alpha that approximates
-// the same falloff without the visible shoulder of the old 3-stop curve.
-//
-// Variants match `MeshVariant` on iOS and the JSX `variants` object so the
-// same screen reads visually identical on every platform.
-// `Hero` and `Dusk` back the Hoje hero card (2026 redesign): Hero is the warm
-// brand field used while classes are still ahead ("Próxima aula" / "Agora");
-// Dusk swaps the warm stops for a plum/blue night field once the day is done.
 enum class MeshVariant { Warm, Cool, Sun, Rose, Fresh, Hero, Dusk }
 
 private val BlurRadius = 48.dp
+
+// On API 28-30 the blur modifier is a no-op, so we fall back to a
+// Gaussian-shaped multi-stop radial alpha that approximates the same falloff.
 private val SupportsBlur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
 /**
- * Static blob description. `originX/Y` are fractional positions inside the
- * container (negative values intentionally push off-canvas, matching the CSS
- * `top: -10%; left: -15%` pattern). `period` is the orbit period in seconds;
+ * `originX/Y` are fractional positions inside the container (negative values
+ * intentionally push off-canvas). `period` is the orbit period in seconds;
  * `phaseOffset` desyncs blobs so the field never feels mechanical.
  */
 private data class MeshBlob(
@@ -77,10 +66,7 @@ fun Mesh(
     MeshField(blobs = blobs, modifier = modifier, intensity = intensity)
 }
 
-// Custom-palette mesh — same living field, caller-supplied blob colors. Blob
-// geometry mirrors the dc Final Countdown verdict hero (three blobs hugging
-// the top-left / center-right / bottom-left of a card-sized container). Colors
-// are cycled over the geometry, so any count ≥ 1 works.
+// Colors are cycled over the geometry, so any count ≥ 1 works.
 @Composable
 fun Mesh(
     colors: List<Color>,
@@ -95,8 +81,6 @@ fun Mesh(
     MeshField(blobs = blobs, modifier = modifier, intensity = intensity)
 }
 
-// dc `hero.blobA/B/C`: top -28%/left -12% · 230px, top 12%/left 46% · 210px,
-// top 46%/left -14% · 200px, drifting on 14s/12s/17s float loops.
 private val CustomMeshGeometry = listOf(
     MeshBlob(Color.Unspecified, -0.12f, -0.28f, 230f, 40f, 30f, 14f, 0f, 1.1f),
     MeshBlob(Color.Unspecified, 0.46f, 0.12f, 210f, 45f, 25f, 12f, 1.3f, 0.9f),
@@ -109,10 +93,9 @@ private fun MeshField(
     modifier: Modifier = Modifier,
     intensity: Float = 1f,
 ) {
-    // Monotonic wall-clock seconds, mirroring iOS's `TimelineView(.animation)`
-    // + `Date().timeIntervalSince1970`. A finite tween won't work here because
-    // the blob periods (11, 13, 14, 16, 17) aren't commensurate, so any
-    // restart would snap the phases visibly when the loop wrapped.
+    // A finite tween won't work here because the blob periods (11, 13, 14, 16,
+    // 17) aren't commensurate, so any restart would snap the phases visibly
+    // when the loop wrapped.
     var seconds by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(Unit) {
         val start = withInfiniteAnimationFrameNanos { it }
@@ -188,8 +171,7 @@ private fun MeshField(
         }
 
         // Film-grain highlight stays on its own un-blurred layer so it reads
-        // crisp on top of the diffused blobs, matching iOS where the highlight
-        // is filled on the parent context without the per-blob blur filter.
+        // crisp on top of the diffused blobs.
         Canvas(modifier = Modifier.fillMaxSize()) {
             val w = size.width
             val h = size.height
@@ -253,8 +235,6 @@ private fun blobsFor(
             MeshBlob(Color(0xFF4AA679), 0.50f, 0.35f, 290f, 45f, 25f, 14f, 1.3f, 0.9f),
             MeshBlob(brand.amber, -0.10f, 0.65f, 240f, 35f, 40f, 15f, 2.5f, 1.1f),
         )
-        // Blob origins/sizes mirror the design's contained hero card (dc HomeScreen):
-        // plum top-left, coral top-right, amber bottom-left, magenta bottom-right.
         MeshVariant.Hero -> listOf(
             MeshBlob(brand.plum, -0.12f, -0.30f, 240f, 40f, 30f, 14f, 0f, 1.1f),
             MeshBlob(brand.coral, 0.48f, 0.10f, 220f, 45f, 25f, 11f, 1.3f, 0.9f),

@@ -56,9 +56,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Grants external viewers read access to the offline document slots
-             under filesDir/documents (Comprovante / Histórico) and to the
-             downloaded material attachments under cacheDir/materials. -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -90,9 +87,7 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/notification_accent" />
 
-        <!-- "Próxima aula" home-screen widget. The receiver runs in the host
-             app process; Glance handles the actual RemoteViews rendering.
-             `TIME_SET` / `TIMEZONE_CHANGED` keep the countdown honest when the
+        <!-- `TIME_SET` / `TIMEZONE_CHANGED` keep the countdown honest when the
              user manually changes the clock or crosses a TZ boundary —
              without these we'd render against the new wall time only on the
              next AlarmManager tick (which can be minutes away in Doze).
@@ -134,9 +129,8 @@
             android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity"
             tools:node="remove" />
 
-        <!-- Evening-before evaluation reminders: fires the local notification
-             from the on-disk snapshot and re-arms after boot / clock changes
-             (all protected broadcasts, so the receiver stays unexported). -->
+        <!-- Boot / clock changes are all protected broadcasts, so the
+             receivers stay unexported. -->
         <receiver
             android:name=".reminders.EvaluationReminderReceiver"
             android:exported="false">

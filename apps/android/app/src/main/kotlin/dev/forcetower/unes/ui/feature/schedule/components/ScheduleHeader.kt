@@ -25,8 +25,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.R
 
-// M3 large-style app bar (dc `UNES Horário - Android`): the "Horário" title
-// with the accent "SEMANA NN · 6–12 JUL" eyebrow row beneath it.
 @Composable
 internal fun ScheduleHeader(
     weekNumber: Int,

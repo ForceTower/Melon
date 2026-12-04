@@ -2,9 +2,8 @@ import Testing
 
 @testable import UNESKit
 
-/// The watch projection of the deeplink registry — every URI parsed with the
-/// shared grammar, then resolved against the preview snapshot (messages
-/// wm1…wm5, disciplines d1…d5 with codes ALGI/CALC/LPOO/FIS2/PROJ).
+/// Resolved against the preview snapshot (messages wm1…wm5, disciplines
+/// d1…d5 with codes ALGI/CALC/LPOO/FIS2/PROJ).
 struct WatchDeeplinkResolverTests {
     @Test
     func tabHostsLandOnTheirWatchDestinations() {

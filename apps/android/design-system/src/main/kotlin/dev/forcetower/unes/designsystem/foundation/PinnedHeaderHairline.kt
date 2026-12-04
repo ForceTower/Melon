@@ -14,9 +14,6 @@ import androidx.compose.ui.unit.dp
 import dev.forcetower.unes.designsystem.theme.MelonMotion
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Bottom edge of a pinned screen header: a hairline that fades in once the
-// content behind it starts scrolling, so rows visibly slide under fixed
-// chrome — the Compose analogue of the iOS large-title divider.
 @Composable
 fun PinnedHeaderHairline(
     scrolled: Boolean,

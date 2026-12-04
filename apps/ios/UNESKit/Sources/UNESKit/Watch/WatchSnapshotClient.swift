@@ -3,8 +3,8 @@ import Foundation
 
 private let log = Log.scoped("WatchRepository")
 
-/// The watch's structured cache as a dependency; the WatchConnectivity
-/// receiver is the only writer, screens and widget timelines the readers.
+/// The WatchConnectivity receiver is the only writer; screens and widget
+/// timelines are the readers.
 extension WatchStore: DependencyKey {
     static let liveValue: WatchStore = {
         do {
@@ -32,12 +32,6 @@ import WatchConnectivity
 import WidgetKit
 #endif
 
-/// The watch app's data surface. `activate` brings the WatchConnectivity
-/// session up so phone pushes land in the store; `observe` replays the cached
-/// dataset and re-emits after every landed push (nil = signed out / never
-/// synced), keeping every screen reactive to the underlying data.
-/// `markMessageRead` flips the local overlay and queues a receipt so the
-/// phone inbox catches up.
 @DependencyClient
 struct WatchRepository: Sendable {
     var activate: @Sendable () -> Void
@@ -114,9 +108,6 @@ extension DependencyValues {
     }
 }
 
-/// Owns the watch side of the WCSession and lands every received payload in
-/// the store, which fans the change out to the app's observations and the
-/// widget timelines.
 private final class WatchSessionReceiver: NSObject, WCSessionDelegate, Sendable {
     static let shared = WatchSessionReceiver()
 

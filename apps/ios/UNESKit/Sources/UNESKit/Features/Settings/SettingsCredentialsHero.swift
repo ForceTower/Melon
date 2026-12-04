@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The dark-mesh credential vault: identity up top, the SAGRES login pair
-/// below, password masked behind a Face ID reveal that expires on its own.
 struct SettingsCredentialsHero: View {
     var name: String
     var email: String?

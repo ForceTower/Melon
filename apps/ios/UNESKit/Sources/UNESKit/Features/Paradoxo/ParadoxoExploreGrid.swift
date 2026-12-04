@@ -38,7 +38,6 @@ extension ParadoxoExploreKind {
     }
 }
 
-/// The 2×2 "Explorar" category tiles.
 struct ParadoxoExploreGrid: View {
     var onSelect: (ParadoxoExploreKind) -> Void
 

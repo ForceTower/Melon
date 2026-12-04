@@ -4,9 +4,8 @@ import GRDB
 // MARK: - Semester snapshot → widget schedule pattern
 
 extension MirrorStore {
-    /// Emits the widget's weekly pattern on subscription and again after
-    /// every write that feeds it; nil until the first successful refresh
-    /// lands (or after a full wipe), so the widget can show its sign-in state.
+    /// Nil until the first successful refresh lands (or after a full wipe), so
+    /// the widget can show its sign-in state.
     func widgetScheduleUpdates(now: @escaping @Sendable () -> Date) -> AsyncValueObservation<WidgetScheduleSnapshot?> {
         ValueObservation
             .tracking { db in try Self.widgetSchedule(db, now: now()) }

@@ -4,8 +4,8 @@ import Testing
 
 @testable import UNESKit
 
-/// The UEFS verdict rules, including the truncation the university applies:
-/// averages floor to a tenth, "needed" grades ceil to a tenth.
+/// The truncation the university applies: averages floor to a tenth,
+/// "needed" grades ceil to a tenth.
 struct FinalCountdownMathTests {
     private func row(_ id: String, _ score: String = "", weight: Int = 1) -> FCRow {
         FCRow(id: id, label: id, scoreText: score, weight: weight)

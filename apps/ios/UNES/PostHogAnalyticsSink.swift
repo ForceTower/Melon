@@ -1,8 +1,6 @@
 import PostHog
 import UNESKit
 
-/// PostHog-backed `AnalyticsSink`. The SDK is initialized once in
-/// `AppDelegate.configurePostHog`; this only forwards to the global client.
 struct PostHogAnalyticsSink: AnalyticsSink {
     func screen(name: String, properties: [String: any Sendable]) {
         PostHogSDK.shared.screen(name, properties: properties)

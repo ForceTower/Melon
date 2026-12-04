@@ -5,9 +5,8 @@ import dev.forcetower.unes.mvi.UiEffect
 import dev.forcetower.unes.mvi.UiIntent
 import dev.forcetower.unes.mvi.UiState
 
-// One registered passkey, shaped for the row + detail sheet. `name` stays
-// nullable so the screen can fall back to a localized label; `createdAtLabel`
-// is pre-formatted with the device locale by the ViewModel.
+// `name` stays nullable so the screen can fall back to a localized label;
+// `createdAtLabel` is pre-formatted with the device locale by the ViewModel.
 internal data class PasskeyItem(
     val id: String,
     val name: String?,
@@ -15,9 +14,9 @@ internal data class PasskeyItem(
     val createdAtLabel: String,
 )
 
-// Where a new passkey is saved. Pins the system picker's
-// `authenticatorAttachment` so "Este dispositivo" enrolls a platform passkey
-// and "Chave de segurança" targets a roaming security key.
+// Pins the system picker's `authenticatorAttachment` so "Este dispositivo"
+// enrolls a platform passkey and "Chave de segurança" targets a roaming
+// security key.
 internal enum class PasskeyTarget(
     val attachment: String,
 ) {
@@ -29,8 +28,6 @@ internal enum class PasskeySheet { None, Add, Detail }
 
 internal enum class AddStep { Choose, Auth, Success }
 
-// Transient confirmation banners; each maps to its own copy + glyph + tint in
-// the screen. `Error` is the catch-all for a failed create/rename/delete.
 internal enum class PasskeyToast { Created, Renamed, Deleted, Error }
 
 internal data class PasskeysUiState(

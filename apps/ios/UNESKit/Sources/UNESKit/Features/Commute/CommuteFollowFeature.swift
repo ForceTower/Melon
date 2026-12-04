@@ -3,8 +3,6 @@ import Foundation
 
 private let log = Log.scoped("CommuteFollow")
 
-/// "Seguindo o 087": only this line's route and buses, the followed
-/// departure's band to the student's stop, refreshed while on screen.
 /// Following a bus never means the student is on it.
 @Reducer
 struct CommuteFollowFeature {
@@ -25,7 +23,6 @@ struct CommuteFollowFeature {
         var followReceivedAt: Date
         var route: TransitRoute?
         var lineName: String?
-        /// Whether this departure is on the lock screen, or can be.
         var lockScreen: CommuteActivityStatus = .unavailable
         var loadFailed = false
         var showsMyLocation = false
@@ -42,7 +39,6 @@ struct CommuteFollowFeature {
             followReceivedAt = receivedAt
         }
 
-        /// The bus a Live Activity tap opens; nil once it has nothing left to follow.
         init?(activity: CommuteActivityContent) {
             guard let arrival = activity.state.arrival(for: activity.attributes) else { return nil }
             self.init(
@@ -67,8 +63,6 @@ struct CommuteFollowFeature {
             now.timeIntervalSince(followReceivedAt) > CommuteFormat.outdatedAfter
         }
 
-        /// What the lock screen starts from; nil until the route and an
-        /// estimate are both in.
         var activity: (attributes: CommuteActivityAttributes, state: CommuteActivityAttributes.ContentState)? {
             guard let arrival, let route, let lineName,
                   let attributes = CommuteActivityAttributes(arrival: arrival, route: route, lineName: lineName, stopId: stopId)

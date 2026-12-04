@@ -1,15 +1,12 @@
 import ComposableArchitecture
 import Foundation
 
-/// The "update your portal password" sheet. Distinct from the session-expired
-/// sheet: the Melon session is fine here, it's the stored SAGRES password the
-/// server syncs with that stopped working. The username is fixed — this can't
-/// re-link a different account.
+/// Distinct from the session-expired sheet: the Melon session is fine here,
+/// it's the stored SAGRES password the server syncs with that stopped working.
 @Reducer
 struct ReauthFeature {
     @ObservableState
     struct State: Equatable {
-        /// From `api/me/status`; shown read-only.
         var username: String?
         var password = ""
         var showPassword = false

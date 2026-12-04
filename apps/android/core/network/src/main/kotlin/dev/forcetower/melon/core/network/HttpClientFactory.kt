@@ -41,7 +41,6 @@ internal val AuthInterceptor = createClientPlugin("AuthInterceptor", ::AuthInter
             ?: return@on call
         if (!refresher.refresh(stale)) return@on call
 
-        // Swap the spent bearer for the freshly rotated one and re-send.
         request.headers.remove(HttpHeaders.Authorization)
         source.getAccessToken()?.let { token ->
             request.headers.append(HttpHeaders.Authorization, "Bearer $token")

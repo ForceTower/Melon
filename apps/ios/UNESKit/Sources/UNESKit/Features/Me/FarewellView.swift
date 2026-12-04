@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The full-screen goodbye after a logout: a brief "Encerrando sessão…"
-/// flash, then the farewell with the way back to the login.
 struct FarewellView: View {
     let store: StoreOf<FarewellFeature>
 
@@ -108,7 +106,6 @@ struct FarewellView: View {
         .buttonStyle(TilePressStyle())
     }
 
-    /// The rose wash bleeding down from the top edge.
     private var mesh: some View {
         MeshView(variant: .rose, intensity: 0.7)
             .frame(height: 360)

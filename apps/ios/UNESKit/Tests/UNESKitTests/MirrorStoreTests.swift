@@ -157,7 +157,6 @@ struct MirrorStoreTests {
         #expect(afterList?.appliedDirtyAt == "2026-07-22T21:14:00.000Z")
         #expect(try await store.staleMirroredSemesterIds(in: [moved]) == ["sem1"])
 
-        // Re-applying the payload settles it.
         try await store.apply(semesters: [], snapshots: [snapshot], syncedAt: .now)
         #expect(try await store.staleMirroredSemesterIds(in: [moved]).isEmpty)
     }

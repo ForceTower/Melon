@@ -221,7 +221,6 @@ struct CampusEventView: View {
         }
     }
 
-    /// Faint warm mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .warm, intensity: 0.5)
             .frame(height: 300)
@@ -242,7 +241,6 @@ struct CampusEventView: View {
     }
 }
 
-/// Hides the navigation chrome while the fullscreen welcome owns the screen.
 private struct WelcomeChrome: ViewModifier {
     var isActive: Bool
 
@@ -259,8 +257,6 @@ private struct WelcomeChrome: ViewModifier {
 
 // MARK: - Hero
 
-/// Phase-aware dark hero: countdown before the event, day progress and the
-/// live/next activity while it runs, thanks + stats after.
 struct CampusEventHubHero: View {
     let event: CampusEvent
     let filter: CampusEventAudience
@@ -396,7 +392,6 @@ struct CampusEventHubHero: View {
 
 // MARK: - Day tab
 
-/// One pill of the day strip: weekday, day number and a today/dot marker.
 struct CampusEventDayTab: View {
     let day: CampusEventDay
     var timeZone: TimeZone
@@ -466,7 +461,6 @@ struct CampusEventDayTab: View {
 
 // MARK: - Activity row
 
-/// One schedule entry: time column, category rail, badges + title + venue.
 struct CampusEventActivityRow: View {
     let activity: CampusEventActivity
     var timeZone: TimeZone

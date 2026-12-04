@@ -98,13 +98,6 @@ import dev.forcetower.unes.ui.feature.schedule.ScheduleRoute
 import dev.forcetower.unes.ui.feature.settings.SettingsScreen
 import dev.forcetower.unes.ui.feature.settings.passkeys.PasskeysScreen
 
-// The authenticated shell — hosts the Material 3 bottom navigation bar and
-// routes to each feature's first screen.
-//
-// Navigation is per-tab: each tab keeps its own `NavBackStack` (see
-// `ConnectedNavigator`), so deep navigation inside a tab (e.g. opening a
-// message detail) is popped by the system back gesture without leaving the
-// tab. The bar stays composed across all routes.
 @Composable
 internal fun ConnectedScreen(
     onLoggedOut: () -> Unit,
@@ -112,9 +105,8 @@ internal fun ConnectedScreen(
     onOpenFolioRunner: () -> Unit = {},
 ) {
     val vm: ConnectedViewModel = hiltViewModel()
-    // Fires on initial mount AND on every background → foreground transition,
-    // mirroring iOS's `.task` + `.onChange(of: scenePhase)` pair. Concurrent
-    // calls are deduped by a Mutex inside `ConnectedViewModel`.
+    // Fires on initial mount AND on every background → foreground transition.
+    // Concurrent calls are deduped by a Mutex inside `ConnectedViewModel`.
     LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.onAppeared() }
 
     val navigator = rememberConnectedNavigator(initial = ConnectedTab.Overview)
@@ -141,7 +133,7 @@ internal fun ConnectedScreen(
     val materialsDetailVm: MaterialsDetailViewModel = hiltViewModel()
     // Shared with the campus-event hub (activity store): while its fullscreen
     // welcome reveal owns the screen, the bottom bar hides and the status-bar
-    // icons flip light — the Android analogue of iOS `WelcomeChrome`.
+    // icons flip light.
     val campusEventVm: CampusEventViewModel = hiltViewModel()
     val campusEventState by campusEventVm.state.collectAsStateWithLifecycle()
     // Meu trajeto hand-offs: the board seeds the follow screen with the
@@ -167,7 +159,7 @@ internal fun ConnectedScreen(
     }
 
     // Saving replaces the setup steps with the board, and removing the plan
-    // returns to where the flow opened — the iOS `CommutePath.route` rules.
+    // returns to where the flow opened.
     fun closeCommuteFlow() {
         commuteBoardVm.onIntent(CommuteBoardIntent.Closed)
         navigator.activeStack.removeAll { it.isCommuteRoute }
@@ -188,7 +180,6 @@ internal fun ConnectedScreen(
     LaunchedEffect(boardOnStack) {
         if (!boardOnStack) commuteBoardVm.onIntent(CommuteBoardIntent.Closed)
     }
-    // A flexible in-app update finished downloading — offer the restart.
     val updateDownloaded by vm.updateDownloaded.collectAsStateWithLifecycle()
     val unreadBadges = mapOf(
         ConnectedTab.Messages to messagesState.rawItems.count { it.isUnread },
@@ -198,8 +189,8 @@ internal fun ConnectedScreen(
     // resolve the stable per-discipline tint for detail seeds.
     val palette = MaterialTheme.melon.palette
 
-    // Content sits above the opaque bar, so screens no longer need to reserve
-    // scroll space for floating chrome.
+    // Content sits above the opaque bar, so screens need no scroll space
+    // reserved for floating chrome.
     val bottomInset = 0.dp
 
     // Lifted above the per-tab decorated entries below so saveable state
@@ -432,8 +423,6 @@ internal fun ConnectedScreen(
                         workId = route.workId,
                         seedTitle = route.title,
                         onBack = { navigator.goBack() },
-                        // Author/subject taps start a fresh search on the
-                        // shared ViewModel and push a sibling results screen.
                         onOpenResults = { query, scope, sessionId ->
                             navigator.navigate(
                                 ConnectedRoute.LibraryResults(query, scope, sessionId),
@@ -482,9 +471,8 @@ internal fun ConnectedScreen(
                 entry<ConnectedRoute.EnrollmentReview> {
                     EnrollmentReviewScreen(
                         onBack = { navigator.goBack() },
-                        // Mirrors iOS `MeFeature.routeEnrollment`: strip the
-                        // intermediate steps so Success sits directly above
-                        // the (now read-only) status hub, then push it.
+                        // Strip the intermediate steps so Success sits directly
+                        // above the (now read-only) status hub.
                         onSubmitted = {
                             navigator.activeStack.removeAll { key ->
                                 key is ConnectedRoute.EnrollmentOffers ||
@@ -725,10 +713,9 @@ internal fun ConnectedScreen(
     }
 }
 
-// Minimal seed handed to `DisciplinesListViewModel` when an Overview/Schedule
-// tap pushes `DisciplineDetail`. The detail VM hydrates the full payload from
-// the disciplines module via `offerId`; the seed only powers the first frame
-// so the screen has something to render before the flow emits.
+// The detail VM hydrates the full payload from the disciplines module via
+// `offerId`; the seed only powers the first frame so the screen has something
+// to render before the flow emits.
 private fun seedDiscipline(
     code: String,
     title: String,

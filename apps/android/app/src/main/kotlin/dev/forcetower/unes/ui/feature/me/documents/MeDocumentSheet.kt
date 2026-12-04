@@ -67,10 +67,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-// The Comprovante / Histórico M3 bottom sheet — dc `EuScreen` document sheet.
-// Summary rows on top; below them the stage area walks the same machine as
-// iOS `MeDocumentFeature`: download CTA → (captcha) → spinner → offline copy
-// card with fresh/stale badges, or the failure banner with retry.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun MeDocumentSheet(
@@ -89,7 +85,7 @@ internal fun MeDocumentSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         // Content-hugging sheets must open fully — the half-expanded stop
-        // clips the secondary button (same setting the About sheet uses).
+        // clips the secondary button.
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
@@ -261,8 +257,6 @@ private fun RowDivider() {
             .background(MaterialTheme.melon.surface.line),
     )
 }
-
-// ───────── Stages ─────────
 
 @Composable
 private fun Intro(
@@ -585,8 +579,6 @@ private fun Failed(
     }
 }
 
-// ───────── Buttons ─────────
-
 @Composable
 private fun PrimaryButton(
     label: String,
@@ -651,8 +643,6 @@ private fun GhostButton(
     }
 }
 
-// ───────── Helpers ─────────
-
 internal fun AcademicDocument.tone(): ShortcutTone =
     when (this) {
         AcademicDocument.EnrollmentCertificate -> ShortcutTone.Indigo
@@ -677,15 +667,13 @@ private fun AcademicDocument.subtitleRes(): Int =
         AcademicDocument.AcademicHistory -> R.string.me_document_history_subtitle
     }
 
-// "10 jul 2026" — month abbreviation dot stripped, matching the dc file card.
+// "10 jul 2026" — month abbreviation dot stripped.
 private fun formatSavedAt(savedAtMs: Long): String {
     if (savedAtMs <= 0L) return "—"
     val date = Instant.ofEpochMilli(savedAtMs).atZone(ZoneId.systemDefault()).toLocalDate()
     return DateTimeFormatter.ofPattern("d MMM yyyy", Locale.getDefault()).format(date).replace(".", "")
 }
 
-// Hands the offline copy to the system PDF viewer through the app's
-// FileProvider grant.
 private fun openPdf(
     context: Context,
     file: File,

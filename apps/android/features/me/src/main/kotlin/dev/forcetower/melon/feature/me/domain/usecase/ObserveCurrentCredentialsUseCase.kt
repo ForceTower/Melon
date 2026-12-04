@@ -8,11 +8,9 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
-// Read-side surface for the upstream portal credentials. Backed directly by
-// `CredentialsDao` so callers — Settings today, future silent-reauth flows
-// tomorrow — don't have to depend on the Room entity. The row only exists on
-// a device that signed in with the portal login; otherwise the username polled
-// from `api/me/status` stands in, and `null` means neither is known yet.
+// The row only exists on a device that signed in with the portal login;
+// otherwise the username polled from `api/me/status` stands in, and `null`
+// means neither is known yet.
 class ObserveCurrentCredentialsUseCase @Inject internal constructor(
     private val credentialsDao: CredentialsDao,
     private val sessionStore: SessionStore,

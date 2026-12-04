@@ -1,7 +1,5 @@
 import ComposableArchitecture
 
-/// The post-logout beat: a brief "Encerrando sessão…" flash, then the
-/// farewell screen with the way back in.
 @Reducer
 struct FarewellFeature {
     @ObservableState

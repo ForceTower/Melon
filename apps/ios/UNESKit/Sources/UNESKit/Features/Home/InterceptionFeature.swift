@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// Explains why Hoje stopped syncing while the network re-signs the API's TLS.
 /// Nothing here can fix it; the retry only checks whether the student already
 /// moved to another network.
 @Reducer

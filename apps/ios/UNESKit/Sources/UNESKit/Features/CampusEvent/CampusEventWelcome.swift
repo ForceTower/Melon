@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// Fullscreen always-dark reveal shown the first time an event edition is
-/// opened: staggered identity lockup over the warm mesh, then a phase-aware
-/// middle block (countdown / live day / thanks) and the enter button.
 struct CampusEventWelcomeView: View {
     let event: CampusEvent
     var onEnter: () -> Void

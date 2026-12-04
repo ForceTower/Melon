@@ -51,10 +51,7 @@ import dev.forcetower.unes.ui.feature.library.facetValueLabel
 import dev.forcetower.unes.ui.feature.library.formatLibraryCount
 import dev.forcetower.unes.ui.feature.library.labelRes
 
-// "Refinar" bottom sheet (dc `BibliotecaScreen` refine sheet, M3-native):
-// sort radios, the availability/grouping switches, then each server facet
-// group as a collapsible checkbox list with its counts. Every change applies
-// immediately (the pager rebuilds behind the sheet); the CTA just closes.
+// Every change applies immediately (the pager rebuilds behind the sheet); the CTA just closes.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LibraryRefineSheet(

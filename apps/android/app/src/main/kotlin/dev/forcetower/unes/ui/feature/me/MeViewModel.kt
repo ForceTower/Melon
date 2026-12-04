@@ -38,17 +38,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// "Eu" tab. Mirrors `MeFeature` on iOS — one flow drives the hero payload
-// (identity + campus + attendance + semester), a second carries the lifetime
-// CR with its delta, and the remote-config gates decide which shortcut tiles
-// render. All three feed a single mapped `ProfileIdentity` + shortcut list
-// consumed by the screen.
-//
-// The logout state machine lives here too: `Idle → Confirming → Flashing →
-// LoggedOut`. When `LoggedOut` is reached the screen swaps in `LoggedOutView`;
-// the CTA there bubbles up to the host nav, which replaces the back stack
-// with `Welcome` — matching iOS, where `RootView` flips to `OnboardingFlow`
-// on `AuthState.Unauthenticated`.
 internal sealed interface MeIntent : UiIntent {
     data class OpenDocument(
         val document: AcademicDocument,
@@ -63,7 +52,6 @@ internal sealed interface MeIntent : UiIntent {
     ) : MeIntent
     data object CaptchaCanceled : MeIntent
 
-    // ── profile customization (dc `EuScreen` "Editar perfil" sheet) ──
     data object OpenEditProfile : MeIntent
     data object CloseEditProfile : MeIntent
     data class EditNameChanged(
@@ -80,16 +68,11 @@ internal sealed interface MeIntent : UiIntent {
     data object CancelLogout : MeIntent
     data object ConfirmLogout : MeIntent
 
-    // Bounces the state machine back to Idle. The screen fires this when the
-    // goodbye view's CTA is tapped — Hilt scopes this VM to the Activity, so
-    // without an explicit reset the next time the Me tab mounts (after the
-    // user signs back in) `logoutStep` is still `LoggedOut` and the goodbye
-    // view sticks. iOS doesn't need this because `RootView` swaps the whole
-    // `ConnectedView` destination, which destroys the VM.
+    // Hilt scopes this VM to the Activity, so without an explicit reset the
+    // next time the Me tab mounts (after the user signs back in) `logoutStep`
+    // is still `LoggedOut` and the goodbye view sticks.
     data object ResetLogout : MeIntent
 
-    // Advances the Score stat to the next program. Only reachable when the
-    // student has more than one.
     data object CycleScoreProgram : MeIntent
 }
 
@@ -97,31 +80,23 @@ internal sealed interface MeEffect : UiEffect
 
 internal enum class LogoutStep { Idle, Confirming, Flashing, LoggedOut }
 
-// The document sheet's stage machine — a faithful port of iOS
-// `MeDocumentFeature.State.Stage`.
 internal sealed interface DocumentStage {
-    // Nothing saved yet — just the download CTA.
     data object Intro : DocumentStage
 
-    // The offline copy, offered straight away on open.
     data object Saved : DocumentStage
 
-    // Remote config delivered a reCAPTCHA site key — solve it first.
     data object Captcha : DocumentStage
 
     data object Generating : DocumentStage
 
-    // Refresh landed — the offline copy was just replaced.
     data object Fresh : DocumentStage
 
-    // Refresh failed — showing the offline copy. The stamp is the server
-    // copy's generation date when its fallback answered, or the local save
-    // date when nothing did.
+    // The stamp is the server copy's generation date when its fallback
+    // answered, or the local save date when nothing did.
     data class Stale(
         val savedAtMs: Long,
     ) : DocumentStage
 
-    // Nothing to show, and no saved copy to fall back on.
     data class Failed(
         val reason: DocumentFetchError,
     ) : DocumentStage
@@ -133,9 +108,6 @@ internal data class DocumentSheetState(
     val stored: StoredAcademicDocument? = null,
 )
 
-// What happens to the profile picture when the edit sheet is saved. `Keep`
-// leaves the server photo alone; `Remove` deletes it; `Replace` uploads the
-// freshly cropped bytes.
 internal enum class PendingPhotoAction { Keep, Remove, Replace }
 
 internal data class ProfileEditState(
@@ -148,9 +120,6 @@ internal data class ProfileEditState(
     val failed: Boolean = false,
 )
 
-// Transient confirmation pill after a successful save — same message split as
-// the dc sheet's snackbar: photo-only changes narrate the photo, otherwise the
-// name outcome wins.
 internal sealed interface MeProfileToast {
     data class NameSaved(
         val firstName: String,
@@ -160,15 +129,15 @@ internal sealed interface MeProfileToast {
     data object PhotoRemoved : MeProfileToast
 }
 
-// dc `EuScreen` caps the field at 24 chars (the API allows 60) — enforced on
-// both the TextField and the intent so paste can't sneak past it.
+// The API allows 60 — enforced on both the TextField and the intent so paste
+// can't sneak past it.
 internal const val ProfileNameMaxLength = 24
 
 internal data class MeUiState(
     val profileRaw: MeProfile? = null,
     val scoreRaw: OverallScore = OverallScore.Empty,
-    // Which program the Score stat is showing. Null follows the program the
-    // student is currently in; tapping the stat pins an index and cycles.
+    // Null follows the program the student is currently in; tapping the stat
+    // pins an index and cycles.
     val scoreProgramIndex: Int? = null,
     val gates: FeatureGates = FeatureGates(),
     val documentSheet: DocumentSheetState? = null,
@@ -179,12 +148,8 @@ internal data class MeUiState(
     // right name even after the profile flow has been wiped by `logout()`.
     val logoutFirstName: String = "Estudante",
 ) : UiState {
-    // Null until the profile flow emits — the screen hides the hero in that
-    // window rather than substitute fake fixture content. `MeFixtures.identity`
-    // is preview-only.
     val identity: ProfileIdentity? = profileRaw?.let { mapIdentity(it, shownProgram, scoreRaw.isSplit) }
 
-    // The pinned program if the student cycled to one, else the current one.
     val shownProgram: ProgramScore?
         get() = scoreProgramIndex?.let { scoreRaw.programs.getOrNull(it) } ?: scoreRaw.current
     val shortcuts: List<Shortcut> = MeFixtures.gridShortcuts(gates)
@@ -264,13 +229,11 @@ internal class MeViewModel @Inject constructor(
         }
     }
 
-    // Fired from the composable for shortcuts that only bubble a hoisted nav
-    // lambda (no ViewModel handler of their own to piggyback on).
+    // For shortcuts that only bubble a hoisted nav lambda (no ViewModel
+    // handler of their own to piggyback on).
     fun trackShortcutOpen(itemId: String) {
         analytics.selectContent(ContentTypes.SHORTCUT, itemId)
     }
-
-    // ───────── Profile customization (Editar perfil) ─────────
 
     private var toastJob: Job? = null
 
@@ -279,14 +242,13 @@ internal class MeViewModel @Inject constructor(
         val identity = currentState.identity ?: return
         analytics.selectContent(ContentTypes.SETTING, "edit_profile")
         // The field drafts the *alternate* name only — when the display name
-        // is the portal name the field opens empty, matching the dc sheet.
+        // is the portal name the field opens empty.
         val nickname = identity.name.takeIf { it != identity.officialName }.orEmpty()
         setState { copy(editProfile = ProfileEditState(pendingName = nickname)) }
     }
 
-    // Like iOS `interactiveDismissDisabled(isSaving)`: the sheet that started a
-    // save stays up until its result lands, so that result can never close or
-    // fail a sheet reopened in the meantime.
+    // The sheet that started a save stays up until its result lands, so that
+    // result can never close or fail a sheet reopened in the meantime.
     private fun closeEditProfile() {
         setState { if (editProfile?.saving == true) this else copy(editProfile = null) }
     }
@@ -326,10 +288,8 @@ internal class MeViewModel @Inject constructor(
             analytics.selectContent(ContentTypes.SETTING, "edit_profile", mapOf("action" to "save"))
             // Re-pull the profile so the mirrored User row picks up what the
             // server actually stored (it normalizes a re-typed portal name to
-            // null, and mints a fresh picture URL). The Room-backed flow then
-            // re-emits and the hero — plus every other screen rendering the
-            // name — updates on its own. A failed sync here is tolerable: the
-            // server already saved, and the next sync tick converges.
+            // null, and mints a fresh picture URL). A failed sync here is
+            // tolerable: the server already saved, and the next sync tick converges.
             syncProfile()
             showToast(
                 when {
@@ -360,8 +320,6 @@ internal class MeViewModel @Inject constructor(
             if (sheet == null) this else copy(editProfile = transform(sheet))
         }
     }
-
-    // ───────── Document sheet (Comprovante / Histórico) ─────────
 
     private fun openDocument(document: AcademicDocument) {
         analytics.selectContent(ContentTypes.SHORTCUT, document.shortcutItemId)
@@ -460,15 +418,13 @@ internal class MeViewModel @Inject constructor(
             runCatching { commuteLiveUpdates.stop() }
             restoreKeys.deactivateOnServer()
             runCatching { pushRegistrar.unregisterAll(endSession = sessionStore::logout) }
-            // User-scoped snapshot outside the DB teardown — iOS wipes it
-            // with the mirror; here it lives in KeyValueStorage.
+            // User-scoped snapshot in KeyValueStorage, outside the DB teardown.
             runCatching { clearCampusEvent() }
             // The saved commute is the student's own; same key-value mirror,
             // same explicit wipe.
             runCatching { clearCommutePlan() }
             // The offline Comprovante/Histórico PDFs live outside the DB wipe.
             runCatching { localDocuments.clear() }
-            // Match iOS pacing: ~0.9s flash before the goodbye view animates in.
             kotlinx.coroutines.delay(LogoutFlashMs)
             setState { copy(logoutStep = LogoutStep.LoggedOut) }
         }
@@ -476,21 +432,15 @@ internal class MeViewModel @Inject constructor(
 
     private companion object {
         const val LogoutFlashMs = 900L
-
-        // dc snackbar lifetime (2.6s).
         const val ToastLifetimeMs = 2600L
     }
 }
 
-// analytics itemId for the two shortcuts that route through the document
-// sheet rather than straight navigation.
 private val AcademicDocument.shortcutItemId: String
     get() = when (this) {
         AcademicDocument.EnrollmentCertificate -> "certificate"
         AcademicDocument.AcademicHistory -> "academic_history"
     }
-
-// ───────── Domain → UI mapping ─────────
 
 private val ShortDateFormatter: DateTimeFormatter
     get() = DateTimeFormatter.ofPattern("d MMM", Locale.getDefault())
@@ -528,13 +478,11 @@ private fun mapIdentity(
     )
 }
 
-// "2026-02-18" → "18 fev" (month abbreviation dot stripped, matching the dc
-// footer labels).
+// "2026-02-18" → "18 fev" (month abbreviation dot stripped).
 private fun formatShortDate(iso: String?): String {
     val date = iso?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: return ""
     return ShortDateFormatter.format(date).replace(".", "")
 }
 
-// ISO8601 with fractional seconds (the backend's `createdAt` convention) →
-// epoch millis; null when the stamp doesn't parse.
+// ISO8601 with fractional seconds (the backend's `createdAt` convention).
 private fun parseIsoMs(iso: String): Long? = runCatching { Instant.parse(iso).toEpochMilli() }.getOrNull()

@@ -19,9 +19,6 @@ import dev.forcetower.unes.designsystem.theme.MelonWidgetTheme
 import dev.forcetower.unes.widgets.NextClassEntry
 import dev.forcetower.unes.widgets.countdownEyebrow
 
-// 338×158dp · Android Medium (upcoming state). Code pill + full title + topic +
-// room/prof footer. Mirrors `IOSMedium` / `NextClassMediumView`.
-//
 // Body and footer are wrapped in their own nested Columns so the parent
 // Column never exceeds Glance's 10-child RemoteViews cap. Vertical spacing
 // is expressed via `padding(top = ...)` instead of standalone `Spacer`s

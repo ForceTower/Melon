@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// A device-local switch — a single-row card styled like the notification
-/// group rows. Not part of the "n ativas" counter: it never PATCHes.
+/// Device-local — not part of the "n ativas" counter: it never PATCHes.
 struct SettingsToggleCard: View {
     var symbol: String
     var tone: Color

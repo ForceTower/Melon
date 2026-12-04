@@ -1,12 +1,10 @@
 import ComposableArchitecture
 import Foundation
 
-/// The event hub: welcome reveal on first entry, phase-aware hero, quick
-/// links and the day-by-day schedule. Receives the already-fetched event from
-/// Home, so it renders offline; pull-to-refresh re-fetches.
+/// Receives the already-fetched event from Home, so it renders offline;
+/// pull-to-refresh re-fetches.
 @Reducer
 struct CampusEventFeature {
-    /// Remembers which event edition already played the welcome reveal.
     static let welcomeSeenKey = "campus_event_welcome_seen_id"
 
     @ObservableState

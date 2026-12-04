@@ -1,9 +1,7 @@
 import ComposableArchitecture
 import Foundation
 
-/// Files live in Application Support (backed up, never purged like tmp),
-/// one PDF per document kind plus a JSON sidecar with version, save date and
-/// the account that saved it.
+/// Files live in Application Support (backed up, never purged like tmp).
 extension LocalDocumentStore: DependencyKey {
     static let liveValue = LocalDocumentStore(
         load: { document in

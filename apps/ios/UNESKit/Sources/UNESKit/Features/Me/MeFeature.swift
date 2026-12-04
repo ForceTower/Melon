@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// The pinned shortcuts — most push their flow; the document ones
-/// (comprovante / histórico) open the request sheet instead.
 enum MeShortcut: String, Equatable, Sendable, Identifiable, CaseIterable {
     case commute, enrollment, calendar, countdown, courseProgress, certificate, history, paradoxo, materials, library,
          retrospective
@@ -10,8 +8,6 @@ enum MeShortcut: String, Equatable, Sendable, Identifiable, CaseIterable {
     var id: String { rawValue }
 }
 
-/// The "Definições" rows. Settings and Licenses push their screens, About
-/// opens its sheet, Feedback deep-links into Messages.
 enum MeSettingsRow: String, Equatable, Sendable, CaseIterable {
     case settings, about, feedback, licenses
 }
@@ -24,12 +20,9 @@ struct MeFeature {
         var userName: String?
         var profile: Profile?
         var overview: MeOverview?
-        /// Presents the about sheet while non-nil.
         var aboutInfo: AppInfo?
-        /// Drives the sheet's transient "copiado" feedback.
         var isAboutCopied = false
-        /// Nil until "Sair" is tapped; a confirmed logout stays in
-        /// `.tearingDown` until the root swaps in the farewell.
+        /// A confirmed logout stays in `.tearingDown` until the root swaps in the farewell.
         var logout: LogoutPhase?
         var path = StackState<Path.State>()
         @Presents var document: MeDocumentFeature.State?
@@ -47,11 +40,9 @@ struct MeFeature {
         @Shared(.appStorage(FeatureFlags.retrospectiveEnabledKey)) var isRetrospectiveEnabled = false
         @Shared(.appStorage(FeatureFlags.courseProgressEnabledKey)) var isCourseProgressEnabled = false
         @Shared(.appStorage(FeatureFlags.commuteEnabledKey)) var isCommuteEnabled = false
-        /// The semester whose Retrospectiva window the mirror says is open.
         var retrospectiveSemester: String?
-        /// Which program the hero's Score stat is showing. Nil follows the
-        /// one the student is currently in; tapping the stat pins an index
-        /// and walks from there.
+        /// Nil follows the program the student is currently in; tapping the
+        /// stat pins an index and walks from there.
         var scoreProgramIndex: Int?
 
         var displayName: String? { profile?.displayName ?? userName }
@@ -59,27 +50,23 @@ struct MeFeature {
         var isLogoutPromptPresented: Bool { logout == .confirming }
         var isLoggingOut: Bool { logout == .tearingDown }
 
-        /// Programs the student has a coefficient in, newest first.
         var coefficientPrograms: [ProgramCoefficient] { overview?.coefficientPrograms ?? [] }
 
-        /// The pinned program, else whichever the overview opened on.
         var shownProgram: ProgramCoefficient? {
             guard let scoreProgramIndex, coefficientPrograms.indices.contains(scoreProgramIndex)
             else { return coefficientPrograms.first }
             return coefficientPrograms[scoreProgramIndex]
         }
 
-        /// What to label the Score stat with. Nil unless the student has more
-        /// than one program — everyone else keeps the plain "Score" label and
-        /// an untappable stat.
+        /// Nil unless the student has more than one program — everyone else
+        /// keeps the plain "Score" label and an untappable stat.
         var shownProgramLabel: String? {
             guard coefficientPrograms.count > 1 else { return nil }
             return shownProgram?.track ?? String.localized(.programUndergrad)
         }
 
-        /// The flag-gated tile set — the gated shortcuts appear only while
-        /// their flag is on. Always applies the filter, independent of build
-        /// config (`shortcuts` is what the grid actually renders).
+        /// Always applies the filter, independent of build config (`shortcuts`
+        /// is what the grid actually renders).
         var gatedShortcuts: [MeShortcut] {
             MeShortcut.allCases.filter { shortcut in
                 switch shortcut {
@@ -97,8 +84,7 @@ struct MeFeature {
             }
         }
 
-        /// The tiles the grid shows — the gated ones only while their flag is
-        /// on. Debug builds skip the gating so every flow stays reachable.
+        /// Debug builds skip the gating so every flow stays reachable.
         var shortcuts: [MeShortcut] {
             #if DEBUG
             MeShortcut.allCases
@@ -152,7 +138,6 @@ struct MeFeature {
         case shortcutTapped(MeShortcut)
         case commutePlanResolved(CommutePlan)
         case editProfileTapped
-        /// Walks the hero's Score stat to the next program.
         case scoreProgramTapped
         case editProfile(PresentationAction<ProfileEditFeature.Action>)
         case deeplinkOpened(Deeplink)
@@ -173,14 +158,12 @@ struct MeFeature {
             case loggedOut(firstName: String?)
         }
 
-        /// A `unes://` landing resolved by `AppFeature` — the hub is the
-        /// fallback floor when the target can't be fetched.
+        /// The hub is the fallback floor when the target can't be fetched.
         enum Deeplink: Equatable {
             case calendar
             case materialsHub
             case material(Material)
             case materialsDiscipline(MaterialsDiscipline)
-            /// The board, with the followed bus on top while there is one.
             case commute(CommutePlan, direction: TransitDirection, follow: CommuteFollowFeature.State?)
         }
     }
@@ -303,8 +286,7 @@ struct MeFeature {
                 state.profileSaveCount += 1
                 // Re-pull the profile so state picks up what the server
                 // actually stored (it normalizes a re-typed portal name to
-                // null, and mints a fresh picture URL) — the hero re-renders
-                // from the updated state on its own.
+                // null, and mints a fresh picture URL).
                 return loadProfile()
 
             case .editProfile:
@@ -466,7 +448,6 @@ struct MeFeature {
         )
     }
 
-    /// Settings pushes the passkeys manager onto the host stack.
     private func routeSettings(_ action: Path.Action, state: inout State) -> Effect<Action> {
         if case .settings(.delegate(.openPasskeys)) = action {
             state.path.append(.passkeys(PasskeysFeature.State(
@@ -477,8 +458,6 @@ struct MeFeature {
         return .none
     }
 
-    /// The matrícula steps are sibling path elements sharing one in-memory
-    /// session; their routing delegates all land here.
     private func routeEnrollment(_ action: Path.Action, state: inout State) -> Effect<Action> {
         switch action {
         case .enrollment(.delegate(.openOffers)):
@@ -520,8 +499,6 @@ struct MeFeature {
         return .none
     }
 
-    /// Paradoxo screens push each other freely (discipline ↔ teacher), so
-    /// their open delegates all land here on the host stack.
     private func routeParadoxo(_ action: Path.Action, state: inout State) -> Effect<Action> {
         switch action {
         case let .paradoxo(.delegate(.openDiscipline(id, name))),
@@ -549,8 +526,6 @@ struct MeFeature {
         return .none
     }
 
-    /// Materiais screens all push onto the host stack: hub → discipline
-    /// shelf → material, plus the saved shelf.
     private func routeMaterials(_ action: Path.Action, state: inout State) -> Effect<Action> {
         switch action {
         case let .materials(.delegate(.openDiscipline(discipline))):
@@ -569,8 +544,6 @@ struct MeFeature {
         return .none
     }
 
-    /// Biblioteca screens all push onto the host stack: search entry →
-    /// results → work, plus subject/author taps opening fresh result pushes.
     private func routeLibrary(_ action: Path.Action, state: inout State) -> Effect<Action> {
         switch action {
         case let .library(.delegate(.openResults(terms, facets))):
@@ -589,8 +562,7 @@ struct MeFeature {
         return .none
     }
 
-    /// The fluxograma pushes on top of the progress screen, carrying the
-    /// mirrored payload so it renders offline.
+    /// Carries the mirrored payload so the fluxograma renders offline.
     private func routeCourseProgress(_ action: Path.Action, state: inout State) -> Effect<Action> {
         if case let .courseProgress(.delegate(.openFlowchart(progress))) = action {
             state.path.append(.curriculumFlow(CurriculumFlowFeature.State(progress: progress)))
@@ -598,8 +570,7 @@ struct MeFeature {
         return .none
     }
 
-    /// Saving replaces the setup steps with the board; removing the plan
-    /// returns to Eu. Home's hero picks the change up from the mirror.
+    /// Home's hero picks the change up from the mirror.
     private func routeCommute(_ action: Path.Action, state: inout State) -> Effect<Action> {
         guard case let .commute(action) = action, let route = CommutePath.route(action) else { return .none }
         switch route {
@@ -620,8 +591,6 @@ struct MeFeature {
         }
     }
 
-    /// Auto-detects which semester's Retrospectiva window is open — gates
-    /// the shortcut without any per-semester flag.
     private func checkRetrospectiveWindow(_ state: State) -> Effect<Action> {
         guard state.isRetrospectiveEnabled else { return .none }
         return .run { send in
@@ -654,8 +623,6 @@ struct MeFeature {
         name?.split(separator: " ").first.map(String.init)
     }
 
-    /// `sms:` deep link that opens Messages addressed to the maintainer with
-    /// the build/device header prefilled — same recipe as the v1 app.
     private func feedbackSMSURL(for info: AppInfo) -> URL? {
         let body = """
         UNES \(info.version)(\(info.build)) - \(info.deviceModel) \(locale.identifier)
@@ -669,8 +636,7 @@ struct MeFeature {
     }
 }
 
-/// The analytics `item_id` for each shortcut — mirrors Android's
-/// `trackShortcutOpen`/`shortcutItemId` literals verbatim.
+/// Mirrors Android's `trackShortcutOpen`/`shortcutItemId` literals verbatim.
 extension MeShortcut {
     var analyticsItemId: String {
         switch self {
@@ -693,8 +659,6 @@ extension MeFeature.Path.State: Equatable {}
 extension MeFeature.Path.Action: Equatable {}
 
 extension MeFeature.Path.State {
-    /// An intermediate step of the matrícula flow — not the entry screen,
-    /// not the confirmation.
     fileprivate var isEnrollmentStep: Bool {
         switch self {
         case .enrollmentOffers, .enrollmentDiscipline, .enrollmentTimetable, .enrollmentReview:

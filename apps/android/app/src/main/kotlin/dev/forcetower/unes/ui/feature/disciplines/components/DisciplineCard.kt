@@ -57,10 +57,6 @@ import dev.forcetower.unes.ui.feature.disciplines.tinted
 import dev.forcetower.unes.ui.feature.disciplines.totalEvaluations
 import java.util.Locale
 
-// Tonal course card of the "Atual" tab — code + status chips, discipline
-// name, teacher line, the média progress ring, one chip per evaluation, and
-// the faltas bar + avaliações count footer. Card plate and accents are tinted
-// by the discipline's stable palette hue. Mirrors the dc course card.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun DisciplineCard(
@@ -117,8 +113,8 @@ internal fun DisciplineCard(
         if (grades.isNotEmpty()) {
             Spacer(Modifier.height(14.dp))
             // Chips keep their intrinsic width and wrap freely — equal-weight
-            // rows clipped long labels like "Adicional" and stretched a lone
-            // chip on the last row to full width.
+            // rows clip long labels like "Adicional" and stretch a lone chip
+            // on the last row to full width.
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -216,9 +212,6 @@ private fun StatusChip(status: DisciplineStatus) {
     }
 }
 
-// 60dp progress ring — arc sweep is the partial average over the 0–10 scale,
-// value centered, "MÉDIA" caption underneath. Track is the same hue faded so
-// the ring stays on-palette in both themes.
 @Composable
 private fun AverageRing(
     average: Double?,
@@ -316,8 +309,6 @@ private fun EvaluationChip(
     }
 }
 
-// Linear absences meter — fill fraction is hours missed over the allowed
-// budget; color escalates ok → warn → bad as the budget is consumed.
 @Composable
 private fun AbsencesMeter(
     absences: Int,

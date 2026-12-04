@@ -2,9 +2,6 @@ package dev.forcetower.melon.feature.messages.domain.model
 
 enum class MessageFeedSource { UPSTREAM, APP }
 
-// High-level origin the UI tints a row / swatch / detail glow from. Derived
-// from (source, scopes) via `MessageOriginResolver` so the native code never
-// has to look at scope strings.
 enum class MessageFeedOrigin { DISCIPLINE, SECRETARIAT, CAMPUS, APP, DIRECT }
 
 enum class MessageFeedAttachmentKind { IMAGE, LINK, PDF, VIDEO, OTHER }

@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// "Composição": one bar per evaluation colored by its band, hatched while
-/// blank, plus the three rule tiles (piso, aprovação, fórmula).
 struct FCBreakdownCard: View {
     let rows: [FCRow]
     let weighted: Bool
@@ -95,7 +93,6 @@ struct FCBreakdownCard: View {
         .frame(height: 7)
     }
 
-    /// Green at pass, orange in the Prova Final band, coral below the floor.
     private func barColor(_ score: Double) -> Color {
         if score >= FinalCountdownMath.passThreshold { return UNESColor.successGreen }
         if score >= FinalCountdownMath.failThreshold { return UNESColor.tangerine }
@@ -131,8 +128,6 @@ struct FCBreakdownCard: View {
     }
 }
 
-/// 45° hatching for a bar with no grade yet — the CSS
-/// `repeating-linear-gradient` stripes.
 private struct HatchedStripes: Shape {
     func path(in rect: CGRect) -> Path {
         var path = Path()

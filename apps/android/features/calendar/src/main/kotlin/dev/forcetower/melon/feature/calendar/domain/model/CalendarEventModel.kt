@@ -2,9 +2,6 @@ package dev.forcetower.melon.feature.calendar.domain.model
 
 import kotlinx.datetime.LocalDate
 
-// Strongly-typed projection of an academic calendar event for UI consumers.
-// The use case parses the Room row's strings into LocalDate / enums here so
-// no view code has to deal with the wire format.
 data class CalendarEventFeed(
     val id: String,
     val platformId: String,

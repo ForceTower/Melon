@@ -35,9 +35,6 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 
-// The setup session across its three steps: the directions chosen first,
-// the stop, the lines prefilled from the catalog, and the whole plan sent
-// in one PUT at the end — or handed to the next direction's lines step.
 @OptIn(ExperimentalCoroutinesApi::class)
 internal class CommuteSetupViewModelTest {
     @BeforeTest
@@ -147,7 +144,6 @@ internal class CommuteSetupViewModelTest {
             advanceUntilIdle()
             assertFalse(saved.isCaptured)
 
-            // Back on the first step, the way in is unchecked.
             model.onIntent(CommuteSetupIntent.Enter)
             model.onIntent(CommuteSetupIntent.DirectionToggled(TransitDirection.ToCampus))
             assertEquals(listOf(TransitDirection.FromCampus), model.state.value.directions)

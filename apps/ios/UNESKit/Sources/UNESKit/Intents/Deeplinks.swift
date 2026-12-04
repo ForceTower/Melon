@@ -3,16 +3,14 @@ import Foundation
 
 private let log = Log.scoped("Deeplinks")
 
-/// `unes://` deeplinks — carried by push notifications (the backend puts the
-/// URL in the FCM `data.url` key) and by OS-level scheme opens. A URL resolves
-/// to an `IntentRoute` and rides the same buffered `IntentRouter` path App
-/// Intents use, which already solves cold-launch ordering (routes wait until
-/// the connected shell subscribes).
+/// The backend puts the URL in the FCM `data.url` key. A URL resolves to an
+/// `IntentRoute` and rides the same buffered `IntentRouter` path App Intents
+/// use, which already solves cold-launch ordering (routes wait until the
+/// connected shell subscribes).
 public enum Deeplinks {
     /// The Live Activity's tap: the app composes it, never the backend.
     static let commuteFollowURL = URL(string: "unes://commute/follow")!
 
-    /// OS-level `unes://` open (`onOpenURL`).
     public static func open(_ url: URL) {
         post(url.absoluteString)
     }

@@ -2,8 +2,6 @@ import CoreTransferable
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The closing block: the SBOM share row, then the version + compliance
-/// signature.
 struct LicensesFooter: View {
     var body: some View {
         VStack(spacing: 16) {
@@ -62,7 +60,6 @@ struct LicensesFooter: View {
     }
 }
 
-/// The CycloneDX document as a shareable JSON file.
 private struct SBOMFile: Transferable {
     static var transferRepresentation: some TransferRepresentation {
         DataRepresentation(exportedContentType: .json) { _ in LicensesSBOM.data }

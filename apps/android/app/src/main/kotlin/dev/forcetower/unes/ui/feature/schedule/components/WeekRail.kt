@@ -37,10 +37,6 @@ import java.time.DayOfWeek
 import java.time.format.TextStyle
 import java.util.Locale
 
-// M3 week date rail (dc `UNES Horário - Android`): a tonal rounded container
-// with the 7 weekday columns — single-letter weekday, date circle, and up to
-// four class-count dots. The selected day fills with the accent; today (when
-// not selected) gets an accent ring.
 @Composable
 internal fun ScheduleWeekRail(
     activeIdx: Int,

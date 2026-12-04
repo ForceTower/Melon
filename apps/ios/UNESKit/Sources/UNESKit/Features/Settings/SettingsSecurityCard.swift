@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The Segurança row — a plain navigation card into the passkeys manager.
 struct SettingsSecurityCard: View {
     var onTap: () -> Void
 

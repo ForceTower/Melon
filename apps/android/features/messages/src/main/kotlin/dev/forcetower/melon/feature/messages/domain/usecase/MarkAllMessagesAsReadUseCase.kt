@@ -7,11 +7,8 @@ import javax.inject.Inject
 import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 
-// Bulk variant of `MarkMessageAsReadUseCase` — flips `readAt` for every
-// currently unread message in a single transaction so the inbox flow only
-// re-emits once, then best-effort acks the backend
-// (`POST api/sync/messages/read-all`). Mirrors `markAllRead` in iOS
-// `MessagesRepository+Live.swift`.
+// A single transaction so the inbox flow only re-emits once; the backend ack
+// is best-effort.
 class MarkAllMessagesAsReadUseCase @Inject internal constructor(
     private val messageDao: MessageDao,
     private val api: MessagesApi,

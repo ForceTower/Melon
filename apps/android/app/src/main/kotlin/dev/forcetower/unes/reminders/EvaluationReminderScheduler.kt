@@ -16,12 +16,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 
-// Keeps the reminder snapshot and its alarm honest: collects the
-// upcoming-evaluation flow gated by the Remote Config flag and the device-
-// local switch, writes the snapshot, and re-arms the next 20:00-eve alarm.
 // A gate turning off (or the last evaluation being graded) writes an empty
-// snapshot, which cancels the alarm. `start()` is called from `MelonApp`
-// and is idempotent.
+// snapshot, which cancels the alarm.
 @Singleton
 internal class EvaluationReminderScheduler @Inject constructor(
     @param:ApplicationContext private val context: Context,

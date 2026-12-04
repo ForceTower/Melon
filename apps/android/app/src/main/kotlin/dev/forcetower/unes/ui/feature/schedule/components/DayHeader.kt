@@ -22,9 +22,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Selected-day header (dc `UNES Horário - Android`): full weekday name +
-// "11 de julho" on the left, a tonal meta chip ("4 aulas · 07:30–17:30", or
-// "—" on free days) on the right.
 @Composable
 internal fun ScheduleDayHeader(
     dayName: String,

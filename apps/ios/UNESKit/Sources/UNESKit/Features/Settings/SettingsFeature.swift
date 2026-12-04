@@ -12,14 +12,10 @@ struct SettingsFeature {
         var credentials: AccountCredentials?
         var settings = UserSettings()
         var isPasswordRevealed = false
-        /// Which credential just landed on the pasteboard — drives the
-        /// transient "copiado" feedback.
         var copied: CredentialField?
         var appIcon: AppIcon = .aurora
-        /// Taps accumulated on the version footer toward the BaseSans unlock.
         var secretIconTaps = 0
         var toast: SettingsToast?
-        /// Icons being celebrated by the unlock sheet right now.
         var unlockSheetIcons: [AppIcon]?
         @Shared(.appStorage("theme")) var theme: AppTheme = .system
         @Shared(.appStorage("scheduleView")) var scheduleView: ScheduleViewMode = .grid
@@ -32,7 +28,6 @@ struct SettingsFeature {
 
         var displayName: String? { profile?.displayName ?? userName }
 
-        /// The device-local reminder row appears only while its flag is on.
         var showsEvaluationReminders: Bool {
             #if DEBUG
             true
@@ -46,7 +41,6 @@ struct SettingsFeature {
         case username, password
     }
 
-    /// The transient pill above the tab bar — icon-hunt breadcrumbs.
     enum SettingsToast: Equatable, Sendable {
         case secretHint(remaining: Int)
         case secretsAlreadyUnlocked
@@ -80,7 +74,6 @@ struct SettingsFeature {
         case delegate(Delegate)
 
         enum Delegate: Equatable {
-            /// The host stack should push the passkeys manager.
             case openPasskeys
         }
     }
@@ -96,13 +89,10 @@ struct SettingsFeature {
 
     private let log = Log.scoped("SettingsFeature")
 
-    /// How long the password stays visible after a Face ID reveal.
     private static let revealWindow: Duration = .seconds(30)
 
-    /// How long a toast lingers before fading out.
     private static let toastWindow: Duration = .milliseconds(2600)
 
-    /// Version-footer taps needed to unlock the secret icons.
     private static let secretTapsNeeded = 7
 
     private enum CancelID: Hashable {
@@ -402,8 +392,7 @@ struct SettingsFeature {
     }
 }
 
-/// The analytics `item_id` for a notification switch, mirroring Android's
-/// `NotifToggle.analyticsKey` verbatim.
+/// Mirrors Android's `NotifToggle.analyticsKey` verbatim.
 private extension NotificationToggle {
     var analyticsKey: String {
         switch self {
@@ -420,8 +409,8 @@ private extension NotificationToggle {
     }
 }
 
-/// The analytics `value`, mirroring Android's `SpoilerMode.name.lowercase()`
-/// (`Value`/`Comment`/`Posted`) rather than this enum's own case names.
+/// Mirrors Android's `SpoilerMode.name.lowercase()` (`Value`/`Comment`/`Posted`)
+/// rather than this enum's own case names.
 private extension GradeSpoiler {
     var analyticsValue: String {
         switch self {

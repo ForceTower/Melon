@@ -24,10 +24,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-// "Seguindo o 087": only this line's route and buses, the followed
-// departure's band to the student's stop, refreshed while on screen.
-// Following a bus never means the student is on it. Mirrors iOS
-// `CommuteFollowFeature`.
+// Following a bus never means the student is on it.
 internal data class CommuteFollowUiState(
     val lineNumber: String = "",
     val direction: TransitDirection = TransitDirection.ToCampus,
@@ -44,7 +41,6 @@ internal data class CommuteFollowUiState(
     val followReceivedAt: Instant? = null,
     val route: TransitRoute? = null,
     val lineName: String? = null,
-    // The departure the ongoing notification follows, whichever screen started it.
     val notificationArrivalId: String? = null,
     val notificationsDenied: Boolean = false,
     val loadFailed: Boolean = false,
@@ -102,8 +98,7 @@ internal sealed interface CommuteFollowIntent : UiIntent {
     data object ExplainTapped : CommuteFollowIntent
     data object ExplainerDismissed : CommuteFollowIntent
 
-    // Starts or stops the ongoing notification; the screen asked for the
-    // permission first.
+    // The screen asked for the permission first.
     data object NotificationToggled : CommuteFollowIntent
     data object NotificationsDenied : CommuteFollowIntent
 }

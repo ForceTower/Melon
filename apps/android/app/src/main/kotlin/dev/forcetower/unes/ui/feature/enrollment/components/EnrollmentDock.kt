@@ -39,10 +39,6 @@ import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Bottom action dock shared by every matrícula step (dc `MatriculaScreen` M3
-// bottom bar): hour readout + context line on the left, optional save/grade
-// affordances and the step's primary action on the right, with an optional
-// blocker strip above.
 @Composable
 internal fun EnrollmentDock(
     totalHours: Int,

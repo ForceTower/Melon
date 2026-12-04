@@ -78,10 +78,6 @@ import dev.forcetower.unes.ui.feature.materials.icon
 import dev.forcetower.unes.ui.feature.materials.labelRes
 import dev.forcetower.unes.ui.feature.overview.ColorFor
 
-// The "Contribuir" wizard in an M3 bottom sheet (dc upload flow): discipline
-// pick → source → details → guidelines → success. Hosted by the hub, list,
-// and rejected-status screens; state lives in the shared
-// `MaterialsUploadViewModel`.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun MaterialsUploadSheet(vm: MaterialsUploadViewModel) {
@@ -220,8 +216,6 @@ private fun HeaderChip(
     }
 }
 
-// ───────── step 0 · discipline pick (hub entry only) ─────────
-
 @Composable
 private fun DisciplineStep(
     state: MaterialsUploadUiState,
@@ -298,8 +292,6 @@ private fun DisciplineOption(
     }
 }
 
-// ───────── step 1 · source ─────────
-
 @Composable
 private fun SourceStep(
     state: MaterialsUploadUiState,
@@ -310,8 +302,6 @@ private fun SourceStep(
     ) { uri ->
         if (uri != null) onIntent(MaterialsUploadIntent.FilePicked(uri))
     }
-    // ML Kit document scanner: full-screen Play-services capture flow that
-    // flattens the sheets into one PDF (mirrors iOS VisionKit digitization).
     val activity = LocalActivity.current
     val scanLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartIntentSenderForResult(),
@@ -448,8 +438,6 @@ private fun SourceOption(
     }
 }
 
-// ───────── step 2 · details ─────────
-
 @Composable
 private fun DetailsStep(
     state: MaterialsUploadUiState,
@@ -546,8 +534,6 @@ private fun DetailsStep(
             FieldLabel(text = stringResource(R.string.materials_upload_field_semester))
             Spacer(Modifier.height(8.dp))
         }
-        // Quick-picks over the student's real enrolled semesters. Absent for a
-        // student with no mirrored enrollments — the field below still works.
         if (state.semesterOptions.isNotEmpty()) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -724,8 +710,6 @@ private fun SheetTextField(
     )
 }
 
-// ───────── step 3 · guidelines ─────────
-
 @Composable
 private fun GuidelinesStep(
     state: MaterialsUploadUiState,
@@ -881,8 +865,6 @@ private fun GuidelineRule(
     }
 }
 
-// ───────── step 4 · success ─────────
-
 @Composable
 private fun SuccessStep(
     state: MaterialsUploadUiState,
@@ -1021,7 +1003,6 @@ private fun SuccessStep(
     }
 }
 
-// Pinned primary CTA under the step content, with the inline submit error.
 @Composable
 private fun SheetCta(
     label: String,

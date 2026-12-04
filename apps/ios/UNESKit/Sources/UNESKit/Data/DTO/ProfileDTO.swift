@@ -1,6 +1,5 @@
 import Foundation
 
-/// Wire shape of `GET api/sync/profile` (subset — decoding ignores the rest).
 struct ProfileDTO: Decodable {
     let user: UserDTO
     let course: CourseDTO?

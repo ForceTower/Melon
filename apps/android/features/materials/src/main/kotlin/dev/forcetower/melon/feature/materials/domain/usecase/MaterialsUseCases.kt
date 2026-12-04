@@ -12,22 +12,15 @@ import dev.forcetower.melon.feature.materials.domain.model.MaterialsError
 import dev.forcetower.melon.feature.materials.domain.model.MaterialsOverview
 import javax.inject.Inject
 
-// Materiais is online-only, so the acervo use cases are all live requests —
-// no flows, no mirror. Grouped in one file because each is a one-line
-// delegation; the behavioral contract lives on `MaterialsService`. The lone
-// exception is `GetUploadSemestersUseCase`, which reads the already-mirrored
-// semester list instead of asking the server for something it has locally.
+// Grouped in one file because each is a one-line delegation; the behavioral
+// contract lives on `MaterialsService`.
 
-// Hub payload: the student's current-semester disciplines with per-type
-// tallies, plus the saved-bookmarks count.
 class GetMaterialsOverviewUseCase @Inject internal constructor(
     private val service: MaterialsService,
 ) {
     suspend operator fun invoke(): Outcome<MaterialsOverview, MaterialsError> = service.overview()
 }
 
-// One discipline's shelf: published acervo + the student's own
-// pending/rejected submissions.
 class GetMaterialsDisciplineUseCase @Inject internal constructor(
     private val service: MaterialsService,
 ) {
@@ -35,23 +28,19 @@ class GetMaterialsDisciplineUseCase @Inject internal constructor(
         service.discipline(disciplineId)
 }
 
-// One material by id — hydrates the detail screen from a `unes://materials/<id>`
-// deeplink, where neither a seed nor a shelf exists yet.
 class GetMaterialUseCase @Inject internal constructor(
     private val service: MaterialsService,
 ) {
     suspend operator fun invoke(materialId: String): Outcome<Material, MaterialsError> = service.material(materialId)
 }
 
-// The server-side bookmark shelf, in server order.
 class GetSavedMaterialsUseCase @Inject internal constructor(
     private val service: MaterialsService,
 ) {
     suspend operator fun invoke(): Outcome<List<Material>, MaterialsError> = service.saved()
 }
 
-// "Útil" vote toggle — returns the authoritative new count so callers can
-// reconcile their optimistic ±1.
+// Returns the authoritative new count so callers can reconcile their optimistic ±1.
 class SetMaterialUsefulUseCase @Inject internal constructor(
     private val service: MaterialsService,
 ) {
@@ -61,7 +50,6 @@ class SetMaterialUsefulUseCase @Inject internal constructor(
     ): Outcome<Int, MaterialsError> = service.setUseful(materialId, isUseful)
 }
 
-// "Salvar" server bookmark toggle.
 class SetMaterialSavedUseCase @Inject internal constructor(
     private val service: MaterialsService,
 ) {
@@ -71,7 +59,6 @@ class SetMaterialSavedUseCase @Inject internal constructor(
     ): Outcome<Unit, MaterialsError> = service.setSaved(materialId, isSaved)
 }
 
-// Anonymous moderation report.
 class ReportMaterialUseCase @Inject internal constructor(
     private val service: MaterialsService,
 ) {
@@ -81,9 +68,6 @@ class ReportMaterialUseCase @Inject internal constructor(
     ): Outcome<Unit, MaterialsError> = service.report(materialId, reason)
 }
 
-// Downloads the file behind a material (counts as a download server-side).
-// The caller writes the bytes to a temp file and hands it to the platform
-// viewer.
 class OpenMaterialUseCase @Inject internal constructor(
     private val service: MaterialsService,
 ) {
@@ -91,8 +75,6 @@ class OpenMaterialUseCase @Inject internal constructor(
         service.open(materialId)
 }
 
-// Presigned-slot upload + metadata registration; returns the created material
-// as `pending`.
 class SubmitMaterialUseCase @Inject internal constructor(
     private val service: MaterialsService,
 ) {
@@ -100,9 +82,8 @@ class SubmitMaterialUseCase @Inject internal constructor(
         service.submit(submission)
 }
 
-// The semester labels offered as quick-picks in the upload sheet, newest
-// first. Read from the local mirror rather than the network: the semester
-// list is already synced for Turmas, so this works offline and costs nothing.
+// Read from the local mirror rather than the network: the semester list is
+// already synced for Turmas, so this works offline and costs nothing.
 //
 // These are suggestions, not a whitelist — the field itself is free text,
 // because a student can legitimately upload something from a term that never

@@ -39,9 +39,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.finalcountdown.FCDiscipline
 import dev.forcetower.unes.ui.feature.overview.ColorFor
 
-// The attached-discipline card at the top of the calculator: colored code
-// tile, name + teacher/semester caption, and the "Trocar" pill that opens the
-// selector sheet. A null discipline renders the "modo livre" placeholder.
 @Composable
 internal fun FCDisciplineRow(
     discipline: FCDiscipline?,
@@ -107,8 +104,6 @@ internal fun FCDisciplineRow(
     }
 }
 
-// "Trocar disciplina" sheet — modo livre first, then the current semester's
-// disciplines, active pick marked with a filled check.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun FCDisciplineSelectorSheet(
@@ -233,9 +228,6 @@ private fun SelectorRow(
     }
 }
 
-// Colored badge: the discipline code, or the sparkles glyph for modo livre
-// (iOS uses SF `sparkles` on the slate tile — `AutoAwesome` is its Material
-// counterpart).
 @Composable
 private fun DisciplineTile(
     code: String?,
@@ -274,7 +266,6 @@ private fun DisciplineTile(
     }
 }
 
-// "Adriana Matos · 2026.1" / "2026.1" when the teacher is unknown.
 @Composable
 private fun FCDiscipline.subLabel(): String =
     if (teacher != null) {

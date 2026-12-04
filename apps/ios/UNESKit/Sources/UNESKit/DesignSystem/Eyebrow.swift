@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Uppercase accent label above titles, optionally led by the pulsing live dot.
 struct Eyebrow: View {
     var text: String
     var color: Color = UNESColor.accent
@@ -18,7 +17,6 @@ struct Eyebrow: View {
     }
 }
 
-/// Green dot pulsing an expanding, fading ring.
 struct LiveDot: View {
     var size: CGFloat = 7
     var color: Color = UNESColor.liveGreen

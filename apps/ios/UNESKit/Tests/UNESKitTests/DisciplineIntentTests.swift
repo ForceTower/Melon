@@ -3,9 +3,6 @@ import Testing
 
 @testable import UNESKit
 
-/// The discipline-scoped answers' pure cores: the next-class
-/// classification over a filtered occurrence set, and the grades summary
-/// over a detail — the spoken pieces Siri must never get wrong.
 struct DisciplineIntentTests {
     private let calendar = Calendar(identifier: .gregorian)
     private let now = Date(timeIntervalSince1970: 1_757_412_000) // 2025-09-09 10:00 UTC-ish

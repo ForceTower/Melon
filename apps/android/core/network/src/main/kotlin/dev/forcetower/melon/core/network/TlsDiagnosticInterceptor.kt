@@ -13,7 +13,6 @@ import kotlin.time.Clock
 import okhttp3.Interceptor
 import okhttp3.Response
 
-// OkHttp interceptor that runs diagnostics AFTER a TLS failure has already happened.
 // Production traffic uses OkHttp's default trust path — we never wrap or replace the
 // system X509TrustManager. When the call throws an SSLException we open a separate,
 // short-lived probe socket to the same host, capture the certificate chain it offers,
@@ -53,11 +52,9 @@ internal class TlsDiagnosticInterceptor : Interceptor {
         )
     }
 
-    // Opens a one-shot SSL connection whose ONLY purpose is to read the server's
-    // certificate chain. The probe trust manager records the chain and then refuses
-    // (throws) so the connection never advances past the handshake. Hostname is the
-    // SNI source. Caller times this out aggressively — the original request has
-    // already failed, the user is waiting on an error.
+    // The probe trust manager records the chain and then refuses (throws) so the
+    // connection never advances past the handshake. Timed out aggressively — the
+    // original request has already failed, the user is waiting on an error.
     @SuppressLint("CustomX509TrustManager")
     private fun probeServerCertificateChain(
         host: String,

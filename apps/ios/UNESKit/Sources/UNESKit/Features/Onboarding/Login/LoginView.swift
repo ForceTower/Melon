@@ -55,7 +55,6 @@ struct LoginView: View {
         }
     }
 
-    /// Heading on one side, everything to fill in and tap on the other.
     private var sideBySide: some View {
         HStack(alignment: .top, spacing: 32) {
             VStack(alignment: .leading, spacing: 16) {

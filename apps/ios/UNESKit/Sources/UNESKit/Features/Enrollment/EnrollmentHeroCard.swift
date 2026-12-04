@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The live-activity hero of the entry screen: window state over the dark
-/// mesh, the days-left ring while open, and the open/close bounds.
 struct EnrollmentHeroCard: View {
     var window: EnrollmentWindow
     var now: Date
@@ -156,8 +154,6 @@ struct EnrollmentHeroCard: View {
     }
 }
 
-/// The countdown ring: a full track with the remaining share drawn on top,
-/// animated in on appearance.
 struct EnrollmentRing<Content: View>: View {
     var fraction: Double
     var size: CGFloat = 78
@@ -192,7 +188,6 @@ struct EnrollmentRing<Content: View>: View {
     }
 }
 
-/// One of the disciplinas / conflitos / em fila tiles.
 struct EnrollmentStatTile: View {
     var label: String
     var value: Int

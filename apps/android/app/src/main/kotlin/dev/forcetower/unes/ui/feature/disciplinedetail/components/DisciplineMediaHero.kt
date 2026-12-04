@@ -49,9 +49,6 @@ import dev.forcetower.unes.ui.feature.disciplines.partialAverage
 import dev.forcetower.unes.ui.feature.disciplines.status
 import java.util.Locale
 
-// Tonal hero card — big partial (or final) mean, released-grades tally, the
-// upstream verdict pill, and an M3 determinate ring of the mean out of 10.
-// Tinted with the discipline color like the dc `Média parcial` card.
 @Composable
 internal fun DisciplineMediaHero(
     discipline: Discipline,
@@ -79,8 +76,7 @@ internal fun DisciplineMediaHero(
             .background(subject.copy(alpha = 0.10f).compositeOver(card))
             .border(1.dp, subject.copy(alpha = 0.24f), shape),
     ) {
-        // Soft color bloom on the top-right corner, echoing the dc blurred
-        // circle — a radial brush fading to transparent reads the same
+        // A radial brush fading to transparent reads like a blurred circle
         // without a real blur pass.
         Box(
             modifier = Modifier
@@ -157,8 +153,6 @@ internal fun DisciplineMediaHero(
     }
 }
 
-// M3 determinate circular indicator with the mean centered — the ring fills
-// mean/10.
 @Composable
 private fun MediaRing(
     value: Double?,
@@ -184,8 +178,7 @@ private fun MediaRing(
     }
 }
 
-// Verdict pill. Upstream `approved` is authoritative; "Prova final" while the
-// exam is pending; grade-threshold statuses only while in progress.
+// Upstream `approved` is authoritative; grade-threshold statuses only while in progress.
 @Composable
 private fun StatusPill(
     discipline: Discipline,

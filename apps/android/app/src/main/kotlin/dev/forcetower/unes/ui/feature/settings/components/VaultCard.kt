@@ -66,13 +66,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// Credential vault — the always-dark green mesh card at the top of
-// Configurações (dc `SettingsScreen` credenciais block). Identity row with
-// the brand-gradient avatar, a Ver/Ocultar pill, and the Usuário/Senha rows
-// with copy buttons. Revealing the password demands a device-owner
-// authentication prompt (biometric with screen-lock fallback) so a borrowed
-// phone can't pop it by tapping; copying it additionally requires it to be
-// visible.
 @Composable
 internal fun VaultCard(
     displayName: String,
@@ -103,8 +96,6 @@ internal fun VaultCard(
             .background(vault.night),
     ) {
         Mesh(colors = vault.blobs, modifier = Modifier.matchParentSize())
-        // Legibility scrim: dim top and bottom, breathe in the middle —
-        // matches the dc `linear-gradient(180deg, .30 / .08 45% / .40)` veil.
         Box(
             modifier = Modifier
                 .matchParentSize()
@@ -148,9 +139,6 @@ internal fun VaultCard(
     }
 }
 
-// Entry row to the passkeys manager, sitting under the credential fields on the
-// always-dark vault card. The "N ativa(s)" pill only shows once the count has
-// resolved to a non-zero value.
 @Composable
 private fun PasskeysRow(
     count: Int?,
@@ -318,8 +306,7 @@ private fun IdentityRow(
                 ),
                 color = onHero,
             )
-            // The monogram stays underneath as the loading/error fallback —
-            // the photo simply paints over it once it arrives.
+            // The monogram stays underneath as the loading/error fallback.
             if (avatarUrl != null) {
                 AsyncImage(
                     model = avatarUrl,
@@ -522,12 +509,9 @@ private fun copyToClipboard(
     clipboard.setPrimaryClip(clip)
 }
 
-// Hiding the password is free; revealing demands a live device-owner check so
-// a borrowed phone can't expose it by tapping. Mirrors iOS'
-// `LAPolicy.deviceOwnerAuthentication` — biometric primary with screen-lock
-// fallback. If the device has no lock at all, we let the reveal through
-// rather than strand the user (same fallback iOS takes when
-// `canEvaluatePolicy` is false). Combined BIOMETRIC_STRONG | DEVICE_CREDENTIAL
+// Revealing demands a live device-owner check so a borrowed phone can't expose
+// it by tapping. If the device has no lock at all, we let the reveal through
+// rather than strand the user. Combined BIOMETRIC_STRONG | DEVICE_CREDENTIAL
 // is only valid on API 30+; below that we use the deprecated
 // `setDeviceCredentialAllowed(true)` which expresses the same intent.
 private fun requestBiometricReveal(

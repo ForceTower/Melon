@@ -39,9 +39,6 @@ import dev.forcetower.unes.designsystem.foundation.fadeUpOnAppear
 import dev.forcetower.unes.designsystem.theme.MelonMotion
 import dev.forcetower.unes.designsystem.theme.melon
 
-// The guest list. Rows expand in place to show the bio, so the only state is
-// which card is open — kept in the composable. Mirrors iOS
-// `CampusEventSpeakersScreen`.
 @Composable
 internal fun CampusEventSpeakersScreen(
     onBack: () -> Unit,

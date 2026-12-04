@@ -15,10 +15,9 @@ import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-// Drives the Materiais hub. Online-only: every entry refetches the overview,
-// but stale content keeps rendering while a reload is in flight — `failed`
-// only shows when there's nothing at all to draw ("a stale screen beats an
-// error screen", same posture as iOS `MaterialsFeature`).
+// Online-only: every entry refetches the overview, but stale content keeps
+// rendering while a reload is in flight — `failed` only shows when there's
+// nothing at all to draw.
 internal data class MaterialsHubUiState(
     val overview: MaterialsOverview? = null,
     val isLoading: Boolean = false,

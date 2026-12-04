@@ -6,9 +6,6 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Resolve a `ShortcutTone` to its palette hue. The tonal card derives every
-// surface from this one color (8% plate, 20% border/icon container, full-hue
-// icon), the same recipe `DisciplineCard` uses.
 @Composable
 @ReadOnlyComposable
 internal fun ShortcutTone.hue(): Color {

@@ -1,18 +1,14 @@
 import SwiftUI
 
-/// One turma card: label, shift and seats up top, the weekly schedule and
-/// meeting details, contextual banners, and the select/queue/remove footer.
 struct EnrollmentSectionCard: View {
     var discipline: EnrollmentDiscipline
     var section: EnrollmentSection
     var isSelected: Bool
     var clash: EnrollmentClash?
     var useQueue: Bool
-    /// Comprovante mode — the card renders without its action footer.
     var readonly = false
     var onTap: () -> Void
 
-    /// A clash only blocks sections that aren't the current pick.
     private var isBlocked: Bool { clash != nil && !isSelected }
     private var tint: Color { discipline.tint }
 
@@ -221,7 +217,6 @@ struct EnrollmentSectionCard: View {
     let concurrency = session.discipline(204)!
     ScrollView {
         VStack(spacing: 12) {
-            // Selected.
             EnrollmentSectionCard(
                 discipline: probability,
                 section: probability.sections[1],
@@ -230,7 +225,6 @@ struct EnrollmentSectionCard: View {
                 useQueue: true,
                 onTap: {}
             )
-            // Full → waitlist.
             EnrollmentSectionCard(
                 discipline: probability,
                 section: probability.sections[0],
@@ -239,7 +233,6 @@ struct EnrollmentSectionCard: View {
                 useQueue: true,
                 onTap: {}
             )
-            // Blocked by a clash.
             EnrollmentSectionCard(
                 discipline: concurrency,
                 section: concurrency.sections[0],

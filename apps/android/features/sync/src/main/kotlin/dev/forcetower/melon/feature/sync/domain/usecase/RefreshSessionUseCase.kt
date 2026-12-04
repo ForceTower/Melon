@@ -9,11 +9,8 @@ import kotlin.time.Clock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 
-// Session refresh fired on every entry into the authenticated shell — fresh
-// launch, logout→login, and background → foreground. Profile + first-page
-// messages are cheap single requests; profile is what unsticks the overview
-// footer's "sincronizando" label by importing the server's
-// lastSyncCompletedAt.
+// Profile is what unsticks the overview footer's "sincronizando" label by
+// importing the server's lastSyncCompletedAt.
 //
 // Profile + messages errors are logged and swallowed so a hiccup in one
 // subsystem doesn't cancel the others. Per-semester payload errors still
@@ -51,9 +48,7 @@ class RefreshSessionUseCase @Inject internal constructor(
             is Outcome.Ok -> listOutcome.value
         }
 
-        // Same rule as the dashboard module and iOS: every semester whose
-        // [startDate, endDate] contains today; between terms, the most recent
-        // one. Lex compare of yyyy-MM-dd matches calendar order.
+        // Lex compare of yyyy-MM-dd matches calendar order.
         val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date.toString()
         val inRange = summaries.filter { it.startDate <= today && today <= it.endDate }
         val active = inRange.ifEmpty { listOfNotNull(summaries.maxByOrNull { it.startDate }) }

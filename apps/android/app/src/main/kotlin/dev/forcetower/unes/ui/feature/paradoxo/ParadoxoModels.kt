@@ -73,15 +73,12 @@ internal data class ParadoxoSearchResults(
 private val MarksRegex = Regex("\\p{Mn}+")
 private val PtBr = Locale.forLanguageTag("pt-BR")
 
-// Diacritic/case fold, mirroring iOS's `folding(options:locale:)` — "Cálculo"
-// and "calculo" match each other.
+// "Cálculo" and "calculo" match each other.
 internal fun paradoxoFold(value: String): String =
     Normalizer.normalize(value, Normalizer.Form.NFD)
         .replace(MarksRegex, "")
         .lowercase(PtBr)
 
-// Every whitespace-separated term must appear somewhere in the entry's folded
-// "code name" key. Caps mirror iOS (10 disciplines, 12 teachers).
 internal fun searchParadoxo(
     index: List<ParadoxoIndexItem>,
     query: String,

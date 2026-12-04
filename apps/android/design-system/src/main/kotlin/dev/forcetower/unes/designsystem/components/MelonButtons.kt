@@ -51,16 +51,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Mirrors iOS `PrimaryButton` / `GhostButton` / `GlassButton` from
-// `apps/ios/UNES/DesignSystem/UNESButtons.swift`. 54-dp tall pill, press-scale
-// 0.97, optional trailing arrow + loading spinner.
-//
-// Accessibility: every clickable carries `Role.Button` so TalkBack announces
-// it as a button (not a generic clickable element). The label stays in
-// semantics across loading state — the spinner replaces the *visual* but not
-// the *announcement*. Decorative artwork (arrow glyph, leading icons) is
-// excluded from the a11y tree via `clearAndSetSemantics`.
-
 private val PillShape = RoundedCornerShape(percent = 50)
 
 @Composable
@@ -183,9 +173,8 @@ fun MelonGhostButton(
 }
 
 /**
- * "Liquid glass" pill — translucent fill + subtle stroke, designed to sit on
- * top of the warm mesh on splash/welcome. iOS 26 gets a real glass effect; on
- * earlier OSes (and on Android) we approximate with a low-alpha tint.
+ * Designed to sit on top of the warm mesh on splash/welcome; the glass effect
+ * is approximated with a low-alpha tint.
  */
 @Composable
 fun MelonGlassButton(
@@ -239,8 +228,7 @@ internal fun ArrowRightGlyph(
     color: Color = LocalContentColor.current,
 ) {
     // Pure decoration — the parent button's `onClickLabel` carries the
-    // semantic meaning. Strip semantics so screen readers don't read it
-    // as a separate node.
+    // semantic meaning.
     Canvas(modifier.size(18.dp).clearAndSetSemantics {}) {
         val w = size.width
         val h = size.height
@@ -257,7 +245,6 @@ internal fun ArrowRightGlyph(
     }
 }
 
-/** 75% trim, rotating spinner. Mirrors iOS `SpinnerView`. */
 @Composable
 internal fun CircularSpinner(
     modifier: Modifier = Modifier,

@@ -1,7 +1,6 @@
 import Foundation
 
-/// Locale-aware display strings for the Home screen. Built on `FormatStyle`
-/// (Sendable) rather than cached `DateFormatter`s.
+/// Built on `FormatStyle` (Sendable) rather than cached `DateFormatter`s.
 enum HomeFormat {
     private static let locale = Locale.autoupdatingCurrent
 
@@ -10,14 +9,13 @@ enum HomeFormat {
         "\(weekdayName(for: date)) · \(shortDate(for: date))"
     }
 
-    /// The wide weekday, capitalized; drops the pt-BR "-feira" tail when present.
     static func weekdayName(for date: Date) -> String {
         let wide = date.formatted(.dateTime.weekday(.wide).locale(locale))
         let trimmed = wide.replacingOccurrences(of: "-feira", with: "")
         return trimmed.prefix(1).uppercased() + trimmed.dropFirst()
     }
 
-    /// "Qui" / "Thu" — abbreviated weekday, capitalized, no trailing dot.
+    /// "Qui" / "Thu".
     static func weekdayShort(for date: Date) -> String {
         let short = date.formatted(.dateTime.weekday(.abbreviated).locale(locale))
             .replacingOccurrences(of: ".", with: "")
@@ -41,7 +39,6 @@ enum HomeFormat {
         return shortDate(for: date)
     }
 
-    /// "Atualizado há 2 min" / "Updated 2 min ago" footer.
     static func updatedLabel(lastRefreshed: Date, now: Date) -> String {
         let seconds = max(0, now.timeIntervalSince(lastRefreshed))
         switch seconds {
@@ -52,8 +49,6 @@ enum HomeFormat {
         }
     }
 
-    /// The hero countdown, mirroring the design: under an hour "39" + "min",
-    /// under a day "1h05".
     struct Countdown {
         var big: String
         var unit: String?
@@ -69,7 +64,6 @@ enum HomeFormat {
         return Countdown(big: "\(totalMinutes)", unit: "min")
     }
 
-    /// "9:41" — current-time label on the day list's live line.
     static func nowLabel(minutes: Int) -> String {
         "\(minutes / 60):" + String(format: "%02d", minutes % 60)
     }

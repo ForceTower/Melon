@@ -32,11 +32,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.messages.MessageAttachment
 import dev.forcetower.unes.ui.feature.messages.MessageAttachmentKind
 
-// Attachment tile used on the message detail screen. Three layouts:
-//
-// * `Image` — a 16:10 gradient panel with a picture glyph in the accent.
-// * `Link`  — title + host pair with a link-chain icon.
-// * default — file name + size, with a download arrow.
 @Composable
 internal fun AttachmentTile(
     attachment: MessageAttachment,
@@ -236,7 +231,6 @@ private fun LinkGlyph(color: Color) {
         val sx = w / 16f
         val sy = h / 16f
         val stroke = Stroke(width = 1.4f * density, cap = StrokeCap.Round)
-        // Two interlocking arcs
         val l1 = Path().apply {
             moveTo(7f * sx, 9f * sy)
             lineTo(5f * sx, 11f * sy)
@@ -302,7 +296,6 @@ private fun SlidesGlyph(color: Color) {
             cornerRadius = androidx.compose.ui.geometry.CornerRadius(1.2f * sx, 1.2f * sy),
             style = stroke,
         )
-        // stand
         val stand = Path().apply {
             moveTo(2f * sx, 12f * sy)
             lineTo(2f * sx, 14f * sy)
@@ -310,7 +303,6 @@ private fun SlidesGlyph(color: Color) {
             lineTo(14f * sx, 12f * sy)
         }
         drawPath(stand, color = color, style = stroke)
-        // legs
         val legs = Path().apply {
             moveTo(5f * sx, 14f * sy)
             lineTo(5f * sx, 15f * sy)

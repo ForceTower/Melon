@@ -1,7 +1,5 @@
 import SwiftUI
 
-// The four 260×260 line-art illustrations of the intro carousel.
-
 // MARK: - Schedule (animated timetable)
 
 struct ScheduleIllustration: View {
@@ -98,7 +96,6 @@ struct ScheduleIllustration: View {
         .shadow(color: .black.opacity(0.08), radius: 5, y: 4)
     }
 
-    /// Dashed "now" marker marching across the grid with a pulsing origin dot.
     private struct NowLine: View {
         @State private var dashPhase: CGFloat = 0
         @State private var pulsing = false
@@ -333,7 +330,6 @@ struct MessagesIllustration: View {
         }
     }
 
-    /// Slides up while settling into its resting tilt.
     private struct TiltingCard<Content: View>: View {
         let angle: Double
         let delay: Double

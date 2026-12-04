@@ -1,9 +1,7 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Setup, last step per direction: the lines the student really takes at that
-/// stop and how long the walk there is. Leaving campus has a single boarding
-/// stop, so that direction comes straight here.
+/// Leaving campus has a single boarding stop, so that direction comes straight here.
 @Reducer
 struct CommuteLinesFeature {
     @ObservableState

@@ -21,10 +21,9 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.datetime.LocalDateTime
 
-// Today's classes in time order, each tagged DONE / NOW / NEXT / LATER. The
-// "NOW" and "NEXT" tags are time-derived so the flow combines with the ticker
-// — a class flips from NEXT to NOW when its window opens even if no DB write
-// has happened.
+// The "NOW" and "NEXT" tags are time-derived so the flow combines with the
+// ticker — a class flips from NEXT to NOW when its window opens even if no DB
+// write has happened.
 @OptIn(ExperimentalCoroutinesApi::class)
 class ObserveTodayTimelineUseCase @Inject internal constructor(
     private val clock: AppClock,
@@ -65,7 +64,6 @@ internal fun buildTodayTimeline(
         .filter { it.day == todayDay && parseHhMm(it.startTime) != null }
         .sortedBy { parseHhMm(it.startTime) ?: Int.MAX_VALUE }
 
-    // The closest row whose start hasn't happened yet is the "next" one.
     val nextStartOrNull = todayRows
         .mapNotNull { parseHhMm(it.startTime) }
         .firstOrNull { it > minutesOfDay }

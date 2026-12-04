@@ -70,10 +70,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-// Fullscreen circular crop — dc `EuScreen` "Ajustar foto" step. Pinch/drag
-// position the photo under a fixed circle mask, the slider mirrors the pinch
-// zoom, and Concluir bakes the circle's content into a square JPEG handed
-// back to the edit sheet. Pure UI state; nothing here touches the network.
 @Composable
 internal fun ProfilePhotoCropDialog(
     source: Uri,
@@ -188,8 +184,8 @@ private fun CropStage(
     var offset by remember(bitmap) { mutableStateOf(Offset.Zero) }
     var areaSize by remember { mutableStateOf(IntSize.Zero) }
 
-    // Shared by the gesture stage and the export: the mask's diameter in px
-    // and the zoom-1 "cover" scale (photo's shorter side spans the circle).
+    // The mask's diameter in px and the zoom-1 "cover" scale (photo's
+    // shorter side spans the circle).
     val circle = min(areaSize.width, areaSize.height) * CircleFraction
     val baseScale = if (circle > 0f) circle / min(bitmap.width, bitmap.height) else 0f
 

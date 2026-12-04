@@ -2,9 +2,8 @@ import SwiftUI
 
 // MARK: - Card
 
-/// Fixed width, height growing with the message so the whole body ships
-/// inside the image. Laid out on the design's 1080-unit grid and scaled by
-/// `width`, so one view backs both the sheet preview and the export.
+/// Laid out on the design's 1080-unit grid and scaled by `width`, so one
+/// view backs both the sheet preview and the export.
 struct MessageShareCard: View {
     var message: MessageItem
     var width: CGFloat = MessageShareCard.exportWidth
@@ -141,8 +140,6 @@ struct MessageShareCard: View {
 
 // MARK: - Text form
 
-/// Same content as the card, for recipients who need to read, search and
-/// quote it.
 enum MessageShareText {
     static func build(for message: MessageItem) -> String {
         var lines = ["\(message.senderName) — \(MessagesFormat.roleLine(message))"]

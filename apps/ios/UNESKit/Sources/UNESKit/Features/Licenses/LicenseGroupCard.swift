@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// One license family: a header with the tone tile and the "N de M" pill,
-/// then a package row per dependency, expandable in place.
 struct LicenseGroupCard: View {
     let group: LicenseGroup
     var expandedID: LicensePackage.ID?
@@ -80,8 +78,6 @@ struct LicenseGroupCard: View {
     }
 }
 
-/// One dependency: the collapsed row, plus the copyright blurb and action
-/// pills while expanded.
 private struct LicenseRow: View {
     let package: LicensePackage
     var expanded: Bool
@@ -189,8 +185,6 @@ private struct LicenseRow: View {
     }
 }
 
-/// The expanded-row actions: accent-filled for the repository link,
-/// outlined for copy and license text.
 private struct LicensePill: View {
     var icon: String
     var label: String

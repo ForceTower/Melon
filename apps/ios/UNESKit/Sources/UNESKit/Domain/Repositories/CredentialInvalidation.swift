@@ -12,7 +12,6 @@ extension CredentialInvalidation {
     static let usernameKey = "upstream_username"
 }
 
-/// Raised when the server reports the stored portal password no longer works.
 /// Sync is paused server-side; the app keeps working on mirrored data.
 @DependencyClient
 struct CredentialInvalidation: Sendable {

@@ -4,10 +4,6 @@ import co.touchlab.kermit.LogWriter
 import co.touchlab.kermit.Severity
 import timber.log.Timber
 
-// Bridges Kermit (which the rest of the codebase logs through) into Timber.
-// Timber owns the Android-side tree configuration (DebugTree for debug builds,
-// a Crashlytics tree for release, etc.) — this writer just forwards the
-// already-routed Kermit event to whichever trees are planted.
 internal class TimberLogWriter : LogWriter() {
     override fun log(
         severity: Severity,

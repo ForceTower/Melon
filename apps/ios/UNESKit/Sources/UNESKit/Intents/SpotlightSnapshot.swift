@@ -1,63 +1,41 @@
 import Foundation
 
-/// The Spotlight projection of the mirror: plain value types with every
-/// display string already resolved. UNESKit computes them and diffs them;
-/// the app target wraps them in `AppEntity` values at the `CSSearchableIndex`
-/// boundary. Pure data — no AppIntents import, and no grade *values*
-/// anywhere: evaluations project their name, date, and discipline linkage
-/// only, never what was scored.
+/// No grade *values* anywhere: evaluations project their name, date, and
+/// discipline linkage only, never what was scored.
 struct SpotlightSnapshot: Equatable, Codable, Sendable {
-    /// One per enrolled discipline of the active semester — the Turmas cards.
     var disciplines: [SpotlightDiscipline]
-    /// Every mirrored message, newest first.
     var messages: [SpotlightMessage]
-    /// Scheduled, still-pending evaluations of the active semester, soonest
-    /// first.
     var evaluations: [SpotlightEvaluation]
-    /// Lectures with a subject, per enrolled discipline of the active
-    /// semester, chronological.
     var lectures: [SpotlightLecture] = []
-    /// One per merged weekly session of the active semester — the Horário
-    /// rail's rows. Written only on iOS 27 (calendar-schema entities).
+    /// Written only on iOS 27 (calendar-schema entities).
     var sessions: [SpotlightSession] = []
-    /// The student's own calendar entries, earliest first. Written only on
-    /// iOS 27 (calendar-schema entities).
+    /// Written only on iOS 27 (calendar-schema entities).
     var personalEvents: [SpotlightPersonalEvent] = []
 }
 
 public struct SpotlightDiscipline: Equatable, Codable, Sendable, Identifiable {
-    /// Entity identifier — encodes the route back into the app.
     public var id: String
     public var semesterId: String
     public var disciplineId: String
-    /// "Cálculo II"
     public var title: String
-    /// "MAT202"
     public var code: String
     /// Code + weekly line + room: "MAT202 · seg · qua · 10:50 · MT-14".
     public var subtitle: String
-    /// Code, name, teacher, semester labels.
     public var keywords: [String]
     public var teacher: String? = nil
-    /// First room the weekly pattern resolves.
     public var room: String? = nil
     /// Weekday labels + earliest start: "seg · qua · 10:50".
     public var schedule: String? = nil
 }
 
 public struct SpotlightMessage: Equatable, Codable, Sendable, Identifiable {
-    /// Entity identifier — encodes the route back into the app.
     public var id: String
     public var messageId: String
-    /// Subject; sender name when the subject is empty.
     public var title: String
     /// "Sender · date".
     public var subtitle: String
-    /// Indexed verbatim as full-text content.
     public var body: String
-    /// Discipline code/name on class-scoped messages.
     public var keywords: [String]
-    /// Sender name; "UNES" when upstream sent none.
     public var sender: String = "UNES"
     public var receivedAt: Date? = nil
     /// Upstream's read flag — the local overlay stays out of the projection.
@@ -65,12 +43,10 @@ public struct SpotlightMessage: Equatable, Codable, Sendable, Identifiable {
     /// The origin the inbox groups by, as a stable key: "class/<code>",
     /// "university", "secretariat", "app", or "sender/<name>".
     public var originId: String = "university"
-    /// The origin's display name.
     public var originName: String = "UNES"
 }
 
 public struct SpotlightEvaluation: Equatable, Codable, Sendable, Identifiable {
-    /// Entity identifier — encodes the route back into the app.
     public var id: String
     public var semesterId: String
     public var disciplineId: String
@@ -82,38 +58,29 @@ public struct SpotlightEvaluation: Equatable, Codable, Sendable, Identifiable {
     public var subtitle: String
     /// yyyy-MM-dd — sorts chronologically.
     public var dateStamp: String
-    /// Evaluation name(s), discipline code and name.
     public var keywords: [String]
 }
 
 public struct SpotlightLecture: Equatable, Codable, Sendable, Identifiable {
-    /// Entity identifier — encodes the route back into the app (the
-    /// discipline detail, where lectures live).
     public var id: String
     public var semesterId: String
     public var disciplineId: String
     public var lectureId: String
-    /// The posted subject: "Integrais duplas".
     public var title: String
     /// Localized date + discipline: "qui., 12 de set. · Cálculo II".
     public var subtitle: String
     /// yyyy-MM-dd; nil when the lecture isn't scheduled yet.
     public var dateStamp: String?
-    /// Subject, discipline code and name.
     public var keywords: [String]
 }
 
-/// One merged weekly session of an enrolled class — the calendar-shaped
-/// view of the schedule. Times are minutes from midnight in the campus day;
-/// the app target turns them into recurring calendar events.
+/// Times are minutes from midnight in the campus day.
 public struct SpotlightSession: Equatable, Codable, Sendable, Identifiable {
     public var id: String
     public var semesterId: String
     public var disciplineId: String
     public var classId: String
-    /// "Cálculo II"
     public var title: String
-    /// "MAT202"
     public var code: String
     /// 0 = Sunday, as upstream.
     public var day: Int
@@ -141,14 +108,10 @@ public struct SpotlightPersonalEvent: Equatable, Codable, Sendable, Identifiable
     public var disciplineCode: String?
 }
 
-/// The calendar-shaped index kinds, as the app target's event entity
-/// needs to tell them apart.
 public enum SpotlightEventKind: Equatable, Sendable {
     case session, evaluation, personalEvent
 }
 
-/// Builds and parses the opaque identifier strings that ride Spotlight
-/// results back into the app — the single place that knows the format.
 enum SpotlightEntityID {
     private static let disciplineKind = "discipline"
     private static let messageKind = "message"
@@ -186,8 +149,7 @@ enum SpotlightEntityID {
         [personalEventKind, escape(id)].joined(separator: "/")
     }
 
-    /// Which calendar-shaped kind an identifier names — the app target's
-    /// single calendar event entity resolves ids per kind.
+    /// The app target's single calendar event entity resolves ids per kind.
     static func eventKind(of identifier: String) -> SpotlightEventKind? {
         switch identifier.split(separator: "/").first.map(String.init) {
         case sessionKind: .session

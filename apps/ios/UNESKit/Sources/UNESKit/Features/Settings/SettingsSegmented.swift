@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The Configurações take on the iOS segmented control: equal-width pills on
-/// the translucent gray track, the active one lifted onto a card.
 struct SettingsSegmented<Option: Hashable>: View {
     var options: [(value: Option, label: String)]
     var selected: Option

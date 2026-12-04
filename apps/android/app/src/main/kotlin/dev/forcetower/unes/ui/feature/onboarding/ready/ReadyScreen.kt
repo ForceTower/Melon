@@ -111,7 +111,6 @@ private fun ReadyContent(
             .fillMaxSize()
             .background(pageBg),
     ) {
-        // Green-tinted mesh crown fading into the page background.
         Box(
             Modifier
                 .fillMaxWidth()
@@ -242,8 +241,6 @@ private fun ReadyContent(
     }
 }
 
-// ───────── Check badge ─────────
-
 @Composable
 private fun CheckBadge(accent: Color) {
     val onHero = MaterialTheme.melon.fixed.onHero
@@ -297,8 +294,6 @@ private fun CheckBadge(accent: Color) {
         }
     }
 }
-
-// ───────── Next class hero ─────────
 
 @Composable
 private fun NextClassHero(
@@ -458,8 +453,6 @@ private fun CountdownRing(minutesUntil: Int) {
         }
     }
 }
-
-// ───────── Stat cards ─────────
 
 @Composable
 private fun StatCard(
@@ -636,8 +629,6 @@ private fun AttendanceStatCard(
         }
     }
 }
-
-// ───────── Formatting ─────────
 
 @Composable
 private fun readyHeadline(

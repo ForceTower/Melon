@@ -3,7 +3,6 @@ import GRDB
 
 private let log = Log.scoped("MirrorStore")
 
-/// Read/write access to the local SQLite mirror of the backend's sync data.
 struct MirrorStore: Sendable {
     var writer: any DatabaseWriter
 
@@ -12,11 +11,9 @@ struct MirrorStore: Sendable {
 
     // MARK: Write path
 
-    /// Applies one successful refresh: upserts the semester list and stamps
-    /// `lastSyncedAt` in one transaction, then replaces each fetched
-    /// semester's whole scope (so rows deleted upstream disappear locally)
-    /// in its own transaction — a mid-run failure leaves whole semesters
-    /// behind, never a partially written one.
+    /// Each fetched semester's whole scope is replaced (so rows deleted
+    /// upstream disappear locally) in its own transaction — a mid-run failure
+    /// leaves whole semesters behind, never a partially written one.
     func apply(semesters: [SemesterRecord], snapshots: [SemesterSnapshot], syncedAt: Date) async throws {
         do {
             try await writer.write { db in
@@ -46,10 +43,8 @@ struct MirrorStore: Sendable {
         try await apply(semesters: semesters, snapshots: snapshot.map { [$0] } ?? [], syncedAt: syncedAt)
     }
 
-    /// Ids of already-mirrored semesters (local enrollment rows exist) whose
-    /// server `dirtyAt` in `semesters` — the just-fetched list — differs from
-    /// the one last applied. Never-downloaded semesters are excluded on
-    /// purpose: they stay behind the opt-in download card.
+    /// Never-downloaded semesters are excluded on purpose: they stay behind
+    /// the opt-in download card.
     func staleMirroredSemesterIds(in semesters: [SemesterRecord]) async throws -> [String] {
         try await writer.read { db in
             let downloadedIds = try Set(
@@ -70,15 +65,10 @@ struct MirrorStore: Sendable {
 
     // MARK: Read path
 
-    /// The Home snapshot as mirrored on disk; nil until the first successful
-    /// refresh lands.
     func cachedOverview(now: Date) async throws -> CachedHomeOverview? {
         try await writer.read { db in try Self.cachedOverview(db, now: now) }
     }
 
-    /// Emits the mirrored Home snapshot on subscription and again after every
-    /// write that feeds it — sync refreshes, message read/star overlays,
-    /// semester downloads.
     func overviewUpdates(now: @escaping @Sendable () -> Date) -> AsyncValueObservation<CachedHomeOverview?> {
         ValueObservation
             .tracking { db in try Self.cachedOverview(db, now: now()) }
@@ -101,14 +91,10 @@ struct MirrorStore: Sendable {
         return CachedHomeOverview(overview: overview, syncedAt: syncedAt)
     }
 
-    /// The Eu snapshot as mirrored on disk; nil until the first successful
-    /// refresh lands.
     func cachedMeOverview(now: Date) async throws -> CachedMeOverview? {
         try await writer.read { db in try Self.cachedMeOverview(db, now: now) }
     }
 
-    /// Emits the mirrored Eu snapshot on subscription and again after every
-    /// write that feeds it.
     func meOverviewUpdates(now: @escaping @Sendable () -> Date) -> AsyncValueObservation<CachedMeOverview?> {
         ValueObservation
             .tracking { db in try Self.cachedMeOverview(db, now: now()) }
@@ -134,9 +120,8 @@ struct MirrorStore: Sendable {
         return CachedMeOverview(overview: overview, syncedAt: syncedAt)
     }
 
-    /// Empties the whole mirror on logout. The schema stays in place; only
-    /// rows go — including the sync-state rows, so the backfill-complete
-    /// flag resets and the next account backfills from scratch.
+    /// The sync-state rows go too, so the backfill-complete flag resets and
+    /// the next account backfills from scratch.
     ///
     /// The two `spotlightLedger*` tables are deliberately NOT wiped: the
     /// wipe's nil-snapshot emission only issues the index delete-all while
@@ -177,14 +162,10 @@ struct MirrorStore: Sendable {
         }
     }
 
-    /// The Horário week as mirrored on disk; nil until the first successful
-    /// refresh lands.
     func cachedScheduleOverview(now: Date) async throws -> ScheduleOverview? {
         try await writer.read { db in try Self.cachedScheduleOverview(db, now: now) }
     }
 
-    /// Emits the mirrored Horário week on subscription and again after every
-    /// write that feeds it.
     func scheduleOverviewUpdates(now: @escaping @Sendable () -> Date) -> AsyncValueObservation<ScheduleOverview?> {
         ValueObservation
             .tracking { db in try Self.cachedScheduleOverview(db, now: now()) }
@@ -200,14 +181,10 @@ struct MirrorStore: Sendable {
         return try snapshot(for: record, db: db).scheduleOverview(now: now)
     }
 
-    /// The Turmas snapshot as mirrored on disk; nil until the first
-    /// successful refresh lands.
     func cachedDisciplinesOverview(now: Date) async throws -> DisciplinesOverview? {
         try await writer.read { db in try Self.cachedDisciplinesOverview(db, now: now) }
     }
 
-    /// Emits the mirrored Turmas snapshot on subscription and again after
-    /// every write that feeds it — sync refreshes, semester downloads.
     func disciplinesOverviewUpdates(now: @escaping @Sendable () -> Date) -> AsyncValueObservation<DisciplinesOverview?> {
         ValueObservation
             .tracking { db in try Self.cachedDisciplinesOverview(db, now: now()) }
@@ -223,16 +200,12 @@ struct MirrorStore: Sendable {
         try await writer.read { db in try Self.disciplinesOverview(now: now, db: db) }
     }
 
-    /// The detail feed for one mirrored discipline; nil while the semester's
-    /// payload (or the discipline itself) isn't mirrored.
     func disciplineDetail(semesterId: String, disciplineId: String, now: Date) async throws -> DisciplineDetail? {
         try await writer.read { db in
             try Self.disciplineDetail(db, semesterId: semesterId, disciplineId: disciplineId, now: now)
         }
     }
 
-    /// Emits one mirrored discipline's detail feed on subscription and again
-    /// after every write that feeds it.
     func disciplineDetailUpdates(
         semesterId: String,
         disciplineId: String,
@@ -331,10 +304,6 @@ struct MirrorStore: Sendable {
         log.info("mirror semester written id=\(snapshot.semester.id) classes=\(snapshot.classes.count) lectures=\(snapshot.lectures.count)")
     }
 
-    /// The cross-semester coefficient inputs: every mirrored enrollment with
-    /// the rows that resolve its discipline and hours. `summary()` is nil
-    /// until a first result closes, and the caller then keeps the active
-    /// snapshot's partial mean.
     static func coefficientHistory(semesters: [SemesterRecord], db: Database) throws -> CoefficientHistory {
         try CoefficientHistory(
             semesters: semesters,

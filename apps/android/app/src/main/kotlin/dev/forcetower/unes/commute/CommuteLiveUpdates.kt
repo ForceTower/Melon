@@ -23,10 +23,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
 
-// "Seguindo o 087" outside the app, the Android counterpart of the iOS Live
-// Activity. The app draws the ongoing notification from what the follow
-// screen showed, registers it with the backend, and from then on redraws it
-// from the FCM data messages the backend sends until the bus passes the stop.
 @Singleton
 internal class CommuteLiveUpdates @Inject constructor(
     private val store: CommuteLiveUpdateStore,
@@ -39,7 +35,6 @@ internal class CommuteLiveUpdates @Inject constructor(
 ) {
     private val mutex = Mutex()
 
-    // The departure on the notification, if any.
     val followedArrivalId: Flow<String?> = store.record
         .map { record -> record?.takeUnless { it.expired(clock.now()) }?.arrivalId }
         .distinctUntilChanged()
@@ -48,8 +43,7 @@ internal class CommuteLiveUpdates @Inject constructor(
 
     suspend fun followed(): CommuteFollowSeed? = store.current()?.followSeed()
 
-    // Replaces whichever bus was followed before. False when there is nothing
-    // to show or notifications are off.
+    // Replaces whichever bus was followed before.
     suspend fun start(
         arrival: TransitArrival,
         route: TransitRoute,
@@ -93,9 +87,8 @@ internal class CommuteLiveUpdates @Inject constructor(
         if (record.registeredToken != null) unregister(record.activityId)
     }
 
-    // An FCM data message for the followed departure. One for another
-    // activity (a stop whose unregister never landed) is ignored, and so is
-    // one older than what the notification already shows.
+    // A push for another activity (a stop whose unregister never landed) is
+    // ignored, and so is one older than what the notification already shows.
     suspend fun onPush(data: Map<String, String>) {
         val activityId = data[KEY_ACTIVITY_ID] ?: return
         val timestamp = data[KEY_TIMESTAMP]?.toLongOrNull() ?: return
@@ -200,7 +193,6 @@ internal class CommuteLiveUpdates @Inject constructor(
     }
 
     companion object {
-        // The `kind` of the backend's data messages for this notification.
         const val PUSH_KIND = "transit_live_activity"
 
         private const val TAG = "CommuteLiveUpdates"

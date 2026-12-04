@@ -1,26 +1,21 @@
 import SwiftUI
 
-/// The identity card: avatar, name, course, and the three-stat row over a
-/// drifting rose mesh. Tapping the identity row opens the
-/// profile-customization sheet.
 struct MeIdentityHero: View {
     var name: String
     var course: String?
     var campus: String?
     var imageUrl: String?
     var coefficient: CoefficientSummary?
-    /// Program the coefficient belongs to ("Graduação", "RUE"). Non-nil only
-    /// when the student has more than one, in which case it replaces the
+    /// Non-nil only when the student has more than one program, replacing the
     /// generic "Score" label — an unlabelled CR is unreadable once two
     /// degrees are in play.
     var programLabel: String?
     var attendancePercent: Int?
     var progress: SemesterProgress?
     var onEditProfile: (() -> Void)?
-    /// Walks to the next program. Nil keeps the stat untappable.
+    /// Nil keeps the stat untappable.
     var onCycleProgram: (() -> Void)?
 
-    /// The mesh backdrop, matching the design's `#160E1F`.
     private static let backdrop = Color(hex: 0x160E1F)
 
     var body: some View {
@@ -140,8 +135,6 @@ struct MeIdentityHero: View {
             }
     }
 
-    /// Edit affordance on the avatar's bottom-right perimeter — a pencil in
-    /// a backdrop pastille with a faint white ring, mirroring Android.
     private var editBadge: some View {
         Image(systemName: "pencil")
             .font(.system(size: 11, weight: .bold))

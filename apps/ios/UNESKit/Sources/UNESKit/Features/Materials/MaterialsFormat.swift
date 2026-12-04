@@ -1,7 +1,7 @@
 import Foundation
 
 enum MaterialsFormat {
-    /// Vote / download counts — "128", "1,2 mil" (pt-BR) / "1.2K" (en).
+    /// "128", "1,2 mil" (pt-BR) / "1.2K" (en).
     static func count(_ value: Int, locale: Locale = .autoupdatingCurrent) -> String {
         guard value >= 1000 else { return String(value) }
         return Double(value).formatted(
@@ -9,7 +9,6 @@ enum MaterialsFormat {
         )
     }
 
-    /// File size label — "620 KB", "1,8 MB".
     static func byteCount(_ value: Int, locale: Locale = .autoupdatingCurrent) -> String {
         var style = ByteCountFormatStyle(style: .file)
         style.locale = locale

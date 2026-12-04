@@ -4,8 +4,7 @@ import dev.forcetower.unes.ui.feature.calendar.PersonalEntry
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
-// Where a checklist entry stands against its due date, which is the entry's
-// start. A range that is still running is due today rather than overdue.
+// The due date is the entry's start. A range that is still running is due today rather than overdue.
 internal sealed interface TaskDue {
     data object Done : TaskDue
 

@@ -63,9 +63,6 @@ import dev.forcetower.unes.designsystem.theme.monoFontFamily
 import java.util.Locale
 import kotlinx.coroutines.delay
 
-// Snapshot of the live build/device metadata surfaced by the sheet. Reads
-// happen at composition time so the values are always live (no fixture path
-// — mirrors iOS `AppInfo.current`).
 internal data class AppInfo(
     val version: String,
     val build: String,
@@ -102,8 +99,7 @@ internal fun rememberAppInfo(): AppInfo {
         AppInfo(
             version = versionName,
             build = versionCode,
-            // ANDROID_ID is per-app on Android 8+ — close enough to iOS's
-            // `identifierForVendor` for a debug-info field.
+            // ANDROID_ID is per-app on Android 8+ — close enough for a debug-info field.
             machineId = android.provider.Settings.Secure.getString(
                 context.contentResolver,
                 android.provider.Settings.Secure.ANDROID_ID,
@@ -119,9 +115,6 @@ internal fun rememberAppInfo(): AppInfo {
     }
 }
 
-// "Sobre o aplicativo" M3 bottom sheet — dc `EuScreen` about sheet: header
-// with the indigo info tile, the always-dark app hero (icon tile, wordmark,
-// tagline, version), the 2×2 info grid, and the copy-debug-info pill.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AboutSheet(onDismiss: () -> Unit) {

@@ -32,9 +32,6 @@ import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.me.MeProfileToast
 
-// Transient confirmation pill after a profile-customization save — dc
-// `EuScreen` snackbar, same inverse-surface treatment as the materials toast.
-// The ViewModel owns the 2.6s lifetime.
 @Composable
 internal fun MeProfileToastOverlay(
     toast: MeProfileToast?,

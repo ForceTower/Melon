@@ -28,7 +28,6 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 
-// Which leg the board shows across route entries and plan changes.
 @OptIn(ExperimentalCoroutinesApi::class)
 internal class CommuteBoardViewModelTest {
     @BeforeTest

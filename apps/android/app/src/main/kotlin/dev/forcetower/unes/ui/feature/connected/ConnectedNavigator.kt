@@ -10,11 +10,8 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 
-// Per-tab back stacks for the authenticated shell. Nav3 doesn't ship a
-// multi-stack primitive, so we hold one `NavBackStack` per tab and feed
-// only the active tab's entries to `NavDisplay`. Switching tabs preserves
-// each tab's depth (matches iOS `TabView { Tab { … } }`); predictive back
-// pops within the active tab and is a no-op at the tab root, same as iOS.
+// Nav3 doesn't ship a multi-stack primitive, so we hold one `NavBackStack` per
+// tab and feed only the active tab's entries to `NavDisplay`.
 internal class ConnectedNavigator(
     private val activeTabState: MutableState<ConnectedTab>,
     val stacks: Map<ConnectedTab, NavBackStack<NavKey>>,
@@ -40,8 +37,7 @@ internal class ConnectedNavigator(
         if (activeStack.size > 1) activeStack.removeAt(activeStack.lastIndex)
     }
 
-    // Deeplinks: atomically replace one tab's stack with a synthesized path
-    // and bring that tab to front. `entries` must start at the tab's root.
+    // `entries` must start at the tab's root.
     fun setStack(
         tab: ConnectedTab,
         entries: List<NavKey>,

@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// The class-location display shared by the day cards and the status hero.
-/// Four modes: unknown / online-only / prose building headline / short
-/// location codes with a campus chip.
 struct ScheduleLocationRow: View {
     let cls: ScheduleClass
     var inverted = false

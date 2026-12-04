@@ -1,18 +1,11 @@
 import SwiftUI
 
-/// The living gradient mesh behind hero surfaces: heavily blurred color
-/// blobs drifting on slow eased loops, with a faint radial highlight on top.
 struct MeshView: View {
     enum Variant {
-        /// Deep plum → coral → amber (hero / splash).
         case warm
-        /// Schedule — teal/blue.
         case cool
-        /// Grades — amber/gold.
         case sun
-        /// Messages — magenta/plum.
         case rose
-        /// Success — green/teal.
         case fresh
     }
 
@@ -33,7 +26,6 @@ struct MeshView: View {
                     )
                     fillBlob(blob, at: center, scale: drift.scale, in: &context)
                 }
-                // Film grain highlight for warmth.
                 context.blendMode = .overlay
                 context.fill(
                     Path(CGRect(origin: .zero, size: size)),
@@ -62,8 +54,6 @@ struct MeshView: View {
 }
 
 /// One frozen frame of the mesh, for surfaces WidgetKit renders statically.
-/// Same blobs at their resting positions, drawn with plain SwiftUI gradients
-/// instead of the animated Canvas.
 struct StaticMeshView: View {
     var variant: MeshView.Variant
     var intensity: Double = 1
@@ -86,7 +76,6 @@ struct StaticMeshView: View {
                             y: blob.y * proxy.size.height + blob.size / 2
                         )
                 }
-                // Film grain highlight for warmth, as in the animated mesh.
                 RadialGradient(
                     colors: [.white.opacity(0.08), .clear],
                     center: UnitPoint(x: 0.3, y: 0.2),
@@ -122,8 +111,7 @@ private struct MeshBlob {
         return path.drift(at: phase)
     }
 
-    /// Radial stops approximating a solid circle under a 48pt gaussian blur,
-    /// shared by the animated Canvas and the static widget rendering.
+    /// Radial stops approximating a solid circle under a 48pt gaussian blur.
     func softGradient(intensity: Double, scale: CGFloat) -> (gradient: Gradient, outer: CGFloat) {
         let sigma: CGFloat = 48
         let radius = size / 2 * scale
@@ -140,7 +128,6 @@ private struct MeshBlob {
     }
 }
 
-/// The three drift loops. Each keyframe segment eases in-out, like the CSS originals.
 private enum MeshDriftPath {
     case a, b, c
 

@@ -1,20 +1,16 @@
 import Foundation
 
-/// What the "Próxima aula" surfaces (widget, Siri intents) show at one moment.
 enum NextClassStatus: Equatable {
-    /// Before a class: the mesh hero counting down (absolute time farther out).
     case upcoming(ClassOccurrence)
-    /// While a class runs: live progress toward its end.
     case inClass(ClassOccurrence)
-    /// After (or without) today's classes: the calm theme-aware card.
     case dayDone(completed: Int, next: ClassOccurrence?)
     /// Nothing published — signed out or before the first sync.
     case signedOut
 }
 
 extension NextClassStatus {
-    /// One moment's read of the schedule — the single source of truth shared
-    /// by the Next Class widget and the Siri data intents.
+    /// The single source of truth shared by the Next Class widget and the
+    /// Siri data intents.
     static func compute(
         at date: Date,
         occurrences: [ClassOccurrence],

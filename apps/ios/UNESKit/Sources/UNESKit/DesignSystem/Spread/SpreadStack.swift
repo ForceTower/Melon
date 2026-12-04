@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// A tab's navigation shell: a plain stack, or on a `.spread` layout a split
-/// view where `root` stays on the leading page while the trailing page starts
-/// on `overview` and takes every push.
 struct SpreadStack<State: ObservableState, Action, Root: View, Overview: View, Destination: View>: View {
     typealias PathStore = Store<StackState<State>, StackAction<State, Action>>
 

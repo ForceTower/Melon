@@ -20,10 +20,8 @@ import kotlinx.coroutines.launch
 internal data class CalendarUiState(
     val events: List<CalendarEvent> = emptyList(),
     val personal: List<PersonalEntry> = emptyList(),
-    // Class picker choices for the composer, from the running semester.
     val disciplines: List<PersonalDisciplineOption> = emptyList(),
 ) : UiState {
-    // Both feeds on one timeline.
     val allEvents: List<CalendarEvent>
         get() = (events + personal.map { it.asCalendarEvent() })
             .sortedWith(compareBy({ it.start }, { it.description }))
@@ -32,8 +30,7 @@ internal data class CalendarUiState(
 internal sealed interface CalendarIntent : UiIntent
 internal sealed interface CalendarEffect : UiEffect
 
-// Drives `CalendarScreen`. Filtering, view mode, and selection are all view
-// concerns — the VM projects the use case flows and owns the personal-entry writes.
+// Filtering, view mode, and selection are all view concerns.
 @HiltViewModel
 internal class CalendarViewModel @Inject constructor(
     observeEvents: ObserveCalendarEventsUseCase,

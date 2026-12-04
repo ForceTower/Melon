@@ -46,8 +46,6 @@ import dev.forcetower.unes.ui.feature.materials.components.MaterialsBackButton
 import dev.forcetower.unes.ui.feature.materials.components.MaterialsCard
 import dev.forcetower.unes.ui.feature.materials.components.MaterialsSectionLabel
 
-// "Salvos" — the server-side bookmark shelf grouped by discipline, reached
-// from the hub hero's bookmark counter. Mirrors iOS `MaterialsSavedView`.
 @Composable
 internal fun MaterialsSavedScreen(
     onBack: () -> Unit,
@@ -67,7 +65,6 @@ internal fun MaterialsSavedScreen(
     val scrollState = rememberScrollState()
     val scrolled by remember { derivedStateOf { scrollState.value > 0 } }
 
-    // The app bar stays pinned; the headline and the shelf scroll beneath it.
     Column(
         modifier = modifier
             .fillMaxSize()

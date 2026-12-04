@@ -10,11 +10,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlin.time.Instant
 
-// Locale-aware formatting for the catalogue screens — the Android analogue of
-// iOS `LibraryFormat`. Counts group ("1.234"), dates render short day+month
-// ("11 ago"), and freshness stamps climb the same ladder as iOS: "agora
-// mesmo" → minutes → hours → "ontem, HH:mm".
-
 @Composable
 internal fun formatLibraryCount(value: Int): String {
     val locale = LocalConfiguration.current.locales[0]

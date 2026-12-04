@@ -8,16 +8,9 @@ import java.util.TimeZone
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-// Wire-format snapshot the host process writes to internal storage and the
-// widget reads back at render time. Same idea as iOS, except both producer
-// and consumer live in the same APK so we share the Kotlin type directly
-// instead of mirroring two struct definitions.
-//
-// Only raw schedule data lives here. Time-derived state (running / upcoming /
-// dayDone, countdowns, today bars) is recomputed from `now` at every widget
-// update via `renderEntry`, so a stale snapshot still produces a correct
-// entry — the widget just sees the same classes positioned around a newer
-// clock.
+// Only raw schedule data lives here. Time-derived state is recomputed from
+// `now` at every widget update via `renderEntry`, so a stale snapshot still
+// produces a correct entry.
 @Serializable
 internal data class WidgetSnapshot(
     val generatedAtEpochMs: Long,
@@ -33,9 +26,9 @@ internal data class WidgetSnapshot(
         val prof: String?,
         val room: String?,
         val topic: String?,
-        // "HH:mm" — start of the class allocation.
+        // "HH:mm"
         val startTime: String,
-        // "HH:mm" — null when upstream didn't ship one.
+        // "HH:mm"; null when upstream didn't ship one.
         val endTime: String?,
     )
 
@@ -43,7 +36,6 @@ internal data class WidgetSnapshot(
     data class NextDay(
         // "YYYY-MM-DD".
         val dateIso: String,
-        // Distance from today's date in days (1 = tomorrow, 2 = day after, ...).
         val daysAway: Int,
         val first: Class,
     )
@@ -70,10 +62,8 @@ internal data class WidgetSnapshot(
             snapshot: WidgetSnapshot,
         ) {
             val f = file(context)
-            // Atomic replace: write a sibling tmp file then rename so a
-            // half-written JSON never lands on disk for the widget reader to
-            // trip over. Same pattern the iOS publisher uses with
-            // `Data.write(to:options:.atomic)`.
+            // Atomic replace so a half-written JSON never lands on disk for the
+            // widget reader to trip over.
             val tmp = File(f.parentFile, "${f.name}.tmp")
             tmp.writeText(json.encodeToString(serializer(), snapshot))
             if (!tmp.renameTo(f)) {
@@ -87,17 +77,8 @@ internal data class WidgetSnapshot(
     }
 }
 
-// Loads the on-disk snapshot and resolves it against the current wall clock
-// into a `NextClassEntry`. Returns null when no snapshot has been written yet
-// — caller decides whether to render a placeholder (the Glance widget) or
-// fall back to a safe default cadence (the receiver). Shared by the widget
-// composable and the receiver's tick scheduler so both branch on the exact
-// same materialized entry.
-//
-// `isDark` flows into `SubjectPalette` so the discipline color baked into
-// the entry uses the lifted dark-mode hex when the host renders against a
-// dark UI mode. The receiver's tick path is theme-agnostic and can pass
-// false (the bar/subject colors aren't read by the alarm scheduler).
+// The receiver's tick path is theme-agnostic and can pass `isDark = false`
+// (the bar/subject colors aren't read by the alarm scheduler).
 internal fun loadCurrentEntry(
     context: Context,
     json: Json,
@@ -122,11 +103,6 @@ internal fun loadCurrentEntry(
     )
 }
 
-// Pure derivation of a `NextClassEntry` from this snapshot at `nowMinutes`
-// + `nowDateIso`. Mirrors `WidgetSnapshot.renderEntry` on iOS — same
-// running / upcoming / dayDone branch logic, same in-class-handoff threshold,
-// same fall-through to `nextDay` so the Small / Large widgets render real
-// data even when today is empty.
 internal fun WidgetSnapshot.renderEntry(
     nowDateIso: String,
     nowMinutes: Int,
@@ -174,7 +150,7 @@ internal fun WidgetSnapshot.renderEntry(
 
     // In the final stretch of a running class we shift attention to the
     // next class so the student gets a heads-up before walking out, but only
-    // when there's actually another class to flag. Same 30 min threshold as iOS.
+    // when there's actually another class to flag.
     val inClassSwitchThreshold = 30
     if (running != null) {
         val start = parseHhMm(running.startTime) ?: nowMinutes
@@ -228,11 +204,8 @@ internal fun WidgetSnapshot.renderEntry(
         )
     }
 
-    // No class left in `currentClasses`. If the snapshot's `nextDay` points
-    // at the next populated day, surface it as upcoming so the main subject
-    // area on Small / Large renders real data — countdown spans the day
-    // boundary. The Medium widget keeps its dedicated dayDone treatment via
-    // `dayDoneLine`.
+    // Surface `nextDay` so the main subject area on Small / Large renders real
+    // data — countdown spans the day boundary.
     //
     // Re-derive `daysAway` against render time: `n.daysAway` was computed
     // when the snapshot was written, so it drifts on day rollover before
@@ -289,9 +262,6 @@ internal fun WidgetSnapshot.renderEntry(
     )
 }
 
-// "amanhã, 07:30 · Cálculo I-E — PAT59" when the next class is the
-// calendar day after now; otherwise substitutes the weekday name in pt-BR
-// ("segunda, 07:30 …"). Mirrors `dayDoneLine` on iOS.
 private fun formatDayDoneLine(
     nextDay: WidgetSnapshot.NextDay,
     daysAway: Int,
@@ -310,11 +280,6 @@ private fun formatDayDoneLine(
     return line
 }
 
-// Calendar-day distance between two `YYYY-MM-DD` strings, signed so a future
-// `to` returns positive. Used to re-derive `daysAway` at render time from
-// `nowDateIso` and the snapshot's `nextDay.dateIso` so the dayDone / upcoming
-// branch picks the right state even when the snapshot is stale across a day
-// boundary. Returns null if either input doesn't parse.
 internal fun daysBetweenIsoDays(
     from: String,
     to: String,
@@ -348,17 +313,12 @@ internal fun parseHhMm(value: String?): Int? {
     return h * 60 + m
 }
 
-// Approximation of the design's `shortCode`. Upstream doesn't carry one, so
-// we take the first whitespace-separated token of the discipline code, capped
-// at 6 chars. Mirrors iOS's `shortCode`.
+// Approximation of the design's `shortCode`; upstream doesn't carry one.
 private fun shortCode(code: String): String {
     val first = code.split(" ").firstOrNull().orEmpty()
     return first.take(6)
 }
 
-// First clause before " — " / " – " / " - " / ":" if present, capped at 14
-// chars. Upstream titles are full discipline names; the design shows a
-// compact form. Mirrors iOS's `shortTitle`.
 private fun shortTitle(title: String): String {
     val separators = listOf(" — ", " – ", " - ", ": ")
     var base = title
@@ -369,16 +329,12 @@ private fun shortTitle(title: String): String {
     return if (base.length <= 14) base else base.take(13) + "…"
 }
 
-// 10-slot subject palette — same hex values + djb2 hashing as iOS
-// `WidgetColor.subjectHex` and Android `ColorFor.discipline`. Carried here
-// instead of consumed from the design system because Glance code is read
-// outside `MaterialTheme` (which the design-system palette requires).
+// Same hex values + djb2 hashing as `ColorFor.discipline`, carried here
+// because Glance code is read outside `MaterialTheme` (which the
+// design-system palette requires).
 //
-// Dark variants mirror `MelonPaletteColors` lifted-for-dark hexes
-// (`apps/android/design-system/.../Color.kt`). The light slots are dim
-// against the cool/dark plum mesh — particularly plum and indigo, which
-// effectively disappear on dark surfaces — so we resolve to the lifted
-// variant whenever the widget renders against the dark theme.
+// The light slots are dim against the cool/dark plum mesh — particularly plum
+// and indigo, which effectively disappear on dark surfaces.
 internal object SubjectPalette {
     private val light = longArrayOf(
         0xFFE85D4E, // coral
@@ -398,7 +354,7 @@ internal object SubjectPalette {
         0xFFF4A23C, // amber
         0xFFD46299, // magenta
         0xFF5BB8C6, // teal
-        0xFFB39DDB, // plum (lifted — was 0x2D1B4E, invisible on plum surface)
+        0xFFB39DDB, // plum
         0xFFE88AA5, // rose
         0xFF79AEE8, // sky
         0xFF5FC48E, // emerald
@@ -422,9 +378,6 @@ internal object SubjectPalette {
     }
 }
 
-// Localized weekday name in pt-BR ("segunda", "terça", …). Used by the
-// snapshot renderer when the next class is more than one day out so the
-// dayDone copy reads naturally.
 internal fun weekdayLabelForIsoDay(isoDay: String): String? =
     runCatching {
         val parts = isoDay.split("-")

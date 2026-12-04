@@ -1,9 +1,5 @@
 package dev.forcetower.melon.feature.disciplines.domain.model
 
-// Snapshot of the Disciplinas screen: the one card-stack for the semester
-// containing today, the collapsible history of fully-downloaded past
-// semesters, and placeholder rows for semesters whose payload we haven't
-// pulled yet. Every list is ordered the way the UI renders it.
 data class DisciplinesListState(
     val current: SemesterDisciplines?,
     val past: List<SemesterDisciplines>,
@@ -13,9 +9,8 @@ data class DisciplinesListState(
 data class SemesterDisciplines(
     val semesterId: String,
     val semesterCode: String,
-    // Program this semester belongs to; null is the undergrad calendar. See
-    // `ProgramScore`. The Histórico filters by it so a mestrado's semesters
-    // don't sit interleaved with the graduação's.
+    // Null is the undergrad calendar. The Histórico filters by it so a
+    // mestrado's semesters don't sit interleaved with the graduação's.
     val track: String?,
     val disciplines: List<DisciplineListItem>,
 )
@@ -40,8 +35,7 @@ data class DisciplineListItem(
     val allowedMissedHours: Int,
     // Weighted mean of released grades, null when nothing is released.
     val partialAverage: Double?,
-    // Parsed from the String upstream stores; null when not set. LIVE while
-    // the Prova Final is pending — never infer a verdict from it alone.
+    // LIVE while the Prova Final is pending — never infer a verdict from it alone.
     val finalGrade: Double?,
     val approved: Boolean?,
     // Upstream "Em prova final" marker on any of the offer's StudentClass rows.
@@ -50,21 +44,18 @@ data class DisciplineListItem(
     // "Te · Pr" when the discipline has more than one group (class type);
     // null when the student is enrolled in a single group.
     val groupsLabel: String?,
-    // Per-evaluation detail in natural semester order (by ordinal). Released
-    // entries carry a numeric `value`; pending ones leave it null.
+    // In natural semester order (by ordinal).
     val grades: List<ListGradeEntry>,
 )
 
-// Card-ready evaluation row. String fields are already parsed into Doubles so
-// clients don't re-duplicate the comma/number fix-ups.
 data class ListGradeEntry(
     val name: String,
     val nameShort: String?,
     // ISO yyyy-MM-dd; null when upstream hasn't scheduled it yet.
     val date: String?,
-    // Parsed from the String upstream stores; null when unreleased or blank.
+    // Null when unreleased or blank.
     val value: Double?,
-    // Parsed weight; null when upstream sent a malformed value.
+    // Null when upstream sent a malformed value.
     val weight: Double?,
 )
 
@@ -78,10 +69,7 @@ enum class DisciplineStatusKind {
     // Some grades released, partial average below the pass threshold.
     LOW,
 
-    // Final grade released, student passed.
     APROVADO,
-
-    // Final grade released, student failed outright.
     REPROVADO,
 
     // Final grade released but not yet at pass/fail cutoff — student is in
@@ -89,8 +77,6 @@ enum class DisciplineStatusKind {
     FINAL,
 }
 
-// Semester known to exist for the student but whose payload has not been
-// pulled. UI renders a "BAIXAR" card; tapping triggers SyncSemesterUseCase.
 data class PendingSemester(
     val semesterId: String,
     val semesterCode: String,

@@ -19,9 +19,6 @@ import dev.forcetower.unes.designsystem.theme.MelonWidgetTheme
 import dev.forcetower.unes.widgets.NextClassEntry
 import dev.forcetower.unes.widgets.countdownEyebrow
 
-// 338×354dp · Android Large. Adds the today timeline strip and a longer topic
-// line. Mirrors `IOSLarge` / `NextClassLargeView`.
-//
 // Body and footer are wrapped in nested Columns to keep the parent under
 // Glance's 10-child cap. Without this grouping the Large layout emits 13
 // top-level children, and Glance hard-truncates anything past the tenth.

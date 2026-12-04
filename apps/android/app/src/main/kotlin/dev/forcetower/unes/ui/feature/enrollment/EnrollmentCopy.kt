@@ -5,9 +5,6 @@ import androidx.compose.ui.res.stringResource
 import dev.forcetower.melon.feature.enrollment.domain.repository.EnrollmentError
 import dev.forcetower.unes.R
 
-// User-facing copy for enrollment failures (mirrors iOS
-// `EnrollmentFormat.message`). Server messages pass through verbatim when
-// the backend sent one.
 @Composable
 internal fun enrollmentErrorMessage(error: EnrollmentError?): String =
     when (error) {

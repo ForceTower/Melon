@@ -82,12 +82,8 @@ import dev.forcetower.unes.ui.feature.settings.components.SettingsSegmentedRow
 import dev.forcetower.unes.ui.feature.settings.components.VaultCard
 import java.util.Date
 
-// "Configurações" — dc `UNES Configurações - Android`. M3 large-app-bar
-// header, the always-dark credentials vault, Tema + Privacidade segmented
-// cards (the notification preview reacts to the privacy choice), and the
-// three notification groups with native switches. Sync cadence, wifi gates,
-// and frequency stay server-side decisions, so the screen only exposes what
-// the client still controls.
+// Sync cadence, wifi gates, and frequency stay server-side decisions, so the
+// screen only exposes what the client still controls.
 @Composable
 internal fun SettingsScreen(
     onBack: () -> Unit,
@@ -130,8 +126,6 @@ internal fun SettingsScreen(
     }
 
     Box(modifier = modifier.fillMaxSize()) {
-        // The back-button bar stays pinned; the headline and the settings cards
-        // scroll beneath it.
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -172,7 +166,6 @@ internal fun SettingsScreen(
                         modifier = Modifier.fadeUpOnAppear(delayMs = 120),
                     )
 
-                    // ── Aparência ──
                     Column(modifier = Modifier.fadeUpOnAppear(delayMs = 200)) {
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionLabel(
@@ -186,7 +179,6 @@ internal fun SettingsScreen(
                         }
                     }
 
-                    // ── Notas · privacidade ──
                     Column(modifier = Modifier.fadeUpOnAppear(delayMs = 260)) {
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionLabel(
@@ -211,7 +203,6 @@ internal fun SettingsScreen(
                         }
                     }
 
-                    // ── Notificações ──
                     Column(modifier = Modifier.fadeUpOnAppear(delayMs = 320)) {
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionLabel(
@@ -249,8 +240,6 @@ internal fun SettingsScreen(
     }
 }
 
-// Pinned back-affordance bar; the display title + mission statement live in
-// `SettingsHeadline`, which scrolls with the content.
 @Composable
 private fun SettingsTopBar(
     onBack: () -> Unit,
@@ -420,11 +409,6 @@ private fun ClassesGroup(
     }
 }
 
-// Single Aparência card holding the Tema and "Visão do horário" groups,
-// separated by a full-bleed divider (dc `SettingsScreen` Aparência card).
-// The Visão subtitle mirrors the current selection; the choice is
-// device-local (DataStore) and swaps the Horário tab rendering via
-// `ScheduleRoute`.
 @Composable
 private fun AppearanceCard(
     state: SettingsUiState,
@@ -491,9 +475,8 @@ private fun AppearanceCard(
     }
 }
 
-// Device-local evening-before reminder — a single-row card without the
-// server groups' header counter, because it schedules on this device and
-// never PATCHes `user_settings`.
+// No header counter like the server groups, because it schedules on this
+// device and never PATCHes `user_settings`.
 @Composable
 private fun EvaluationReminderCard(
     state: SettingsUiState,
@@ -519,8 +502,7 @@ private fun EvaluationReminderCard(
     }
 }
 
-// Device-local "Meu trajeto em Hoje" switch for students who don't take the
-// bus — the line leaves Hoje, the Eu shortcut stays (iOS `SettingsToggleCard`).
+// For students who don't take the bus — the line leaves Hoje, the Eu shortcut stays.
 @Composable
 private fun CommuteOnHomeCard(
     state: SettingsUiState,
@@ -546,10 +528,9 @@ private fun CommuteOnHomeCard(
     }
 }
 
-// Claro / Sistema / Escuro, in dc order.
 private val ThemeModeOptions = listOf(ThemeMode.Light, ThemeMode.System, ThemeMode.Dark)
 
-// Grade da semana / Lista do dia, in dc order — `true` = week grid.
+// `true` = week grid.
 private val ScheduleViewOptions = listOf(true, false)
 
 private fun ThemeMode.labelRes(): Int =

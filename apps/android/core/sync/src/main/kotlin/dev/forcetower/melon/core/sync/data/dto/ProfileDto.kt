@@ -13,8 +13,7 @@ internal data class ProfileResponse(
 
 // Same wire shape as `feature/settings/data/dto/UserSettingsDto`, kept
 // duplicated here so `core/sync` doesn't have to depend on the settings
-// feature module (and risk a cyclic graph). The mapper in
-// `ProfileMapper.toEntity` is the only place that needs this shape.
+// feature module (and risk a cyclic graph).
 //
 // Defaults mirror migration `016_user_settings_preferences` so the client
 // stays usable against an older API that hasn't shipped those columns yet.

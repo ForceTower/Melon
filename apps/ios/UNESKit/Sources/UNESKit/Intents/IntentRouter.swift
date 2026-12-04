@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// An in-app destination requested by a Siri/Shortcuts intent, a Spotlight
-/// result tap, or a `unes://` deeplink.
 enum IntentRoute: Equatable, Sendable {
     case tab(AppFeature.Tab)
     case discipline(semesterId: String, disciplineId: String)
@@ -13,13 +11,9 @@ enum IntentRoute: Equatable, Sendable {
     /// the code rides push data, not the URL, so the URL grammar is untouched.
     /// Posted only by the watch tap entry today.
     case classesDiscipline(code: String)
-    /// `unes://reauth` — the credentials-invalid push. Lands on Hoje and opens
-    /// the portal-password sheet directly.
+    /// `unes://reauth` — the credentials-invalid push.
     case reauth
-    /// `unes://calendar` — Calendário, pushed on the Eu tab.
     case calendar
-    /// `unes://commute/follow` — a Live Activity tap. Opens "Seguindo o 087"
-    /// for the bus on the lock screen, pushed over the board on the Eu tab.
     case commuteFollow
 
     /// Log label — never carries ids or names (remote log).
@@ -38,10 +32,8 @@ enum IntentRoute: Equatable, Sendable {
     }
 }
 
-/// Hands routes from intent `perform()` calls to whichever reducer is
-/// subscribed — the same fan-out shape as `PushClient`, plus a one-route
-/// buffer so a cold launch (intent runs before the connected shell renders)
-/// doesn't lose the ask.
+/// The one-route buffer means a cold launch (intent runs before the connected
+/// shell renders) doesn't lose the ask.
 @DependencyClient
 struct IntentRouter: Sendable {
     var open: @Sendable (IntentRoute) -> Void

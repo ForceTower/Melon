@@ -1,16 +1,11 @@
 import SwiftUI
 
-/// Folio — the paper-corner mascot from `mascot-concepts.jsx` (Concept 02),
-/// translated from SVG into a Canvas-friendly drawer. Five poses cover a
-/// Chrome-dino style runner: idle, runA/runB, jump, duck.
 enum FolioPose {
     case idle, runA, runB, jump, duck
 }
 
-/// Static sprite drawer. Authored on a 200×200 viewBox; the caller passes
-/// a destination `frame` and the drawer scales into it. Used both by the
-/// game's main Canvas (which packs the whole scene into one renderer) and
-/// by `FolioSpriteView` for static placements.
+/// Authored on a 200×200 viewBox; the caller passes a destination `frame`
+/// and the drawer scales into it.
 enum FolioSprite {
     static func draw(
         in ctx: GraphicsContext,
@@ -21,16 +16,12 @@ enum FolioSprite {
         let cfg = config(for: pose)
         let isJump = pose == .jump
         let isDuck = pose == .duck
-        // Eyes are drawn closed in duck (matches the squash) or whenever
-        // the caller asks for a blink — the game uses duck only, the
-        // empty-state mascot uses blink.
         let eyesClosed = isDuck || blink
 
         var sprite = ctx
         sprite.translateBy(x: frame.minX, y: frame.minY)
         sprite.scaleBy(x: frame.width / 200, y: frame.height / 200)
 
-        // Shadow on the ground line — shrinks while airborne.
         let shadowCY: CGFloat = isJump ? 178 : 174
         let shadowRX: CGFloat = isJump ? 22 : 38
         sprite.fill(
@@ -41,9 +32,8 @@ enum FolioSprite {
             with: .color(.black.opacity(0.14))
         )
 
-        // Body transform: translate, rotate, squash. Mirrors the SVG's
-        // nested <g transform> so the dog-ear and rule lines move with the
-        // page.
+        // Mirrors the SVG's nested <g transform> so the dog-ear and rule
+        // lines move with the page.
         var body = sprite
         body.translateBy(x: 100, y: 100 + cfg.bodyY)
         body.rotate(by: .degrees(cfg.bodyR))
@@ -74,8 +64,8 @@ enum FolioSprite {
             style: StrokeStyle(lineWidth: 2.5, lineJoin: .round)
         )
 
-        // Folded corner (dog ear) — pivots independently around its own
-        // hinge so the run cycle wags it.
+        // The dog ear pivots independently around its own hinge so the run
+        // cycle wags it.
         var ear = body
         ear.translateBy(x: 145, y: 57)
         ear.rotate(by: .degrees(cfg.earR))
@@ -89,7 +79,6 @@ enum FolioSprite {
         ear.fill(earPath, with: .color(creamDark))
         ear.stroke(earPath, with: .color(ink), style: StrokeStyle(lineWidth: 2))
 
-        // Coral margin rule.
         let marginEnd: CGFloat = isDuck ? 132 : 144
         var margin = Path()
         margin.move(to: CGPoint(x: 68, y: 58))
@@ -99,7 +88,6 @@ enum FolioSprite {
             style: StrokeStyle(lineWidth: 2, lineCap: .round)
         )
 
-        // Faint horizontal rule lines.
         for y in [78.0, 92.0, 106.0] as [CGFloat] {
             var line = Path()
             line.move(to: CGPoint(x: 78, y: y))
@@ -204,8 +192,8 @@ enum FolioSprite {
         }
     }
 
-    // Fixed palette from `mascot-concepts.jsx`. Not adaptive — the runner
-    // is a paper-themed scene and reads the same in light/dark.
+    // Not adaptive — the runner is a paper-themed scene and reads the same
+    // in light/dark.
     static let cream     = Color(red: 0xFB / 255, green: 0xF7 / 255, blue: 0xF2 / 255)
     static let creamDark = Color(red: 0xE9 / 255, green: 0xE0 / 255, blue: 0xD2 / 255)
     static let ink       = Color(red: 0x1A / 255, green: 0x14 / 255, blue: 0x20 / 255)
@@ -215,8 +203,6 @@ enum FolioSprite {
     static let peach     = Color(red: 0xFB / 255, green: 0xD9 / 255, blue: 0xA8 / 255)
 }
 
-/// Static SwiftUI wrapper — used outside the running game's Canvas (e.g.
-/// the start overlay).
 struct FolioSpriteView: View {
     var pose: FolioPose
     var size: CGFloat = 90
@@ -235,9 +221,6 @@ struct FolioSpriteView: View {
     }
 }
 
-/// Idle Folio that closes its eyes once or twice every ~25 seconds.
-/// Used as the empty-state mascot on a free day in `ScheduleDayTimeline`,
-/// which also acts as the long-press target for the runner easter egg.
 struct BlinkingFolio: View {
     var size: CGFloat = 96
 

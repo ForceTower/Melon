@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The "Sobre o aplicativo" bottom sheet: identity hero, the technical-info
-/// grid, and the copy-debug-info button.
 struct MeAboutSheet: View {
     var info: AppInfo
     var isCopied: Bool
@@ -9,11 +7,9 @@ struct MeAboutSheet: View {
     var onClose: () -> Void
 
     /// Measured content height so the sheet hugs it instead of a fixed detent.
-    /// Same pattern as `MeLogoutSheet`.
     @State private var height: CGFloat = 480
 
     private static let infoBlue = UNESColor.readable(0x0A84FF)
-    /// The design's `#160E1F` backdrop, matching the identity hero.
     private static let backdrop = Color(hex: 0x160E1F)
 
     var body: some View {

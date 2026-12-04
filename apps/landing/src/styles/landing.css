@@ -24,12 +24,11 @@
   --font-sans: "Inter", -apple-system, "SF Pro Text", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
 
-  /* Accent — italic Fraunces. Variable font's opsz axis auto-scales with size. */
+  /* Variable font's opsz axis auto-scales with size. */
   --font-accent: "Fraunces", "Iowan Old Style", Georgia, serif;
   --font-accent-style: italic;
   --font-accent-weight: 500;
 
-  /* Landing-specific */
   --page: #ede7dd;
   --page-2: #f3ede4;
   --night: #1a0f28;
@@ -42,10 +41,9 @@
   --hair-light: rgba(251, 247, 242, 0.14);
 }
 
-/* Dark mode tokens mirror apps/ios/UNES/DesignSystem/DesignTokens.swift.
-   --cream / --night / --night-2 stay fixed: they back surfaces (hero, showcase,
+/* --cream / --night / --night-2 stay fixed: they back surfaces (hero, showcase,
    cta-band, phone mock, in-card mocks) that are intentionally dark or light in
-   both schemes, matching iOS's fixed `darkBg` / `surfaceLight`. */
+   both schemes. */
 @media (prefers-color-scheme: dark) {
   :root {
     --ink: #f5efe6;
@@ -119,8 +117,7 @@ body {
   }
 }
 /* Mesh-blob orbits — sampled along sine curves so the motion is a smooth,
-   continuous loop (mirrors the iOS MeshGradientView, which drives each blob
-   with cos/sin of t/period plus a slow scale pulse). */
+   continuous loop. */
 @keyframes floatA {
   0% {
     transform: translate(0, 0) scale(1);
@@ -531,7 +528,6 @@ body {
   margin-top: 6px;
 }
 
-/* phone */
 .hero-phone-wrap {
   position: relative;
   display: flex;
@@ -705,7 +701,6 @@ body {
   color: rgba(251, 247, 242, 0.7);
 }
 
-/* floating chip behind phone */
 .float-chip {
   position: absolute;
   z-index: 0;

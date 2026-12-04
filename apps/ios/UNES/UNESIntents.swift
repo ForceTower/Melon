@@ -2,16 +2,15 @@ import AppIntents
 import SwiftUI
 import UNESKit
 
-/// Siri / Shortcuts entry points — thin shells over UNESKit's
-/// `IntentSupport`. They live in the app target because the system cannot
-/// localize App Intents display strings defined in SPM packages (titles and
-/// case names render as raw keys in the Shortcuts app); every key below
-/// resolves from this target's `Localizable.xcstrings`.
+/// The intents live in the app target because the system cannot localize App
+/// Intents display strings defined in SPM packages (titles and case names
+/// render as raw keys in the Shortcuts app); every key below resolves from
+/// this target's `Localizable.xcstrings`.
 
 struct NextClassIntent: AppIntent {
     static let title: LocalizedStringResource = "intent.nextClass.title"
     /// Schedule answers on the lock screen — that's the feature (Action
-    /// Button between classes). Explicit since Phase 3 (spec §3.4).
+    /// Button between classes).
     static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
     init() {}
@@ -41,9 +40,9 @@ struct TodayScheduleIntent: AppIntent {
     }
 }
 
-/// The tab bar, as a Siri-visible enum. Display names reuse the tab-title
-/// keys, mirrored into this target's catalog; bare literal keys because the
-/// metadata extractor can't evaluate anything else.
+/// Display names reuse the tab-title keys, mirrored into this target's
+/// catalog; bare literal keys because the metadata extractor can't evaluate
+/// anything else.
 enum TabDestination: String, AppEnum {
     case home, schedule, classes, messages, me
 

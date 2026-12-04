@@ -6,7 +6,6 @@ package dev.forcetower.melon.core.analytics
 // the cross-platform contract: iOS mirrors the same strings.
 
 object Screens {
-    // Onboarding (outer nav)
     const val WELCOME = "welcome"
     const val INTRO = "intro"
     const val LOGIN = "login"
@@ -14,14 +13,12 @@ object Screens {
     const val READY = "ready"
     const val FOLIO_RUNNER = "folio_runner"
 
-    // Tab roots
     const val OVERVIEW = "overview"
     const val DISCIPLINES = "disciplines"
     const val SCHEDULE = "schedule"
     const val MESSAGES = "messages"
     const val ME = "me"
 
-    // Pushed screens
     const val DISCIPLINE_DETAIL = "discipline_detail"
     const val MESSAGE_DETAIL = "message_detail"
     const val SETTINGS = "settings"

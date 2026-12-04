@@ -1,5 +1,3 @@
-/// Snapshot displayed at the end of onboarding, derived from the freshly
-/// synced active-semester payload.
 struct ReadyOverview: Equatable, Sendable {
     var semesterCode: String?
     var classCount: Int
@@ -8,7 +6,7 @@ struct ReadyOverview: Equatable, Sendable {
     /// Plain mean of the grades posted so far; nil before any grade exists.
     /// Truncate (never round) to one decimal for display.
     var coefficient: Double?
-    /// Posted grades in evaluation order, for the sparkline.
+    /// Posted grades in evaluation order.
     var gradeSpark: [Double] = []
     /// Presence over lectures already held; nil before the first lecture.
     var attendancePercent: Int?

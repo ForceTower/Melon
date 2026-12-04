@@ -30,12 +30,8 @@ import kotlin.time.Instant
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 
-// The number that matters: a minute band while the bus is on its way, a
-// clock band while it waits at its origin, and only an approximate time when
-// there is no bus or it is more than 30 minutes out. Never seconds. The
-// rendering lives in `CommuteComponents`; this is the decision.
+// Never seconds.
 internal sealed interface CommuteEstimate {
-    // Rendered with a smaller, dimmer leading "~".
     val isApproximate: Boolean get() = false
 
     data class Clock(
@@ -62,8 +58,6 @@ internal sealed interface CommuteEstimate {
     ) : CommuteEstimate
 }
 
-// The display rules for a bus estimate and the clock helpers every commute
-// screen shares (iOS `CommuteFormat`).
 internal object CommuteFormat {
     // A board older than this on the device is shown frozen: the connection
     // is gone, so nothing may keep counting down as if it were live.
@@ -138,10 +132,7 @@ internal object CommuteFormat {
         }
 }
 
-// ───────── composable labels ─────────
-
-// Ticks every second while the caller is composed, the Android analogue of
-// the iOS `TimelineView(.periodic(by: 1))` every commute screen wraps itself in.
+// Ticks every second while the caller is composed.
 @Composable
 internal fun rememberCommuteNow(): Instant {
     var now by remember { mutableStateOf(Clock.System.now()) }
@@ -221,7 +212,7 @@ internal fun signalLostLabel(
     now: Instant,
 ): String = stringResource(R.string.commute_signal_lost_for, max(1, (now - fixAt).inWholeMinutes).toInt())
 
-// "087 e 088" — natural-language list of line numbers.
+// "087 e 088".
 @Composable
 internal fun lineListLabel(numbers: List<String>): String {
     if (numbers.size < 2) return numbers.joinToString("")

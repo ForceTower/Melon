@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// A grouped card of rows separated by inset hairlines — the Paradoxo list
-/// container.
 struct ParadoxoRowGroup<Row: Identifiable, Content: View>: View {
     var rows: [Row]
     @ViewBuilder var content: (Row) -> Content
@@ -21,8 +19,6 @@ struct ParadoxoRowGroup<Row: Identifiable, Content: View>: View {
     }
 }
 
-/// Score tile + title + metadata + trailing accessory, shared by every
-/// Paradoxo list row.
 struct ParadoxoRow<Subtitle: View, Accessory: View>: View {
     var score: Double
     var title: String
@@ -60,7 +56,6 @@ struct ParadoxoRow<Subtitle: View, Accessory: View>: View {
     }
 }
 
-/// Trailing sparkline + chevron.
 struct ParadoxoRowAccessory: View {
     var spark: [Double]
     var sparkColor: Color = UNESColor.ink4
@@ -77,7 +72,6 @@ struct ParadoxoRowAccessory: View {
     }
 }
 
-/// Interpunct separator for row metadata.
 struct ParadoxoDot: View {
     var body: some View {
         Text(verbatim: "·")

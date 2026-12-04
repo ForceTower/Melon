@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The per-key detail bottom sheet: identity, a bordered info card, and the
-/// rename (inline) / delete actions. Delete confirmation is a native alert.
 struct PasskeyDetailSheet: View {
     var credential: PasskeyCredential
     var isEditingName: Bool
@@ -115,7 +113,6 @@ struct PasskeyDetailSheet: View {
         }
     }
 
-    // The info card carries the design's hairline-bordered surface treatment.
     private var infoCard: some View {
         VStack(spacing: 0) {
             infoRow(label: String.localized(.passkeysDetailSync), value: syncValue)

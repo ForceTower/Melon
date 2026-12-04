@@ -37,8 +37,7 @@ import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Transient confirmation pill (dc toast): inverse-surface plate, tinted glyph,
-// one line of copy. The detail VM owns the 2.2s lifetime.
+// The detail VM owns the 2.2s lifetime.
 internal enum class MaterialsToastKind {
     Saved,
     Unsaved,

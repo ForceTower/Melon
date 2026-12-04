@@ -3,15 +3,12 @@ import ComposableArchitecture
 import SwiftUI
 import WatchKit
 
-/// The Space Impact easter egg ("UNES Destroyer"): the original game on its
-/// 84×48 LCD, framed by the watch HUD from the v2-alt-mix design. Crown flies
-/// the ship, the cannon auto-fires, a tap spends the bonus weapon.
 struct WatchSpaceImpactView: View {
     @State private var model = SI2GameModel()
     @State private var crownY = Double(SI2Game.screenHeight - 1 - 20)
     @Dependency(\.watchRepository) private var watchRepository
 
-    /// Watch HUD palette from the design (ink-on-dark, independent of theme).
+    /// Ink-on-dark, independent of theme.
     private static let background = Color(hex: 0x0A0710)
     private static let ink = Color(hex: 0xF5EFE6)
     private static let dim = Color(hex: 0x9F9386)
@@ -52,7 +49,6 @@ struct WatchSpaceImpactView: View {
     }
 
     private var hud: some View {
-        // The LCD fills the watch's width, like the design's ×5-scaled band.
         GeometryReader { proxy in
             VStack(spacing: 0) {
                 if model.game.phase == .playing {
@@ -88,8 +84,8 @@ struct WatchSpaceImpactView: View {
             }
             .frame(minWidth: 34, alignment: .leading)
             Spacer(minLength: 0)
-            // The center slot: the stage number, or the boss bar during the
-            // boss fight (the watch lacks the design's spare row for it).
+            // The boss bar takes the stage number's slot during the boss
+            // fight (the watch lacks the design's spare row for it).
             if model.game.boss != nil {
                 bossBar
             } else {
@@ -137,7 +133,6 @@ struct WatchSpaceImpactView: View {
             }
         }
         .overlay {
-            // Faint LCD scanlines, like the design's overlay band.
             Canvas { context, size in
                 var y: CGFloat = 0
                 while y < size.height {
@@ -212,15 +207,11 @@ struct WatchSpaceImpactView: View {
 
 // MARK: - Model
 
-/// Runs the game at its original 18fps and turns the pixel buffer into the
-/// LCD frame; the view stays a pure function of this model.
 @MainActor
 @Observable
 final class SI2GameModel {
     private static let bestScoreKey = "spaceImpact.bestScore"
 
-    /// White ("branco") LCD from the design tweaks: warm-white backlight,
-    /// near-black ink; inverted levels light their pixels paper-white.
     private static let backlight: (UInt8, UInt8, UInt8) = (232, 233, 225)
     private static let ink: (UInt8, UInt8, UInt8) = (20, 21, 14)
     private static let litInverted: (UInt8, UInt8, UInt8) = (236, 237, 229)
@@ -296,8 +287,6 @@ final class SI2GameModel {
 
 // MARK: - HUD sprites
 
-/// Renders one of the game's monochrome sprites at an integer-ish pixel scale,
-/// for HUD chrome (hearts, weapon icons) outside the LCD.
 struct SI2SpriteView: View {
     let sprite: SI2Sprite
     let scale: CGFloat
@@ -327,7 +316,7 @@ struct SI2SpriteView: View {
 }
 
 extension SI2Sprite {
-    /// The HUD heart from the design (not part of the original game data).
+    /// Not part of the original game data.
     static let heart = SI2Sprite([
         ".##.##.",
         "#######",
@@ -339,12 +328,9 @@ extension SI2Sprite {
 }
 
 extension SI2Data {
-    /// The player ship, which doubles as the easter egg's clue outside the game.
     static let playerShip = objects[255] ?? SI2Sprite([])
 }
 
-/// The easter egg's hidden trigger: a tiny player ship that launches the
-/// game on a long-press.
 struct SI2ShipTrigger: View {
     let color: Color
     let action: () -> Void

@@ -22,10 +22,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.datetime.LocalDateTime
 
-// Surfaces either the class running right now, or the closest upcoming one if
-// nothing is in session. Three flow sources combine: the semester list (to
-// pick "current"), the allocation set for that semester, today's lectures
-// (for the topic), and a 30s ticker so derived state flips on minute bounds.
+// The 30s ticker makes derived state flip on minute bounds.
 @OptIn(ExperimentalCoroutinesApi::class)
 class ObserveNowClassUseCase @Inject internal constructor(
     private val clock: AppClock,
@@ -56,8 +53,7 @@ class ObserveNowClassUseCase @Inject internal constructor(
     }
 }
 
-// Hoisted out for unit testing. Not part of the class so tests exercise it
-// without mocking DAOs.
+// Not part of the class so tests exercise it without mocking DAOs.
 internal fun pickNowClass(
     allocations: List<SemesterAllocationRow>,
     lectures: List<TodayLectureRow>,

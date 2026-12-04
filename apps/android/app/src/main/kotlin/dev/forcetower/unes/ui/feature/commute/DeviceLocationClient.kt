@@ -16,10 +16,7 @@ import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
 
-// While-in-use location, only ever asked for from a button the student taps
-// (iOS `LocationClient`). The screen owns the permission prompt; this only
-// reads the answer and waits for one fix. Nothing here is stored or sent to
-// the backend.
+// The screen owns the permission prompt. Nothing here is stored or sent to the backend.
 @Singleton
 internal class DeviceLocationClient @Inject constructor(
     @ApplicationContext private val context: Context,

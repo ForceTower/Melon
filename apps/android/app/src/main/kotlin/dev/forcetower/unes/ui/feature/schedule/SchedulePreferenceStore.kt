@@ -12,17 +12,14 @@ import kotlinx.coroutines.flow.map
 
 private val Context.scheduleDataStore by preferencesDataStore(name = "schedule_preferences")
 
-// The Configurações switch that swaps the Horário tab between the day
-// timeline (`ScheduleScreen`) and the week grid (`ScheduleGridScreen`).
-// Device-local by design, like `ThemePreferenceStore` — a pure presentation
-// choice that never rides `user_settings`.
+// Device-local by design — a pure presentation choice that never rides
+// `user_settings`.
 @Singleton
 internal class SchedulePreferenceStore @Inject constructor(
     @ApplicationContext context: Context,
 ) {
     private val dataStore = context.scheduleDataStore
 
-    // The week grid is the default rendering; the day timeline is the opt-in.
     val gridEnabled: Flow<Boolean> = dataStore.data.map { preferences ->
         preferences[gridKey] ?: true
     }

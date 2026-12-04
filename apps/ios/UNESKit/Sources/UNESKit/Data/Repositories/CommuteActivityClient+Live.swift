@@ -41,13 +41,11 @@ struct CommuteActivitySystem: Sendable {
         _ attributes: CommuteActivityAttributes,
         _ content: ActivityContent<CommuteActivityAttributes.ContentState>
     ) throws -> CommuteLiveActivity
-    /// Ends the activity and takes it off the lock screen at once.
     var end: @Sendable (_ id: String) async -> Void
     var pushTokenUpdates: @Sendable (_ id: String) -> AsyncStream<Data>
     var stateUpdates: @Sendable (_ id: String) -> AsyncStream<ActivityState>
 }
 
-/// A Live Activity as ActivityKit last reported it.
 struct CommuteLiveActivity: Sendable {
     var id: String
     var attributes: CommuteActivityAttributes
@@ -104,7 +102,6 @@ private extension CommuteLiveActivity {
     }
 }
 
-/// Owns the running activities' push-token and lifecycle observers.
 actor CommuteActivityCoordinator {
     /// Matches the backend: this long without a push, the band freezes.
     private static let staleAfter: TimeInterval = 3 * 60
@@ -333,8 +330,6 @@ actor CommuteActivityCoordinator {
     }
 }
 
-/// `POST api/transit/live-activities`; contract in `contracts/v1/transit.json`
-/// → `liveActivity.register`.
 private struct RegisterBody: Encodable, Sendable {
     let activityId: String
     let pushToken: String

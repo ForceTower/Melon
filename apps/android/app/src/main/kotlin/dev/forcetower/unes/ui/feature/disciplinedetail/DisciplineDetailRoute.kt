@@ -21,11 +21,6 @@ import dev.forcetower.unes.ui.feature.disciplines.DisciplinesIntent
 import dev.forcetower.unes.ui.feature.disciplines.DisciplinesListViewModel
 import dev.forcetower.unes.ui.feature.overview.ColorFor
 
-// Adapter sitting between the Classes tab's `DisciplineDetail` NavKey and the
-// pure detail screen. Owns the open/close lifecycle of the detail subscription
-// on `DisciplineDetailViewModel`: opens on enter (passing the seed Discipline
-// from the list VM), closes on dispose. Mirrors `MessageDetailRoute` —
-// shared parent VM holds the seed, scoped child VM owns the hydration flow.
 @Composable
 internal fun DisciplineDetailRoute(
     offerId: String,
@@ -38,7 +33,6 @@ internal fun DisciplineDetailRoute(
     val listState by listVm.state.collectAsStateWithLifecycle()
     val detailState by detailVm.state.collectAsStateWithLifecycle()
 
-    // Pull the seed out of the parent VM (set when the list-card was tapped).
     // Falls back through `openSeed` → list scan so the screen still renders
     // when the route is restored after process death.
     val seed: Discipline? = remember(offerId, listState) {
@@ -58,10 +52,8 @@ internal fun DisciplineDetailRoute(
 
     DisposableEffect(offerId) {
         onDispose {
-            // Tear down the detail subscription when this entry leaves
-            // composition (popped or tab-switched away). The seed handover on
-            // the parent VM also gets cleared so the next open doesn't reuse a
-            // stale Discipline.
+            // The seed handover on the parent VM also gets cleared so the next
+            // open doesn't reuse a stale Discipline.
             if (detailVm.state.value.offerId == offerId) {
                 detailVm.onIntent(DisciplineDetailIntent.Close)
             }
@@ -69,7 +61,6 @@ internal fun DisciplineDetailRoute(
         }
     }
 
-    // Same class picker the Calendário composer offers: the running semester.
     val currentDisciplines = listState.current?.disciplines.orEmpty()
     val taskOptions = remember(currentDisciplines) {
         currentDisciplines.mapNotNull { item ->
@@ -78,7 +69,6 @@ internal fun DisciplineDetailRoute(
             }
         }
     }
-    // Non-null while the composer is up; the entry inside is null for a new one.
     var composer by remember { mutableStateOf<TaskComposer?>(null) }
 
     val rendered = detailState.discipline?.let { tinted(it) } ?: return
@@ -123,10 +113,8 @@ private data class TaskComposer(
     val entry: PersonalEntry?,
 )
 
-// Resolve the discipline color against the live palette. The list-tinted seed
-// already carries a real color, but a freshly-mapped detail emission lands
-// with `Color.Unspecified` (the mapper has no Composable context). Tint here
-// so the screen always paints with the current theme's palette slot.
+// A freshly-mapped detail emission lands with `Color.Unspecified` (the mapper
+// has no Composable context).
 @Composable
 private fun tinted(d: Discipline): Discipline {
     val resolved = ColorFor.discipline(d.code)

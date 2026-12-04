@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// "Progresso do curso": completed hours against the curriculum, broken down
-/// by hour type, plus the door into the fluxograma. Renders from the mirror
-/// (so it works offline) and re-pulls `api/curriculum` on every entry.
 @Reducer
 struct CourseProgressFeature {
     @ObservableState
@@ -18,7 +15,6 @@ struct CourseProgressFeature {
         var loadFailed = false
         var isComplementaryExplainerPresented = false
         var isVersionPickerPresented = false
-        /// The switch in flight — the picker locks and spins on it meanwhile.
         var versionSwitch: VersionSwitch?
         @Presents var alert: AlertState<Never>?
 
@@ -31,9 +27,8 @@ struct CourseProgressFeature {
     }
 
     enum VersionSwitch: Equatable {
-        /// A PUT binding this curriculum id.
         case version(String)
-        /// The DELETE back to the server's own resolution.
+        /// Back to the server's own resolution.
         case automatic
     }
 
@@ -130,8 +125,6 @@ struct CourseProgressFeature {
 
             case let .versionSelected(curriculumId):
                 guard !state.isSwitchingVersion else { return .none }
-                // Re-picking the bound version is a no-op: nothing to send,
-                // just close.
                 if state.progress?.curriculum?.id == curriculumId {
                     state.isVersionPickerPresented = false
                     return .none

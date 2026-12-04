@@ -7,17 +7,8 @@ import dev.forcetower.melon.feature.messages.domain.model.MessageFeedItem
 import dev.forcetower.melon.feature.messages.domain.model.MessageFeedOrigin
 import dev.forcetower.melon.feature.messages.domain.model.MessageFeedSource
 
-// Domain-shaped fixtures for `@Preview` blocks. Mirrors `screens-messages-data.jsx`
-// and the iOS `MessageFixtures` ids/order so the preview canvas keeps rendering
-// without Hilt wiring. Same attachments + timestamps end up
-// landing in the same date buckets as iOS once the mapper runs.
-//
-// The messages feed has no `MODULE` origin — the two "module" fixtures from the
-// iOS bundle become app-origin entries here so the preview still exercises
-// the subject + preview row layout.
 internal object MessagesFixtures {
     val items: List<MessageFeedItem> = listOf(
-        // ── Today
         item(
             id = "m01",
             origin = MessageFeedOrigin.CAMPUS,
@@ -58,7 +49,6 @@ internal object MessagesFixtures {
             attachmentCount = 1,
         ),
 
-        // ── Yesterday
         item(
             id = "m03",
             origin = MessageFeedOrigin.DIRECT,
@@ -94,7 +84,6 @@ internal object MessagesFixtures {
             attachmentCount = 1,
         ),
 
-        // ── This week
         item(
             id = "m05",
             origin = MessageFeedOrigin.DISCIPLINE,
@@ -144,7 +133,6 @@ internal object MessagesFixtures {
             imageCount = 1,
         ),
 
-        // ── Earlier this month
         item(
             id = "m08",
             origin = MessageFeedOrigin.DISCIPLINE,
@@ -207,7 +195,6 @@ internal object MessagesFixtures {
             timestamp = "2026-04-03T07:06:00Z",
         ),
 
-        // ── Older
         item(
             id = "m12",
             origin = MessageFeedOrigin.DISCIPLINE,

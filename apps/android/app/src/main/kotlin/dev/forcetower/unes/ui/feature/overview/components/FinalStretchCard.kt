@@ -40,9 +40,6 @@ import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.overview.OverviewFinalStretch
 import dev.forcetower.unes.ui.feature.overview.OverviewFixtures
 
-// "Reta final" card. When an evaluation is scheduled the card focuses on it
-// (design 2a — "Próxima prova"); otherwise it counts down to the semester end
-// (design 1a, number style).
 @Composable
 internal fun FinalStretchCard(
     data: OverviewFinalStretch,
@@ -175,13 +172,10 @@ private fun StretchEyebrow(label: String) {
     }
 }
 
-/** Elevation of the standard card plate — see [cardSurface]. */
 internal val CardSurfaceElevation = 2.dp
 
-// White (card token) plate with hairline border + soft shadow — the design's
-// standard elevated card treatment. Pass `shadow = false` when a reveal
-// modifier already carries the elevation as a `RevealShadow`, which keeps it
-// out of the fading layer.
+// Pass `shadow = false` when a reveal modifier already carries the elevation
+// as a `RevealShadow`, which keeps it out of the fading layer.
 @Composable
 internal fun Modifier.cardSurface(
     cornerRadius: Dp,

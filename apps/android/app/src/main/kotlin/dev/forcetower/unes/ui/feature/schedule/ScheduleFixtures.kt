@@ -4,11 +4,8 @@ import dev.forcetower.melon.feature.schedule.domain.model.ScheduleClass as KmpSc
 import dev.forcetower.melon.feature.schedule.domain.model.ScheduleDay as KmpScheduleDay
 import dev.forcetower.melon.feature.schedule.domain.model.ScheduleWeek as KmpScheduleWeek
 
-// Preview-only fixtures. The runtime screen reads from `ScheduleViewModel`;
-// `@Preview` builds a `KmpScheduleWeek` and routes it through the same
-// `mapWeek` the runtime path uses, so what designers see in the IDE matches
-// what the device renders. Mirrors `unes/project/screens-schedule.jsx` and
-// `apps/ios/UNES/Features/Schedule/Models/ScheduleModels.swift`.
+// Routed through the same `mapWeek` the runtime path uses, so what designers
+// see in the IDE matches what the device renders.
 internal object ScheduleFixtures {
     private const val TODAY_INDEX = 3 // Thursday (Mon-first indexing)
     private const val WEEK_NUMBER = 16

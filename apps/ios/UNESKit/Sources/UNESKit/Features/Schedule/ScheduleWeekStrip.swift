@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// iOS-calendar-style week strip: one column per day with the weekday
-/// letter, the date in a circle (filled with the accent when selected), and
-/// up to four dots for that day's class count.
 struct ScheduleWeekStrip: View {
     let days: [ScheduleDay]
     let selectedIndex: Int

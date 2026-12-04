@@ -2,7 +2,6 @@ import ComposableArchitecture
 
 @DependencyClient
 struct SettingsRepository: Sendable {
-    /// Identity + preferences in the one `api/sync/profile` round-trip.
     var account: @Sendable () async throws -> SettingsAccount
     /// The SAGRES login known to this device; nil when not even the username is.
     var credentials: @Sendable () async throws -> AccountCredentials?

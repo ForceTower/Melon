@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// One discipline's section picker: choose a turma, queue when it's full,
-/// and tune the "aceitar outra turma" preference.
 @Reducer
 struct EnrollmentDisciplineFeature {
     @ObservableState
@@ -28,7 +26,6 @@ struct EnrollmentDisciplineFeature {
 
     enum Action: Equatable {
         case task
-        /// Selects the section — or removes it when it's the current pick.
         case sectionTapped(Int64)
         case allowsOtherChanged(Bool)
         case timetableTapped

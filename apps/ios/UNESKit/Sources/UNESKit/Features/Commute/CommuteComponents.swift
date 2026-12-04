@@ -158,7 +158,6 @@ extension TransitChip.Kind {
 
 // MARK: - Freshness
 
-/// How long ago the bus last reported a new position.
 struct TransitFreshness: View {
     var fixAt: Date
     var now: Date
@@ -192,7 +191,6 @@ struct TransitFreshness: View {
 
 // MARK: - Estimate
 
-/// The number that matters. Approximate times get a smaller, dimmer "~".
 struct TransitEstimateText: View {
     var estimate: CommuteFormat.Estimate
     var dim = false
@@ -223,11 +221,9 @@ struct TransitEstimateText: View {
 
 // MARK: - Route progress
 
-/// The route as a straight line from its origin to the end, the bus on it and
-/// the student's stop ringed.
 struct TransitRouteProgress: View {
     var stopNames: [String]
-    /// Fractional stop index; nil when there is no bus to place.
+    /// Fractional stop index.
     var busPosition: Double?
     var mineIndex: Int
     var color: Color
@@ -321,7 +317,6 @@ struct TransitRouteProgress: View {
 // MARK: - Containers
 
 extension View {
-    /// The v2 card: hairline border, continuous 20pt corners, faint drop.
     func transitCard(padding: EdgeInsets = EdgeInsets()) -> some View {
         self
             .padding(padding)
@@ -367,7 +362,6 @@ struct CommuteSectionHeader: View {
     }
 }
 
-/// A short stop name for the route line's end labels.
 func transitShortName(_ stop: TransitStop, in route: TransitRoute) -> String {
     if stop.id == route.campusStopId { return "UEFS" }
     let terminal = route.direction == .toCampus ? route.stops.first : route.stops.last

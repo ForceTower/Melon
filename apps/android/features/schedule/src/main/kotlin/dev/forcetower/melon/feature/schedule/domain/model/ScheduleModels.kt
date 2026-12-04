@@ -1,8 +1,6 @@
 package dev.forcetower.melon.feature.schedule.domain.model
 
-// Aggregates everything the week-focused schedule UI renders: the active
-// semester summary, the week frame, and Monday-anchored per-day buckets. A
-// populated ScheduleWeek is emitted even when there is no active semester —
+// A populated ScheduleWeek is emitted even when there is no active semester —
 // `semesterId` simply goes null and the seven days come through empty so the
 // view never has to special-case a null container.
 data class ScheduleWeek(
@@ -22,26 +20,20 @@ data class ScheduleDay(
     val classes: List<ScheduleClass>,
 )
 
-// First future day with at least one scheduled class for the active
-// semester. Scans across week boundaries — populated even when the rest
-// of the current week is empty (Friday with no weekend classes still
-// reaches into next week's Monday/Tuesday allocations). `topic` on the
-// inner `ScheduleClass` is always null here since lectures are recorded
-// against an exact (classId, date) pair and the next class day usually
-// hasn't been synced yet; widgets that surface it should treat topic as
-// optional.
+// `topic` on the inner `ScheduleClass` is always null here since lectures are
+// recorded against an exact (classId, date) pair and the next class day
+// usually hasn't been synced yet.
 data class NextClassDay(
     val dateIso: String,
     val daysAway: Int,
     val first: ScheduleClass,
-    // All classes for the day, sorted by startTime (`first` is also classes[0]).
+    // Sorted by startTime (`first` is also classes[0]).
     val classes: List<ScheduleClass>,
 )
 
-// A single allocation rendered on the day column. `topic` is resolved from
-// ClassLecture for the matching (classId, dateIso); null when no lecture has
-// been synced for that date yet. `disciplineId` is the catalog id (not the
-// per-semester offer), which is what the Materiais shelf is keyed by.
+// `topic` is null when no lecture has been synced for that date yet.
+// `disciplineId` is the catalog id (not the per-semester offer), which is
+// what the Materiais shelf is keyed by.
 data class ScheduleClass(
     val allocationId: String,
     val classId: String,

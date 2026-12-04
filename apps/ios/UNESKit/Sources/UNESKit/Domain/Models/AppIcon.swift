@@ -1,9 +1,8 @@
 import ComposableArchitecture
 import Foundation
 
-/// The Home Screen icons the app ships. `aurora` is the primary icon; the
-/// others are alternates registered with the asset catalog compiler. The
-/// secret ones each have their own discovery path.
+/// `aurora` is the primary icon; the others are alternates registered with
+/// the asset catalog compiler.
 enum AppIcon: String, Equatable, Sendable, CaseIterable, Identifiable {
     case aurora = "Aurora"
     case ocean = "Ocean"
@@ -33,7 +32,6 @@ enum AppIcon: String, Equatable, Sendable, CaseIterable, Identifiable {
 
     static let secrets = allCases.filter(\.isSecret)
 
-    /// The preview imageset in the app's asset catalog (e.g. `icon.aurora`).
     var assetName: String { "icon.\(rawValue.lowercased())" }
 }
 
@@ -62,7 +60,6 @@ struct AppIconSet: RawRepresentable, Equatable, Sendable {
 }
 
 extension SharedKey where Self == AppStorageKey<AppIconSet>.Default {
-    /// Secret icons the user has discovered, across all discovery paths.
     static var unlockedSecretIcons: Self {
         Self[.appStorage("unlockedSecretIcons"), default: AppIconSet()]
     }

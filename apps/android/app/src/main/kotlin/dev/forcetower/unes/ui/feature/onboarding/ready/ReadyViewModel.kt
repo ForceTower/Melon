@@ -25,13 +25,10 @@ internal data class ReadyUiState(
     val classCount: Int = 0,
     val totalCredits: Int = 0,
     val next: NextClassDisplay? = null,
-    // Lifetime CR (fallback: hours-weighted partial mean of the current
-    // semester) — null hides the Coeficiente card.
+    // Lifetime CR (fallback: hours-weighted partial mean of the current semester).
     val score: Double? = null,
-    // Cumulative CR after each closed semester, oldest first. Fewer than two
-    // points hides the sparkline (the value still shows).
+    // Cumulative CR after each closed semester, oldest first.
     val scoreSpark: List<Double> = emptyList(),
-    // Attendance percentage over the current semester — null hides the card.
     val attendancePercent: Int? = null,
 ) : UiState
 

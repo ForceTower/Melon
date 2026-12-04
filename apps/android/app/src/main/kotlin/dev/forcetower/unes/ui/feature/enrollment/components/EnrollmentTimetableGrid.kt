@@ -36,10 +36,6 @@ import dev.forcetower.unes.ui.feature.enrollment.allSlots
 import dev.forcetower.unes.ui.feature.enrollment.hasSchedule
 import dev.forcetower.unes.ui.feature.enrollment.slotMinutes
 
-// Weekly proposal grid (dc `MatriculaScreen` timetable view): Mon–Sat columns
-// on a 07:00–23:00 axis, greedy lane packing for same-day overlaps, conflict
-// blocks flagged red. Custom-drawn — no Compose primitive models this.
-
 private const val StartMinute = 7 * 60
 private const val EndMinute = 23 * 60
 private val GridHeight = 520.dp
@@ -126,7 +122,6 @@ private fun buildBlocks(
                     )
                 }
         }
-    // Conflict marks: overlapping blocks of *different* disciplines.
     for (a in blocks) {
         for (b in blocks) {
             if (a !== b && a.day == b.day && a.disciplineId != b.disciplineId &&
@@ -264,7 +259,6 @@ private fun DayColumn(
     }
 }
 
-// Legend chip strip under the grid — one per picked section.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun EnrollmentTimetableLegend(

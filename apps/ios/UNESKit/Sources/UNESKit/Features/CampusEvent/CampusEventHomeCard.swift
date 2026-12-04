@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// The featured event card on Home: always-dark warm mesh with the event
-/// identity, a phase-aware right block (countdown / day counter / ended) and
-/// a date + call-to-action footer. The whole card is the tap target.
 struct CampusEventHomeCard: View {
     let event: CampusEvent
     var onOpen: () -> Void

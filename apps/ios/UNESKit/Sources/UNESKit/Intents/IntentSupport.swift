@@ -20,12 +20,11 @@ public enum IntentTab: String, CaseIterable, Sendable {
     }
 }
 
-/// Everything the Siri intents need from the package. The intent structs
-/// themselves live in the UNES app target: the system fails to localize App
-/// Intents display strings defined in SPM packages (raw keys show in the
-/// Shortcuts app), so the thin shells sit next to the app's catalog and
-/// delegate here. Dialogs are built in-process, so they resolve from this
-/// module's catalog just fine.
+/// The intent structs themselves live in the UNES app target: the system
+/// fails to localize App Intents display strings defined in SPM packages
+/// (raw keys show in the Shortcuts app), so the thin shells sit next to the
+/// app's catalog and delegate here. Dialogs are built in-process, so they
+/// resolve from this module's catalog just fine.
 public enum IntentSupport {
     public struct NextClassAnswer {
         public let dialog: IntentDialog
@@ -52,7 +51,6 @@ public enum IntentSupport {
         public let card: IntentVerdictCardView?
     }
 
-    /// How many classes the spoken "today" summary names before "e mais N".
     private static let spokenCap = 3
 
     /// Answers from the widget snapshot with the exact status logic the
@@ -96,8 +94,6 @@ public enum IntentSupport {
         }
     }
 
-    /// The day's map: a spoken summary capped at three classes, a snippet
-    /// listing all of them (past included, like the widget's "Seu dia").
     public static func today(now: Date = Date(), calendar: Calendar = .current) -> TodayAnswer {
         guard let schedule = WidgetSnapshotStore.load() else {
             log.info("today answered state=signedOut")
@@ -126,8 +122,6 @@ public enum IntentSupport {
         )
     }
 
-    /// Answers "qual meu score?" from the mirrored Eu snapshot — the exact
-    /// value the Me tab shows, truncation included.
     public static func score() async -> ScoreAnswer {
         @ComposableArchitecture.Dependency(\.meRepository) var meRepository
         @ComposableArchitecture.Dependency(\.date) var date
@@ -147,8 +141,7 @@ public enum IntentSupport {
         )
     }
 
-    /// Answers "tenho mensagem nova?" from the mirrored inbox; the unread
-    /// count already respects the local read overlay.
+    /// The unread count already respects the local read overlay.
     public static func unreadMessages() async -> UnreadMessagesAnswer {
         @ComposableArchitecture.Dependency(\.messagesRepository) var messagesRepository
         @ComposableArchitecture.Dependency(\.sessionStore) var sessionStore
@@ -177,9 +170,6 @@ public enum IntentSupport {
         )
     }
 
-    /// Answers "quanto preciso na Prova Final de X?" — and every other
-    /// standing — from the mirrored detail feed, with the exact rules the
-    /// detail screen and FinalCountdown render.
     public static func finalExam(semesterId: String, disciplineId: String) async -> FinalExamAnswer {
         @ComposableArchitecture.Dependency(\.disciplinesRepository) var disciplinesRepository
         @ComposableArchitecture.Dependency(\.date) var date
@@ -202,10 +192,9 @@ public enum IntentSupport {
         return FinalExamAnswer(dialog: dialog(finalExam: verdict, discipline: detail?.name ?? ""), card: card)
     }
 
-    /// The Prova Final standing, computed from the same rules the detail
-    /// screen renders — Siri must never disagree with the app. Values stay
-    /// raw; formatting rounds at the edge (floor for averages, ceil for
-    /// needed grades).
+    /// Computed from the same rules the detail screen renders — Siri must
+    /// never disagree with the app. Values stay raw; formatting rounds at the
+    /// edge (floor for averages, ceil for needed grades).
     static func finalExamVerdict(detail: DisciplineDetail?) -> FinalExamVerdict {
         guard let detail else { return .stale }
         let grades = detail.grades(forGroup: nil)
@@ -277,8 +266,7 @@ public enum IntentSupport {
         }
     }
 
-    /// Posts the tab through `IntentRouter`; `AppFeature` consumes it once
-    /// the connected shell renders.
+    /// `AppFeature` consumes the route once the connected shell renders.
     public static func openTab(_ tab: IntentTab) {
         // Module-qualified: AppIntents aliases its own `Dependency` wrapper,
         // and a bare `@Dependency` in a file importing it is ambiguous.
@@ -296,8 +284,7 @@ public enum IntentSupport {
         log.info("open-tab route posted tab=\(tab.rawValue)")
     }
 
-    /// A Spotlight result tap: parses the entity identifier and posts the
-    /// route; `AppFeature` resolves it against the mirror at delivery time.
+    /// `AppFeature` resolves the route against the mirror at delivery time.
     public static func openEntity(identifier: String) {
         @ComposableArchitecture.Dependency(\.sessionStore) var sessionStore
         @ComposableArchitecture.Dependency(\.intentRouter) var intentRouter
@@ -344,9 +331,8 @@ public enum IntentSupport {
     }
 }
 
-/// One discipline's Prova Final standing, mapped 1:1 onto the intent's
-/// dialog matrix. Averages and needed grades are raw values — the dialog
-/// and card format them (floor for averages, ceil for needed grades).
+/// Averages and needed grades are raw values — the dialog and card format
+/// them (floor for averages, ceil for needed grades).
 enum FinalExamVerdict: Equatable, Sendable {
     struct NextEvaluation: Equatable, Sendable {
         var title: String
@@ -384,16 +370,15 @@ enum FinalExamVerdict: Equatable, Sendable {
     }
 }
 
-/// Spoken/date strings for intent dialogs — locale-aware, unlike the
-/// snapshot's fixed "HH:mm" labels that the snippets keep for widget parity.
+/// Locale-aware, unlike the snapshot's fixed "HH:mm" labels that the
+/// snippets keep for widget parity.
 enum IntentFormat {
-    /// "10:50" (pt-BR) / "10:50 AM" (en) — how Siri should say a time.
+    /// "10:50" (pt-BR) / "10:50 AM" (en).
     static func spokenTime(_ date: Date) -> String {
         date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: .autoupdatingCurrent))
     }
 
-    /// "15 de agosto" (pt-BR) / "August 15" (en) from a yyyy-MM-dd stamp —
-    /// how Siri should say an evaluation date.
+    /// "15 de agosto" (pt-BR) / "August 15" (en) from a yyyy-MM-dd stamp.
     static func spokenDay(_ stamp: String, calendar: Calendar = .current) -> String? {
         let parts = stamp.split(separator: "-").compactMap { Int($0) }
         guard parts.count == 3,

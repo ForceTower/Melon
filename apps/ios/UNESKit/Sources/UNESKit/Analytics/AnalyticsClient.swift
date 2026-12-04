@@ -2,41 +2,32 @@ import ComposableArchitecture
 
 private let log = Log.scoped("Analytics")
 
-/// Product-analytics boundary. The package only defines the interface — the
-/// concrete implementation (PostHog today) lives in the app target, where the
-/// vendor SDK is linked, so call sites depend on this and switching providers
-/// touches one file. Mirrors the Android `Analytics` interface so both
-/// platforms emit the same event shapes.
+/// The concrete implementation lives in the app target, where the vendor SDK
+/// is linked. Mirrors the Android `Analytics` interface so both platforms emit
+/// the same event shapes.
 ///
 /// Deliberately small (GA4-style): most product questions are answered by
 /// "what screen did they see" and "what did they tap". Add a method only when
 /// something genuinely isn't a screen view or a content selection.
 public protocol AnalyticsSink: Sendable {
-    /// A screen was shown — "screen_view".
     func screen(name: String, properties: [String: any Sendable])
 
-    /// A tap/open on a thing (a hub, a material, a ranking entry…) —
-    /// "select_content".
     func selectContent(contentType: String, itemId: String?, properties: [String: any Sendable])
 
-    /// Persistent properties stamped on every event, anonymous and identified —
-    /// e.g. the device machine_id, so analytics events line up with the OTel
-    /// logs (both keyed on the same id). These do NOT survive `reset()`, so
-    /// re-apply device context after a logout.
+    /// Stamped on every event, anonymous and identified. These do NOT survive
+    /// `reset()`, so re-apply device context after a logout.
     func register(properties: [String: any Sendable])
 
-    /// Tie subsequent events to a person instead of just the device — call on
-    /// login. Without it, analytics counts devices, not users, and can't
-    /// stitch a person's phone + watch together.
+    /// Call on login. Without it, analytics counts devices, not users, and
+    /// can't stitch a person's phone + watch together.
     func identify(userId: String, properties: [String: any Sendable])
 
-    /// Unlink the device from the person — call on logout.
+    /// Call on logout.
     func reset()
 }
 
-/// What features consume via `@Dependency(\.analytics)` — forwards to the
-/// installed `AnalyticsSink`. Capture is fire-and-forget (the SDK queues and
-/// batches off the caller), so it's safe to call anywhere, including reducers.
+/// Capture is fire-and-forget (the SDK queues and batches off the caller), so
+/// it's safe to call anywhere, including reducers.
 @DependencyClient
 public struct AnalyticsClient: Sendable {
     public var screen: @Sendable (_ name: String, _ properties: [String: any Sendable]) -> Void

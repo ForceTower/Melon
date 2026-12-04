@@ -4,10 +4,10 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.glance.text.FontFamily
 
-// Home-screen widget theme. Glance renders through RemoteViews, so neither
-// `MaterialTheme` nor downloadable fonts reach it: the widget resolves `light`
-// or `dark` eagerly from the host's UI mode and passes it down as a value, and
-// it renders with system font families.
+// Glance renders through RemoteViews, so neither `MaterialTheme` nor
+// downloadable fonts reach it: the widget resolves `light` or `dark` eagerly
+// from the host's UI mode and passes it down as a value, and it renders with
+// system font families.
 @Immutable
 data class MelonWidgetTheme(
     val surface: Color,
@@ -62,10 +62,8 @@ data class MelonWidgetTheme(
     }
 }
 
-// Mesh painted behind the widget content: warm in light, cool in dark.
 enum class MelonWidgetMeshKind { Sun, Cool }
 
-// Accents shared by both widget themes.
 object MelonWidgetBrand {
     val amber: Color = BrandAmber
     val coral: Color = BrandCoral
@@ -73,8 +71,6 @@ object MelonWidgetBrand {
     val accentStripe: Color = PaletteTealLight
 }
 
-// Widget counterparts of the app's sans and monospaced faces (plus the serif
-// display moments), limited to the families RemoteViews can render.
 object MelonWidgetFonts {
     val sans: FontFamily = FontFamily.SansSerif
     val serif: FontFamily = FontFamily.Serif

@@ -74,10 +74,6 @@ import dev.forcetower.unes.ui.feature.connected.ConnectedRoute
 import kotlin.time.Clock
 import kotlin.time.Instant
 
-// "Seguindo o 087": the band to the student's stop, the schematic map with
-// only this line's buses, and the route line (dc `MeuTrajetoScreen` ·
-// Seguindo; iOS `CommuteFollowView`). Showing the student's own location is
-// a FAB on the map, never a default.
 @Composable
 internal fun CommuteFollowScreen(
     route: ConnectedRoute.CommuteFollow,
@@ -228,8 +224,7 @@ internal fun CommuteFollowContent(
             Status(state = state, now = now)
 
             val route = state.route
-            // The location FAB sits on the map, as the design asks; showing the
-            // student is never a default.
+            // Showing the student is never a default.
             Box(modifier = Modifier.padding(top = 2.dp)) {
                 CommuteSchematicMap(
                     stops = route?.stops?.map { stop ->

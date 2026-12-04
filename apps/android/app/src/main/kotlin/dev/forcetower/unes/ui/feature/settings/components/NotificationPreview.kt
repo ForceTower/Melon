@@ -28,11 +28,7 @@ import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.settings.SpoilerMode
 
-// Lock-screen mock that reflects the current privacy choice (dc
-// `SettingsScreen` "Notas" preview). Rendered above the privacy segmented
-// control so the student previews exactly what a new-grade alert reveals
-// before flipping the knob. The plate is always dark so it reads as a phone
-// lock screen across both themes.
+// The plate is always dark so it reads as a phone lock screen across both themes.
 @Composable
 internal fun NotificationPreview(
     spoiler: SpoilerMode,

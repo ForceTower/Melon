@@ -1,9 +1,9 @@
 import ComposableArchitecture
 import Foundation
 
-/// The composer behind "Novo evento" / "Editar evento". It owns the write:
-/// saving persists through the repository and the Calendário screen picks the
-/// change up from its own observation, so no result has to travel back up.
+/// Owns the write: saving persists through the repository and the Calendário
+/// screen picks the change up from its own observation, so no result has to
+/// travel back up.
 @Reducer
 struct CalendarPersonalEventFeature {
     /// A write in flight ignores repeat taps; a failed one keeps the composer
@@ -14,12 +14,11 @@ struct CalendarPersonalEventFeature {
 
     @ObservableState
     struct State: Equatable {
-        /// The entry being edited; nil while composing a new one.
         let editing: PersonalEvent?
         var disciplines: [PersonalEventDisciplineOption]
         var title: String
         var start: Date
-        /// nil while the entry is single-day — the "Período" switch.
+        /// nil while the entry is single-day.
         var end: Date?
         var category: PersonalEvent.Category
         var discipline: PersonalEvent.DisciplineTag?

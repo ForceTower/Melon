@@ -2,9 +2,6 @@ import ComposableArchitecture
 import PhotosUI
 import SwiftUI
 
-/// The "Editar perfil" sheet — native form chrome: grouped sections, a
-/// confirmation dialog for the photo source, then the circular crop step
-/// over whatever the camera or library hands back.
 struct ProfileEditSheet: View {
     @Bindable var store: StoreOf<ProfileEditFeature>
     @State private var libraryItem: PhotosPickerItem?
@@ -128,8 +125,7 @@ struct ProfileEditSheet: View {
         }
     }
 
-    /// The gradient initial underneath — the loading/error fallback the
-    /// photo simply paints over, same recipe as the hero.
+    /// The loading/error fallback the photo simply paints over.
     private var monogram: some View {
         Text(initial)
             .font(.system(size: 46, weight: .bold))

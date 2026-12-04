@@ -10,7 +10,6 @@ struct CalendarModelsTests {
         calendar.date(from: DateComponents(year: year, month: month, day: day))!
     }
 
-    /// Apr 17 2026 — the design prototype's pinned "hoje".
     static let today = day(2026, 4, 17)
 
     static func event(

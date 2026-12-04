@@ -53,11 +53,8 @@ import dev.forcetower.unes.ui.feature.library.components.LibraryFilterChip
 import dev.forcetower.unes.ui.feature.library.labelRes
 import dev.forcetower.unes.ui.feature.library.pluralLabelRes
 
-// "Busca avançada" bottom sheet (dc `BibliotecaScreen` advanced sheet):
-// up to three scoped terms joined by E / OU / NÃO (M3 segmented buttons +
-// outlined fields with the scope as floating label), plus the "restringir de
-// saída" chips that seed a branch/type facet before the search even runs —
-// narrowing upstream is what dodges Pergamum's 30s timeout.
+// The "restringir de saída" chips seed a branch/type facet before the search
+// even runs — narrowing upstream is what dodges Pergamum's 30s timeout.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LibraryAdvancedSheet(

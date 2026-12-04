@@ -44,10 +44,6 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.util.Locale
 
-// Month grid card for the "Grade" view: month header with prev/next paging,
-// sunday-first weekday initials, and day cells carrying up to three category
-// dots. Selected day fills with the accent, today gets a tonal ring. Mirrors
-// the dc `CalendarScreen` grid.
 @Composable
 internal fun CalMonthGrid(
     month: YearMonth,
@@ -273,8 +269,6 @@ private fun DayCell(
     }
 }
 
-// One decoration dot under a day: filled for the academic feed, a ring for the
-// student's own entries.
 private data class DayDot(
     val category: CalendarCategory,
     val isPersonal: Boolean,

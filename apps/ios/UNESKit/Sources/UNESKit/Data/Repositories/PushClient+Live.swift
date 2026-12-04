@@ -45,14 +45,12 @@ extension PushClient: DependencyKey {
 
 private let registrar = PushRegistrar(defaults: .standard)
 
-/// Owns the device's push registration: the FCM registration token is
-/// registered with the backend on every app open, and any Firebase Installation
-/// ID row left behind by the retired FID-targeting builds is deleted
-/// (FID-targeted sends stopped reaching some devices, so the clients are
-/// fully back on tokens until FID push matures). The backend dedups rows by
-/// identifier value, so a stale identifier's row stays live next to the token
-/// row — and every push would arrive twice — until the delete lands; failed
-/// deletes are queued and retried on later reconciles.
+/// Any Firebase Installation ID row left behind by the retired FID-targeting
+/// builds is deleted (FID-targeted sends stopped reaching some devices, so the
+/// clients are fully back on tokens until FID push matures). The backend
+/// dedups rows by identifier value, so a stale identifier's row stays live next
+/// to the token row — and every push would arrive twice — until the delete
+/// lands; failed deletes are queued and retried on later reconciles.
 actor PushRegistrar {
     /// Written by the retired FID-targeting builds; read once so the FID row
     /// a previous app version registered can be deleted, then cleared for
@@ -211,9 +209,8 @@ actor PushRegistrar {
 
 private let hub = PushEventHub()
 
-/// Fans data pushes out from the app-delegate hand-off to whichever reducers
-/// are subscribed at the time; pushes with no subscriber are dropped (the
-/// next foreground sync picks the data up anyway).
+/// Pushes with no subscriber are dropped (the next foreground sync picks the
+/// data up anyway).
 private struct PushEventHub: Sendable {
     private let subscribers = LockIsolated<[UUID: AsyncStream<PushDataEvent>.Continuation]>([:])
 

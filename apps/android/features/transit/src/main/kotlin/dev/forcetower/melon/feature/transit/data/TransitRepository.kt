@@ -22,11 +22,9 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
-// The bus network, arrivals and follow reads. Stops and geometry change only
-// when the city edits a route, so the network is reused for a few hours and a
-// stale copy still beats no map when the request fails; arrivals and follow
-// are meant to be polled while their screen is visible. The Android analogue
-// of iOS `TransitRepository+Live`.
+// Stops and geometry change only when the city edits a route, so the network
+// is reused for a few hours and a stale copy still beats no map when the
+// request fails.
 @Singleton
 class TransitRepository @Inject internal constructor(
     private val service: TransitService,
@@ -91,7 +89,6 @@ class TransitRepository @Inject internal constructor(
     suspend fun unregisterLiveUpdate(activityId: String): Outcome<Unit, TransitError> =
         service.unregisterLiveUpdate(activityId)
 
-    // The `content` of a pushed update; null when it isn't one this build reads.
     fun decodeLiveUpdate(content: String): TransitLiveUpdate? =
         try {
             json.decodeFromString<TransitLiveUpdateDTO>(content).toDomain()

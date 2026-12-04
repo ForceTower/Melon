@@ -16,10 +16,9 @@ class ObserveCalendarEventsUseCase @Inject internal constructor(
     operator fun invoke(): Flow<List<CalendarEventFeed>> =
         dao.observeAll().map { rows -> rows.mapNotNull { it.project() } }
 
-    // Defensive: rows whose scope/origin can't be projected are dropped at the
-    // boundary. Server already filters unknowns, but if a future enum lands
-    // in the DB before the client knows about it we'd rather skip it than
-    // surface a half-typed row.
+    // Server already filters unknowns, but if a future enum lands in the DB
+    // before the client knows about it we'd rather skip it than surface a
+    // half-typed row.
     private fun AcademicCalendarEventEntity.project(): CalendarEventFeed? {
         val scope = CalendarFeedScope.fromWire(scope) ?: return null
         val origin = CalendarFeedOrigin.fromWire(origin) ?: return null

@@ -7,11 +7,8 @@ import javax.inject.Inject
 import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 
-// Local-first: flips `readAt` in the device DB, then best-effort acks the
-// backend (`POST api/sync/messages/read`) so other devices see the state.
 // The overlay already flipped the row and the mirror never resurrects an
-// unread dot, so a lost ack only leaves the server behind until the next
-// read. Mirrors `markRead` in iOS `MessagesRepository+Live.swift`.
+// unread dot, so a lost ack only leaves the server behind until the next read.
 class MarkMessageAsReadUseCase @Inject internal constructor(
     private val messageDao: MessageDao,
     private val api: MessagesApi,

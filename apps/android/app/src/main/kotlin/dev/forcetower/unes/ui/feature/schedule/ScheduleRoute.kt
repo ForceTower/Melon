@@ -13,12 +13,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.forcetower.unes.ui.feature.schedule.grid.ScheduleGridScreen
 
-// Entry point for the Horário tab: renders whichever rendering the user
-// picked in Configurações — the day timeline (`ScheduleScreen`) or the week
-// grid (`ScheduleGridScreen`). The choice is observed from
-// `SchedulePreferenceStore` through the shared `ScheduleViewModel`, so a
-// toggle flip in Configurações swaps the tab on the next visit with no
-// restart.
 @Composable
 internal fun ScheduleRoute(
     modifier: Modifier = Modifier,

@@ -2,10 +2,6 @@ package dev.forcetower.melon.feature.enrollment.data.dto
 
 import kotlinx.serialization.Serializable
 
-// Wire shapes for the screen-ready matrícula endpoints. Field names match the
-// camelCase keys the API emits; the backend already flattened the SAGRES offer
-// tree and enum-mapped the shift, so these decode 1:1.
-
 @Serializable
 internal data class EnrollmentWindowResponse(
     val available: Boolean = false,

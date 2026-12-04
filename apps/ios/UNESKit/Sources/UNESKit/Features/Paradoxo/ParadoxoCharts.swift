@@ -3,9 +3,6 @@ import SwiftUI
 
 // MARK: - Semester history
 
-/// Mean per semester across the years, on a fixed 0–10 scale. Peak and
-/// trough carry value annotations; the rest of the points only render when
-/// the series is short enough to breathe.
 struct ParadoxoHistoryChart: View {
     var history: [ParadoxoSemesterMean]
     var tone: Color
@@ -58,7 +55,6 @@ struct ParadoxoHistoryChart: View {
         .frame(height: height)
     }
 
-    /// Peak and trough always; every point when the series is short.
     private var markedPoints: [ParadoxoSemesterMean] {
         guard history.count > 3 else { return history }
         if history.count <= 20 { return history }
@@ -84,10 +80,8 @@ struct ParadoxoHistoryChart: View {
 
 // MARK: - Grade distribution (0…10 histogram)
 
-/// How the final grades spread across the integer buckets, with an optional
-/// rule marking the student's own grade. Hand-rolled rather than Swift
-/// Charts: ratio-width bars collapse on a continuous axis, and the exact
-/// rule position is free this way.
+/// Hand-rolled rather than Swift Charts: ratio-width bars collapse on a
+/// continuous axis, and the exact rule position is free this way.
 struct ParadoxoDistributionChart: View {
     var distribution: [Double]
     var tone: Color

@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// Proposal review and submit — or the read-only comprovante once the
-/// window reports the proposal as sent.
 @Reducer
 struct EnrollmentReviewFeature {
     @ObservableState

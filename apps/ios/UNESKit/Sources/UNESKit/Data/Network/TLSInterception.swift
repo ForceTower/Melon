@@ -4,8 +4,7 @@ import Security
 
 /// The network re-signs the API's TLS (campus Fortinet, antivirus HTTPS
 /// inspection). Repositories surface it as a plain transport error, so this is
-/// what lets Hoje explain why nothing syncs. `APIClient` clears it on the next
-/// response.
+/// what lets Hoje explain why nothing syncs.
 struct TLSInterception: Equatable, Sendable {
     /// Known product name, else the issuing CA's subject; nil when the server
     /// only presented its own certificate.

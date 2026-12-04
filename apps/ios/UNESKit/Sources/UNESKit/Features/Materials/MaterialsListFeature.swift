@@ -1,21 +1,17 @@
 import ComposableArchitecture
 import Foundation
 
-/// One discipline's shelf: search, type and semester filters, the student's
-/// own submissions, and the contribution-selling empty state. Reusable from
-/// anywhere that knows a discipline — the hub today, discipline detail later.
 @Reducer
 struct MaterialsListFeature {
     @ObservableState
     struct State: Equatable {
-        /// Header meta, seeded by the pushing screen so the title renders
-        /// before the fetch lands, then refreshed by it.
+        /// Seeded by the pushing screen so the title renders before the fetch
+        /// lands, then refreshed by it.
         var discipline: MaterialsDiscipline
         var details: MaterialsDisciplineDetails?
         var isLoading = false
         var loadFailed = false
         var searchQuery = ""
-        /// nil browses every type.
         var typeFilter: MaterialType?
         @Presents var upload: MaterialsUploadFeature.State?
 
@@ -27,8 +23,8 @@ struct MaterialsListFeature {
         var mine: [Material] { details?.mine ?? [] }
         var isEmpty: Bool { details != nil && published.isEmpty && mine.isEmpty }
 
-        /// The shelf, newest semester first — semesters accumulate forever,
-        /// so recency ordering replaces a per-semester filter.
+        /// Semesters accumulate forever, so recency ordering replaces a
+        /// per-semester filter.
         var filtered: [Material] {
             published
                 .filter { material in

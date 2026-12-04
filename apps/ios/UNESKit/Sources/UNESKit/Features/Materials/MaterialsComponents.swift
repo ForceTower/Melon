@@ -21,7 +21,6 @@ extension MaterialType {
         }
     }
 
-    /// What the type covers, sold on the empty state — "provas antigas".
     var hint: LocalizedStringResource {
         switch self {
         case .exam: .materialsTypeExamHint
@@ -67,7 +66,7 @@ extension MaterialFileKind {
 }
 
 extension MaterialStatus {
-    /// Pill copy for the non-public states; `published` never shows one.
+    /// `published` never shows a pill.
     var label: LocalizedStringResource {
         switch self {
         case .published, .pending: .materialsStatusPending
@@ -105,8 +104,6 @@ extension MaterialReportReason {
 // MARK: - Card chrome
 
 extension View {
-    /// The standard v2 card: white/dark card fill, hairline border, soft
-    /// shadow.
     func materialsCard(cornerRadius: CGFloat = 20) -> some View {
         background(UNESColor.card)
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
@@ -118,7 +115,6 @@ extension View {
     }
 }
 
-/// Section title with an optional trailing accessory, aligned with the cards.
 struct MaterialsSectionHeader<Trailing: View>: View {
     var title: Text
     var trailing: Trailing
@@ -159,7 +155,6 @@ extension MaterialsSectionHeader where Trailing == EmptyView {
 
 // MARK: - Type badge
 
-/// Filled rounded square carrying the type glyph.
 struct MaterialTypeBadge: View {
     var type: MaterialType
     var size: CGFloat = 44
@@ -185,8 +180,6 @@ struct MaterialTypeBadge: View {
 
 // MARK: - Useful signal
 
-/// The "útil" vote count — thumbs-up plus tally, green once the student
-/// voted.
 struct MaterialUsefulSignal: View {
     var count: Int
     var isActive = false
@@ -210,7 +203,6 @@ struct MaterialUsefulSignal: View {
 
 // MARK: - Status pill
 
-/// "Em análise" / "Não aprovado" pill on the student's own uploads.
 struct MaterialStatusPill: View {
     var status: MaterialStatus
 
@@ -230,7 +222,6 @@ struct MaterialStatusPill: View {
 
 // MARK: - Material row
 
-/// One material on a discipline shelf.
 struct MaterialRow: View {
     var material: Material
     var onOpen: () -> Void
@@ -291,8 +282,6 @@ struct MaterialRow: View {
     }
 }
 
-/// One of the student's own non-public uploads — status pill plus the
-/// moderation reason when rejected.
 struct MaterialMineRow: View {
     var material: Material
     var onOpen: () -> Void
@@ -368,7 +357,6 @@ struct MaterialsFailureView: View {
 
 // MARK: - Toast
 
-/// Transient confirmation pill floating over the bottom of the screen.
 struct MaterialsToast: View {
     var icon: String
     var tone: Color

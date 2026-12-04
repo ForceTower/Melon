@@ -1,11 +1,8 @@
 #if os(watchOS)
 import SwiftUI
 
-/// Mesh hero container — the one place the watch draws custom chrome; rows
-/// and navigation stay native.
 struct WatchMeshCard<Content: View>: View {
     var variant: MeshView.Variant
-    /// Per-discipline color wash blended over the mesh.
     var wash: Color?
     @ViewBuilder var content: () -> Content
 
@@ -35,7 +32,6 @@ struct WatchMeshCard<Content: View>: View {
     }
 }
 
-/// Thin progress ring with a centered label.
 struct WatchRing<Label: View>: View {
     var fraction: Double
     var size: CGFloat
@@ -58,7 +54,6 @@ struct WatchRing<Label: View>: View {
     }
 }
 
-/// Compact evaluation/discipline code chip.
 struct WatchCodeChip: View {
     var text: String
     var color: Color
@@ -73,7 +68,6 @@ struct WatchCodeChip: View {
     }
 }
 
-/// One schedule row: time gutter, discipline color bar, title + detail.
 struct WatchClassRow: View {
     var time: String
     var title: String
@@ -123,7 +117,6 @@ struct WatchClassRow: View {
 }
 
 extension MeshView.Variant {
-    /// Every discipline gets a mesh family, cycled the same way its color is.
     static func discipline(_ colorIndex: Int) -> MeshView.Variant {
         let variants: [MeshView.Variant] = [.warm, .cool, .sun, .rose, .fresh]
         return variants[abs(colorIndex) % variants.count]
@@ -131,8 +124,6 @@ extension MeshView.Variant {
 }
 
 extension MessageItem {
-    /// The mesh family behind a message hero, following its origin the way
-    /// the accent color does.
     var meshVariant: MeshView.Variant {
         switch origin {
         case .discipline: .discipline(disciplineColorIndex ?? 0)
@@ -144,9 +135,6 @@ extension MessageItem {
     }
 }
 
-/// The red "now" marker threaded between schedule rows. When given a
-/// long-press action, the little ship flying at its tip launches the
-/// Space Impact easter egg.
 struct WatchNowLine: View {
     var now: Date
     var onShipLongPress: (() -> Void)?

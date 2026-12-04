@@ -63,8 +63,6 @@ import java.util.Locale
 
 private val CardShape = RoundedCornerShape(22.dp)
 
-// ── Carga horária ────────────────────────────────────────────────────────────
-
 @Composable
 internal fun DisciplineCargaCard(
     discipline: Discipline,
@@ -107,11 +105,6 @@ internal fun DisciplineCargaCard(
     }
 }
 
-// ── Prova Final callout ──────────────────────────────────────────────────────
-
-// Shown while the student is sitting the Prova Final: restates the partial
-// mean and computes the minimum exam grade (floor the mean, ceil the target —
-// the university truncates grades).
 @Composable
 internal fun DisciplineFinalsCallout(
     discipline: Discipline,
@@ -205,8 +198,6 @@ internal fun DisciplineFinalsCallout(
         }
     }
 }
-
-// ── Frequência ───────────────────────────────────────────────────────────────
 
 @Composable
 internal fun DisciplineFrequenciaCard(
@@ -341,8 +332,7 @@ internal fun DisciplineFrequenciaCard(
     }
 }
 
-// One tick per allowed absence, capped at 15 cells (long workloads would
-// otherwise shrink the squares into noise) — filled ticks scale with usage.
+// Capped at 15 cells: long workloads would otherwise shrink the squares into noise.
 @Composable
 private fun AbsenceTicks(
     used: Int,
@@ -373,8 +363,6 @@ private fun AbsenceTicks(
         }
     }
 }
-
-// ── Ementa ───────────────────────────────────────────────────────────────────
 
 @Composable
 internal fun DisciplineEmentaCard(
@@ -453,10 +441,6 @@ internal fun DisciplineEmentaCard(
     }
 }
 
-// ── Colaborativo banner ──────────────────────────────────────────────────────
-
-// Entry point to the collaborative Materiais shelf. With materials it reads
-// as a link ("8 materiais da turma"); an empty shelf pitches the first upload.
 @Composable
 internal fun DisciplineCollabBanner(
     discipline: Discipline,
@@ -514,8 +498,6 @@ internal fun DisciplineCollabBanner(
         )
     }
 }
-
-// ── Shared ───────────────────────────────────────────────────────────────────
 
 @Composable
 private fun IconTile(

@@ -94,5 +94,4 @@ extension PasskeyRepository: DependencyKey {
     }
 }
 
-/// Empty JSON payload for a POST whose route takes no body.
 private struct EmptyBody: Encodable, Sendable {}

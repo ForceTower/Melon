@@ -16,12 +16,9 @@ import kotlinx.coroutines.launch
 
 internal data class ScheduleUiState(
     val raw: KmpScheduleWeek? = null,
-    // Which Horário rendering the user picked in Configurações. Null until the
-    // DataStore emits, so `ScheduleRoute` can hold a blank frame instead of
-    // mounting the wrong screen and swapping it out.
+    // Null until the DataStore emits, so `ScheduleRoute` can hold a blank frame
+    // instead of mounting the wrong screen and swapping it out.
     val gridEnabled: Boolean? = null,
-    // `enable_materials` — gates the Materiais card quick action, same remote
-    // flag the Eu shortcut and the discipline Colaborativo banner ride on.
     val materialsEnabled: Boolean = false,
 ) : UiState {
     val todayIdx: Int
@@ -119,8 +116,8 @@ internal class ScheduleViewModel @Inject constructor(
     }
 }
 
-// ISO "yyyy-MM-dd" → day-of-month. 0 if malformed (defensive only — upstream
-// always emits well-formed ISO dates).
+// ISO "yyyy-MM-dd". 0 if malformed (defensive only — upstream always emits
+// well-formed ISO dates).
 private fun parseDayOfMonth(iso: String): Int {
     if (iso.length < 10) return 0
     return iso.substring(8, 10).toIntOrNull() ?: 0

@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The floating glass dock under the catalogue screens: the running hours
-/// against the ceiling, the conflict/count line, and the step's actions.
 struct EnrollmentDock: View {
     var session: EnrollmentSession
     var primaryLabel: String
@@ -100,7 +98,6 @@ struct EnrollmentDock: View {
     }
 }
 
-/// The dock's glass slab — shared with the review dock.
 private struct EnrollmentDockChrome: ViewModifier {
     func body(content: Content) -> some View {
         content

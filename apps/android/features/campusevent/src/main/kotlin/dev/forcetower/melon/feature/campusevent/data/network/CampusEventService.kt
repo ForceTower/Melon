@@ -19,10 +19,6 @@ import javax.inject.Inject
 import kotlin.time.Instant
 import kotlinx.serialization.Serializable
 
-// `GET api/campus-events/current` — the single featured event for the
-// student, or `event: null` when nothing is featured. Mirrors iOS
-// `CampusEventRepository+Live.swift`: unknown categories degrade to `Other`
-// and unknown/absent audiences to `Everyone` so rows are never dropped.
 internal class CampusEventService @Inject constructor(
     private val client: HttpClient,
 ) {
@@ -204,6 +200,8 @@ private fun CampusEventDTO.OrganizationDTO.toDomain() =
         details = details,
     )
 
+// Unknown categories degrade to `Other` and unknown/absent audiences to
+// `Everyone` so rows are never dropped.
 private fun categoryOf(raw: String): CampusEventCategory =
     when (raw) {
         "quest" -> CampusEventCategory.Quest

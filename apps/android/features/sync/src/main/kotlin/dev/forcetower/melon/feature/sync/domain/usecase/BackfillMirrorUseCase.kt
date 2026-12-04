@@ -11,16 +11,8 @@ import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.delay
 
-// Polls for server Phase 2 completion and mirrors historical data (every
-// semester's payload + the full message archive) into the local DB. Runs
-// until it completes once per authenticated session — gated by
+// Runs until it completes once per authenticated session — gated by
 // `backfillMirrorComplete` in SyncState, which is wiped by SessionStore.logout.
-//
-// The server's Phase 2 (backfill.ts) runs autonomously after Phase 1:
-// enqueues one `kind='semester'` job per historical semester + one
-// `kind='messages'` job for deep pagination. The iOS SyncView only
-// mirrored Phase 1 (current semester + first 20 messages) before advancing
-// to the connected shell. This use case fills the gap.
 class BackfillMirrorUseCase @Inject internal constructor(
     private val mirror: MirrorRepository,
     private val syncState: SyncStateRepository,
@@ -35,7 +27,6 @@ class BackfillMirrorUseCase @Inject internal constructor(
         }
         log.i { "backfill start" }
 
-        // Wait for the server's Phase 2 to finish before pulling payloads.
         // Only a settled Phase 2 may flip the flag below — a mid-flight
         // snapshot is mirrored but left incomplete, so the next appearance
         // re-polls and pulls the rest.

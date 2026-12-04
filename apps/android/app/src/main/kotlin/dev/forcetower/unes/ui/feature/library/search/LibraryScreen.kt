@@ -88,11 +88,6 @@ import dev.forcetower.unes.ui.feature.library.formatLibraryCount
 import dev.forcetower.unes.ui.feature.library.labelRes
 import dev.forcetower.unes.ui.feature.library.libraryPreviewWork
 
-// Biblioteca search entry (dc `BibliotecaScreen` "busca" scenario): docked
-// search bar with scope chips, the advanced-search entry, the server-kept
-// recent searches, and the "novas no acervo" shelf (degraded record shape —
-// availability is consulted when a work opens). Pushed from the "Biblioteca"
-// shortcut on the Me hub.
 @Composable
 internal fun LibraryScreen(
     onBack: () -> Unit,
@@ -200,7 +195,6 @@ internal fun LibraryScreen(
                 )
             }
 
-            // Scope chips — bleed to the screen edge like the M3 spec row.
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier
@@ -288,8 +282,6 @@ internal fun LibraryScreen(
     }
 }
 
-// M3 docked search bar: leading glyph, clear affordance, and the tune button
-// that opens the advanced sheet.
 @Composable
 private fun LibrarySearchField(
     query: String,
@@ -416,8 +408,6 @@ private fun AdvancedSearchEntryCard(
     }
 }
 
-// Server-kept recent searches — edge-to-edge M3 list rows with the result
-// count on the trailing edge.
 @Composable
 private fun RecentsSection(
     recents: List<LibraryRecentSearch>,
@@ -498,8 +488,6 @@ private fun RecentsSection(
     }
 }
 
-// "Novas no acervo" — the degraded record shape on a horizontal rail; the
-// availability consultation happens when the work opens.
 @Composable
 private fun NewAcquisitionsSection(
     works: List<LibraryWork>,

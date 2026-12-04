@@ -16,9 +16,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-// One activity-scoped ViewModel for the whole matrícula stack (status →
-// offers → discipline → timetable → review → success). Nav3 entries all
-// resolve the same instance — the Paradoxo/Messages trick — so the in-memory
+// Activity-scoped: Nav3 entries all resolve the same instance, so the in-memory
 // session (picks + catalogue) survives pushes without serialized payloads.
 // Data is live/uncached: vacancy counts shift by the second during a window.
 @HiltViewModel
@@ -35,7 +33,6 @@ internal class EnrollmentViewModel @Inject constructor(
     private var submitJob: Job? = null
 
     init {
-        // Identity strip garnish on the status header; failures are ignored.
         viewModelScope.launch {
             observeMeProfile().collect { profile ->
                 setState {
@@ -98,11 +95,7 @@ internal class EnrollmentViewModel @Inject constructor(
     }
 
     // Window first (the cheap gate), offers only when a window exists.
-    // `initial` shows the full-screen spinner and resets the session. Picks
-    // are preseeded from the saved proposal when the offers first load (see
-    // `EnrollmentOffersStatus`); later refreshes keep them — vanished
-    // sections drop out via `resolvedPicks` — and a failed refresh keeps the
-    // last good catalogue.
+    // Refreshes keep the picks — vanished sections drop out via `resolvedPicks`.
     private fun load(initial: Boolean) {
         loadJob?.cancel()
         if (initial) {
@@ -161,9 +154,8 @@ internal class EnrollmentViewModel @Inject constructor(
         }
     }
 
-    // Tap semantics mirror the section-card footer: re-tapping the current
-    // pick removes it; conflicting or full-without-queue sections are inert
-    // (defense-in-depth — the card is visually disabled too).
+    // Conflicting or full-without-queue sections are inert as defense-in-depth —
+    // the card is visually disabled too.
     private fun sectionTapped(
         disciplineId: Long,
         sectionId: Long,
@@ -201,11 +193,10 @@ internal class EnrollmentViewModel @Inject constructor(
         }
     }
 
-    // Submits the complete desired set; the backend replaces the saved
-    // proposal wholesale (open → publish → close happens server-side). On
-    // success the window flips to Closed locally so the status hub shows the
-    // comprovante state without a refetch; a refresh still in flight is
-    // dropped because its snapshot may predate the close.
+    // The backend replaces the saved proposal wholesale. On success the window
+    // flips to Closed locally so the status hub shows the comprovante state
+    // without a refetch; a refresh still in flight is dropped because its
+    // snapshot may predate the close.
     private fun submit() {
         setState { copy(referenceNowMillis = appClock.now().toEpochMilliseconds()) }
         val state = currentState

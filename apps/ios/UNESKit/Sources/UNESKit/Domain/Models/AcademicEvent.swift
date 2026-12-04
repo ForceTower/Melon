@@ -1,6 +1,5 @@
 import Foundation
 
-/// One entry of the academic calendar (`api/me/events`).
 struct AcademicEvent: Equatable, Sendable, Identifiable {
     let id: String
     var summary: String

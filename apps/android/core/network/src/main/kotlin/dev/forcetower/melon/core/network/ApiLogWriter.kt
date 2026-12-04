@@ -26,17 +26,12 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-// LogWriter that ships log records to the Melon API's /api/logs endpoint,
-// which proxies the records to the OTel backend server-side. Runs a
-// dedicated drain coroutine that batches records by count or time, whichever
-// comes first. Backpressure strategy is "drop newest" — logging must never
-// block the caller or cascade into the caller's scope.
+// Backpressure strategy is "drop newest" — logging must never block the caller
+// or cascade into the caller's scope.
 //
 // Uses its own HttpClient — NOT the shared one from NetworkModule — because
 // that client installs Ktor's Logging plugin, which would feed every outbound
-// request back into this writer and spiral. The client here carries only the
-// two plugins we actually need: ContentNegotiation (JSON body) and
-// MachineIdInterceptor (so the server can attribute records to a device).
+// request back into this writer and spiral.
 class ApiLogWriter internal constructor(
     private val scope: CoroutineScope,
     private val http: HttpClient,
@@ -79,8 +74,6 @@ class ApiLogWriter internal constructor(
             message = message,
             attributes = attributes,
         )
-        // trySend is non-blocking; if the queue is full we drop silently. A
-        // blocked producer would be worse than a dropped log.
         queue.trySend(record).onFailure { /* dropped */ }
     }
 
@@ -89,13 +82,10 @@ class ApiLogWriter internal constructor(
         while (scope.isActive) {
             try {
                 batch += queue.receive()
-                // Fill up without blocking.
                 while (batch.size < batchSize) {
                     val next = queue.tryReceive().getOrNull() ?: break
                     batch += next
                 }
-                // If we still haven't filled the batch, wait up to flushInterval
-                // for more records to arrive before shipping.
                 while (batch.size < batchSize) {
                     val next = withTimeoutOrNull(flushInterval) { queue.receive() } ?: break
                     batch += next

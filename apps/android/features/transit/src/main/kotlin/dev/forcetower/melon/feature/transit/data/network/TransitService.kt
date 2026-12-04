@@ -46,10 +46,8 @@ import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
-// `api/transit/*` — the signed-in wire contract behind "Meu trajeto"
-// (`contracts/v1/transit.json`). Mirrors iOS `TransitDTO.swift`: instants
-// are ISO strings, unknown vehicle phases degrade to "no phase" and unknown
-// feed statuses to `Unavailable`, so a newer server never blanks the board.
+// Instants are ISO strings; unknown vehicle phases degrade to "no phase" and
+// unknown feed statuses to `Unavailable`, so a newer server never blanks the board.
 internal class TransitService @Inject constructor(
     private val client: HttpClient,
 ) {
@@ -106,9 +104,7 @@ internal class TransitService @Inject constructor(
     suspend fun removePlan(): Outcome<CommutePlan, TransitError> =
         payload<TransitCommutePlanDTO, CommutePlan>({ client.delete("api/transit/plan") }) { it.toDomain() }
 
-    // Sent once per followed departure: the backend then pushes its updates
-    // to this device as FCM data messages. The shared Json drops a null
-    // vehicle, which the server reads as none.
+    // The shared Json drops a null vehicle, which the server reads as none.
     suspend fun registerLiveUpdate(registration: TransitLiveUpdateRegistration): Outcome<Unit, TransitError> =
         command {
             client.post("api/transit/live-activities") {
@@ -120,7 +116,6 @@ internal class TransitService @Inject constructor(
     suspend fun unregisterLiveUpdate(activityId: String): Outcome<Unit, TransitError> =
         command { client.delete("api/transit/live-activities/$activityId") }
 
-    // Writes whose answer carries no data: only the status matters.
     private suspend inline fun command(request: () -> HttpResponse): Outcome<Unit, TransitError> =
         try {
             if (request().status.isSuccess()) Outcome.Ok(Unit) else Outcome.Err(TransitError.Connection)
@@ -162,8 +157,6 @@ private fun CommuteLeg?.toJson() =
             put("walkMinutes", walkMinutes)
         }
     }
-
-// ───────── wire shapes ─────────
 
 @Serializable
 internal data class TransitNetworkDTO(
@@ -321,8 +314,6 @@ internal data class TransitCommutePlanDTO(
     val updatedAt: String? = null,
 )
 
-// ───────── wire → domain ─────────
-
 private fun instant(raw: String): Instant? = runCatching { Instant.parse(raw) }.getOrNull()
 
 internal fun TransitNetworkDTO.toDomain(): TransitNetwork? {
@@ -452,8 +443,6 @@ private fun CommuteLeg.toDto() =
         lineNumbers = lineNumbers,
         walkMinutes = walkMinutes,
     )
-
-// ───────── live updates ─────────
 
 @Serializable
 internal data class TransitLiveUpdateRegistrationDTO(

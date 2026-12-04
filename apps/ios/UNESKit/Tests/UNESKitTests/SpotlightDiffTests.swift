@@ -3,8 +3,6 @@ import Testing
 
 @testable import UNESKit
 
-/// The pure diff between the persisted ledger and a projection emission,
-/// and the apply step's failure semantics.
 struct SpotlightDiffTests {
     private func discipline(_ id: String, title: String = "Algoritmos I") -> SpotlightDiscipline {
         SpotlightDiscipline(
@@ -36,7 +34,6 @@ struct SpotlightDiffTests {
         SpotlightSnapshot(disciplines: disciplines, messages: messages, evaluations: evaluations)
     }
 
-    /// A ledger that has fully applied `snapshot`.
     private func ledger(for snapshot: SpotlightSnapshot) -> SpotlightIndexLedger {
         var ledger = SpotlightIndexLedger()
         let diff = SpotlightDiff.compute(ledger: ledger, snapshot: snapshot)

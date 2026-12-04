@@ -4,15 +4,11 @@ import SwiftUI
 import QuickLook
 #endif
 
-/// The Comprovante / Histórico bottom sheet: summary rows, then the captcha
-/// gate when one is required, the generating spinner, and the ready card
-/// with the PDF preview.
 struct MeDocumentSheet: View {
     @Bindable var store: StoreOf<MeDocumentFeature>
 
-    /// Measured content height so the sheet hugs it. Same pattern as
-    /// `MeAboutSheet`. The initial value tracks the opening stage so the
-    /// post-presentation re-sync is imperceptible.
+    /// The initial value tracks the opening stage so the post-presentation
+    /// re-sync is imperceptible.
     @State private var height: CGFloat
     @State private var previewURL: URL?
 
@@ -157,8 +153,6 @@ struct MeDocumentSheet: View {
         }
     }
 
-    /// How the offline copy is being offered — drives the card's badge, tint,
-    /// and buttons.
     private enum CardStatus {
         case saved
         case fresh

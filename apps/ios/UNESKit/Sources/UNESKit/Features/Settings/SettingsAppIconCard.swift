@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// The "Ícone do app" card: the current icon up top, a horizontally
-/// scrolling tile row below, and locked tiles for the secret icons until
-/// their easter eggs are found.
 struct SettingsAppIconCard: View {
     var selected: AppIcon
     var unlocked: AppIconSet
@@ -152,7 +149,6 @@ extension AppIcon {
         }
     }
 
-    /// The unlock-sheet blurb — only secret icons carry one.
     var secretDescription: String? {
         switch self {
         case .aurora, .ocean, .stripped: nil
@@ -162,8 +158,7 @@ extension AppIcon {
         }
     }
 
-    /// The cryptic toast when a locked tile is tapped — nudges toward the
-    /// icon's own discovery path without giving it away.
+    /// Nudges toward the icon's own discovery path without giving it away.
     var lockedHint: String {
         switch self {
         case .aurora, .ocean, .stripped, .baseSans:

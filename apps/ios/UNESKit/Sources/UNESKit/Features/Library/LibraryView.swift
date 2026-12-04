@@ -217,7 +217,6 @@ struct LibraryView: View {
         }
     }
 
-    /// Faint warm mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .warm, intensity: 0.5)
             .frame(height: 300)
@@ -253,8 +252,7 @@ extension LibrarySearchScope {
 
 // MARK: - New acquisition card
 
-/// The degraded "novas no acervo" shape: one author line, no copy counts —
-/// availability only gets consulted once the work is opened.
+/// No copy counts — availability only gets consulted once the work is opened.
 struct LibraryNewAcquisitionCard: View {
     var work: LibraryWork
     var onOpen: () -> Void

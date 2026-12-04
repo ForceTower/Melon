@@ -99,8 +99,6 @@ private enum class IntroSlide(
     ),
 }
 
-// Per-slide accent — tints the eyebrow and the headline's second line
-// (dc slide `accent`). Notifications uses the theme accent.
 @Composable
 private fun IntroSlide.accent(palette: MelonPaletteColors): Color =
     when (this) {
@@ -133,8 +131,6 @@ private fun IntroCarouselContent(
     val slides = remember { IntroSlide.entries.toList() }
     val pagerState = rememberPagerState { slides.size }
     val scope = rememberCoroutineScope()
-    // iOS prompts for notifications on the final-slide CTA (and skip), then
-    // immediately navigates regardless of the user's choice.
     val finishWithPermissionPrompt = {
         requestNotifications()
         onDone()
@@ -148,7 +144,6 @@ private fun IntroCarouselContent(
             .fillMaxSize()
             .background(pageBg),
     ) {
-        // Top bar — back / dots / skip
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -269,7 +264,6 @@ private fun SlidePage(slide: IntroSlide) {
     val ink3 = MaterialTheme.colorScheme.onSurfaceVariant
 
     Column(Modifier.fillMaxSize()) {
-        // Illustration stage — inset mesh panel with the slide art on top.
         Box(
             modifier = Modifier
                 .fillMaxWidth()

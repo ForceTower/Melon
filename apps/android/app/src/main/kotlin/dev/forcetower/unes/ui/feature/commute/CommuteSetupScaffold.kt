@@ -38,10 +38,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.R
 
-// The setup screens' shared shape: the M3 bar with the system back, the step
-// indicator under it, the step counter and large question, the content, and
-// a call to action pinned over a fade (dc `MeuTrajetoScreen` · Direção /
-// Ponto / Linhas; iOS `CommuteSetupScaffold`).
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CommuteSetupScaffold(
@@ -156,7 +152,6 @@ private fun StepIndicator(
     }
 }
 
-// Shared section eyebrow for the setup lists ("Até o ponto", "Pontos").
 @Composable
 internal fun CommuteSetupSectionLabel(
     label: String,

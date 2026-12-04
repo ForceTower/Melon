@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// One evaluation row in the calculator sandbox. `scoreText` holds exactly
-/// what the student typed (comma decimals); `score` is the parsed grade —
-/// nil while the field is blank, which marks the row as "still to come".
+/// `scoreText` holds exactly what the student typed (comma decimals); `score`
+/// is the parsed grade — nil while the field is blank, which marks the row as
+/// "still to come".
 struct FCRow: Equatable, Sendable, Identifiable {
     let id: String
     var label: String
@@ -16,8 +16,6 @@ struct FCRow: Equatable, Sendable, Identifiable {
         return min(max(value, 0), 10)
     }
 
-    /// Keeps digits and a single decimal comma, capping the value at 10 —
-    /// the field never holds an out-of-range grade.
     static func sanitizeScoreText(_ raw: String) -> String {
         var seenSeparator = false
         var clean = ""
@@ -43,7 +41,6 @@ struct FCRow: Equatable, Sendable, Identifiable {
     }
 }
 
-/// The discipline the sandbox was seeded from — context row + picker state.
 struct FCDiscipline: Equatable, Sendable {
     var id: String
     var name: String
@@ -77,9 +74,6 @@ struct FCDiscipline: Equatable, Sendable {
     }
 }
 
-/// The outcomes the calculator surfaces. Mirrors `fcv2Verdict` in
-/// `screens-fc-v2-core.jsx`.
-///
 /// - `passed`: all rows filled with avg ≥ 7, or worst case already ≥ 7.
 /// - `ontrack`: several rows missing, not failing, not guaranteed either.
 /// - `borderline`: one row missing; needs ≥ X on it to skip the Prova Final.
@@ -107,12 +101,9 @@ struct FCVerdict: Equatable, Sendable {
 
 // MARK: - Presentation
 
-/// Everything the hero renders for one verdict — tone (mesh + on-dark hue),
-/// icon, and the resolved copy. Ported from `FCV2_VERDICT`.
 struct FCVerdictStyle: Equatable {
     var eyebrow: String
     var mesh: MeshView.Variant
-    /// Bright accent used on the dark hero: ring fill, icon square, stat value.
     var hue: Color
     var icon: String
     var title: String

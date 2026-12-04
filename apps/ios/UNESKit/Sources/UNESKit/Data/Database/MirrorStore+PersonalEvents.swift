@@ -3,8 +3,8 @@ import GRDB
 
 // MARK: - Personal calendar entries
 
-/// One student-created calendar entry. Unlike every other record here this
-/// one has no upstream counterpart — the app is the only writer.
+/// Unlike every other record here this one has no upstream counterpart — the
+/// app is the only writer.
 struct PersonalEventRecord: Codable, Equatable, Sendable, FetchableRecord, PersistableRecord {
     static let databaseTableName = "personalEvents"
     var id: String
@@ -83,13 +83,10 @@ extension MirrorStore {
         }
     }
 
-    /// Every stored entry, earliest first.
     func personalEvents() async throws -> [PersonalEvent] {
         try await writer.read { db in try Self.fetchPersonalEvents(db) }
     }
 
-    /// Emits the stored entries on subscription and again after every write
-    /// that changes them.
     func personalEventUpdates() -> AsyncValueObservation<[PersonalEvent]> {
         ValueObservation
             .tracking { db in try Self.fetchPersonalEvents(db) }

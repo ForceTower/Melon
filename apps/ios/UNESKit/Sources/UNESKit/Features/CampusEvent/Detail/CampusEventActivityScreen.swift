@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// One schedule activity: category hero, description, signup notice, hosts
-/// and the venue link.
 @Reducer
 struct CampusEventActivityFeature {
     @ObservableState

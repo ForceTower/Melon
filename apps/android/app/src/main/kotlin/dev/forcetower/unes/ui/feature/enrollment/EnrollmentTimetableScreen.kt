@@ -54,9 +54,6 @@ import dev.forcetower.unes.ui.feature.enrollment.components.EnrollmentTimetableL
 import dev.forcetower.unes.ui.feature.enrollment.components.workloadSignal
 import dev.forcetower.unes.ui.feature.overview.ColorFor
 
-// Weekly grid preview of the proposal (dc `MatriculaScreen` timetable view):
-// summary banner, the custom Mon–Sat grid with conflict marks, the "a
-// definir" note and the per-section legend chips.
 @Composable
 internal fun EnrollmentTimetableScreen(
     onBack: () -> Unit,

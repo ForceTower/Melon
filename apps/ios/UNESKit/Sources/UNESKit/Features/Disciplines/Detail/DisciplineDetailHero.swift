@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// The mesh-tinted performance card: partial mean + released count, a grade
-/// ring, one chip per evaluation, and the "precisa de X" line while the
-/// period can still close at 7.
 struct DisciplineDetailHero: View {
     let detail: DisciplineDetail
     let color: Color
@@ -11,7 +8,6 @@ struct DisciplineDetailHero: View {
     private var grades: [DisciplineDetailGrade] { detail.grades(forGroup: selectedGroup) }
     private var average: Double? { DisciplineDetail.partialAverage(of: grades) }
     private var releasedCount: Int { grades.count { $0.value != nil } }
-    /// Upstream posted the post-finals verdict — lead with its closing mean.
     private var finalsResolved: Bool { detail.finalsResolved }
 
     var body: some View {
@@ -114,8 +110,6 @@ struct DisciplineDetailHero: View {
         }
     }
 
-    /// "3/3 lançadas" while grades trickle in; upstream's verdict once it
-    /// closes the discipline after the Prova Final.
     private var sideCaption: String {
         guard finalsResolved, let approved = detail.approved else {
             return .localized(.disciplinesDetailReleasedTally(releasedCount, grades.count))
@@ -131,8 +125,6 @@ struct DisciplineDetailHero: View {
         }
     }
 
-    /// "Precisa de 7,2 nas 2 restantes para fechar em 7,0." — the needed
-    /// value rounds *up*; unreachable targets (>10) render as "—".
     private func neededRow(_ needed: Double, pendingCount: Int) -> some View {
         let reachable = needed <= 10
         return HStack(alignment: .center, spacing: 9) {
@@ -165,8 +157,6 @@ struct DisciplineDetailHero: View {
     }
 }
 
-/// "AV1 8,3" over frosted white — pending evaluations show "·" until their
-/// date passes, then "—".
 private struct HeroEvalChip: View {
     let grade: DisciplineDetailGrade
 

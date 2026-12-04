@@ -3,12 +3,10 @@ import Foundation
 
 private let log = Log.scoped("MessagesRepository")
 
-/// Body of `POST api/sync/messages/read`.
 private struct MarkReadBody: Encodable {
     let ids: [String]
 }
 
-/// Body of `POST api/sync/messages/star`.
 private struct StarBody: Encodable {
     let id: String
     let starred: Bool

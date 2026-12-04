@@ -26,12 +26,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import timber.log.Timber
 
-// Play In-App Updates decision table (docs/in-app-update.md). Priority is set
-// per release via the Play Developer API only — Console-cut releases default
-// to 0, so staleness is the everyday driver: routine updates wait a week,
-// then download silently (FLEXIBLE); a release explicitly marked critical, or
-// a month of ignored updates, interrupts with Play's fullscreen updater
-// (IMMEDIATE). Pure function, same plain-JUnit testability as `parseDeepLink`.
+// Priority is set per release via the Play Developer API only (docs/in-app-update.md);
+// Console-cut releases default to 0, so staleness is the everyday driver.
 internal fun chooseUpdateType(
     availability: Int,
     priority: Int,
@@ -53,12 +49,8 @@ internal fun chooseUpdateType(
 
 private val Context.updateDataStore by preferencesDataStore(name = "in_app_update")
 
-// Runs the update check once per process and carries the flexible-flow state
-// between `MainActivity` (which owns the activity-result launcher) and
-// `ConnectedScreen` (which shows the restart banner) — same activity-agnostic
-// singleton shape as `DeepLinkHandler`. Every failure path is silent: on
-// devices without Play (sideloads, emulators, the `.debug` app id) the info
-// fetch throws and the feature becomes a no-op.
+// Every failure path is silent: on devices without Play (sideloads, emulators,
+// the `.debug` app id) the info fetch throws and the feature becomes a no-op.
 @Singleton
 internal class InAppUpdater @Inject constructor(
     private val appUpdateManager: AppUpdateManager,
@@ -67,8 +59,6 @@ internal class InAppUpdater @Inject constructor(
     private val dataStore = context.updateDataStore
 
     private val _updateDownloaded = MutableStateFlow(false)
-
-    // A flexible download finished — the app can restart into the new version.
     val updateDownloaded: StateFlow<Boolean> = _updateDownloaded
 
     private var checked = false
@@ -174,7 +164,6 @@ internal class InAppUpdater @Inject constructor(
                         _updateDownloaded.value = true
                         unregisterDownloadListener()
                     }
-                    // Terminal states never surface UI.
                     InstallStatus.INSTALLED, InstallStatus.FAILED, InstallStatus.CANCELED ->
                         unregisterDownloadListener()
                     else -> Unit

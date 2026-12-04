@@ -1,13 +1,7 @@
 package dev.forcetower.unes.widgets
 
-// What state the widget should render. Drives the eyebrow copy, the live dot,
-// and (for `inClass`) the progress bar. Mirrors the iOS `NextClassState` enum
-// in `apps/ios/UNESWidgets/NextClassModel.swift`.
 internal enum class NextClassState { Upcoming, InClass, DayDone }
 
-// Materialized entry passed to the Glance views. Same field set as the iOS
-// `NextClassEntry` so the two stay aligned — derived from `WidgetSnapshot`
-// at render time inside `NextClassSnapshotResolver`.
 internal data class NextClassEntry(
     val state: NextClassState,
     val code: String,
@@ -38,8 +32,7 @@ internal data class NextClassEntry(
 
     companion object {
         // Shown in the widget gallery and during initial load before the
-        // host app has had a chance to publish a real snapshot. Same fixture
-        // as `NextClassEntry.placeholder` on iOS.
+        // host app has had a chance to publish a real snapshot.
         val placeholder = NextClassEntry(
             state = NextClassState.Upcoming,
             code = "CALC II",
@@ -103,9 +96,7 @@ internal fun formatCountdown(mins: Int): String {
     }
 }
 
-// Top-eyebrow label for the upcoming-style layouts (Small, Medium upcoming,
-// Large). Switches copy when a class is in session so the eyebrow doesn't
-// read "em 0 min". Mirrors `countdownEyebrow` on iOS.
+// Switches copy when a class is in session so the eyebrow doesn't read "em 0 min".
 internal fun countdownEyebrow(entry: NextClassEntry): String =
     when (entry.state) {
         NextClassState.InClass -> "agora · termina em ${formatCountdown(entry.endsIn)}"

@@ -1,18 +1,17 @@
 import Foundation
 
-/// Locale-aware display strings for the Eu screen.
 enum MeFormat {
-    /// "versão 1.2 · build 34" — the Sobre row hint.
+    /// "versão 1.2 · build 34"
     static var versionHint: String {
         .localized(.meAboutVersionHint(marketingVersion, buildNumber))
     }
 
-    /// "UNES v1.2" — footers. Brand + version, identical across locales.
+    /// Brand + version, identical across locales.
     static var versionLabel: String {
         "UNES v\(marketingVersion)"
     }
 
-    /// "UNES v1.2 · build 34" — the Configurações footer.
+    /// "UNES v1.2 · build 34"
     static var versionBuildLabel: String {
         .localized(.meAboutVersionBuild(versionLabel, buildNumber))
     }

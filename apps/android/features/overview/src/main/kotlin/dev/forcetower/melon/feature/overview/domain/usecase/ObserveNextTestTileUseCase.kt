@@ -16,8 +16,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.datetime.LocalDate
 
-// Heuristic: the closest un-graded future StudentGrade row. Emits null when
-// none exists — the UI's existing empty state handles that. CLAUDE.md
+// Heuristic: the closest un-graded future StudentGrade row. CLAUDE.md
 // follow-up: swap for authoritative evaluation dates once upstream surfaces
 // them.
 @OptIn(ExperimentalCoroutinesApi::class)

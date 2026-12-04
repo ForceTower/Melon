@@ -18,19 +18,9 @@ import dev.forcetower.unes.widgets.NextClassEntry
 import dev.forcetower.unes.widgets.NextClassState
 import dev.forcetower.unes.widgets.countdownEyebrow
 
-// 158×158dp · Android Small. Padded mesh card with code, short title, and the
-// time/room strip pinned to the bottom. Mirrors `IOSSmall` /
-// `NextClassSmallView` for the canonical 158² shape, with two Android-only
-// tweaks for resized binds:
-//   • Title block sits *under* the eyebrow (not floated to just-above the
-//     footer like iOS). When the user makes the widget taller, the empty
-//     space lands between title and footer instead of between eyebrow and
-//     title — which reads as natural "extra breathing room" rather than the
-//     content drifting away from the eyebrow.
-//   • Title font scales up when the widget grows tall enough that the iOS
-//     24sp would feel lost inside a half-empty card, and the topic line is
-//     surfaced when there's vertical room for it (iOS Small skips topic
-//     because it's locked at 158pt; we have the room when stretched).
+// Title block sits *under* the eyebrow so that, when the user makes the widget
+// taller, the empty space lands between title and footer rather than the
+// content drifting away from the eyebrow.
 //
 // Top-level Column children stay under Glance's 10-child cap by grouping
 // the title pair and the footer pair into nested Columns.
@@ -68,10 +58,6 @@ internal fun NextClassSmallContent(
             )
             Text(
                 modifier = GlanceModifier.padding(top = 4.dp),
-                // shortTitle is capped at 14 chars for the iOS canonical
-                // 158pt Small. When the user stretches the widget tall, we
-                // have the room for the full title — switch to it so the
-                // discipline name reads in full instead of "Cálculo Difer…".
                 text = if (tall) entry.title else entry.shortTitle,
                 style = WidgetText.serif(titleSize, theme.ink),
                 maxLines = if (veryTall) {

@@ -517,7 +517,6 @@ struct CommuteNoServiceCard: View {
     }
 }
 
-/// First use: what the screen will show, and the way into setup.
 struct CommuteIntro: View {
     var onStart: () -> Void
 

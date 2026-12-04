@@ -1,42 +1,35 @@
 import ComposableArchitecture
 import Foundation
 
-/// The "Editar perfil" sheet: alternate display name + avatar. Nothing is
-/// written locally — a successful save re-pulls `api/sync/profile` through
-/// the parent, so state picks up whatever the server normalized (re-typing
-/// the portal name stores null, a fresh picture mints a new URL).
+/// Nothing is written locally — a successful save re-pulls
+/// `api/sync/profile` through the parent, so state picks up whatever the
+/// server normalized.
 @Reducer
 struct ProfileEditFeature {
-    /// What happens to the picture on save. `keep` leaves the server photo
-    /// alone; `remove` deletes it; `replace` uploads the freshly cropped
-    /// bytes.
     enum PhotoAction: Equatable, Sendable {
         case keep, remove, replace
     }
 
-    /// dc `EuScreen` caps the field at 24 chars (the API allows 60) —
+    /// The design caps the field at 24 chars (the API allows 60) —
     /// enforced on the binding so paste can't sneak past it.
     static let nameMaxLength = 24
 
     @ObservableState
     struct State: Equatable {
-        /// Upstream registry name — the placeholder and the lock note.
         let portalName: String
-        /// Server-side alternate name when the sheet opened, "" for none.
+        /// "" for none.
         let savedAlternateName: String
         let serverImageUrl: String?
-        /// Alternate-name draft — empty means "portal name in charge".
+        /// Empty means "portal name in charge".
         var draftName: String
         var photoAction: PhotoAction = .keep
-        /// Cropped JPEG staged for upload while `photoAction == .replace`.
+        /// Staged for upload while `photoAction == .replace`.
         var draftPhoto: Data?
         var isSaving = false
         var saveFailed = false
         var isSourceDialogPresented = false
         var isCameraPresented = false
         var isLibraryPresented = false
-        /// A freshly captured/picked image awaiting the circular crop step,
-        /// presented full screen while non-nil.
         var cropSource: Data?
 
         init(profile: Profile) {
@@ -46,8 +39,6 @@ struct ProfileEditFeature {
             draftName = profile.alternateName ?? ""
         }
 
-        /// Whether the sheet currently shows a photo (drives the action
-        /// sheet's remove entry and the add/change label).
         var hasPhoto: Bool {
             switch photoAction {
             case .replace: true
@@ -56,8 +47,6 @@ struct ProfileEditFeature {
             }
         }
 
-        /// The server avatar still on display — nil once removed or covered
-        /// by a draft.
         var visibleServerImageUrl: String? {
             photoAction == .keep ? serverImageUrl : nil
         }
@@ -66,7 +55,6 @@ struct ProfileEditFeature {
             draftName.trimmingCharacters(in: .whitespacesAndNewlines)
         }
 
-        /// The name the avatar monogram previews.
         var previewName: String {
             trimmedDraftName.isEmpty ? portalName : trimmedDraftName
         }
@@ -78,9 +66,7 @@ struct ProfileEditFeature {
         case takePhotoTapped
         case chooseFromLibraryTapped
         case removePhotoTapped
-        /// Raw image bytes off the camera or library — the crop comes next.
         case photoCaptured(Data)
-        /// The crop step's square JPEG, staged for upload on save.
         case cropConfirmed(Data)
         case cropCanceled
         case restoreNameTapped

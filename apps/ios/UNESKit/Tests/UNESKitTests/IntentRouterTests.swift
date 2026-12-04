@@ -2,10 +2,6 @@ import Testing
 
 @testable import UNESKit
 
-/// Buffer-replay semantics of the intent route hub: routes posted with a
-/// subscriber flow through; routes posted without one wait in a
-/// single-element buffer (newest wins) for the first subscriber, and a
-/// delivered route is never replayed.
 struct IntentRouterTests {
     @Test
     func deliversToTheActiveSubscriber() async {

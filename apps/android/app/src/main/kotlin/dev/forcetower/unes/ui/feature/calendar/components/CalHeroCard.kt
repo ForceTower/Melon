@@ -53,10 +53,6 @@ import dev.forcetower.unes.ui.feature.calendar.CountdownToken
 import dev.forcetower.unes.ui.feature.calendar.color
 import dev.forcetower.unes.ui.feature.calendar.icon
 
-// "Próxima ação" hero — the next actionable event over the warm brand mesh on
-// an always-dark plate. Status row + category·scope chip + title + giant
-// countdown, plus a progress strip while an active window is running. Tapping
-// opens the event sheet. Mirrors the dc `CalendarScreen` hero.
 @Composable
 internal fun CalHeroCard(
     event: CalendarEvent,
@@ -223,7 +219,7 @@ private fun CountdownRow(
         CountdownToken.Tomorrow -> stringResource(R.string.calendar_countdown_tomorrow)
         is CountdownToken.Number -> n.value.toString()
     }
-    // Word tokens ("hoje", "amanhã") drop to a smaller size, same as the dc.
+    // Word tokens ("hoje", "amanhã") drop to a smaller size.
     val numberSize = if (numberLabel.length > 3) 34.sp else 52.sp
     Row(
         verticalAlignment = Alignment.Bottom,

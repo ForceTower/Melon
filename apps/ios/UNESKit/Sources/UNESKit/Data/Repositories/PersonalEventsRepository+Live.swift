@@ -78,9 +78,8 @@ extension PersonalEventsRepository: DependencyKey {
     }
 }
 
-/// Diffs the reminders the stored entries ask for against the pending
-/// requests. Identifiers ride the event id, so editing an entry rewrites its
-/// own request instead of piling up a second one.
+/// Identifiers ride the event id, so editing an entry rewrites its own
+/// request instead of piling up a second one.
 ///
 /// There is no global switch the way evaluation reminders have one: a
 /// personal reminder only exists because the student picked it on that entry.
@@ -123,9 +122,8 @@ enum PersonalEventReminderScheduler {
         }
     }
 
-    /// One reminder per pending entry that asked for one and whose fire
-    /// moment is still ahead. Entries are day-only, so it lands at `fireHour` on the
-    /// day `reminder` days before the start.
+    /// Entries are day-only, so it lands at `fireHour` on the day `reminder`
+    /// days before the start.
     static func desiredReminders(
         events: [PersonalEvent],
         now: Date,

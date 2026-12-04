@@ -10,9 +10,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map
 
-// Our remote config (https://github.com/ForceTower/lever), and the only source
-// every gate resolves against.
-//
 // Reads are synchronous and total: a key lever has not published resolves to
 // the type's empty value (`false` / `""`), which is the floor every gate is
 // written against — a feature stays off and the captcha pair stays empty until
@@ -26,9 +23,6 @@ internal class RemoteSettings @Inject constructor(
     private val boolKeys = RemoteBoolKey.entries.associateWith { LeverKey.boolean(it.key, false) }
     private val stringKeys = RemoteStringKey.entries.associateWith { LeverKey.string(it.key, "") }
 
-    // Emits on every value-changing activation — the launch fetch, the polling
-    // floor, and the SSE nudge that lands a console publish while the app is
-    // open, all through one channel.
     val changes: Flow<Unit> = if (BuildConfig.SCENARIO) emptyFlow() else client.get().updates.map { }
 
     fun bool(key: RemoteBoolKey): Boolean = !BuildConfig.SCENARIO && client.get().value(boolKeys.getValue(key))

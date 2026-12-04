@@ -61,13 +61,6 @@ import java.util.Locale
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 
-// "Horário" tab week-grid rendering (dc project `UNES Grade - Android`,
-// compact density): the same pinned M3 app bar as the timeline screen, then a
-// pinned weekday header, an hour-railed grid of tonal per-discipline blocks
-// with the accent "agora" line, and the week's agenda in list form below the
-// grid. Tapping a block or an agenda row opens the M3 detail bottom sheet.
-// Users pick this rendering over `ScheduleScreen` in Configurações;
-// `ScheduleRoute` does the swap.
 @Composable
 internal fun ScheduleGridScreen(
     modifier: Modifier = Modifier,
@@ -79,7 +72,6 @@ internal fun ScheduleGridScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val palette = MaterialTheme.melon.palette
     val week = remember(state.raw, palette) { mapWeek(state.raw, palette) }
-    // Ticks each minute so the now line and the live block track the clock.
     val nowMinute by produceState(initialValue = minuteOfDayNow()) {
         while (true) {
             delay(60.seconds)
@@ -101,9 +93,6 @@ internal fun ScheduleGridScreen(
     )
 }
 
-// Where a class sits relative to the current minute — drives the tonal (
-// future), filled (now), and dimmed (done) block/row treatments. Classes on
-// other days always render as future.
 internal enum class GridClassState { Future, Now, Done }
 
 internal fun gridClassState(
@@ -119,8 +108,6 @@ internal fun gridClassState(
         else -> GridClassState.Future
     }
 
-// The class a grid block / agenda row tap hands to the sheet, plus its day so
-// the sheet can caption "Quinta · 17 abr".
 internal data class GridSheetTarget(
     val dayIdx: Int,
     val cls: ScheduleClass,
@@ -136,7 +123,6 @@ private fun ScheduleGridContent(
     onOpenDiscipline: (ScheduleClass) -> Unit = {},
     onOpenFolioRunner: () -> Unit = {},
 ) {
-    // Weekends join the grid only when they actually hold class.
     val dayCount = when {
         week[6].isNotEmpty() -> 7
         week[5].isNotEmpty() -> 6
@@ -177,8 +163,6 @@ private fun ScheduleGridContent(
                 .padding(bottom = bottomInset + 32.dp),
         ) {
             if (days.all { it.isEmpty() }) {
-                // A fully free week keeps the Folio mascot (and its runner
-                // easter egg) instead of an empty ruled grid.
                 ScheduleEmptyDay(onLongPress = onOpenFolioRunner)
             } else {
                 ScheduleGridWeek(
@@ -209,8 +193,6 @@ private fun ScheduleGridContent(
     }
 }
 
-// Pinned weekday rail: three-letter weekday over the date circle; today gets
-// the accent-filled circle with its soft glow, everyone else stays quiet.
 @Composable
 private fun GridWeekdayHeader(
     dayCount: Int,

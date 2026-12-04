@@ -1,9 +1,9 @@
 import ComposableArchitecture
 import Foundation
 
-/// The student's own calendar entries. Purely local: there is no endpoint
-/// behind any of this, so `observe` streams the device's own writes back and
-/// every mutation lands in the mirror synchronously.
+/// Purely local: there is no endpoint behind any of this, so `observe`
+/// streams the device's own writes back and every mutation lands in the
+/// mirror synchronously.
 @DependencyClient
 struct PersonalEventsRepository: Sendable {
     var observe: @Sendable () -> AsyncStream<[PersonalEvent]> = { .finished }

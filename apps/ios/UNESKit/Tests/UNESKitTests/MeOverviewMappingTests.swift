@@ -3,8 +3,6 @@ import Testing
 
 @testable import UNESKit
 
-/// Mapping of the semester snapshot into the Me overview.
-///
 /// Fixture semester: 2026-02-24 (Tue) through 2026-07-07 (Tue), 134 days.
 /// Fixture week: April 16, 2026 is a Thursday (upstream day 4).
 /// - ALGI (c1): Thursday 08:00–10:00 in s2, Friday 08:00–10:00

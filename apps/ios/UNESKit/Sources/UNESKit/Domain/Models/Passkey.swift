@@ -23,7 +23,6 @@ struct PasskeyAssertion: Equatable, Sendable {
 
 // MARK: - Registration & management
 
-/// A registered passkey, as listed by `api/passkey/credentials`.
 struct PasskeyCredential: Equatable, Sendable, Identifiable {
     let id: String
     /// User-facing label captured at registration; nil for older credentials.
@@ -34,13 +33,8 @@ struct PasskeyCredential: Equatable, Sendable, Identifiable {
     let createdAt: Date
 }
 
-/// Where a new passkey is stored — selects which system authenticator the OS
-/// prompts for.
 enum PasskeyTarget: Equatable, Sendable {
-    /// A platform passkey on this device, backed by Face ID / Touch ID and
-    /// synced through iCloud Keychain.
     case thisDevice
-    /// A roaming security key (USB / NFC), bound to the hardware.
     case securityKey
 }
 

@@ -79,11 +79,6 @@ import dev.forcetower.unes.designsystem.foundation.fadeUpOnAppear
 import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 
-// "Chaves de acesso" (dc `PasskeysScreen`), pushed from the Configurações
-// credential vault. Lists the account's WebAuthn credentials, adds one through
-// the system CredentialManager sheet (choose → confirm → done), and renames or
-// revokes an existing one. Same pinned-back-bar + scrolling-headline chrome as
-// SettingsScreen.
 @Composable
 internal fun PasskeysScreen(
     onBack: () -> Unit,
@@ -97,7 +92,7 @@ internal fun PasskeysScreen(
     // `hiltViewModel()` resolves to the activity store here, so the ViewModel
     // outlives the screen and its `init` load runs only once. Re-sync on every
     // appearance (silent — no spinner) so re-opening reflects keys added or
-    // revoked elsewhere, matching the Settings row's refresh.
+    // revoked elsewhere.
     LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.onIntent(PasskeysIntent.Refresh) }
 
     val scrollState = rememberScrollState()
@@ -150,8 +145,7 @@ internal fun PasskeysScreen(
             }
         }
 
-        // Overlays: add + detail sheets and the delete dialog. Kept
-        // always-composed (inside the stacking Box) so their slide/fade
+        // Kept always-composed (inside the stacking Box) so their slide/fade
         // transitions play on both enter and exit and sit above the content.
         AddPasskeySheet(
             state = state,
@@ -561,8 +555,6 @@ private fun PasskeyToastHost(
     }
 }
 
-// ── Shared tokens (also used by the sheets, same package) ──
-
 @Composable
 internal fun syncColor(isSynced: Boolean): Color =
     if (isSynced) MaterialTheme.melon.fixed.success else MaterialTheme.colorScheme.outline
@@ -575,8 +567,6 @@ internal fun passkeyTileTone(isSynced: Boolean): Color =
 internal fun passkeyTileIcon(isSynced: Boolean): ImageVector =
     if (isSynced) Icons.Filled.Smartphone else Icons.Filled.VpnKey
 
-// Rounded tinted tile carrying the credential glyph. Shared by the list row,
-// the add-target cards, and the detail header.
 @Composable
 internal fun PasskeyTile(
     isSynced: Boolean,

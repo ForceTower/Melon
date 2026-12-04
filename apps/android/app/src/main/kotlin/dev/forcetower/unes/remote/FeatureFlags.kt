@@ -10,9 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 
-// Remote-gated feature switches for the Eu shortcuts. `true` means the tile
-// renders; DEBUG builds surface everything so gated features stay reachable
-// during development — the exact rule iOS applies in `MeFeature.State.shortcuts`.
+// DEBUG builds surface everything so gated features stay reachable during development.
 //
 // The captcha pair gates the document-request flow: a non-empty site key
 // means the portal demands a solved reCAPTCHA before issuing PDFs, rendered
@@ -28,18 +26,13 @@ internal data class FeatureGates(
     val campusEvent: Boolean = false,
     val evaluationReminders: Boolean = false,
     val courseProgress: Boolean = false,
-    // "Meu trajeto": the Hoje line, the Eu tile and the Configurações switch.
     val commute: Boolean = false,
     val documentCaptchaSiteKey: String = "",
     val documentCaptchaBaseUrl: String = "",
-    // Kill switch + per-moment allow-list for the Play review prompt.
     val inAppReview: Boolean = false,
     val inAppReviewTriggers: String = "",
 )
 
-// The gate projection over whatever `RemoteSettings` currently resolves to: it
-// reads keys and recomputes whenever lever says its values changed. The Android
-// analogue of iOS `AppDelegate.publishFlags`.
 @Singleton
 internal class FeatureFlags @Inject constructor(
     private val settings: RemoteSettings,

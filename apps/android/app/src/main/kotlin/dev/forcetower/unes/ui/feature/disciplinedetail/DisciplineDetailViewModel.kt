@@ -27,10 +27,6 @@ import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-// Drives `DisciplineDetailScreen`. Subscribes to the discipline detail flow,
-// mirroring iOS (see `DisciplineDetailViewModel.swift`); each emission is mapped into
-// the local UI projection by `mapDetail`. Until the first non-null emission
-// lands, the screen renders the seed Discipline carried over from the list.
 internal sealed interface DisciplineDetailIntent : UiIntent {
     data class Open(
         val offerId: String,
@@ -58,18 +54,14 @@ internal data class DisciplineDetailUiState(
     val offerId: String? = null,
     val seed: Discipline? = null,
     val hydrated: Discipline? = null,
-    // Currently-selected group pill on multi-group disciplines. Null = "Tudo".
     val selectedGroup: String? = null,
-    // Shelf size of the collaborative Materiais feature for this discipline.
     // Null hides the banner — flag off, fetch pending, or fetch failed (the
     // shelf is online-only, so a quiet miss beats an error state here).
     val collabCount: Int? = null,
-    // The student's own entries tagged with this discipline, pending first.
     val tasks: List<PersonalEntry> = emptyList(),
 ) : UiState {
-    // What the screen actually renders. Hydrated payload wins over the seed
-    // once it lands; until then we paint the list-card data so the screen
-    // doesn't open to a blank shell.
+    // Until the hydrated payload lands we paint the list-card data so the
+    // screen doesn't open to a blank shell.
     val discipline: Discipline?
         get() = hydrated ?: seed
 }
@@ -95,9 +87,8 @@ internal class DisciplineDetailViewModel @Inject constructor(
     private var tasksLoadedFor: String? = null
     private var verdictReportedFor: String? = null
 
-    // Called from the composable click handler right before the hoisted
-    // navigation lambda fires — the Colaborativo banner only invokes a nav
-    // callback, so it has no ViewModel handler of its own to piggyback on.
+    // The Colaborativo banner only invokes a nav callback, so it has no
+    // ViewModel handler of its own to piggyback on.
     fun trackOpenMaterials(disciplineId: String) {
         analytics.selectContent(ContentTypes.MATERIAL, disciplineId)
     }
@@ -221,9 +212,7 @@ internal class DisciplineDetailViewModel @Inject constructor(
         }
     }
 
-    // One-shot count for the "Colaborativo" banner — the same count-only read
-    // iOS does from its detail screen. Gated on the Materiais remote flag and
-    // deduped per discipline so DB re-emissions don't refetch.
+    // Deduped per discipline so DB re-emissions don't refetch.
     private fun loadCollabCount(disciplineId: String?) {
         if (disciplineId == null || !featureFlags.gates.value.materials) return
         if (collabLoadedFor == disciplineId) return

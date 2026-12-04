@@ -4,9 +4,8 @@ import dev.forcetower.melon.core.database.entity.MessageScopeEntity
 import dev.forcetower.melon.feature.messages.domain.model.MessageFeedOrigin
 import dev.forcetower.melon.feature.messages.domain.model.MessageFeedSource
 
-// Picks a single origin for a message from its list of scope rows. Messages
-// can carry multiple scopes (e.g. university + coordination); we keep the
-// most specific one so the UI surfaces the clearest signal. `source='app'`
+// Messages can carry multiple scopes (e.g. university + coordination); we keep
+// the most specific one so the UI surfaces the clearest signal. `source='app'`
 // always wins — those are UNES-authored and shouldn't masquerade as a
 // class/campus message even when their scopes fan them out broadly.
 internal object MessageOriginResolver {

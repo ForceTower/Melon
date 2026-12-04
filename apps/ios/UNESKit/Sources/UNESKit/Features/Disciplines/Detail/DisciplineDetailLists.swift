@@ -2,8 +2,6 @@ import SwiftUI
 
 // MARK: - Aulas timeline
 
-/// The lecture history as a dotted timeline: filled dots for given classes,
-/// a halo on the next one, and a paperclip count when materials exist.
 struct DisciplineClassesTimeline: View {
     let detail: DisciplineDetail
     let color: Color
@@ -109,7 +107,6 @@ private struct LectureRow: View {
 
 // MARK: - Anexos
 
-/// Lecture materials, filterable by group, opening in the browser.
 struct DisciplineAttachmentsBlock: View {
     let detail: DisciplineDetail
     let color: Color
@@ -215,7 +212,6 @@ private struct AttachmentRow: View {
     }
 }
 
-/// Rows highlight to `surface2` while pressed — the `.dd-att:active` behavior.
 private struct AttachmentPressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -224,7 +220,7 @@ private struct AttachmentPressStyle: ButtonStyle {
     }
 }
 
-/// Icon + caption inferred from the material URL — SAGRES doesn't type them.
+/// Inferred from the material URL — SAGRES doesn't type them.
 private enum AttachmentKind {
     case pdf, slides, notes, link
 

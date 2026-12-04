@@ -29,9 +29,6 @@ import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.foundation.Mesh
 import dev.forcetower.unes.designsystem.theme.melon
 
-// The "feito por estudantes" mesh plate (dc hub hero + list empty state):
-// always-dark card with coral/amber/magenta blobs drifting under a plum veil.
-// Content sits on top; callers compose the copy + CTAs they need.
 @Composable
 internal fun MaterialsHeroPlate(
     modifier: Modifier = Modifier,
@@ -61,7 +58,6 @@ internal fun MaterialsHeroPlate(
     }
 }
 
-// "✦ FEITO POR ESTUDANTES" pill on the hero.
 @Composable
 internal fun MaterialsHeroBadge(modifier: Modifier = Modifier) {
     val onHero = MaterialTheme.melon.fixed.onHero

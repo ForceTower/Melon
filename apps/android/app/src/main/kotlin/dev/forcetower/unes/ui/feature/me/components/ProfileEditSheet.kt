@@ -80,12 +80,6 @@ import dev.forcetower.unes.ui.feature.me.ProfileIdentity
 import dev.forcetower.unes.ui.feature.me.ProfileNameMaxLength
 import java.io.File
 
-// Profile-customization sheet — dc `EuScreen` "Editar perfil". Avatar with
-// the camera FAB (routing through the source picker → circular crop), the
-// display-name field with clear/restore affordances, the "vale só dentro do
-// UNES" note anchored on the portal name, and the Cancelar/Salvar pill pair.
-// The photo pipeline is local UI state (picker → crop); only the cropped
-// JPEG bytes reach the ViewModel via `EditPhotoPicked`.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ProfileEditSheet(
@@ -273,8 +267,6 @@ private fun AvatarBlock(
     val brand = MaterialTheme.melon.brand
     val fixed = MaterialTheme.melon.fixed
     val accent = MaterialTheme.colorScheme.primary
-    // What the preview shows: staged bytes beat the server photo; an explicit
-    // Remove hides the server photo and falls back to the gradient initial.
     val pendingBitmap = remember(state.pendingPhoto) {
         state.pendingPhoto?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }
     }
@@ -328,8 +320,6 @@ private fun AvatarBlock(
                     )
                 }
             }
-            // Camera FAB pinned to the avatar's bottom-right, ringed with the
-            // sheet surface so it reads as floating over the photo.
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
@@ -525,7 +515,6 @@ private fun LockNote(officialName: String) {
             modifier = Modifier.size(19.dp),
         )
         val template = stringResource(R.string.me_edit_lock_note_format, officialName)
-        // Bold just the portal name inside the sentence.
         val nameStart = template.lastIndexOf(officialName)
         Text(
             text = buildAnnotatedString {
@@ -655,8 +644,6 @@ private fun FooterRow(
         }
     }
 }
-
-// ───────── source picker (dc z-55 sheet) ─────────
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

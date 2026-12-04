@@ -45,7 +45,6 @@ internal class TokenRefresherImpl @Inject constructor(
      *  a structurally dead session re-attempts the refresh on every request. */
     private var burnedAccessToken: String? = null
 
-    /** The last stale → fresh access token swap this refresher persisted. */
     private var lastRotation: Pair<String, String>? = null
 
     // Plugin-free client on purpose: routing the refresh through the shared

@@ -10,8 +10,7 @@ import io.ktor.http.isSuccess
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 
-// Pushes the profile customizations (display name / picture) to the API. No
-// optimistic local write: the caller runs `SyncProfileUseCase` after a
+// No optimistic local write: the caller runs `SyncProfileUseCase` after a
 // successful save, and the refreshed User row flows back through
 // `ObserveMeProfileUseCase` into every screen that renders the name.
 class UpdateProfileUseCase @Inject internal constructor(

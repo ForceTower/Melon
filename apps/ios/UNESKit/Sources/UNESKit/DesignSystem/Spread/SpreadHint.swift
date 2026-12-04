@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The facing page of a list tab while nothing is open on it.
 struct SpreadHint: View {
     let systemImage: String
     let text: LocalizedStringResource

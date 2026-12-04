@@ -1,10 +1,7 @@
 import ComposableArchitecture
 
-/// Device-side push plumbing: the system permission prompt, the FCM
-/// registration-token registration against the backend, and the fan-out of data
-/// notifications to reducers. The token and notifications are delivered by
-/// Firebase/iOS to the app delegate, which hands them over through
-/// `PushTokens`/`PushEvents`.
+/// The token and notifications are delivered by Firebase/iOS to the app
+/// delegate, which hands them over through `PushTokens`/`PushEvents`.
 @DependencyClient
 struct PushClient: Sendable {
     /// Idempotent — iOS only ever shows the prompt once.
@@ -14,7 +11,6 @@ struct PushClient: Sendable {
     /// already exists (fresh installs are registered by the onboarding sync
     /// step instead).
     var fcmTokenReceived: @Sendable (_ token: String) async -> Void
-    /// The FCM registration token Firebase last handed this device, if any.
     var currentToken: @Sendable () async -> String? = { nil }
     /// Register the token and delete any stale identifier row still on the
     /// backend. Runs post-login, on token hand-offs, and on every return to
@@ -28,8 +24,7 @@ struct PushClient: Sendable {
     /// while the app was in the foreground. Payloads carrying a `kind`
     /// discriminator surface on `dataEvents`; the rest are display-only.
     var dataNotificationReceived: @Sendable (_ data: [String: String]) async -> Void
-    /// Data pushes for reducers to react to (refresh the mirror). Each
-    /// subscription only sees pushes that arrive after it starts.
+    /// Each subscription only sees pushes that arrive after it starts.
     var dataEvents: @Sendable () -> AsyncStream<PushDataEvent> = { .finished }
 }
 

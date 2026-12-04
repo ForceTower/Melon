@@ -5,10 +5,8 @@ import java.io.File
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-// Wire-format snapshot the host process writes and the alarm receiver reads
-// back at fire time — same disk-handoff pattern as `EvaluationReminderSnapshot`,
-// so the receiver never needs a database connection. Entries that asked for no
-// reminder never reach here.
+// The alarm receiver reads this back at fire time, so it never needs a
+// database connection.
 @Serializable
 internal data class PersonalEventReminderSnapshot(
     val reminders: List<Entry>,
@@ -44,8 +42,7 @@ internal data class PersonalEventReminderSnapshot(
             snapshot: PersonalEventReminderSnapshot,
         ) {
             val f = file(context)
-            // Atomic replace: tmp sibling + rename so a half-written JSON never
-            // reaches the receiver.
+            // Tmp sibling + rename so a half-written JSON never reaches the receiver.
             val tmp = File(f.parentFile, "${f.name}.tmp")
             tmp.writeText(json.encodeToString(serializer(), snapshot))
             if (!tmp.renameTo(f)) {

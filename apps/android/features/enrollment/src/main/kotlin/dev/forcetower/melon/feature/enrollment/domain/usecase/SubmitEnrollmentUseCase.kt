@@ -6,7 +6,7 @@ import dev.forcetower.melon.feature.enrollment.domain.repository.EnrollmentError
 import dev.forcetower.melon.feature.enrollment.domain.repository.EnrollmentRepository
 import javax.inject.Inject
 
-// Submits the complete desired set (open → publish → close happens server-side).
+// Open → publish → close happens server-side.
 class SubmitEnrollmentUseCase @Inject internal constructor(
     private val repository: EnrollmentRepository,
 ) {

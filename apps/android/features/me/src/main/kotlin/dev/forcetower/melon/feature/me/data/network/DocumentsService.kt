@@ -20,10 +20,6 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.serialization.Serializable
 
-// `POST api/documents/fetch` pulls the PDF fresh from the university portal
-// (carrying the reCAPTCHA answer when one was demanded) and stores it
-// server-side; the response is a short-lived presigned URL this client then
-// downloads. Mirrors iOS `DocumentsRepository`.
 // App-scoped: an unclosed client stays a child of the shared engine's job.
 @Singleton
 internal class DocumentsService @Inject constructor(

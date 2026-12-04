@@ -59,9 +59,7 @@ import dev.forcetower.unes.ui.feature.overview.OverviewHeroState
 import dev.forcetower.unes.ui.feature.overview.OverviewTomorrowUi
 import kotlin.math.roundToInt
 
-// Mesh hero card — the design's contained "Próxima aula" card and its two
-// alternate states: live class (3a) and day concluded (3b). `accessory` is
-// the Meu trajeto line drawn under the class, on the same mesh.
+// `accessory` is the Meu trajeto line drawn under the class, on the same mesh.
 @Composable
 internal fun HeroCard(
     state: OverviewHeroState,
@@ -456,8 +454,6 @@ private fun HeroCtaButton(
     }
 }
 
-// The design's `livePulse` keyframes: a solid green dot with an expanding,
-// fading halo ring on a 1.8s loop.
 @Composable
 private fun LivePulseDot() {
     val live = MaterialTheme.melon.fixed.live
@@ -485,8 +481,6 @@ private fun LivePulseDot() {
             .background(live),
     )
 }
-
-// ───────── formatting ─────────
 
 @Composable
 private fun startsInLabel(startsInMinutes: Int): String {

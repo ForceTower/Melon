@@ -55,11 +55,6 @@ import dev.forcetower.unes.ui.feature.me.MeFixtures
 import dev.forcetower.unes.ui.feature.me.ProfileIdentity
 import kotlin.math.abs
 
-// Identity mesh card — dc `EuScreen` hero. Always-dark `heroNight` plate with
-// the warm brand mesh drifting behind a legibility scrim; avatar with the
-// edit badge, name/course, the "UEFS · Módulo" chip, and the
-// Score · Frequência · Semestre stat row below a hairline divider. Tapping
-// the identity row opens the profile-customization sheet.
 @Composable
 internal fun IdentityCard(
     identity: ProfileIdentity,
@@ -89,8 +84,6 @@ internal fun IdentityCard(
         // card's height comes from the content Column; the mesh and scrim
         // defer to it instead of collapsing to 0dp.
         Mesh(variant = MeshVariant.Hero, modifier = Modifier.matchParentSize())
-        // Legibility scrim: dim top and bottom, breathe in the middle —
-        // matches the dc `linear-gradient(180deg, .28 / .10 45% / .34)` veil.
         Box(
             modifier = Modifier
                 .matchParentSize()
@@ -230,8 +223,7 @@ private fun Avatar(
                 ),
             contentAlignment = Alignment.Center,
         ) {
-            // The gradient initial stays underneath as the loading/error
-            // fallback — the photo simply paints over it once it arrives.
+            // The gradient initial stays underneath as the loading/error fallback.
             Text(
                 text = initial,
                 style = MaterialTheme.typography.headlineMedium.copy(
@@ -249,8 +241,6 @@ private fun Avatar(
                 )
             }
         }
-        // Edit badge on the avatar's bottom-right perimeter — dc renders a
-        // pencil in a heroNight pastille with a faint onHero ring.
         if (showEditBadge) {
             Box(
                 modifier = Modifier
@@ -283,7 +273,7 @@ private fun StatsRow(
     Row(modifier = Modifier.height(IntrinsicSize.Min)) {
         // With more than one program the stat drops the generic "Score" label
         // for the program's own name — an unlabelled CR is exactly what made
-        // this number unreadable — and tapping walks to the next program.
+        // this number unreadable.
         val cycle = onCycleScoreProgram?.takeIf { identity.crIsSplit }
         Stat(
             label = if (identity.crIsSplit) {
@@ -409,8 +399,7 @@ private fun StatCaption(text: String) {
     )
 }
 
-// Rising/falling CR arrow — rendered only when the movement is visible after
-// truncation (|delta| ≥ 0.1), the same rule iOS applies.
+// Rendered only when the movement is visible after truncation (|delta| ≥ 0.1).
 @Composable
 private fun ScoreDelta(delta: Double?) {
     if (delta == null || abs(delta) < 0.1) {

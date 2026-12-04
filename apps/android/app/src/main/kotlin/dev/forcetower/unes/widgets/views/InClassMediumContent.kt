@@ -26,12 +26,8 @@ import dev.forcetower.unes.designsystem.theme.MelonWidgetTheme
 import dev.forcetower.unes.widgets.NextClassEntry
 import dev.forcetower.unes.widgets.countdownEyebrow
 
-// 338×158dp "Aula em andamento" — same hero as Medium but the eyebrow flips
-// to a count-down to end and the bottom row is replaced by a static progress
-// bar. Mirrors `StateInClass` / `InClassMediumView`. Glance has no animator,
-// so the fill is a snapshot of the elapsed fraction at render time; the
-// receiver re-renders on `WidgetSnapshot` updates and on the per-minute
-// `AlarmManager` tick wired by `NextClassWidgetReceiver`.
+// Glance has no animator, so the progress fill is a snapshot of the elapsed
+// fraction at render time.
 //
 // Body, progress, and footer rows live inside their own nested Columns so
 // the parent stays under Glance's 10-child cap.
@@ -110,12 +106,9 @@ internal fun InClassMediumContent(
     }
 }
 
-// 5dp progress track + amber fill. Glance has no `Box(width = fraction)` —
-// the fill is rendered with a fixed dp width by mapping `progress * track`,
-// which we approximate by reading the parent track width as a constant 305dp
-// (Medium card minus 16dp horizontal padding = 306dp; rounded down for a
-// hairline of safety). Acceptable because the medium widget always renders
-// at the same dp width regardless of host density.
+// Glance has no `Box(width = fraction)`, so the track width is a constant
+// (Medium card minus 16dp horizontal padding). Acceptable because the medium
+// widget always renders at the same dp width regardless of host density.
 @Composable
 private fun ProgressTrack(
     progress: Float,

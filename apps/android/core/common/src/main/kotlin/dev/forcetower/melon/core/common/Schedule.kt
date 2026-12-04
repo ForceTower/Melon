@@ -2,12 +2,9 @@ package dev.forcetower.melon.core.common
 
 import kotlinx.datetime.DayOfWeek
 
-// Helpers shared by every use case that needs to align "now" with upstream-
-// encoded schedule rows. Upstream `dia` (persisted untransformed in
-// ClassAllocation.day — see ClassAllocationEntity) is 0=Sunday..6=Saturday.
-// This is NOT ISO weekday and NOT Java Calendar.DAY_OF_WEEK — both of those
-// are 1-indexed. The legacy v1 app added `+1` at ingest to match
-// Calendar.DAY_OF_WEEK; v2 keeps the raw encoding and translates here.
+// Upstream `dia` (persisted untransformed in ClassAllocation.day) is
+// 0=Sunday..6=Saturday. This is NOT ISO weekday and NOT Java
+// Calendar.DAY_OF_WEEK — both of those are 1-indexed.
 
 const val MINUTES_IN_DAY: Int = 24 * 60
 const val MINUTES_IN_WEEK: Int = 7 * MINUTES_IN_DAY
@@ -23,8 +20,7 @@ fun DayOfWeek.toUpstreamDay(): Int =
         DayOfWeek.SATURDAY -> 6
     }
 
-// Parses "HH:mm" (or "HH:mm:ss") into minutes since midnight. Returns null on
-// anything malformed — callers typically filter those out of their schedule.
+// Accepts "HH:mm" or "HH:mm:ss".
 fun parseHhMm(value: String?): Int? {
     if (value.isNullOrBlank()) return null
     val parts = value.split(":")
@@ -34,9 +30,8 @@ fun parseHhMm(value: String?): Int? {
     return h * 60 + m
 }
 
-// Week-slot index used when picking the next upcoming allocation: day (1..7
-// upstream) × minutes-in-day + minute-of-day. Lets a single modulo express
-// "how many minutes from now to this slot, rolling into next week if needed".
+// Lets a single modulo express "how many minutes from now to this slot,
+// rolling into next week if needed".
 fun weekSlot(
     upstreamDay: Int,
     startMinutes: Int,

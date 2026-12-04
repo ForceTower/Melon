@@ -12,9 +12,8 @@ import kotlinx.coroutines.flow.map
 
 private val Context.reminderDataStore by preferencesDataStore(name = "evaluation_reminder_preferences")
 
-// The Configurações switch for evening-before evaluation reminders. Device-
-// local by design, like `ThemePreferenceStore` — the alarm schedules on this
-// device, so the choice never rides `user_settings`.
+// Device-local by design — the alarm schedules on this device, so the choice
+// never rides `user_settings`.
 @Singleton
 internal class EvaluationReminderPreferenceStore @Inject constructor(
     @ApplicationContext context: Context,

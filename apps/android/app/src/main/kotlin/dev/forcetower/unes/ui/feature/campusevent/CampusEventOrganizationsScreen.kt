@@ -37,9 +37,6 @@ import dev.forcetower.unes.designsystem.foundation.MeshVariant
 import dev.forcetower.unes.designsystem.foundation.fadeUpOnAppear
 import dev.forcetower.unes.designsystem.theme.melon
 
-// The student groups behind (and around) the event. Mirrors iOS
-// `CampusEventOrganizationsScreen`: mesh strip on the left, identity + tag +
-// details on the right.
 @Composable
 internal fun CampusEventOrganizationsScreen(
     onBack: () -> Unit,

@@ -5,10 +5,9 @@ import androidx.room3.Entity
 import androidx.room3.ForeignKey
 import androidx.room3.Index
 
-// One slot in the curriculum grid — a discipline the course expects, with the
-// student's situation against it. Deliberately NOT joined to `Discipline`: the
-// grid describes the course, not the student's enrolments, and slots the
-// student has never touched have no discipline row to point at.
+// Deliberately NOT joined to `Discipline`: the grid describes the course, not
+// the student's enrolments, and slots the student has never touched have no
+// discipline row to point at.
 //
 // `period` is null for the elective pool (not scheduled in any período), and
 // `position` keeps the payload's own ordering so a período's entries stay

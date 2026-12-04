@@ -10,10 +10,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
-// Mirrors the iOS `MessagingDelegate` half of `AppDelegate.swift`: FCM hands
-// us the registration token via onNewToken; the registrar caches it and
-// pushes it to the backend. Without a session it skips — `SyncViewModel`
-// reconciles right after login.
+// Without a session the registrar skips — `SyncViewModel` reconciles right after login.
 @AndroidEntryPoint
 internal class MelonFirebaseMessagingService : FirebaseMessagingService() {
 
@@ -48,8 +45,7 @@ internal class MelonFirebaseMessagingService : FirebaseMessagingService() {
         }
         // Foreground receipt of a mirror-relevant push (spec 0008): `kind`
         // certifies upstream data changed, so pull it now — no ON_START will
-        // fire while the app stays open. Same guard as iOS `PushClient`:
-        // no `kind`, no refresh.
+        // fire while the app stays open.
         if (message.data["kind"] != null) {
             pushSyncCoordinator.request()
         }

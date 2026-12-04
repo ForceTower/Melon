@@ -1,9 +1,5 @@
 import SwiftUI
 
-// The Retrospectiva's shared primitives: count-ups, the drawn Score chart,
-// the attendance ring, trend chip, glass chrome and the `unes·` wordmark.
-// Motion rides the house cubic-bezier(.2,.9,.3,1).
-
 // MARK: - Easing
 
 /// The CSS spring's curve, evaluated in Swift so JS-driven numbers and
@@ -30,8 +26,6 @@ enum RetroEase {
 
 // MARK: - Count-up number
 
-/// Ramps 0 → target on the shared easing when it appears; Reduce Motion
-/// lands on the target immediately.
 struct RetroCountUp: View {
     var target: Double
     var decimals: Int = 0
@@ -70,8 +64,6 @@ struct RetroCountUp: View {
 
 // MARK: - Score line chart
 
-/// Sparkline of the cumulative Score, last point emphasized; path draw
-/// animated on the shared easing.
 struct RetroScoreChart: View {
     var points: [Double]
     var up: Bool
@@ -249,8 +241,6 @@ struct RetroGlassButton: View {
     }
 }
 
-/// The app's mark — "unes" with the mesh-gradient dot, the only colored
-/// element.
 struct RetroUnesMark: View {
     var size: CGFloat = 20
 
@@ -273,8 +263,7 @@ struct RetroUnesMark: View {
 
 // MARK: - Card scaffold
 
-/// Full-bleed mesh + bottom scrim + the design's content insets:
-/// 108pt below the chrome, 120pt above the action band.
+/// The design's content insets: 108pt below the chrome, 120pt above the action band.
 struct RetroCardShell<Content: View>: View {
     var mesh: MeshView.Variant
     var dim: Double = 0.74

@@ -33,9 +33,6 @@ import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Shared chrome for the matrícula flow: the pushed-screen app bar, tinted
-// notice banners and the status/success stat tiles (dc `MatriculaScreen`).
-
 @Composable
 internal fun EnrollmentAppBar(
     title: String,
@@ -82,8 +79,6 @@ internal fun EnrollmentAppBar(
 
 internal enum class EnrollmentBannerTone { Danger, Warn, Ok, Neutral }
 
-// Icon-in-a-dot notice banner (prereq status, timetable summary, review
-// blockers, comprovante notice).
 @Composable
 internal fun EnrollmentBanner(
     tone: EnrollmentBannerTone,
@@ -144,7 +139,6 @@ internal fun EnrollmentBanner(
     }
 }
 
-// Tonal stat tile — the disciplinas/conflitos/em fila trio on the status hub.
 @Composable
 internal fun EnrollmentStatTile(
     label: String,
@@ -191,7 +185,6 @@ internal fun EnrollmentStatTile(
     }
 }
 
-// Small tinted tag pill — Sugerida / Pré-requisito / Fila markers.
 @Composable
 internal fun EnrollmentTagPill(
     text: String,
@@ -234,7 +227,6 @@ internal fun EnrollmentTagPill(
     }
 }
 
-// Discipline code chip tinted by the stable per-code hue.
 @Composable
 internal fun EnrollmentCodeChip(
     code: String,

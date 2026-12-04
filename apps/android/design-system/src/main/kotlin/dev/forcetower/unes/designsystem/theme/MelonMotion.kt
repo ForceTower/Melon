@@ -6,8 +6,6 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 
-// Mirrors iOS `UNESMotion`. Use these instead of declaring ad-hoc `tween()` /
-// `spring()` values in feature code so motion stays consistent across screens.
 object MelonMotion {
     fun <T> spring(): AnimationSpec<T> = spring(dampingRatio = 0.78f, stiffness = Spring.StiffnessMediumLow)
 
@@ -23,14 +21,11 @@ object MelonMotion {
     val EmphasizedEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
     val PopEasing = CubicBezierEasing(0.2f, 0.9f, 0.3f, 1.2f)
 
-    // iOS `UINavigationController` push/pop keyframes — fast acceleration,
-    // gentle landing. Used by the nav-stack transitions in
-    // `app/ui/navigation/NavTransitions.kt`.
+    // iOS `UINavigationController` push/pop keyframes.
     val NavPushEasing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
     const val NavPushDurationMillis: Int = 350
 
     fun <T> navPush(): AnimationSpec<T> = tween(durationMillis = NavPushDurationMillis, easing = NavPushEasing)
 
-    // One full sheen sweep across the screen for `Modifier.shimmer` skeletons.
     const val ShimmerPeriodMillis: Int = 1400
 }

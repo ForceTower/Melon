@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The rotating university-pulse hero: one curated fact at a time over the
-/// living mesh, auto-advancing until the user picks a dot.
 struct ParadoxoPulseHero: View {
     var facts: [ParadoxoPulseFact]
     var onOpen: (ParadoxoPulseFact) -> Void

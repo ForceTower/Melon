@@ -35,14 +35,8 @@ import dev.forcetower.melon.core.database.query.UpcomingEvaluationRow
 import dev.forcetower.melon.core.database.query.WeekLectureRow
 import kotlinx.coroutines.flow.Flow
 
-// The single choke point for applying a server semester payload. The
-// @Transaction method on applySemesterPayload guarantees the wipe-then-insert
-// is atomic — no readers observe the semester mid-apply.
-//
-// Wipe is scoped: DELETE FROM DisciplineOffer WHERE semesterId = ? cascades to
-// Class → ClassTeacher, ClassAllocation, StudentClass → StudentGrade,
-// ClassEvaluation. Catalog tables (Discipline, Teacher, ClassSpace) are
-// upsert-only because they're shared across semesters.
+// Catalog tables (Discipline, Teacher, ClassSpace) are upsert-only because
+// they're shared across semesters.
 @Dao
 abstract class AcademicDao {
     @Upsert
@@ -84,8 +78,8 @@ abstract class AcademicDao {
     @Upsert
     abstract suspend fun upsertSemester(semester: SemesterEntity)
 
-    // Cascade-wipes the semester's subtree. FK cascades handle Class ->
-    // descendants; the offer table is the upper boundary of "scoped" rows.
+    // FK cascades handle Class -> descendants; the offer table is the upper
+    // boundary of "scoped" rows.
     @Query("DELETE FROM DisciplineOffer WHERE semesterId = :semesterId")
     protected abstract suspend fun wipeSemesterSubtree(semesterId: String)
 
@@ -118,10 +112,9 @@ abstract class AcademicDao {
         upsertDisciplines(disciplines)
         upsertTeachers(teachers)
         upsertSpaces(spaces)
-        // Scoped (re)inserts. Order matches FK topology. The payload's
-        // semester row carries no dirtyAt — keep the one the semester list
-        // wrote. If it moved past `appliedDirtyAt`, the row reads stale and
-        // the next refresh re-pulls it.
+        // Order matches FK topology. The payload's semester row carries no
+        // dirtyAt — keep the one the semester list wrote. If it moved past
+        // `appliedDirtyAt`, the row reads stale and the next refresh re-pulls it.
         val listed = getSemester(semesterId)
         upsertSemester(semester.copy(dirtyAt = listed?.dirtyAt, appliedDirtyAt = appliedDirtyAt))
         upsertDisciplineOffers(offers)
@@ -144,9 +137,6 @@ abstract class AcademicDao {
     @Query("DELETE FROM ClassSpace")
     abstract suspend fun clearSpaces()
 
-    // Read side: projected queries for UI. Kept alongside the writes so the
-    // joins reference the same topology the inserts rely on.
-
     @Query(
         """
         SELECT COUNT(*) AS classCount, COALESCE(SUM(c.hours), 0) AS totalHours
@@ -157,27 +147,18 @@ abstract class AcademicDao {
     )
     abstract suspend fun getSemesterAggregate(semesterId: String): SemesterClassAggregate
 
-    // Every allocation (day + time slot) for the semester joined with its
-    // discipline, first teacher, and room. Caller picks "next" / "now" from
-    // this list — cheap to do in memory vs. SQL-heavy date math that would
-    // vary by platform.
+    // Caller picks "next" / "now" from this list — cheap to do in memory vs.
+    // SQL-heavy date math that would vary by platform.
     @Query(ALLOCATIONS_SQL)
     abstract suspend fun listSemesterAllocations(semesterId: String): List<SemesterAllocationRow>
 
-    // Reactive variant of [listSemesterAllocations]. Re-emits on any write to
-    // the joined tables (allocations, classes, offers, disciplines, teachers,
-    // spaces) so Overview's "now" / "today" flows track sync activity.
     @Query(ALLOCATIONS_SQL)
     abstract fun observeSemesterAllocations(semesterId: String): Flow<List<SemesterAllocationRow>>
 
-    // One row per DisciplineOffer in the semester the student is enrolled in.
     // Aggregation is at the offer level so disciplines with multiple groups
-    // (theory + practice) collapse to a single card. `weightedAverage` is
-    // SUM(value × weight) / SUM(weight) across graded rows from every class
-    // the student has in the offer — null when no grade has landed.
-    // `finalGrade` / `approved` are the first non-null value across the
-    // offer's StudentClass rows (the discipline's main group typically
-    // carries both).
+    // (theory + practice) collapse to a single card. `finalGrade` / `approved`
+    // are the first non-null value across the offer's StudentClass rows (the
+    // discipline's main group typically carries both).
     @Query(
         """
         SELECT d.id AS disciplineId,
@@ -225,9 +206,7 @@ abstract class AcademicDao {
     )
     abstract fun observeStudentDisciplines(semesterId: String): Flow<List<StudentDisciplineRow>>
 
-    // Today's lectures, filtered to a semester+date, carrying only the topic
-    // (subject). Used to enrich NowCard / Timeline rows with what's being
-    // taught in each slot. `date` is an ISO-8601 day string.
+    // `date` is an ISO-8601 day string.
     @Query(
         """
         SELECT c.id AS classId,
@@ -243,9 +222,8 @@ abstract class AcademicDao {
         date: String,
     ): Flow<List<TodayLectureRow>>
 
-    // Closest upcoming evaluation. Heuristic: a StudentGrade row whose date
-    // hasn't passed and whose value is still empty is an un-graded future
-    // test. Ordered ascending so LIMIT 1 is the nearest one.
+    // Heuristic: a StudentGrade row whose date hasn't passed and whose value
+    // is still empty is an un-graded future test.
     @Query(
         """
         SELECT sg.date AS date,
@@ -271,8 +249,6 @@ abstract class AcademicDao {
         today: String,
     ): Flow<UpcomingEvaluationRow?>
 
-    // Every upcoming evaluation under the same heuristic, soonest first,
-    // with the identifiers the reminder scheduler keys notifications on.
     @Query(
         """
         SELECT sg.platformId AS gradePlatformId,
@@ -299,8 +275,6 @@ abstract class AcademicDao {
         today: String,
     ): Flow<List<UpcomingEvaluationDetailRow>>
 
-    // Class-hours elapsed vs. total for the semester. Elapsed is lecture-count
-    // weighted per class: `c.hours * (lecturesBefore:today / lecturesTotal)`.
     // Classes with no lectures recorded contribute zero to `completedHours`,
     // matching the "nothing's been taught yet" reality — UI falls back to a
     // plain `0 / total` rather than inventing proportional hours.
@@ -329,9 +303,6 @@ abstract class AcademicDao {
         today: String,
     ): Flow<SemesterHoursProgressRow>
 
-    // Semester-wide miss/hours aggregate. Percentage (100 - missed/hours*100)
-    // and allowed absences (`allowedMissedHours`) are derived on the client.
-    //
     // Aggregates per DisciplineOffer (one row per discipline) — `applyResult`
     // replicates `missedClasses` onto every StudentClass row in the offer and
     // upstream's `cargaHoraria` is replicated onto every Class row, so summing
@@ -354,8 +325,6 @@ abstract class AcademicDao {
     )
     abstract fun observeAttendanceSummary(semesterId: String): Flow<AttendanceSummaryRow>
 
-    // Most recent N lectures for the semester with their upstream situation
-    // code. ViewModel maps situation -> present/absent for the 14-day strip.
     @Query(
         """
         SELECT cl.date AS date,
@@ -373,10 +342,8 @@ abstract class AcademicDao {
         limit: Int,
     ): Flow<List<RecentLectureRow>>
 
-    // Lectures (subjects) for every class in the semester that landed within
-    // a date range. The Schedule week view reads this to pin each allocation
-    // to the lecture topic scheduled for that exact date; the join happens
-    // client-side on (classId, date) so the SQL stays cache-friendly.
+    // The join to allocations happens client-side on (classId, date) so the
+    // SQL stays cache-friendly.
     @Query(
         """
         SELECT c.id AS classId,
@@ -396,11 +363,8 @@ abstract class AcademicDao {
         end: String,
     ): Flow<List<WeekLectureRow>>
 
-    // Every StudentClass the signed-in user is enrolled in, joined with its
-    // class/offer/discipline and primary teacher. The Disciplines list screen
-    // groups these rows by (semesterId, offerId) to produce one card per
-    // discipline — disciplines that run multiple groups (e.g. theory +
-    // practice) appear as multiple rows here and are aggregated in Kotlin.
+    // Disciplines that run multiple groups (e.g. theory + practice) appear as
+    // multiple rows here and are aggregated in Kotlin.
     @Query(
         """
         SELECT sc.id AS studentClassId,
@@ -433,10 +397,9 @@ abstract class AcademicDao {
     )
     abstract fun observeAllEnrolledDisciplines(): Flow<List<EnrolledDisciplineRow>>
 
-    // Raw StudentGrade rows across every enrolled class. Paired with
-    // [observeAllEnrolledDisciplines] in the use case so evaluation counts,
-    // weighted averages, and "next evaluation" all derive from one grouped
-    // dataset instead of N subqueries.
+    // Paired with [observeAllEnrolledDisciplines] in the use case so evaluation
+    // counts, weighted averages, and "next evaluation" all derive from one
+    // grouped dataset instead of N subqueries.
     @Query(
         """
         SELECT sg.id AS gradeId,
@@ -454,12 +417,8 @@ abstract class AcademicDao {
     )
     abstract fun observeAllPartialGrades(): Flow<List<PartialGradeRow>>
 
-    // Every StudentClass row bound to a single DisciplineOffer, joined with its
-    // class/offer/discipline and primary teacher. The detail-view use case
-    // groups these by classId to produce one "group" (theory / practice) per
-    // row. `disciplineProgram` carries the ementa — upstream's `ementa` field
-    // is mapped into `Discipline.program` by the TS mappers, so reading
-    // `d.program` here is the syllabus source of truth.
+    // `disciplineProgram` carries the ementa — upstream's `ementa` field is
+    // mapped into `Discipline.program` by the TS mappers.
     @Query(
         """
         SELECT o.id AS offerId,
@@ -495,11 +454,9 @@ abstract class AcademicDao {
     )
     abstract fun observeDisciplineOfferEnrollments(offerId: String): Flow<List<DisciplineDetailEnrollmentRow>>
 
-    // Per-evaluation grade rows scoped to the offer, carrying evaluation name +
-    // position and the upstream `gradePlatformId`. `gradePlatformId` is stable
-    // across the per-class replication the backend does in `applyDiscipline` —
-    // the use case uses it to dedup grades back to the upstream's single
-    // shared set for multi-group disciplines.
+    // `gradePlatformId` is stable across the per-class replication the backend
+    // does in `applyDiscipline` — the use case uses it to dedup grades back to
+    // the upstream's single shared set for multi-group disciplines.
     @Query(
         """
         SELECT sg.id AS gradeId,
@@ -526,9 +483,8 @@ abstract class AcademicDao {
     )
     abstract fun observeDisciplineOfferGrades(offerId: String): Flow<List<DisciplineDetailGradeRow>>
 
-    // ClassLecture rows for every class under the offer. Attachment count uses
-    // a correlated subquery so the result stays one-row-per-lecture; joining
-    // against LectureMaterial directly would duplicate.
+    // Attachment count uses a correlated subquery so the result stays
+    // one-row-per-lecture; joining against LectureMaterial directly would duplicate.
     @Query(
         """
         SELECT cl.id AS lectureId,
@@ -550,9 +506,7 @@ abstract class AcademicDao {
     )
     abstract fun observeDisciplineOfferLectures(offerId: String): Flow<List<DisciplineDetailLectureRow>>
 
-    // LectureMaterial rows for the offer, carrying the enclosing classId + the
-    // lecture's date so the UI can group by class and label each with "added
-    // on". Ordered newest-first to match the attachments block's layout.
+    // Newest-first to match the attachments block's layout.
     @Query(
         """
         SELECT lm.id AS materialId,

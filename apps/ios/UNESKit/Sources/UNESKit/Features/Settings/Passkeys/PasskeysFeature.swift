@@ -5,10 +5,9 @@ import Foundation
 import UIKit
 #endif
 
-/// Chaves de acesso — lists the account's passkeys and drives create, rename
-/// and delete. The one step we don't own is authentication: choosing a target
-/// hands off to the system passkey sheet (Face ID / key tap), and we enroll
-/// whatever it returns.
+/// The one step we don't own is authentication: choosing a target hands off
+/// to the system passkey sheet (Face ID / key tap), and we enroll whatever it
+/// returns.
 @Reducer
 struct PasskeysFeature {
     @ObservableState
@@ -20,27 +19,20 @@ struct PasskeysFeature {
         /// Distinguishes "still loading" from "loaded, and empty".
         var hasLoaded = false
 
-        // Add sheet
         var isAddPresented = false
         var addTarget: PasskeyTarget = .thisDevice
         var addStep: AddStep = .choose
-        /// The system sheet is up / the attestation is being verified.
         var isCreating = false
         var createError: String?
 
-        // Detail sheet
         var detail: PasskeyCredential?
         var isEditingName = false
         var renameText = ""
-        /// Credentials with a rename or delete request in flight.
         var mutatingIDs: Set<String> = []
         var mutationError: String?
 
-        // Delete confirmation (native alert)
         var pendingDelete: PasskeyCredential?
 
-        // Feedback
-        /// The just-created credential, briefly highlighted in the list.
         var newCredentialID: String?
         var toast: String?
 
@@ -48,7 +40,6 @@ struct PasskeysFeature {
             accountName?.first.map { String($0).uppercased() } ?? "•"
         }
 
-        /// The open detail's own rename or delete is in flight.
         var isMutating: Bool {
             detail.map { mutatingIDs.contains($0.id) } ?? false
         }
@@ -61,7 +52,6 @@ struct PasskeysFeature {
         case credentialsResponse([PasskeyCredential])
         case credentialsLoadFailed
 
-        // Add
         case addTapped
         case addTargetSelected(PasskeyTarget)
         case addContinueTapped
@@ -71,7 +61,6 @@ struct PasskeysFeature {
         case createCancelled
         case createFailed(message: String?)
 
-        // Detail + rename
         case rowTapped(PasskeyCredential)
         case detailDismissed
         case renameTapped
@@ -80,7 +69,6 @@ struct PasskeysFeature {
         case renameSubmitted
         case renameResponse(id: String, name: String)
 
-        // Delete
         case deleteTapped
         case deleteDismissed
         case deleteConfirmed
@@ -88,7 +76,6 @@ struct PasskeysFeature {
 
         case mutationFailed(id: String, message: String?)
 
-        // Feedback
         case highlightExpired
         case toastExpired
     }
@@ -357,8 +344,6 @@ struct PasskeysFeature {
     }
 }
 
-/// A friendly label for the new credential: this device's name for a platform
-/// passkey, a generic tag for a roaming security key.
 private func passkeyDeviceName(for target: PasskeyTarget) async -> String? {
     switch target {
     case .securityKey:

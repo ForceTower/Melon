@@ -13,8 +13,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.designsystem.theme.MelonTheme
 
-// Uppercase section eyebrow above the shortcut grid and the settings list —
-// dc `EuScreen` "ATALHOS" / "DEFINIÇÕES" labels.
 @Composable
 internal fun MeSectionLabel(
     label: String,

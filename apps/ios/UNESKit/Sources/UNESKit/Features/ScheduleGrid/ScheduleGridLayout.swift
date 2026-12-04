@@ -1,8 +1,6 @@
 import Foundation
 import SwiftUI
 
-/// Geometry shared by the week grid's header, canvas, and now line: which
-/// day columns exist and how minutes map to points.
 struct ScheduleGridLayout: Equatable {
     /// Monday-first indices into the overview's days: weekdays always,
     /// Saturday/Sunday only when they hold classes.
@@ -10,7 +8,6 @@ struct ScheduleGridLayout: Equatable {
     var startHour: Int
     var endHour: Int
 
-    /// The design's compact density.
     static let hourHeight: CGFloat = 44
     static let railWidth: CGFloat = 44
 
@@ -28,7 +25,6 @@ struct ScheduleGridLayout: Equatable {
         endHour = max(startHour + 1, (latest + 59) / 60)
     }
 
-    /// Rail labels and hairlines, one per hour including the closing edge.
     var hours: [Int] { Array(startHour...endHour) }
 
     var totalHeight: CGFloat { CGFloat(endHour - startHour) * Self.hourHeight }
@@ -50,16 +46,13 @@ struct ScheduleGridLayout: Equatable {
     }
 }
 
-/// Display strings specific to the week-grid Horário.
 enum ScheduleGridFormat {
-    /// Three-letter column labels (SEG, TER, …) derived from the localized
-    /// full names, which truncate and uppercase cleanly in both languages.
+    /// Derived from the localized full names, which truncate and uppercase
+    /// cleanly in both languages.
     static var dayAbbreviations: [String] {
         ScheduleFormat.dayNames.map { $0.prefix(3).uppercased() }
     }
 
-    /// The single location line used by blocks and agenda rows: room first,
-    /// module as fallback.
     static func locationLine(_ scheduleClass: ScheduleClass) -> String {
         if scheduleClass.isOnline { return .localized(.scheduleLocationOnline) }
         if let room = scheduleClass.room { return room }
@@ -67,8 +60,6 @@ enum ScheduleGridFormat {
         return .localized(.scheduleGridLocationTbd)
     }
 
-    /// Short label for the tight grid blocks; long lines fall back to the
-    /// module code or their first word.
     static func locationShort(_ scheduleClass: ScheduleClass) -> String {
         let line = locationLine(scheduleClass)
         guard line.count > 9 else { return line }
@@ -77,7 +68,6 @@ enum ScheduleGridFormat {
         return firstWord.map(String.init) ?? line
     }
 
-    /// The agenda row's full location: "Módulo 5 · MT58 · UEFS".
     static func agendaLocationLine(_ scheduleClass: ScheduleClass) -> String {
         if scheduleClass.isOnline { return .localized(.scheduleLocationOnline) }
         let parts = [scheduleClass.modulo, scheduleClass.room, scheduleClass.campus].compactMap(\.self)
@@ -85,7 +75,6 @@ enum ScheduleGridFormat {
         return parts.joined(separator: " · ")
     }
 
-    /// The sheet's Local row keeps both halves: "MT · LC-03".
     static func sheetLocation(_ scheduleClass: ScheduleClass) -> String {
         if scheduleClass.isOnline { return .localized(.scheduleLocationOnline) }
         let parts = [scheduleClass.modulo, scheduleClass.room].compactMap(\.self)
@@ -93,14 +82,12 @@ enum ScheduleGridFormat {
         return parts.joined(separator: " · ")
     }
 
-    /// "10:20–12:00".
     static func timeRange(_ scheduleClass: ScheduleClass) -> String {
         let start = ScheduleFormat.timeLabel(scheduleClass.startMinute)
         guard let end = scheduleClass.endMinute else { return start }
         return "\(start)–\(ScheduleFormat.timeLabel(end))"
     }
 
-    /// "3 aulas hoje" / "sem aulas hoje" for the navigation subtitle.
     static func todaySummary(count: Int) -> String {
         count == 0
             ? .localized(.scheduleGridNoClassesToday)

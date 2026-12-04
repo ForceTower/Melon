@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The always-dark "obrigado coletivo" hero: package count, tribute line,
-/// and the license distribution as a stacked bar with legend.
 struct LicensesHero: View {
     private let breakdown = LicenseCatalog.breakdown
     private var total: Int { breakdown.reduce(0) { $0 + $1.count } }
@@ -68,7 +66,6 @@ struct LicensesHero: View {
             .frame(maxWidth: 250, alignment: .leading)
     }
 
-    /// Family shares as proportional segments over a faint track.
     private var distributionBar: some View {
         GeometryReader { geometry in
             let gaps = CGFloat(max(0, breakdown.count - 1)) * 1.5

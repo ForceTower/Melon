@@ -1,7 +1,5 @@
 import Foundation
 
-/// Where a deeplink lands on the watch — a projection of `IntentRoute` onto
-/// the watch's `NavigationStack` destinations.
 enum WatchDeeplinkDestination: Equatable, Sendable {
     case root
     case week
@@ -10,7 +8,6 @@ enum WatchDeeplinkDestination: Equatable, Sendable {
     case discipline(id: String)
 }
 
-/// A screen on the watch's `NavigationStack`.
 enum WatchRoute: Equatable, Hashable, Sendable {
     case week
     case discipline(String)
@@ -19,13 +16,12 @@ enum WatchRoute: Equatable, Hashable, Sendable {
     case spaceImpact
 }
 
-/// The watch's routing table as pure functions, deliberately not
-/// `#if os(watchOS)`-gated: `WatchAppFeature` can't run on the macOS test
-/// destination, so the table lives here where it can.
+/// Deliberately not `#if os(watchOS)`-gated: `WatchAppFeature` can't run on
+/// the macOS test destination, so the routing table lives here where it can.
 enum WatchDeeplinkResolver {
-    /// The route a notification tap asks for. Grade pushes name their
-    /// discipline in push `data`, not the URL — a `unes://classes` tap
-    /// carrying a `disciplineCode` refines to the discipline landing.
+    /// Grade pushes name their discipline in push `data`, not the URL — a
+    /// `unes://classes` tap carrying a `disciplineCode` refines to the
+    /// discipline landing.
     static func route(for data: [String: String]) -> IntentRoute? {
         guard let url = data["url"], let route = Deeplinks.parse(url) else { return nil }
         if case .tab(.classes) = route,
@@ -69,12 +65,9 @@ enum WatchDeeplinkResolver {
         }
     }
 
-    /// Where a message deeplink waits while the mirror doesn't hold the
-    /// message yet. The wait belongs to this inbox: leaving it abandons it.
+    /// The message-deeplink wait belongs to this inbox: leaving it abandons it.
     static let awaitingInbox: [WatchRoute] = [.messages]
 
-    /// The detail the waiting inbox upgrades to once `snapshot` holds the
-    /// message; nil until then, or once the user has left the inbox.
     static func upgradedPath(awaiting id: String, from path: [WatchRoute], snapshot: WatchSnapshot) -> [WatchRoute]? {
         guard path == awaitingInbox, snapshot.messages.contains(where: { $0.id == id }) else { return nil }
         return [.messages, .message(id)]

@@ -22,17 +22,13 @@ import java.time.format.FormatStyle
 import java.util.Locale
 import kotlin.math.floor
 
-// Local UI models for the messages inbox. Mirrors `MessageModels.swift` on
-// iOS (`apps/ios/UNES/Features/Messages/Models/MessageModels.swift`); visuals
-// follow the dc `UNES Mensagens - Android` redesign, which tints every row by
-// one of three top-level categories (Disciplinas · Universidade · App).
 internal enum class MessageOrigin {
-    Discipline, // from a specific enrolled discipline (sender is the prof)
-    Secretariat, // from Secretaria Acadêmica
-    Campus, // campus-wide announcement
-    App, // from the UNES team
-    Module, // from an extra module (intercâmbio, biblioteca, RU)
-    Direct, // direct message addressed to THIS student personally
+    Discipline,
+    Secretariat,
+    Campus,
+    App,
+    Module,
+    Direct,
 }
 
 internal enum class MessageAttachmentKind(
@@ -80,8 +76,6 @@ internal data class Message(
     val attachments: List<MessageAttachment> = emptyList(),
 )
 
-// Top-level category the dc redesign groups origins into — drives the tonal
-// avatar hue, the hero segmented bar, and the legend.
 internal enum class MessageCategory(
     @StringRes val labelRes: Int,
 ) {
@@ -97,8 +91,6 @@ internal val Message.category: MessageCategory
         MessageOrigin.App, MessageOrigin.Module -> MessageCategory.App
     }
 
-// Category hue map from the dc prototype: Disciplinas = jade,
-// Universidade = amber (status.warn), App = violet.
 @Composable
 @ReadOnlyComposable
 internal fun categoryColor(category: MessageCategory): Color =
@@ -108,8 +100,8 @@ internal fun categoryColor(category: MessageCategory): Color =
         MessageCategory.App -> MaterialTheme.melon.palette.violet
     }
 
-// Leading avatar glyph — per origin, so a secretaria row still reads
-// differently from a comunicado even though both tint amber.
+// Per origin, so a secretaria row still reads differently from a comunicado
+// even though both tint amber.
 internal fun originIcon(origin: MessageOrigin): ImageVector =
     when (origin) {
         MessageOrigin.Discipline -> Icons.AutoMirrored.Filled.MenuBook
@@ -131,7 +123,6 @@ internal fun originKindRes(origin: MessageOrigin): Int =
         MessageOrigin.Direct -> R.string.messages_origin_kind_direct
     }
 
-// Filter chips across the top of the inbox.
 internal enum class MessageFilter(
     @StringRes val labelRes: Int,
 ) {
@@ -154,7 +145,6 @@ internal enum class MessageFilter(
         }
 }
 
-// Date bucket headers in the list. Order matches iOS `MessageDate.Bucket`.
 internal enum class MessageBucket(
     @StringRes val labelRes: Int,
 ) {
@@ -179,9 +169,7 @@ internal fun bucketOf(
     }
 }
 
-// Short relative timestamp shown on each row. Mirrors `relTime()` in
-// `screens-messages-data.jsx` and `MessageDate.relativeTime` on iOS. The
-// `Literal` variant carries a pre-built short date ("10 abr").
+// `Literal` carries a pre-built short date ("10 abr").
 internal sealed class RelativeTime {
     data class Resource(
         @StringRes val res: Int,
@@ -213,7 +201,7 @@ internal fun relativeTime(
 private val LongDateFormatter: DateTimeFormatter
     get() = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Locale.getDefault())
 
-// Long form used on the detail screen — "18 de abril de 2026 · 09:14".
+// "18 de abril de 2026 · 09:14"
 internal fun fullTime(received: LocalDateTime): String {
     val hh = received.hour.toString().padStart(2, '0')
     val mm = received.minute.toString().padStart(2, '0')

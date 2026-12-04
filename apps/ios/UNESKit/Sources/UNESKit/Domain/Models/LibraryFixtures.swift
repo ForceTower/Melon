@@ -1,8 +1,5 @@
 import Foundation
 
-/// Mocked catalogue mirroring the real Pergamum record shapes — dirty title
-/// strings, text-typed years, missing fields, and the degraded "novas
-/// aquisições" listing. Serves the feature until the backend lands.
 enum LibraryFixtures {
     /// Due dates are laid out relative to `now` so the mock always shows a
     /// mix of upcoming returns and stale never-closed loan records.

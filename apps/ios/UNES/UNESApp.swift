@@ -1,10 +1,3 @@
-//
-//  UNESApp.swift
-//  UNES
-//
-//  Created by João Paulo Santos Sena on 01/07/26.
-//
-
 import CoreSpotlight
 import SwiftUI
 import UNESKit

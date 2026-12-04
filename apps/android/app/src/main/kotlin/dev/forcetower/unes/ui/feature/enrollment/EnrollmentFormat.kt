@@ -12,9 +12,8 @@ import java.time.temporal.ChronoUnit
 import java.util.Locale
 import kotlin.math.ceil
 
-// Locale-aware display helpers for the matrícula flow. Window dates arrive as
-// offset datetimes with optional seconds; unparseable values degrade labels,
-// never the flow (mirrors iOS `EnrollmentFormat`).
+// Window dates arrive as offset datetimes with optional seconds; unparseable
+// values degrade labels, never the flow.
 internal object EnrollmentFormat {
 
     fun parseDate(raw: String): OffsetDateTime? =
@@ -32,7 +31,6 @@ internal object EnrollmentFormat {
         return ceil(seconds / 86_400.0).toInt().coerceAtLeast(0)
     }
 
-    // Fraction of the window still remaining — the hero ring fill.
     fun remainingFraction(
         start: OffsetDateTime,
         end: OffsetDateTime,
@@ -44,14 +42,12 @@ internal object EnrollmentFormat {
         return (left / total).coerceIn(0f, 1f)
     }
 
-    // "15 jun" — pt-BR emits "15 jun."; the trailing period is stripped like
-    // the Me document sheet does.
+    // pt-BR emits "15 jun."; the trailing period is stripped.
     fun shortDate(date: OffsetDateTime): String =
         DateTimeFormatter.ofPattern("d MMM", Locale.getDefault())
             .format(date.atZoneSameInstant(ZoneId.systemDefault()))
             .replace(".", "")
 
-    // "23h59" — the design's compact deadline time.
     fun timeLabel(date: OffsetDateTime): String =
         DateTimeFormatter.ofPattern("HH'h'mm", Locale.getDefault())
             .format(date.atZoneSameInstant(ZoneId.systemDefault()))
@@ -59,18 +55,16 @@ internal object EnrollmentFormat {
     // Slot day ints are 0=Sunday…6=Saturday on the wire.
     private fun dayOfWeek(day: Int): DayOfWeek = if (day == 0) DayOfWeek.SUNDAY else DayOfWeek.of(day.coerceIn(1, 6))
 
-    // "Seg" — locale short name, period stripped, title-cased.
     fun dayShort(day: Int): String =
         dayOfWeek(day).getDisplayName(TextStyle.SHORT, Locale.getDefault())
             .removeSuffix(".")
             .replaceFirstChar { it.titlecase(Locale.getDefault()) }
 
-    // "segunda" — for conflict copy ("Choca com … na segunda").
     fun dayFull(day: Int): String =
         dayOfWeek(day).getDisplayName(TextStyle.FULL, Locale.getDefault())
             .lowercase(Locale.getDefault())
 
-    // "13:30" — slot times may carry seconds on the wire.
+    // Slot times may carry seconds on the wire.
     fun slotTime(raw: String): String = raw.take(5)
 }
 
@@ -79,7 +73,6 @@ internal data class ScheduleLine(
     val time: String,
 )
 
-// Collapses a section's slots into per-time lines: "Seg, Qua · 13:30–15:30".
 internal fun scheduleLines(section: EnrollmentSection): List<ScheduleLine> {
     val byTime = LinkedHashMap<String, MutableList<Int>>()
     section.allSlots

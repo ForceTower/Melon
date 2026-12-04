@@ -1,6 +1,6 @@
 import ComposableArchitecture
 
-/// Persisted auth session. Backed by the Keychain in the live implementation.
+/// Backed by the Keychain in the live implementation.
 @DependencyClient
 struct SessionStore: Sendable {
     var current: @Sendable () -> Session? = { nil }
@@ -18,7 +18,6 @@ extension SessionStore: TestDependencyKey {
 
     static var previewValue: SessionStore { .inMemory() }
 
-    /// Non-persistent store for previews and tests.
     static func inMemory(initial: Session? = nil) -> SessionStore {
         let session = LockIsolated<Session?>(initial)
         let credentials = LockIsolated<AccountCredentials?>(nil)

@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// One discipline: prerequisites context, the turma cards, and the
-/// "aceitar outra turma" preference once something is picked.
 struct EnrollmentDisciplineView: View {
     @Bindable var store: StoreOf<EnrollmentDisciplineFeature>
     @State private var titleProgress: CGFloat = 0

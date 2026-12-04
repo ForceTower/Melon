@@ -156,8 +156,6 @@ struct DisciplinesFeature {
         .ifLet(\.$alert, action: \.alert)
     }
 
-    /// The reactive backbone: every mirror write (sync refresh, semester
-    /// download — from any tab) lands here as a fresh overview.
     private func observeMirror() -> Effect<Action> {
         .run { send in
             for await overview in disciplinesRepository.observe() {
@@ -167,8 +165,7 @@ struct DisciplinesFeature {
         .cancellable(id: CancelID.observation, cancelInFlight: true)
     }
 
-    /// Rewrites the mirror from upstream; the fresh overview arrives through
-    /// the observation.
+    /// The fresh overview arrives through the observation.
     private func refresh() -> Effect<Action> {
         .run { [log] send in
             do {

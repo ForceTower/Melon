@@ -10,19 +10,14 @@ import dev.forcetower.melon.feature.library.domain.model.LibrarySearchRequest
 import javax.inject.Inject
 
 // Biblioteca is online-only, so every use case is a live request — no flows,
-// no mirror. Grouped in one file because each is a one-line delegation; the
-// behavioral contract lives on `LibraryService`.
+// no mirror. Grouped in one file because each is a one-line delegation.
 
-// Search-entry payload: server-kept recent searches plus the "novas no
-// acervo" shelf (degraded record shape — availability comes on open).
 class GetLibraryOverviewUseCase @Inject internal constructor(
     private val service: LibraryService,
 ) {
     suspend operator fun invoke(): Outcome<LibraryOverview, LibraryError> = service.overview()
 }
 
-// One page of the catalogue search — sorting, faceting and pagination run
-// server-side; facet counts are identical on every page of the same query.
 class SearchLibraryUseCase @Inject internal constructor(
     private val service: LibraryService,
 ) {
@@ -30,15 +25,12 @@ class SearchLibraryUseCase @Inject internal constructor(
         service.search(request)
 }
 
-// The per-work circulation consultation. Never fails: Pergamum going quiet
-// degrades to `LibraryReading.Unavailable`, which the screens narrate.
 class CheckLibraryAvailabilityUseCase @Inject internal constructor(
     private val service: LibraryService,
 ) {
     suspend operator fun invoke(workId: String): LibraryAvailabilitySnapshot = service.availability(workId)
 }
 
-// Wipes the server-kept recent searches; callers hide them optimistically.
 class ClearLibraryRecentsUseCase @Inject internal constructor(
     private val service: LibraryService,
 ) {

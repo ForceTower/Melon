@@ -1,8 +1,5 @@
 import GRDB
 
-// One record per mirrored table. Column names are the property names; the
-// schema lives in AppDatabase.swift.
-
 struct SemesterRecord: Codable, Equatable, Sendable, FetchableRecord, PersistableRecord {
     static let databaseTableName = "semesters"
     var id: String
@@ -11,13 +8,12 @@ struct SemesterRecord: Codable, Equatable, Sendable, FetchableRecord, Persistabl
     /// yyyy-MM-dd, compared lexicographically.
     var startDate: String
     var endDate: String
-    /// Program calendar this semester belongs to — nil is the regular
-    /// undergrad one. Upstream stamps it on the semester code (22.1RUE →
-    /// "RUE"); it is what separates one degree's CR from another's.
+    /// Nil is the regular undergrad calendar. Upstream stamps it on the
+    /// semester code (22.1RUE → "RUE"); it is what separates one degree's CR
+    /// from another's.
     var track: String? = nil
-    /// Enrolled disciplines as counted upstream — sizes the "download this
-    /// semester" cards before the payload is mirrored. Only the semester
-    /// list carries it.
+    /// Sizes the "download this semester" cards before the payload is
+    /// mirrored. Only the semester list carries it.
     var disciplineCount: Int? = nil
     /// Last time the worker applied this student's semester subtree
     /// server-side. Only the semester list carries it.
@@ -43,7 +39,6 @@ struct DisciplineRecord: Codable, Equatable, Sendable, FetchableRecord, Persista
     var name: String
     /// Catalog class-hours of the whole discipline (all groups combined).
     var hours: Int? = nil
-    /// Owning department, e.g. "Departamento de Ciências Exatas".
     var department: String? = nil
     /// Upstream "ementa" — the syllabus text.
     var program: String? = nil
@@ -232,9 +227,7 @@ struct MessageStateRecord: Codable, Equatable, Sendable, FetchableRecord, Persis
     /// ISO8601 stamp of the local read; nil while unread locally.
     var readAt: String?
     var starred: Bool
-    /// The server hasn't acknowledged the local read yet.
     var readAckPending = false
-    /// The server hasn't acknowledged `starred` yet.
     var starAckPending = false
 }
 
@@ -244,13 +237,11 @@ struct SyncStateRecord: Codable, Equatable, Sendable, FetchableRecord, Persistab
     var value: String
 }
 
-/// One indexed Spotlight item's content digest (`SpotlightIndexLedger`).
 /// Not part of the mirrored sync data: both spotlight tables deliberately
 /// survive `wipe()` so the logout wipe can still empty the index.
 struct SpotlightLedgerRecord: Codable, Equatable, Sendable, FetchableRecord, PersistableRecord {
     static let databaseTableName = "spotlightLedger"
     var identifier: String
-    /// "discipline" | "message" | "evaluation".
     var kind: String
     var digest: String
 }

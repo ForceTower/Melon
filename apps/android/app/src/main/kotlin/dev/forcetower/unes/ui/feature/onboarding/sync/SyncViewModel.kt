@@ -40,10 +40,9 @@ private data class SyncStep(
     val minDurationMs: Long,
 )
 
-// Per-step durations mirror iOS `SYNC_STEPS` (apps/ios/.../SyncViewModel.swift).
 // Phase 1 can take a while for alumni users — generous budgets stage the wait
-// visibly rather than bailing. The visible order follows the dc onboarding
-// spec (horário before turmas); every task runs concurrently regardless.
+// visibly rather than bailing. The visible order is display-only; every task
+// runs concurrently regardless.
 private val SYNC_STEPS = listOf(
     SyncStep(key = "auth", minDurationMs = 1_200),
     SyncStep(key = "profile", minDurationMs = 800),
@@ -132,15 +131,11 @@ internal class SyncViewModel @Inject constructor(
         msgsTask = viewModelScope.async { runMessagesStep() }
     }
 
-    // MARK: auth
-
     private suspend fun runAuthStep(): StepResult {
         val result = runAuthStepWork(applicationScope, { pingActivity() }, { pushRegistrar.reconcile() })
         if (result is StepResult.Fail && result.authBroken) anyAuthBroken = true
         return result
     }
-
-    // MARK: profile
 
     private suspend fun runProfileStep(): StepResult {
         repeat(3) { attempt ->
@@ -181,8 +176,6 @@ internal class SyncViewModel @Inject constructor(
             }
         }.getOrDefault(false)
     }
-
-    // MARK: classes
 
     private suspend fun runClassesStep(): StepResult {
         val polled = pollUntilInitialTerminal(
@@ -256,8 +249,6 @@ internal class SyncViewModel @Inject constructor(
         }
     }
 
-    // MARK: schedule
-
     private suspend fun runScheduleStep(): StepResult {
         val classesResult = classesTask?.await() ?: return StepResult.Ok
         if (classesResult is StepResult.Fail && classesResult.authBroken) {
@@ -306,8 +297,6 @@ internal class SyncViewModel @Inject constructor(
         }
     }
 
-    // MARK: grades
-
     // The animation driver bounds this poll and cancels it on timeout.
     private suspend fun runGradesStep(): StepResult {
         var iter = 0
@@ -342,8 +331,6 @@ internal class SyncViewModel @Inject constructor(
         @Suppress("UNREACHABLE_CODE")
         return StepResult.Ok
     }
-
-    // MARK: messages
 
     private suspend fun runMessagesStep(): StepResult {
         val polled = pollUntilInitialTerminal(
@@ -400,8 +387,6 @@ internal class SyncViewModel @Inject constructor(
             Timber.tag(TAG).i("msgs: background pagination done pages=$pages")
         }
     }
-
-    // MARK: animation
 
     private suspend fun driveAnimation() {
         SYNC_STEPS.forEachIndexed { idx, step ->
@@ -464,8 +449,6 @@ internal class SyncViewModel @Inject constructor(
             "msgs" -> msgsTask
             else -> null
         }
-
-    // MARK: helpers
 
     private fun pickActiveSemestersInOrder(all: List<SemesterSummary>): List<SemesterSummary> {
         if (all.isEmpty()) return emptyList()

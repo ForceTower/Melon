@@ -1,7 +1,5 @@
 import Foundation
 
-/// Everything the Home ("Hoje") screen renders, computed from the active
-/// semester payload plus the first inbox page.
 struct HomeOverview: Equatable, Sendable {
     var semesterId: String?
     var semesterCode: String?
@@ -16,16 +14,13 @@ struct HomeOverview: Equatable, Sendable {
     static let empty = HomeOverview()
 }
 
-/// A Home snapshot served from the local mirror, stamped with the moment of
-/// the refresh that produced it.
 struct CachedHomeOverview: Equatable, Sendable {
     var overview: HomeOverview
     var syncedAt: Date
 }
 
-/// The class the hero spotlights — the next occurrence in the week, or the
-/// one running right now. A running class holds the hero until halfway
-/// through (the day's last class until it ends), then the next one takes over.
+/// A running class holds the hero until halfway through (the day's last
+/// class until it ends), then the next one takes over.
 struct HomeHeroClass: Equatable, Sendable {
     var disciplineId: String?
     /// Analytics identity for the tap (cross-platform itemId).
@@ -36,12 +31,9 @@ struct HomeHeroClass: Equatable, Sendable {
     /// "HH:mm" strings as encoded upstream.
     var startTime: String
     var endTime: String?
-    /// Subject of the lecture planned for that date, when posted.
     var topic: String?
     var room: String?
     var teacherName: String?
-    /// The class is running — render the "Agora" treatment instead of the
-    /// start countdown.
     var isInProgress = false
 }
 
@@ -54,14 +46,13 @@ struct CoefficientSummary: Equatable, Sendable {
     /// The CR as it stood after each semester, oldest first — the sparkline.
     /// In fallback mode, the posted grades in evaluation order.
     var spark: [Double]
-    /// Movement since the previous spark point; nil under two points.
     var delta: Double?
 }
 
-/// One program's coefficient. `track` is the semester-track that identifies
-/// the program — nil is the regular undergrad calendar, anything else a
-/// program that runs its own (a mestrado, an EAD course). Programs are never
-/// averaged together; see `CoefficientHistory`.
+/// `track` is the semester-track that identifies the program — nil is the
+/// regular undergrad calendar, anything else a program that runs its own (a
+/// mestrado, an EAD course). Programs are never averaged together; see
+/// `CoefficientHistory`.
 struct ProgramCoefficient: Equatable, Sendable, Identifiable {
     var track: String?
     var summary: CoefficientSummary
@@ -95,8 +86,8 @@ struct MessagesSummary: Equatable, Sendable {
     var latestPreview: String?
 }
 
-/// One class session in the "Seu dia" list. Contiguous upstream slots of the
-/// same class are merged into a single session.
+/// Contiguous upstream slots of the same class are merged into a single
+/// session.
 struct TodayClass: Equatable, Sendable, Identifiable {
     var id: String
     var classId: String
@@ -128,9 +119,7 @@ struct DisciplineCard: Equatable, Sendable, Identifiable {
     var colorIndex: Int
 }
 
-/// UFF-style grade display: truncated to one decimal (6,95 → 6,9 — never
-/// rounded up), with the current locale's decimal separator (pt-BR "6,9",
-/// en "6.9"). `nil` renders as an em dash.
+/// Truncated to one decimal (6,95 → 6,9 — never rounded up).
 func formatGrade(_ value: Double?, locale: Locale = .autoupdatingCurrent) -> String {
     guard let value else { return "—" }
     let truncated = (value * 10).rounded(.down) / 10

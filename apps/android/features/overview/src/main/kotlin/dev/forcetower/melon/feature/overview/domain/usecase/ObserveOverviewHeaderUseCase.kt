@@ -13,7 +13,6 @@ class ObserveOverviewHeaderUseCase @Inject internal constructor(
         userDao.observeCurrent().map { user ->
             user?.let {
                 OverviewHeader(
-                    // Greet with the customized display name when one is set.
                     userName = it.alternateName?.takeIf(String::isNotBlank) ?: it.name,
                     avatarUrl = it.imageUrl,
                 )

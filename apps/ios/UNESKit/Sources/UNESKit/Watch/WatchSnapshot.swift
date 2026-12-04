@@ -1,11 +1,8 @@
 import Foundation
 
-/// Everything the watch renders, pushed from the phone over
-/// WatchConnectivity: the weekly schedule pattern (shared with the widgets),
-/// the headline numbers, and the per-discipline grade/absence summaries for
-/// drill-down. The phone is the only producer; the watch caches the latest
-/// payload and renders it offline, so date-relative values (countdowns,
-/// "em N dias") are always derived at render time, never baked in.
+/// The watch caches the latest payload and renders it offline, so
+/// date-relative values (countdowns, "em N dias") are always derived at
+/// render time, never baked in.
 struct WatchSnapshot: Codable, Equatable, Sendable {
     var schedule = WidgetScheduleSnapshot()
     /// The cross-semester coefficient (CR); truncate for display.
@@ -17,10 +14,9 @@ struct WatchSnapshot: Codable, Equatable, Sendable {
     /// Class-hours of absence still allowed by the SAGRES 75% rule.
     var remainingAbsences: Int?
     var nextExam: Exam?
-    /// Current-semester disciplines, name-sorted as everywhere else.
     var disciplines: [Discipline] = []
-    /// The newest inbox messages, newest first, capped by the phone so the
-    /// WatchConnectivity context stays within its budget.
+    /// Capped by the phone so the WatchConnectivity context stays within its
+    /// budget.
     var messages: [Message] = []
     var syncedAt: Date
 
@@ -97,8 +93,6 @@ extension WatchSnapshot.Discipline {
 }
 
 extension WatchSnapshot.Message {
-    /// The inbox view of a pushed message, so the watch screens reuse the
-    /// phone's message presentation (accent, badge, kind, preview).
     var item: MessageItem {
         MessageItem(
             id: id,

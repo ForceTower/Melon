@@ -40,16 +40,14 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "SCENARIO", "false")
 
-        // API origin the network layer talks to. Override for a local
-        // mock/proxy via `-Pmelon.apiBaseUrl=http://127.0.0.1:8787` (pair
-        // with `adb reverse tcp:8787 tcp:8787` on a device/emulator).
+        // Override for a local mock/proxy via `-Pmelon.apiBaseUrl=http://127.0.0.1:8787`
+        // (pair with `adb reverse tcp:8787 tcp:8787` on a device/emulator).
         val apiBaseUrl = providers.gradleProperty("melon.apiBaseUrl")
             .getOrElse("https://melon.forcetower.dev")
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
 
-        // PostHog product analytics. The `phc_` project key is a public client
-        // token by design; host is our first-party proxy in front of PostHog
-        // Cloud EU.
+        // The `phc_` project key is a public client token by design; host is our
+        // first-party proxy in front of PostHog Cloud EU.
         buildConfigField(
             "String",
             "POSTHOG_API_KEY",
@@ -57,9 +55,8 @@ android {
         )
         buildConfigField("String", "POSTHOG_HOST", "\"https://a.forcetower.dev\"")
 
-        // lever — our self-hosted remote config. This is the API origin; the
-        // dashboard is a separate deployment at rc.forcetower.dev and is not
-        // what clients talk to.
+        // This is lever's API origin; the dashboard is a separate deployment at
+        // rc.forcetower.dev and is not what clients talk to.
         //
         // The `pk_` key is a public client identifier by design: it authorizes
         // reading one environment's resolved values, which every user of the
@@ -140,12 +137,6 @@ tasks.matching {
         (verificationBuild || listOf("Scenario", "Benchmark", "Profile").any(it.name::endsWith))
 }.configureEach { enabled = false }
 
-// Licensee scans the runtime classpath at build time and emits an
-// `artifacts.json` listing every dependency's coordinates, license, and
-// declared homepage. The Licenças screen reads that JSON from assets at
-// runtime so the credits stay honest — anything bundled in the APK is
-// represented, anything missing from the JSON isn't bundled. The allowlist
-// keeps the build from failing on the typical OSS license set we ship.
 licensee {
     allow("Apache-2.0")
     allow("MIT")
@@ -167,9 +158,8 @@ licensee {
     allowUrl("https://github.com/ForceTower/lever-android/blob/main/LICENSE")
 }
 
-// Bundle the per-variant `artifacts.json` into the APK as an asset. AGP picks
-// up the Licensee task's output directory as a generated assets root, so the
-// JSON ends up at `assets/artifacts.json` for the runtime loader to read.
+// AGP picks up the Licensee task's output directory as a generated assets root, so
+// `artifacts.json` ends up at `assets/artifacts.json` for the Licenças screen to read.
 // The Android-flavoured Licensee task is named `licenseeAndroid<Variant>`
 // (one per debug/release), distinct from the catch-all `licensee` task.
 androidComponents {
@@ -250,7 +240,6 @@ dependencies {
 
     implementation(libs.timber)
 
-    // Coil — remote avatar rendering (profile picture on the Eu hero card).
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
 
@@ -264,27 +253,18 @@ dependencies {
 
     implementation(libs.androidx.biometric)
 
-    // Glance — backs the home-screen widget. Compiles to RemoteViews so layouts
-    // run in the system widget host process, but the receiver + snapshot writer
-    // live alongside the rest of the app code.
     implementation(libs.androidx.glance.appwidget)
     implementation(libs.androidx.glance.material3)
     implementation(libs.androidx.work.runtime.ktx)
 
     implementation(libs.play.services.mlkit.document.scanner)
 
-    // Play In-App Updates — flexible/immediate update flows (docs/in-app-update.md).
     implementation(libs.play.app.update.ktx)
 
-    // Play In-App Reviews — the rating sheet (`ReviewPrompter`).
     implementation(libs.play.review.ktx)
 
-    // lever — our own remote config (github.com/ForceTower/lever), the only
-    // source behind `RemoteSettings`.
     implementation(libs.lever.android)
 
-    // Firebase BoM pins all SDK versions in lockstep — Analytics for usage
-    // tracking, Crashlytics for crash reporting, Messaging for FCM push.
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
@@ -293,10 +273,8 @@ dependencies {
         // Firebase Analytics still pulls guava 31.1-android (GHSA-xxph-c9ww-hj94).
         implementation(libs.guava)
     }
-    // `await()` extension for FirebaseMessaging.getToken() / Tasks.
     implementation(libs.kotlinx.coroutines.play.services)
 
-    // PostHog — product analytics, routed to our first-party proxy (a.forcetower.dev).
     implementation(libs.posthog.android)
 
     testImplementation(kotlin("test-junit"))

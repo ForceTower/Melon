@@ -2,8 +2,8 @@ import Testing
 
 @testable import UNESKit
 
-/// The `unes://` grammar, mirrored from the Android parser table — the URL
-/// is a wire contract composed by the backend, so both parsers must agree.
+/// The URL is a wire contract composed by the backend, so this and the
+/// Android parser table must agree.
 struct DeeplinksTests {
     @Test
     func tabHostsResolveToTheirTabs() {

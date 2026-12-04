@@ -30,11 +30,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-// Drives the material detail (and its moderation-status variant for the
-// student's own pending/rejected uploads). The material itself travels
-// in-memory from the list tap (`Seed`); `Ensure` re-hydrates it by id when
-// the seed is gone (process death restore, deeplink entry). Útil/Salvar
-// are optimistic with rollback — mirrors iOS `MaterialsDetailFeature`.
 internal data class MaterialsDetailUiState(
     val material: Material? = null,
     val isLoading: Boolean = false,
@@ -44,24 +39,17 @@ internal data class MaterialsDetailUiState(
     val reportReason: MaterialReportReason? = null,
     val toast: MaterialsToastKind? = null,
 ) : UiState {
-    // Own upload still in moderation → render the status screen instead of
-    // the public detail.
     val showsModerationStatus: Boolean
         get() = material?.let { it.isMine && it.status != MaterialStatus.Published } == true
 }
 
 internal sealed interface MaterialsDetailIntent : UiIntent {
-    // In-memory handoff fired by the list/saved row tap before navigation.
     data class Seed(
         val material: Material,
     ) : MaterialsDetailIntent
-
-    // Route-driven fallback: fetch the material by id when there's no seed
-    // (or a different one).
     data class Ensure(
         val materialId: String,
     ) : MaterialsDetailIntent
-
     data object ToggleUseful : MaterialsDetailIntent
     data object ToggleSave : MaterialsDetailIntent
     data object OpenFile : MaterialsDetailIntent
@@ -74,8 +62,6 @@ internal sealed interface MaterialsDetailIntent : UiIntent {
 }
 
 internal sealed interface MaterialsDetailEffect : UiEffect {
-    // Bytes are on disk; the screen resolves the FileProvider grant and fires
-    // the ACTION_VIEW intent.
     data class ViewFile(
         val file: File,
         val mimeType: String,

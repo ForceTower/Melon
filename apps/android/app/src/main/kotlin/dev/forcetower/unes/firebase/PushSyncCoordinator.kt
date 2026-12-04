@@ -17,11 +17,6 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
-// Spec 0008's Android push-refresh funnel: every push that certifies upstream
-// data changed (foreground receipt, notification tap) lands here, and bursts
-// collapse into a single session refresh. Mirrors iOS `CancelID.pushRefresh`'s
-// 2s debounce plus the `BackgroundSyncLatch` single-flight.
-//
 // A request arriving while a refresh is in flight is not lost: the debounced
 // value waits for the sequential collector, so one more refresh follows the
 // current one. Overlap with `ConnectedViewModel`'s ON_START refresh is

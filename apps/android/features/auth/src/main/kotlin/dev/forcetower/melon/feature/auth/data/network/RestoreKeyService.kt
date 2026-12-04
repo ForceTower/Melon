@@ -10,7 +10,6 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import javax.inject.Inject
 
-// Authenticated restore-key calls; the sign-in side (`authenticate/*`) lives in `AuthService`.
 internal class RestoreKeyService @Inject constructor(
     private val client: HttpClient,
 ) {

@@ -31,8 +31,6 @@ import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Warn-tinted banner above the course cards — "N disciplinas pedem atenção"
-// with a one-line breakdown. Tapping scrolls to the first flagged card.
 @Composable
 internal fun AttentionBanner(
     count: Int,

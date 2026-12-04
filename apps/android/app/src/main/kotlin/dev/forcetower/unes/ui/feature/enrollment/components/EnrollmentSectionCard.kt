@@ -51,10 +51,6 @@ import dev.forcetower.unes.ui.feature.enrollment.hasSchedule
 import dev.forcetower.unes.ui.feature.enrollment.scheduleLines
 import dev.forcetower.unes.ui.feature.enrollment.seats
 
-// Turma picker card (dc `MatriculaScreen` discipline view): header with the
-// section label, shift chip, preferential dot and the seat meter; schedule
-// lines; session rows; conflict/lotada notices; and the full-width footer
-// action that selects/removes/queues.
 @Composable
 internal fun EnrollmentSectionCard(
     section: EnrollmentSection,
@@ -64,7 +60,6 @@ internal fun EnrollmentSectionCard(
     useQueue: Boolean,
     onTap: () -> Unit,
     modifier: Modifier = Modifier,
-    // Comprovante mode: the card is informational only — no footer action.
     readonly: Boolean = false,
 ) {
     val seats = section.seats

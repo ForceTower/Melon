@@ -55,10 +55,6 @@ import kotlinx.coroutines.delay
 
 private const val RotationMillis = 4_600L
 
-// Rotating "pulso da universidade" hero — an always-dark mesh card that
-// cycles through the curated facts every 4.6s (tap a dot to jump, tap the
-// card to open the fact's discipline/teacher). Mirrors iOS
-// `ParadoxoPulseHero` and the dc pulse card.
 @Composable
 internal fun ParadoxoPulseHero(
     facts: List<ParadoxoPulseFact>,
@@ -101,7 +97,6 @@ internal fun ParadoxoPulseHero(
             .clickable { onOpen(fact.ref) },
     ) {
         Mesh(variant = paradoxoPulseMesh(fact.kind), modifier = Modifier.matchParentSize())
-        // Diagonal legibility scrim over the blobs (dc: 155°, 12% → 66%).
         Box(
             modifier = Modifier
                 .matchParentSize()
@@ -129,7 +124,6 @@ internal fun ParadoxoPulseHero(
                     horizontalArrangement = Arrangement.spacedBy(7.dp),
                     modifier = Modifier.weight(1f, fill = false),
                 ) {
-                    // Live dot with the soft tone halo (dc: 0 0 0 3px tone40).
                     Box(
                         modifier = Modifier
                             .size(13.dp)

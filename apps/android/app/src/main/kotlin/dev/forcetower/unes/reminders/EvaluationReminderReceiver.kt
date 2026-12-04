@@ -18,11 +18,9 @@ import dev.forcetower.unes.R
 import javax.inject.Inject
 import kotlinx.serialization.json.Json
 
-// Fires the "Avaliação amanhã" notifications from the on-disk snapshot and
-// re-arms the next alarm. Also the boot/clock-change hook: RTC alarms don't
-// survive a reboot and are pinned to wall-clock time, so both paths re-anchor
-// from the snapshot. It needs only the snapshot file and system services — no
-// database — same isolation the widget receiver keeps.
+// RTC alarms don't survive a reboot and are pinned to wall-clock time, so boot
+// and clock changes re-anchor from the snapshot. It needs only the snapshot
+// file and system services — no database.
 @AndroidEntryPoint
 internal class EvaluationReminderReceiver : BroadcastReceiver() {
 

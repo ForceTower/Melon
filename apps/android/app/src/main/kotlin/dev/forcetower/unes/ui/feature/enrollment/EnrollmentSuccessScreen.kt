@@ -52,10 +52,6 @@ import dev.forcetower.unes.designsystem.theme.LocalMelonDarkTheme
 import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Proposta-enviada confirmation (dc `MatriculaScreen` success view): a
-// full-bleed always-dark green mesh with the drawn check badge, the
-// hours-in-disciplines summary, the glass stat trio and the light Concluir
-// pill. Back (system or button) pops to the refreshed status hub.
 @Composable
 internal fun EnrollmentSuccessScreen(
     onDone: () -> Unit,

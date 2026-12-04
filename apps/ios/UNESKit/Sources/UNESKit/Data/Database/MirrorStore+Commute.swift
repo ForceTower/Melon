@@ -3,8 +3,7 @@ import GRDB
 
 // MARK: - Meu trajeto (one row per saved direction)
 
-/// A saved leg as the server last answered it. `lineNumbers` is stored as a
-/// JSON array by GRDB's Codable support.
+/// `lineNumbers` is stored as a JSON array by GRDB's Codable support.
 struct CommuteLegRecord: Codable, Equatable, Sendable, FetchableRecord, PersistableRecord {
     static let databaseTableName = "commuteLegs"
     var direction: String
@@ -35,8 +34,7 @@ struct CommuteLegRecord: Codable, Equatable, Sendable, FetchableRecord, Persista
 }
 
 extension MirrorStore {
-    /// Replaces the mirrored plan with the server's; an unchanged plan writes
-    /// nothing, so observers don't wake for no-op refreshes.
+    /// An unchanged plan writes nothing, so observers don't wake for no-op refreshes.
     func applyCommutePlan(_ plan: CommutePlan) async throws {
         try await writer.write { db in
             guard try Self.commutePlan(db) != plan else { return }
@@ -52,8 +50,6 @@ extension MirrorStore {
         try await writer.read { db in try Self.commutePlan(db) }
     }
 
-    /// Emits the mirrored plan on subscription and after every write that
-    /// changes it — a save from any screen, a refresh, a logout wipe.
     func commutePlanUpdates() -> AsyncValueObservation<CommutePlan> {
         ValueObservation
             .tracking { db in try Self.commutePlan(db) }

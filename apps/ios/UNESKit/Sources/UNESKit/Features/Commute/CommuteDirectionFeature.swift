@@ -1,13 +1,11 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Setup, step 1: which trips the student wants help with. Also the way back
-/// into setup from "Meu trajeto", where it offers removing the plan.
 @Reducer
 struct CommuteDirectionFeature {
     @ObservableState
     struct State: Equatable {
-        /// The saved plan being edited; empty on a first setup.
+        /// Empty on a first setup.
         var plan: CommutePlan
         var selected: Set<TransitDirection>
         var isRemoveConfirmationPresented = false

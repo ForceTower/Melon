@@ -4,14 +4,8 @@ import androidx.room3.Entity
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
 
-// Academic-calendar feed mirror — fed by `GET /api/sync/events`. Server emits
-// the canonical 90-day window (prior month start → next month end) every
-// sync; the client replaces the table contents wholesale to honor server-side
-// deletes.
-//
 // `start`/`end` are stored as `YYYY-MM-DD` strings so they sort lexically and
-// align with the wire format. The native side parses them at the use-case
-// boundary so view code works in Date/LocalDate.
+// align with the wire format.
 @Entity(
     tableName = "AcademicCalendarEvent",
     indices = [Index(value = ["start"])],

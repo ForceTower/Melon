@@ -1,8 +1,7 @@
 import ComposableArchitecture
 import Foundation
 
-/// The UEFS bus lines as the backend's collector sees them (`api/transit/*`,
-/// signed-in only). The network rarely changes and is cached; arrivals and
+/// Signed-in only. The network rarely changes and is cached; arrivals and
 /// follow are meant to be polled while their screen is visible.
 @DependencyClient
 struct TransitRepository: Sendable {

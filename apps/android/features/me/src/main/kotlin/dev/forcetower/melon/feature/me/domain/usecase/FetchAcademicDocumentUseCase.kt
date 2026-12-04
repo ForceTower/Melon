@@ -7,8 +7,6 @@ import dev.forcetower.melon.feature.me.domain.model.DocumentFetchError
 import dev.forcetower.melon.feature.me.domain.model.FetchedAcademicDocument
 import javax.inject.Inject
 
-// Requests an official PDF through the backend, optionally carrying the
-// solved reCAPTCHA token when remote config gates the portal behind one.
 class FetchAcademicDocumentUseCase @Inject internal constructor(
     private val service: DocumentsService,
 ) {

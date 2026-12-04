@@ -2,15 +2,12 @@ import AppIntents
 import ComposableArchitecture
 import SwiftUI
 
-/// What a screen is showing, in the currency the app target can turn into
-/// an `EntityIdentifier` — the entity types live there, next to the
-/// catalog the metadata extractor reads.
+/// The app target turns this into an `EntityIdentifier` — the entity types
+/// live there, next to the catalog the metadata extractor reads.
 public enum OnscreenEntity: Equatable, Sendable {
     case discipline(semesterId: String, disciplineId: String)
     case message(id: String)
 
-    /// The Spotlight identifier of the same entity — what the app target
-    /// pairs with the entity type.
     public var spotlightIdentifier: String {
         switch self {
         case let .discipline(semesterId, disciplineId):
@@ -38,8 +35,6 @@ extension DependencyValues {
 }
 
 extension SpotlightSupport {
-    /// Called once from `AppDelegate.didFinishLaunching`, next to the
-    /// indexer.
     public static func installAnnotator(_ annotator: @escaping OnscreenEntityAnnotator) {
         prepareDependencies {
             $0.onscreenEntityAnnotator = annotator
@@ -49,7 +44,6 @@ extension SpotlightSupport {
 
 extension View {
     /// Tells Siri which entity this view shows, so "this" resolves to it.
-    /// A no-op below iOS 18.4 and when no annotator is installed.
     func onscreenEntity(_ entity: OnscreenEntity?) -> some View {
         modifier(OnscreenEntityModifier(entity: entity))
     }

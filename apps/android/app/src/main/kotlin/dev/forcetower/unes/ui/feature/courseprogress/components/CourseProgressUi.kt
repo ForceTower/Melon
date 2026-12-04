@@ -40,11 +40,6 @@ import dev.forcetower.unes.ui.feature.courseprogress.CurriculumStatusBadge
 import dev.forcetower.unes.ui.feature.courseprogress.curriculumStatusStyle
 import dev.forcetower.unes.ui.feature.courseprogress.trailDim
 
-// Shared surfaces for "Progresso do curso" and the fluxograma: the card
-// plate every section sits on, the section headers, the tonal notice banners,
-// the situation chips/legend, and the discipline row used by the períodos
-// list, the trail groups and the detail sheet.
-
 @Composable
 internal fun CourseProgressCard(
     modifier: Modifier = Modifier,
@@ -89,8 +84,6 @@ internal fun CourseProgressSectionHeader(
     }
 }
 
-// Tonal advisory banner — the stale-grid warning, the missing-curriculum note,
-// the missing-breakdown note, and the per-situation notices in the sheet.
 @Composable
 internal fun CourseProgressNotice(
     tone: Color,
@@ -184,8 +177,6 @@ internal fun CurriculumStatusChip(
     }
 }
 
-// Every situation, spelled out. Order is the enum's own declaration order:
-// what is done, what is happening, what can be picked, then what is stuck.
 @Composable
 internal fun CurriculumLegend(modifier: Modifier = Modifier) {
     FlowRow(
@@ -199,9 +190,6 @@ internal fun CurriculumLegend(modifier: Modifier = Modifier) {
     }
 }
 
-// One discipline as a list row — badge, name, and a metadata line. Used by
-// the períodos lens, the trail groups, and the "depende de" / "libera" /
-// "cursar junto" lists in the sheet.
 @Composable
 internal fun CurriculumEntryRow(
     entry: CurriculumEntry,
@@ -271,9 +259,6 @@ internal fun CurriculumEntryRow(
     }
 }
 
-// A fixed-height track that reads as "no scale here": the hatched fill the
-// design uses for buckets the portal can't measure and for a curriculum with
-// no known total.
 @Composable
 internal fun HatchedTrack(
     modifier: Modifier = Modifier,

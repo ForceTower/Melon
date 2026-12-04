@@ -65,9 +65,7 @@ import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.delay
 
-// Per-second wall clock, alive only while a campus-event screen composes it —
-// the Compose analogue of iOS `TimelineView(.periodic(by: 1))`. Drives the
-// countdowns, "AGORA" badges and phase flips.
+// Alive only while a campus-event screen composes it.
 @Composable
 internal fun rememberCampusEventNow(): Instant {
     var now by remember { mutableStateOf(Clock.System.now()) }
@@ -79,9 +77,6 @@ internal fun rememberCampusEventNow(): Instant {
     }
     return now
 }
-
-// MARK: Tone mapping — mirrors iOS `CampusEventComponents.swift`, routed
-// through the theme instead of raw hexes.
 
 @get:StringRes
 internal val CampusEventCategory.label: Int
@@ -143,8 +138,7 @@ internal fun CampusEventAudience.tone(): Color {
     }
 }
 
-// Deterministic per-name accent, stable across launches — drives avatar
-// gradients and venue/organization list tints.
+// Deterministic per-name accent, stable across launches.
 internal fun campusEventStableIndex(
     text: String,
     count: Int,
@@ -157,7 +151,6 @@ internal fun campusEventStableIndex(
     return (hash % count.toUInt()).toInt()
 }
 
-// The rotating tint palette for venues and organizations.
 @Composable
 internal fun campusEventPalette(): List<Color> {
     val palette = MaterialTheme.melon.palette
@@ -177,9 +170,6 @@ internal fun campusEventTone(text: String): Color {
     return palette[campusEventStableIndex(text, palette.size)]
 }
 
-// MARK: Card chrome
-
-// The standard card: card fill, hairline border, soft shadow.
 @Composable
 internal fun Modifier.campusEventCard(cornerRadius: Dp = 20.dp): Modifier {
     val shape = RoundedCornerShape(cornerRadius)
@@ -190,7 +180,6 @@ internal fun Modifier.campusEventCard(cornerRadius: Dp = 20.dp): Modifier {
         .border(1.dp, MaterialTheme.melon.surface.cardLine, shape)
 }
 
-// Section title with an optional supporting note, aligned with the cards.
 @Composable
 internal fun CampusEventSectionHeader(
     title: String,
@@ -218,9 +207,6 @@ internal fun CampusEventSectionHeader(
     }
 }
 
-// MARK: Chips & tiles
-
-// Audience capsule: tinted dot + label.
 @Composable
 internal fun CampusEventAudienceChip(
     audience: CampusEventAudience,
@@ -257,7 +243,6 @@ internal fun CampusEventAudienceChip(
     }
 }
 
-// Category badge: icon + label on a tinted rounded rect.
 @Composable
 internal fun CampusEventCategoryPill(
     category: CampusEventCategory,
@@ -287,7 +272,6 @@ internal fun CampusEventCategoryPill(
     }
 }
 
-// Rounded square glyph carrying the category color.
 @Composable
 internal fun CampusEventCategoryTile(
     category: CampusEventCategory,
@@ -312,7 +296,6 @@ internal fun CampusEventCategoryTile(
     }
 }
 
-// Initials over a gradient picked by a stable hash of the name.
 @Composable
 internal fun CampusEventAvatar(
     name: String,
@@ -351,7 +334,6 @@ internal fun campusEventInitials(name: String): String {
     return "${first.take(1)}${parts.last().take(1)}".uppercase()
 }
 
-// Faint tinted radial washing down from behind the top bar on detail screens.
 @Composable
 internal fun CampusEventDetailWash(
     tone: Color,
@@ -372,7 +354,6 @@ internal fun CampusEventDetailWash(
     )
 }
 
-// Pulsing live dot — the design's `siePulse` keyframes.
 @Composable
 internal fun CampusEventLiveDot(
     modifier: Modifier = Modifier,
@@ -398,9 +379,6 @@ internal fun CampusEventLiveDot(
     )
 }
 
-// MARK: Countdown
-
-// One D/H/M/S cell of the big countdown.
 @Composable
 private fun CampusEventCountCell(
     value: Int,
@@ -425,7 +403,6 @@ private fun CampusEventCountCell(
     }
 }
 
-// The full "DD : HH : MM : SS" row, rendered for the ticking `now`.
 @Composable
 internal fun CampusEventCountdownRow(
     target: Instant,
@@ -458,10 +435,6 @@ private fun CountSeparator() {
     )
 }
 
-// MARK: Hero bits (on-dark)
-
-// Compact activity block inside the hero footer: category tile + tagged
-// title + time/venue meta.
 @Composable
 internal fun CampusEventHeroActivityBlock(
     activity: CampusEventActivity,
@@ -507,8 +480,6 @@ internal fun CampusEventHeroActivityBlock(
     }
 }
 
-// Per-day progress segments while the event runs: done days in white, the
-// current one in live green.
 @Composable
 internal fun CampusEventDayProgress(
     dayCount: Int,
@@ -539,7 +510,6 @@ internal fun CampusEventDayProgress(
     }
 }
 
-// Number + label stat in the ended hero.
 @Composable
 internal fun CampusEventHeroStat(
     value: Int,
@@ -561,7 +531,6 @@ internal fun CampusEventHeroStat(
     }
 }
 
-// Row separator inside grouped cards, indented past the leading tile.
 @Composable
 internal fun CampusEventRowDivider(
     startIndent: Dp,

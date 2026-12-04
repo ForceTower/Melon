@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Pick a format, preview it, hand it to the system share sheet — which
-/// already owns saving and copying, so neither is duplicated here.
+/// The system share sheet already owns saving and copying, so neither is
+/// duplicated here.
 struct MessageShareSheet: View {
     var message: MessageItem
 

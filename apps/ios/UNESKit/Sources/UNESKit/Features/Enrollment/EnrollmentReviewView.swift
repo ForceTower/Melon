@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The proposal review: workload verdict, blockers, the picked sections with
-/// their per-pick toggles, and the submit dock. Once the window closes it
-/// renders as the read-only comprovante.
 struct EnrollmentReviewView: View {
     @Bindable var store: StoreOf<EnrollmentReviewFeature>
     @State private var titleProgress: CGFloat = 0
@@ -268,8 +265,6 @@ struct EnrollmentReviewView: View {
 
 }
 
-/// One reviewed pick: tint rail, identity row with the remove button, the
-/// schedule, status badges, and the per-pick toggles.
 struct EnrollmentReviewItem: View {
     var pick: EnrollmentResolvedPick
     var readonly: Bool

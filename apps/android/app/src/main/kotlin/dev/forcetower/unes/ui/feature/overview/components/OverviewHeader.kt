@@ -27,8 +27,6 @@ import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.ui.feature.overview.OverviewFixtures
 
-// App bar of the "Hoje" screen — date eyebrow, greeting, course line on the
-// left; monogram avatar (or the profile picture) on the right.
 @Composable
 internal fun OverviewHeader(
     dateEyebrow: String,
@@ -82,8 +80,7 @@ internal fun OverviewHeader(
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.primary,
             )
-            // The monogram stays underneath as the loading/error fallback —
-            // the photo simply paints over it once it arrives.
+            // The monogram stays underneath as the loading/error fallback.
             if (avatarUrl != null) {
                 AsyncImage(
                     model = avatarUrl,

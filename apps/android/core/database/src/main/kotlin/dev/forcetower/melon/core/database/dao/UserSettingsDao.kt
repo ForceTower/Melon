@@ -17,10 +17,8 @@ interface UserSettingsDao {
     @Upsert
     suspend fun upsert(entity: UserSettingsEntity)
 
-    // Per-column updates so an optimistic toggle on the iOS side hits a
-    // single column rather than rewriting the whole row. Each field stays a
-    // Kotlin nullable: null = leave alone. The COALESCE pattern mirrors the
-    // backend's PATCH semantics.
+    // Per-column updates so an optimistic toggle hits a single column rather
+    // than rewriting the whole row; null = leave alone.
     @Query(
         """
         UPDATE UserSettings SET

@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The weekly grade preview: conflict summary, the Monday–Saturday grid
-/// with clashes burning red, and the picked-sections legend.
 struct EnrollmentTimetableView: View {
     @Bindable var store: StoreOf<EnrollmentTimetableFeature>
     @State private var titleProgress: CGFloat = 0
@@ -160,8 +158,6 @@ struct EnrollmentTimetableView: View {
 
 // MARK: - Grid
 
-/// The 07:00–23:00 × Mon–Sat grid. Blocks are laid into per-day lanes so
-/// overlaps sit side by side; clashing blocks flip to the danger tone.
 struct EnrollmentTimetableGrid: View {
     var picks: [EnrollmentResolvedPick]
     var height: CGFloat = 560

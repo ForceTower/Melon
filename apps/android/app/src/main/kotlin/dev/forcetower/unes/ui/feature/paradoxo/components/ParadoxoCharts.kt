@@ -42,17 +42,8 @@ import dev.forcetower.unes.designsystem.theme.MelonMotion
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.paradoxo.ParadoxoFormat
 
-// Hand-drawn charts for the Paradoxo aggregates, following the dc
-// `ParadoxoScreen` geometry: semester-mean line chart with per-point value
-// labels, the 0–10 grade histogram, the teacher donut and the tiny
-// sparklines. All colors arrive resolved from the theme.
-
 private const val ChartMaxGrade = 10.0
 
-// Semester-mean line chart block: rotated "Média" caption on the left, the
-// plot with dashed gridlines at 10/5/0 + per-point value labels, semester
-// labels under the axis and the "Semestre" caption. dc: viewBox 328×172,
-// labels every 1/2/3/6 points depending on the series length.
 @Composable
 internal fun ParadoxoHistoryChart(
     history: List<ParadoxoSemesterMean>,
@@ -101,7 +92,6 @@ internal fun ParadoxoHistoryChart(
 
         fun py(v: Double): Float = bottomY - ((v / ChartMaxGrade).toFloat() * (bottomY - topY))
 
-        // Gridlines + right-edge tick labels for 10 / 5 / 0.
         val dash = PathEffect.dashPathEffect(floatArrayOf(1.dp.toPx(), 4.dp.toPx()))
         listOf(10.0, 5.0, 0.0).forEach { tick ->
             val y = py(tick)
@@ -119,7 +109,6 @@ internal fun ParadoxoHistoryChart(
             )
         }
 
-        // The series line.
         val points = history.mapIndexed { i, sem -> Offset(px(i), py(sem.mean)) }
         if (points.size > 1) {
             val path = androidx.compose.ui.graphics.Path().apply {
@@ -135,8 +124,6 @@ internal fun ParadoxoHistoryChart(
             drawCircle(color = tone, radius = 3.dp.toPx(), center = points.first())
         }
 
-        // Per-point value labels, alternating above/below; peak and trough
-        // stay above and pick up the tone.
         val means = history.map { it.mean }
         val peak = means.indices.maxBy { means[it] }
         val trough = means.indices.minBy { means[it] }
@@ -160,7 +147,6 @@ internal fun ParadoxoHistoryChart(
             )
         }
 
-        // Semester labels along the x axis (thinned on long series).
         val labelEvery = when {
             n > 16 -> 6
             n > 8 -> 3
@@ -182,8 +168,6 @@ internal fun ParadoxoHistoryChart(
             )
         }
 
-        // Axis captions: "Semestre" centered under the labels, "Média"
-        // rotated along the left edge.
         val semLayout = measurer.measure(AnnotatedString(semesterCaption), captionStyle)
         drawText(
             textLayoutResult = semLayout,
@@ -202,9 +186,7 @@ internal fun ParadoxoHistoryChart(
     }
 }
 
-// Grade histogram (11 buckets, 0…10). Bars are the tone at 23% alpha; the
-// bucket the student's own grade falls into paints solid with a dashed rule
-// through it. Bucket labels render as a Row so they stay crisp text.
+// Bucket labels render as a Row so they stay crisp text.
 @Composable
 internal fun ParadoxoDistribution(
     distribution: List<Double>,
@@ -268,8 +250,6 @@ internal fun ParadoxoDistribution(
     }
 }
 
-// Teacher hero donut — full ring, track on surface3, fill sweep proportional
-// to mean/10, truncated mean + student count in the middle.
 @Composable
 internal fun ParadoxoDonut(
     mean: Double,
@@ -334,7 +314,6 @@ internal fun ParadoxoDonut(
     }
 }
 
-// Tiny min–max normalized polyline (home rows: 42×18; teacher tile: 54×14).
 @Composable
 internal fun ParadoxoSparkline(
     values: List<Double>,

@@ -18,15 +18,8 @@ import androidx.compose.material.icons.filled.Settings
 import dev.forcetower.unes.R
 import dev.forcetower.unes.remote.FeatureGates
 
-// Catalogue of everything the screen renders that isn't user data: the
-// shortcut tiles (icon + label + tone + hint) and the settings rows. Mirrors
-// the dc `EuScreen` shortcut/settings defs and iOS `MeShortcut`/`MeSettingsRow`.
-//
-// User-facing strings live in `strings.xml` and are referenced by id here so
-// the labels stay translatable even though the catalogue itself is fixed.
 internal object MeFixtures {
-    // Hero/progress placeholder used by previews only — the live screen hides
-    // those cards until the profile flow emits.
+    // Previews only — the live screen hides those cards until the profile flow emits.
     val identity = ProfileIdentity(
         name = "Mariana Nogueira",
         firstName = "Mariana",
@@ -50,9 +43,6 @@ internal object MeFixtures {
         semesterEnd = "8 jul",
     )
 
-    // Grid tiles in dc/iOS order. Commute, Enrollment, Certificate, History,
-    // Paradoxo, Library, and Materials are remote-config gated; Calendar and
-    // Countdown always show.
     private val gridLibrary = listOf(
         Shortcut(
             id = ShortcutKind.Commute,

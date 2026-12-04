@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The selected day's session list: class rows with free-time markers
-/// between them and, on today, a red now-line threaded through the gaps.
 struct ScheduleDayTimeline: View {
     let day: ScheduleDay
     let isToday: Bool
@@ -37,8 +35,6 @@ struct ScheduleDayTimeline: View {
         }
     }
 
-    /// The slot the now-line occupies — only when now falls in a gap on
-    /// today, never while a class is running.
     private var nowLineIndex: Int? {
         guard isToday else { return nil }
         let inClass = day.classes.contains {
@@ -85,7 +81,6 @@ struct ScheduleDayTimeline: View {
     }
 }
 
-/// "── 1h20 livre ──" between two sessions.
 private struct ScheduleGapMarker: View {
     let minutes: Int
 
@@ -110,7 +105,6 @@ private struct ScheduleGapMarker: View {
     }
 }
 
-/// The red current-time indicator: time label, glowing dot, and a hairline.
 private struct ScheduleNowLine: View {
     let minutes: Int
 

@@ -27,15 +27,11 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// On-appear reveal modifiers — Compose equivalents of iOS
-// `.fadeUpOnAppear(delay:)` / `.fadeInOnAppear(delay:)` / `.scaleInOnAppear()`.
-//
-// These animate via `graphicsLayer` (alpha + translation/scale only) instead
+// The on-appear modifiers animate via `graphicsLayer` (alpha + translation/scale only) instead
 // of `AnimatedVisibility`, which would clip slide-in motion to the post-
 // transition bounds and make the entrance look like content "materializing"
 // rather than rising from below. graphicsLayer never affects layout, so the
-// content keeps its final slot from frame zero and the motion is purely
-// visual — exactly the iOS feel.
+// content keeps its final slot from frame zero.
 //
 // PLACEMENT: put these modifiers BEFORE any `background`, `border`, `clip`
 // in the chain. graphicsLayer only wraps the modifiers + content that come
@@ -58,11 +54,6 @@ import kotlinx.coroutines.launch
 // only plays for content composed before the user's first scroll; anything
 // composed after it appears in place instantly.
 
-/**
- * Per-screen gate for the on-appear modifiers. Open while the screen is
- * playing its entrance; closed forever by the first user scroll, so content
- * composed by scrolling (in either direction) skips the reveal.
- */
 class RevealWindow internal constructor() {
     var isOpen: Boolean = true
         private set
@@ -75,12 +66,7 @@ class RevealWindow internal constructor() {
 /** `null` (no host) means the reveal always plays. */
 val LocalRevealWindow = staticCompositionLocalOf<RevealWindow?> { null }
 
-/**
- * Scopes a [RevealWindow] to [content] and closes it on the first user
- * scroll anywhere inside (observed via a non-consuming [NestedScrollConnection]).
- * Wrap each navigation destination once; the on-appear modifiers pick the
- * window up through [LocalRevealWindow].
- */
+/** Wrap each navigation destination once. */
 @Composable
 fun RevealWindowHost(
     modifier: Modifier = Modifier,
@@ -109,10 +95,9 @@ fun RevealWindowHost(
 }
 
 /**
- * Decided once per call site, at first composition: reveal if there is no
- * window (unhosted screens) or the window is still open. A `@Preview` renders
- * a single frame and never advances the animation, so it skips straight to
- * the settled state instead of drawing frame zero — invisible content.
+ * Decided once per call site, at first composition. A `@Preview` renders a
+ * single frame and never advances the animation, so it skips straight to the
+ * settled state instead of drawing frame zero — invisible content.
  */
 @Composable
 private fun revealOnAppear(): Boolean {
@@ -121,10 +106,6 @@ private fun revealOnAppear(): Boolean {
     return remember { window?.isOpen != false }
 }
 
-/**
- * The elevation shadow a revealed card would otherwise draw itself. Handed to
- * a reveal modifier so it can live outside the fading layer — see SHADOWS.
- */
 data class RevealShadow(
     val elevation: Dp,
     val shape: Shape,
@@ -133,14 +114,12 @@ data class RevealShadow(
 )
 
 /**
- * Shadow layer for a reveal: elevation *and* shadow opacity grow with
- * [progress] instead of sitting at full strength under still-invisible
- * content. Both matter — a shadow is drawn filled under its caster and only
- * hidden because the caster is opaque, so a still-transparent card shows the
- * whole shape through itself as a grey plate. The curve holds the shadow at
- * nothing for the transparent part of the fade and eases it in over the rest,
- * once the card is solid enough to hide its own fill. [geometry] carries the
- * reveal's translation/scale so the shadow travels with the card.
+ * Elevation *and* shadow opacity grow with [progress] instead of sitting at
+ * full strength under still-invisible content. Both matter — a shadow is drawn
+ * filled under its caster and only hidden because the caster is opaque, so a
+ * still-transparent card shows the whole shape through itself as a grey plate.
+ * The curve holds the shadow at nothing for the transparent part of the fade
+ * and eases it in over the rest, once the card is solid enough to hide its own fill.
  */
 private fun Modifier.revealShadowLayer(
     shadow: RevealShadow,
@@ -158,16 +137,13 @@ private fun Modifier.revealShadowLayer(
         ambientShadowColor = shadow.ambientColor.fadedBy(grown)
     }
 
-/** Fraction of the reveal a shadow sits out before it starts growing. */
 private const val ShadowHoldFraction = 0.4f
 
 private fun Color.fadedBy(factor: Float): Color = if (factor >= 1f) this else copy(alpha = alpha * factor)
 
-/** Static stand-in for the [shadow] a card gave up, when the reveal is skipped. */
 private fun Modifier.staticShadowLayer(shadow: RevealShadow?): Modifier =
     if (shadow == null) this else revealShadowLayer(shadow, progress = { 1f }, geometry = {})
 
-/** Slide up from `fromOffset` while fading in. Defaults match iOS `fadeUpOnAppear`. */
 fun Modifier.fadeUpOnAppear(
     delayMs: Int = 0,
     durationMs: Int = 600,
@@ -185,8 +161,7 @@ fun Modifier.fadeUpOnAppear(
                 launch { translation.animateTo(0f, tween(durationMs, easing = MelonMotion.EmphasizedEasing)) }
             }
         }
-        // `translation.value` is a dp scalar (kept unitless on Animatable);
-        // multiply by `density` to convert to pixels inside the layer.
+        // `translation.value` is a dp scalar (kept unitless on Animatable).
         val slide: GraphicsLayerScope.() -> Unit = { translationY = translation.value * density }
         if (shadow == null) {
             Modifier.graphicsLayer {
@@ -200,7 +175,6 @@ fun Modifier.fadeUpOnAppear(
         }
     }
 
-/** Fade in only — no translation. */
 fun Modifier.fadeInOnAppear(
     delayMs: Int = 0,
     durationMs: Int = 600,
@@ -222,7 +196,6 @@ fun Modifier.fadeInOnAppear(
         }
     }
 
-/** Scale in from `fromScale` while fading in. Mirrors iOS `scaleInOnAppear`. */
 fun Modifier.scaleInOnAppear(
     delayMs: Int = 0,
     durationMs: Int = 500,

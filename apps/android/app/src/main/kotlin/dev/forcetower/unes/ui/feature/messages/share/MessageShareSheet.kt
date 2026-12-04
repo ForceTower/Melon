@@ -82,9 +82,6 @@ private enum class ShareMode(
     Text(R.string.messages_share_mode_text, R.string.messages_share_subtitle_text),
 }
 
-// M3 modal bottom sheet from the dc `MessagesScreen` share flow: segmented
-// button to swap formats without leaving the sheet, a preview of exactly what
-// will be sent, then the filled share action and the outlined save/copy one.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun MessageShareSheet(
@@ -236,7 +233,7 @@ private fun ImagePreview(
     message: Message,
     layer: GraphicsLayer,
 ) {
-    // Laid out at the width whose pixel size is the dc's 1080 grid, so what the
+    // Laid out at the width whose pixel size is the 1080 grid, so what the
     // layer captures is already export resolution. Narrow screens fall back to
     // whatever fits and the export resamples.
     val exact = exportCardWidth(LocalDensity.current.density).dp
@@ -380,8 +377,6 @@ private fun ActionLabel(
     }
 }
 
-// The plain-text form: same content as the card, nothing that needs the app to
-// read it.
 @Composable
 private fun messageShareText(message: Message): String {
     val footer = stringResource(R.string.messages_share_card_footer)

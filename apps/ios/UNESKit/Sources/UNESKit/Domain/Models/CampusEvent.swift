@@ -2,29 +2,25 @@ import Foundation
 
 // MARK: - Campus event — integration weeks and extraordinary course events
 
-/// Where the event sits relative to now. Drives the Home card, the welcome
-/// reveal and the hub hero.
 enum CampusEventPhase: Equatable, Sendable {
     case upcoming, live, ended
 }
 
-/// Where one activity sits relative to now.
 enum CampusEventActivityState: Equatable, Sendable {
     case upcoming, live, past
 }
 
-/// The activity taxonomy. Unknown server kinds land on `.other` so newer
-/// categories degrade to a generic activity instead of dropping rows.
+/// Unknown server kinds land on `.other` so newer categories degrade to a
+/// generic activity instead of dropping rows.
 enum CampusEventCategory: String, Equatable, Sendable, Codable {
     case quest, workshop, lecture, presentation, groupDynamic = "dynamic", other
 }
 
-/// Who an activity is aimed at. Events that don't split their audience send
-/// `everyone` for every activity, which hides the filter entirely.
+/// Events that don't split their audience send `everyone` for every activity,
+/// which hides the filter entirely.
 enum CampusEventAudience: String, Equatable, Sendable, CaseIterable, Codable {
     case everyone, freshmen, veterans
 
-    /// Whether an activity aimed at `audience` shows under this filter.
     func includes(_ audience: CampusEventAudience) -> Bool {
         self == .everyone || audience == .everyone || audience == self
     }
@@ -86,7 +82,6 @@ struct CampusEventVenue: Equatable, Sendable, Identifiable, Codable {
     var id: String
     var name: String
     var shortName: String?
-    /// One-line hint of what happens there ("Palestras e apresentações").
     var hint: String?
     /// Schematic-map position, 0–100 on both axes. Venues without
     /// coordinates keep the map hidden and render list-only.
@@ -105,7 +100,6 @@ struct CampusEventOrganization: Equatable, Sendable, Identifiable, Codable {
     var details: String?
 }
 
-/// One calendar day of the schedule, derived from activity dates.
 struct CampusEventDay: Equatable, Sendable, Identifiable {
     var date: Date
     var activities: [CampusEventActivity]
@@ -113,23 +107,17 @@ struct CampusEventDay: Equatable, Sendable, Identifiable {
     var id: Date { date }
 }
 
-/// A special event a course runs through the app — an integration week, an
-/// academic week, any extraordinary multi-day happening. The whole payload
-/// arrives in one fetch so every screen (and offline access) works from it.
+/// The whole payload arrives in one fetch so every screen (and offline
+/// access) works from it.
 struct CampusEvent: Equatable, Sendable, Identifiable, Codable {
     var id: String
     /// Bumped by the server on every publish; the mirror skips identical
     /// revisions so observers only wake for real changes.
     var revision: Int = 1
-    /// Short display name ("SIECOMP").
     var name: String
-    /// Edition marker rendered above the name ("XXXIII").
     var edition: String?
-    /// Long descriptive line ("Semana de Integração dos Estudantes…").
     var tagline: String?
-    /// Welcome-screen eyebrow ("UEFS · Eng. de Computação").
     var institution: String?
-    /// Footer credit ("Uma realização do DAECOMP · Gestão Bittencourt").
     var credit: String?
     /// IANA identifier of the campus zone ("America/Bahia"). Days and times
     /// render in it so the schedule doesn't shift for a traveling student.
@@ -164,8 +152,6 @@ struct CampusEvent: Equatable, Sendable, Identifiable, Codable {
 // MARK: - Derived schedule
 
 extension CampusEvent {
-    /// Activities grouped into calendar days (event zone), both levels
-    /// sorted by time.
     func days() -> [CampusEventDay] {
         let calendar = calendar
         return Dictionary(grouping: activities) { calendar.startOfDay(for: $0.startsAt) }
@@ -173,8 +159,6 @@ extension CampusEvent {
             .sorted { $0.date < $1.date }
     }
 
-    /// The day the schedule should open on: today while live, the first day
-    /// before the event, the last one after.
     func currentDayDate(now: Date) -> Date? {
         let days = days()
         switch phase(now: now) {
@@ -195,12 +179,10 @@ extension CampusEvent {
 
     var dayCount: Int { days().count }
 
-    /// Whether `date` falls on `dayDate`'s calendar day in the event zone.
     func isDate(_ date: Date, onDay dayDate: Date) -> Bool {
         calendar.isDate(date, inSameDayAs: dayDate)
     }
 
-    /// The activity opening the event — the hero's "Abertura" block.
     var opener: CampusEventActivity? {
         activities.min { $0.startsAt < $1.startsAt }
     }
@@ -216,8 +198,6 @@ extension CampusEvent {
         activities(on: dayDate, matching: filter).count
     }
 
-    /// Whether the schedule splits by audience at all; a single-audience
-    /// event renders without the filter.
     var hasAudienceSplit: Bool {
         activities.contains { $0.audience != .everyone }
     }
@@ -226,8 +206,6 @@ extension CampusEvent {
         activities.count { filter.includes($0.audience) && $0.state(now: now) == .live }
     }
 
-    /// The activity the live hero spotlights: the one running now, else the
-    /// next to start, else the closing one.
     func liveOrNextActivity(matching filter: CampusEventAudience, now: Date) -> (activity: CampusEventActivity, isLive: Bool)? {
         let matching = activities
             .filter { filter.includes($0.audience) }
@@ -241,8 +219,6 @@ extension CampusEvent {
         return matching.last.map { ($0, false) }
     }
 
-    /// Resolves one of an activity's hosts: by id when linked, by display
-    /// name otherwise (ad-hoc hosts have neither and return nil).
     func speaker(for activity: CampusEventActivity, at index: Int) -> CampusEventSpeaker? {
         if index < activity.speakerIds.count,
            let linked = speakers.first(where: { $0.id == activity.speakerIds[index] }) {
@@ -252,8 +228,6 @@ extension CampusEvent {
         return speakers.first { $0.name == activity.speakerNames[index] }
     }
 
-    /// Resolves an activity's venue: by id when linked, by display name
-    /// otherwise (ad-hoc rooms like "Google Meet" return nil).
     func venue(for activity: CampusEventActivity) -> CampusEventVenue? {
         if let id = activity.venueId, let linked = venues.first(where: { $0.id == id }) {
             return linked
@@ -269,8 +243,6 @@ extension CampusEvent {
 // MARK: - Previews
 
 extension CampusEvent {
-    /// A SIECOMP-shaped fixture with dates pinned around `now` so previews
-    /// can render each phase live.
     static func preview(now: Date = .now, phase: CampusEventPhase = .upcoming) -> CampusEvent {
         let calendar = Calendar.autoupdatingCurrent
         let dayOffset = switch phase {

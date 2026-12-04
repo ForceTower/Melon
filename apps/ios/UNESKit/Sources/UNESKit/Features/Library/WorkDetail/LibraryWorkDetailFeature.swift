@@ -1,9 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// One catalogue work. Answers "can I get it now, and where is it on the
-/// shelf" — borrowing itself still happens at the library counter, so the
-/// screen is a briefing, not a checkout.
 @Reducer
 struct LibraryWorkDetailFeature {
     @ObservableState

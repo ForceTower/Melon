@@ -72,10 +72,6 @@ import dev.forcetower.unes.ui.feature.enrollment.components.EnrollmentWorkloadCa
 import dev.forcetower.unes.ui.feature.enrollment.components.workloadSignal
 import dev.forcetower.unes.ui.feature.overview.ColorFor
 
-// Revisar step (dc `MatriculaScreen` review view): workload meter, blocker
-// banners, the selected-section cards with remove + "aceitar outra turma"
-// toggles, and the submit dock. When the window is closed the same screen is
-// the read-only comprovante — no dock, no mutations.
 @Composable
 internal fun EnrollmentReviewScreen(
     onBack: () -> Unit,

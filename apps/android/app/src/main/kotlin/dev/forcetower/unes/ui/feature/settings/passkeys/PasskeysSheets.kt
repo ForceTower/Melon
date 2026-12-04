@@ -66,12 +66,9 @@ import androidx.compose.ui.window.DialogProperties
 import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 
-// ── Bottom-sheet scaffold ──
-
 // A real Material 3 ModalBottomSheet: it renders in its own window, so it sits
-// above the Connected shell's bottom navigation bar (like Materiais does). A
-// plain in-content overlay would be clipped to the NavDisplay region and leave
-// the nav bar showing through. Themed to the always-dark vault card.
+// above the Connected shell's bottom navigation bar. A plain in-content overlay
+// would be clipped to the NavDisplay region and leave the nav bar showing through.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PasskeyModalSheet(
@@ -95,8 +92,6 @@ private fun PasskeyModalSheet(
         }
     }
 }
-
-// ── Add sheet ──
 
 @Composable
 internal fun AddPasskeySheet(
@@ -328,8 +323,6 @@ private fun AddSuccessStep() {
     }
 }
 
-// ── Detail sheet ──
-
 @Composable
 internal fun PasskeyDetailSheet(
     state: PasskeysUiState,
@@ -536,8 +529,6 @@ private fun RenameField(
     }
 }
 
-// ── Delete dialog ──
-
 @Composable
 internal fun DeletePasskeyDialog(
     state: PasskeysUiState,
@@ -632,8 +623,6 @@ internal fun DeletePasskeyDialog(
         }
     }
 }
-
-// ── Shared buttons ──
 
 @Composable
 private fun SheetPrimaryButton(

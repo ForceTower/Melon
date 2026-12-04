@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import Foundation
 
-/// The full-screen confirmation after a submit: the proposal is registered,
-/// seat confirmation arrives later by message.
 @Reducer
 struct EnrollmentSuccessFeature {
     @ObservableState

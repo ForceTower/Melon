@@ -2,9 +2,6 @@ import ComposableArchitecture
 
 private let log = Log.scoped("PushEvents")
 
-/// App-delegate entry point for notifications presented while the app is in
-/// the foreground — hands the FCM data payload to `PushClient`, which decides
-/// whether it signals a data change worth refreshing for.
 public enum PushEvents {
     public static func received(_ data: [String: String]) async {
         @Dependency(\.push) var push
@@ -12,8 +9,6 @@ public enum PushEvents {
         await push.dataNotificationReceived(data)
     }
 
-    /// Notification-tap entry point — the tap signals fresh data and carries
-    /// the destination as a `unes://` URL in the `url` data key.
     public static func tapped(_ data: [String: String]) async {
         log.info("notification tap keys=\(data.keys.sorted().joined(separator: ","))")
         // Hub-free on purpose: a cold tap-launch has no hub subscriber yet,
@@ -25,10 +20,9 @@ public enum PushEvents {
         }
     }
 
-    /// Background-wake entry for content-available pushes (spec 0008), also
-    /// backing taps. Deliberately hub-free: the hub has no replay, and on a
-    /// background launch the scene's `.task` subscription that drains it may
-    /// never start — so this path refreshes the mirror directly.
+    /// Deliberately hub-free: the hub has no replay, and on a background
+    /// launch the scene's `.task` subscription that drains it may never start
+    /// — so this path refreshes the mirror directly.
     public static func backgroundSync(_ data: [String: String]) async -> BackgroundSyncResult {
         guard let kind = data["kind"] else { return .noData }
         log.info("background sync start kind=\(kind)")

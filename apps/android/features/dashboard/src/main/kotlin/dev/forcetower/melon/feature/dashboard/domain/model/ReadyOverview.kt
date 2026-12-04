@@ -1,8 +1,5 @@
 package dev.forcetower.melon.feature.dashboard.domain.model
 
-// Snapshot displayed on the Ready screen (end of onboarding). Everything
-// is pre-formatted except the time-until-next-class, which iOS renders in the
-// device's locale.
 data class ReadyOverview(
     val semesterCode: String?,
     val classCount: Int,

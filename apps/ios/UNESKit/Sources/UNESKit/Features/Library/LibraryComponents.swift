@@ -77,8 +77,6 @@ extension LibraryAvailability {
         }
     }
 
-    /// The one-line verdict — "3 de 9 disponíveis" / "Nenhum disponível" /
-    /// "Só consulta local".
     var headline: String {
         switch verdict {
         case .available:
@@ -95,9 +93,8 @@ extension LibraryAvailability {
 
 // MARK: - Work mark
 
-/// The leading tile: a typographic block carrying the call number — which is
-/// what the student actually needs at the shelf — plus the type glyph and
-/// the collection prefix (C = cordel, T = teses, P = periódicos…).
+/// Carries the call number — which is what the student actually needs at the
+/// shelf — and the collection prefix (C = cordel, T = teses, P = periódicos…).
 struct LibraryWorkMark: View {
     var work: LibraryWork
     var width: CGFloat = 54
@@ -164,7 +161,6 @@ struct LibraryWorkMark: View {
 
 // MARK: - Type tag
 
-/// Uppercase glyph + label — "LIVRO", "CORDEL".
 struct LibraryTypeTag: View {
     var type: LibraryWorkType
     var size: CGFloat = 10.5
@@ -190,9 +186,6 @@ struct LibraryTypeTag: View {
 
 // MARK: - Availability line (result rows)
 
-/// One-line availability readout under a result row: skeleton while the
-/// reading is in flight, then the verdict — degrading honestly when the
-/// circulation system is stale or down.
 struct LibraryAvailabilityLine: View {
     var work: LibraryWork
     var reading: LibraryReading?
@@ -257,8 +250,6 @@ struct LibraryAvailabilityLine: View {
 
 // MARK: - Freshness stamp
 
-/// Always says when the circulation reading was taken, and degrades to
-/// "last known" wording instead of silently lying.
 struct LibraryFreshnessStamp: View {
     var reading: LibraryReading?
     var now: Date
@@ -328,8 +319,6 @@ struct LibraryFreshnessStamp: View {
 
 // MARK: - Note box
 
-/// Soft informational note — the honest small print about what the
-/// catalogue does and doesn't provide.
 struct LibraryNote: View {
     var icon: String = "info.circle"
     var tone: Color?
@@ -369,7 +358,6 @@ struct LibraryNote: View {
 
 // MARK: - Filter chip
 
-/// The results/refine chip — capsule, inverse fill while active.
 struct LibraryChip<Label: View>: View {
     var isActive = false
     var tone: Color = UNESColor.ink
@@ -400,8 +388,6 @@ struct LibraryChip<Label: View>: View {
 }
 
 extension View {
-    /// The design's scroll-strip mask: content fades out over the last
-    /// points before each edge instead of clipping mid-chip.
     func chipRowFade(leading: CGFloat = 20, trailing: CGFloat = 26) -> some View {
         mask {
             HStack(spacing: 0) {
@@ -415,9 +401,7 @@ extension View {
     }
 }
 
-/// Edge-to-edge horizontally scrolling chip strip: bleeds through the screen
-/// inset so chips reach the display edge, fading out at both ends. The
-/// vertical padding pair keeps chip shadows inside the masked bounds.
+/// The vertical padding pair keeps chip shadows inside the masked bounds.
 struct LibraryChipRow<Content: View>: View {
     @ViewBuilder var content: Content
 
@@ -438,8 +422,6 @@ struct LibraryChipRow<Content: View>: View {
 
 // MARK: - State card (broad / empty)
 
-/// Full-width state card for the search failure modes, with actionable
-/// suggestions instead of a dead end.
 struct LibraryStateCard<Content: View>: View {
     var icon: String
     var tone: Color

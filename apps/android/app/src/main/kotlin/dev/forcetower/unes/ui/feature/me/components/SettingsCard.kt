@@ -34,9 +34,6 @@ import dev.forcetower.unes.ui.feature.me.SettingsRow
 import dev.forcetower.unes.ui.feature.me.SettingsRowKind
 import dev.forcetower.unes.ui.feature.me.hue
 
-// "Definições" list — dc `EuScreen` M3-style grouped rows: tonal icon
-// container, label/hint stack, chevron, hairline dividers. The About row's
-// hint carries the live version/build.
 @Composable
 internal fun SettingsCard(
     rows: List<SettingsRow>,

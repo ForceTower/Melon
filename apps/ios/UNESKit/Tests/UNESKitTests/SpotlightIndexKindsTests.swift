@@ -3,10 +3,6 @@ import Testing
 
 @testable import UNESKit
 
-/// The index kinds beyond disciplines, messages, and evaluations — the
-/// discipline's typed fields, lectures, weekly sessions, and personal
-/// events: their projections, diff kinds, identifiers, and the OS-major
-/// ledger key that re-indexes after a system upgrade.
 struct SpotlightIndexKindsTests {
     private var ptBR: Calendar {
         var calendar = Calendar(identifier: .gregorian)

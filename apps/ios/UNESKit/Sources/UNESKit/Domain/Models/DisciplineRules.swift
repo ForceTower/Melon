@@ -1,7 +1,7 @@
 import Foundation
 
-/// Academic rules shared by the Turmas list and the discipline detail, so the
-/// two screens can never disagree on a verdict.
+/// Shared by the Turmas list and the discipline detail, so the two screens can
+/// never disagree on a verdict.
 enum DisciplineRules {
     /// SAGRES 75% attendance rule: the most class-hours a student can miss
     /// while keeping attendance ≥ 75% — always the floor; rounding up would
@@ -58,8 +58,6 @@ enum DisciplineRules {
     static let finalAvgWeight: Double = 0.6
     static let finalExamWeight: Double = 0.4
 
-    /// Grade required on the Prova Final to close at `finalCutoff` (5).
-    /// Solved from 0,6·m + 0,4·F ≥ 5 → F ≥ (5 − 0,6·m) / 0,4.
     static func neededFinal(avg: Double) -> Double {
         (finalCutoff - finalAvgWeight * avg) / finalExamWeight
     }
@@ -79,9 +77,8 @@ enum DisciplineRules {
         (value * 10 - 1e-9).rounded(.up) / 10
     }
 
-    /// Weighted mean of the released grades; upstream always sends weights,
-    /// but fall back to the plain mean rather than dropping the average when
-    /// they come through malformed.
+    /// Upstream always sends weights, but fall back to the plain mean rather
+    /// than dropping the average when they come through malformed.
     static func partialAverage(of released: [(value: Double, weight: Double?)]) -> Double? {
         guard !released.isEmpty else { return nil }
         let weighted = released.compactMap { entry in entry.weight.map { (entry.value, $0) } }

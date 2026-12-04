@@ -23,11 +23,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 
-// The three lenses the fluxograma offers over the same grid.
 internal enum class CurriculumLens { Periods, Map, Grid }
 
-// The prerequisite chain being highlighted: everything outside `codes` dims,
-// `focus` gets the ring.
 internal data class CurriculumTrail(
     val focus: String,
     val codes: Set<String>,
@@ -43,18 +40,12 @@ internal data class CourseProgressUiState(
     // curriculum, not the course.
     val course: String? = null,
     val lens: CurriculumLens = CurriculumLens.Periods,
-    // Null until a payload arrives; then it settles on the student's período.
     val selectedPeriod: Int? = null,
     val trail: CurriculumTrail? = null,
-    // The discipline whose sheet is open, by code.
     val openedEntryCode: String? = null,
     val explainerOpen: Boolean = false,
     val versionPickerOpen: Boolean = false,
-    // The version whose PUT (or the DELETE back to automatic, as
-    // [AUTOMATIC_VERSION_SWITCH]) is in flight — the picker locks and spins
-    // on it meanwhile.
     val switchingVersionId: String? = null,
-    // The last switch failed; the dialog stays up until dismissed.
     val versionSwitchFailed: Boolean = false,
     val togglingCompletionCode: String? = null,
     val completionToggleFailed: Boolean = false,
@@ -108,10 +99,6 @@ internal sealed interface CourseProgressEffect : UiEffect
 // Shared by "Progresso do curso" and the fluxograma — both routes resolve the
 // same activity-scoped instance, so pushing the grid costs no second fetch and
 // the lens/selection survive a pop back to the progress screen.
-//
-// Offline-first, mirroring iOS `CourseProgressFeature`: the observation replays
-// the Room mirror on subscription so the screen paints without the network,
-// and every entry fires a refresh whose result lands through that same stream.
 @HiltViewModel
 internal class CourseProgressViewModel @Inject constructor(
     observeCourseProgress: ObserveCourseProgressUseCase,
@@ -168,8 +155,6 @@ internal class CourseProgressViewModel @Inject constructor(
         }
     }
 
-    // Fired when the grade card is tapped — the fluxograma is only reachable
-    // with a grid to lay out.
     fun trackFlowchartOpen() {
         analytics.selectContent(ContentTypes.HUB, "curriculum_flow")
     }
@@ -181,8 +166,6 @@ internal class CourseProgressViewModel @Inject constructor(
                 progress = value,
                 loading = false,
                 failed = false,
-                // Keep the student's own choice as long as it still exists in the
-                // refreshed grid; otherwise land on their período.
                 selectedPeriod = selectedPeriod?.takeIf { value.period(it) != null }
                     ?: value.landingPeriod,
                 trail = trail?.takeIf { value.entry(it.focus) != null },
@@ -213,7 +196,6 @@ internal class CourseProgressViewModel @Inject constructor(
     private fun selectVersion(curriculumId: String) {
         val state = currentState
         if (state.isSwitchingVersion) return
-        // Re-picking the bound version is a no-op: nothing to send, just close.
         if (state.progress?.curriculum?.id == curriculumId) {
             setState { copy(versionPickerOpen = false) }
             return
@@ -229,8 +211,7 @@ internal class CourseProgressViewModel @Inject constructor(
         switchVersion(AUTOMATIC_VERSION_SWITCH) { resetCurriculumVersion() }
     }
 
-    // The rebuilt payload lands through the observation; the sheet closes over
-    // the new numbers, or stays up behind the failure dialog.
+    // The rebuilt payload lands through the observation.
     private fun switchVersion(
         switchingId: String,
         request: suspend () -> Outcome<Unit, CourseProgressError>,

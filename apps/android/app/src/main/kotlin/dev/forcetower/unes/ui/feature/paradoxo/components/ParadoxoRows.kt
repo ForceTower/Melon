@@ -26,9 +26,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Generic Paradoxo list row: score tile + title + subtitle, optional trailing
-// slot (sparkline), chevron affordance. Used by the home "Suas disciplinas"
-// card, the search result groups and the teacher's disciplines card.
 @Composable
 internal fun ParadoxoListRow(
     mean: Double,

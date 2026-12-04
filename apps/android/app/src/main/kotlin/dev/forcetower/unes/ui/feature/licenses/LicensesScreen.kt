@@ -59,20 +59,6 @@ import dev.forcetower.unes.ui.feature.licenses.components.LicensesSbomCard
 import dev.forcetower.unes.ui.feature.licenses.components.LicensesSearchBar
 import dev.forcetower.unes.ui.feature.me.components.rememberAppInfo
 
-// "Licenças" — index of every dependency bundled in the APK, rebuilt as a
-// native Android / Material 3 screen (dc `UNES Licenças - Android`).
-//
-// Data flow is unchanged: Licensee writes `artifacts.json` at build time (see
-// `apps/android/app/build.gradle.kts`); AGP bundles it as an asset; the view
-// model parses it once on startup and also exposes the raw manifest size for
-// the export row. When the asset is missing (a fresh checkout that hasn't
-// built yet) the screen surfaces an explicit empty-build-artifact card.
-//
-// Layout: M3 top app bar + large "Licenças" headline, a "Código aberto" hero
-// (package count + segmented distribution bar), a filled search + filter chips,
-// per-family group cards with expandable rows, then the manifest export row and
-// a closing compliance footer. Built on `LazyColumn` so off-screen group cards
-// stay out of composition.
 @Composable
 internal fun LicensesScreen(
     onBack: () -> Unit,
@@ -389,10 +375,6 @@ private fun EmptyBuildArtifactCard() {
     }
 }
 
-// Per-item wrapper: LazyColumn doesn't take `verticalArrangement = spacedBy`,
-// so each item carries its own horizontal padding + top spacing. Horizontal
-// padding is 20.dp for text/control blocks and 16.dp for cards, matching the dc
-// spec's text-vs-card inset.
 @Composable
 private fun Padded(
     horizontal: Dp = 16.dp,
@@ -408,8 +390,6 @@ private fun Padded(
         content()
     }
 }
-
-// ─────── Pure helpers ───────
 
 private fun computeBreakdown(packages: List<LicensePackage>): List<LicenseBreakdown> {
     if (packages.isEmpty()) return emptyList()
@@ -448,10 +428,6 @@ private fun groupFiltered(
     }
 }
 
-// `LicenseFilter` is a sealed type, so `rememberSaveable` needs an explicit
-// saver. We collapse it to a single string ("__all__" or the family name) so
-// the saved state survives process death without serialising the whole sealed
-// hierarchy.
 private val LicenseFilterSaver = androidx.compose.runtime.saveable.Saver<LicenseFilter, String>(
     save = {
         when (it) {
@@ -468,8 +444,6 @@ private val LicenseFilterSaver = androidx.compose.runtime.saveable.Saver<License
         }
     },
 )
-
-// ─────── Previews ───────
 
 @Preview(name = "Licenças · claro", heightDp = 1200)
 @Composable

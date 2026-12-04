@@ -9,8 +9,8 @@ import dev.forcetower.unes.R
 import java.time.LocalDate
 import kotlinx.datetime.number
 
-// The four kinds the composer offers. `Exam` shares the institutional exam
-// tone on purpose — a student-added test reads like any other.
+// `Exam` shares the institutional exam tone on purpose — a student-added test
+// reads like any other.
 internal enum class PersonalCategory(
     @StringRes val labelRes: Int,
     val category: CalendarCategory,
@@ -40,7 +40,6 @@ internal data class PersonalDiscipline(
     val name: String,
 )
 
-// The student's own entry, as the calendar renders it.
 internal data class PersonalEntry(
     val id: String,
     val title: String,
@@ -56,15 +55,14 @@ internal data class PersonalEntry(
     val isCompleted: Boolean get() = completedAt != null
 }
 
-// One entry of the composer's class picker. The tint comes from
-// `ColorFor.discipline(code)` at draw time, so a class keeps the same color it
-// has on Hoje and Turmas.
+// The tint comes from `ColorFor.discipline(code)` at draw time, so a class
+// keeps the same color it has on Hoje and Turmas.
 internal data class PersonalDisciplineOption(
     val discipline: PersonalDiscipline,
 )
 
-// Personal entries join the same timeline. They carry no scope of their own —
-// the scope filter routes them through its "Meus" segment.
+// Personal entries carry no scope of their own — the scope filter routes them
+// through its "Meus" segment.
 internal fun PersonalEntry.asCalendarEvent(): CalendarEvent =
     CalendarEvent(
         id = id,

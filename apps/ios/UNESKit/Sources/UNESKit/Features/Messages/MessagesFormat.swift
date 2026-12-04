@@ -2,8 +2,8 @@ import Foundation
 
 // MARK: - Buckets
 
-/// The inbox date sections, by whole calendar days — a message from
-/// yesterday evening belongs to "Ontem" even when fewer than 24h have passed.
+/// By whole calendar days — a message from yesterday evening belongs to
+/// "Ontem" even when fewer than 24h have passed.
 enum MessageBucket: CaseIterable, Equatable, Sendable {
     case today, yesterday, thisWeek, thisMonth, older
 
@@ -71,8 +71,7 @@ enum MessagesFormat {
         }
     }
 
-    /// The row's time label: "agora", "12 min", "3h" (same day), "ontem",
-    /// "4 d", then "10 abr".
+    /// "agora", "12 min", "3h" (same day), "ontem", "4 d", then "10 abr".
     static func relativeTime(for date: Date, now: Date, calendar: Calendar = .current) -> String {
         let minutes = Int(max(0, now.timeIntervalSince(date)) / 60)
         switch daysAgo(date, now: now, calendar: calendar) {
@@ -86,15 +85,15 @@ enum MessagesFormat {
         }
     }
 
-    /// "18 de abril de 2026 · 09:14" — the detail timestamp.
+    /// "18 de abril de 2026 · 09:14"
     static func fullTimestamp(for date: Date) -> String {
         let day = date.formatted(.dateTime.day().month(.wide).year().locale(locale))
         let time = date.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).locale(locale))
         return "\(day) · \(time)"
     }
 
-    /// The secondary sender line, derived from the origin — upstream carries
-    /// no role/title for senders; app messages name the admin behind them.
+    /// Derived from the origin — upstream carries no role/title for senders;
+    /// app messages name the admin behind them.
     static func roleLine(_ message: MessageItem) -> String {
         switch message.origin {
         case .discipline: message.disciplineName ?? String.localized(.messagesOriginDiscipline)
@@ -105,7 +104,6 @@ enum MessagesFormat {
         }
     }
 
-    /// The detail eyebrow above the sender name.
     static func kindLabel(_ origin: MessageOrigin) -> String {
         switch origin {
         case .discipline: .localized(.messagesOriginDiscipline)
@@ -116,7 +114,6 @@ enum MessagesFormat {
         }
     }
 
-    /// The avatar monogram for origins that show text instead of a symbol.
     /// The secretariat/campus/app monograms are fixed institutional codes,
     /// stable across locales.
     static func badgeLabel(_ message: MessageItem) -> String {

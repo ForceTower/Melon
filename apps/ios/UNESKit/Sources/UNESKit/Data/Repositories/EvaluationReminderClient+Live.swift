@@ -31,9 +31,8 @@ extension EvaluationReminderClient: DependencyKey {
     )
 }
 
-/// The device-local switch in Configurações. Not part of the server-synced
-/// notification preferences: the reminder fires from this device's own
-/// schedule, so the choice stays per-device like the theme.
+/// Not part of the server-synced notification preferences: the reminder fires
+/// from this device's own schedule, so the choice stays per-device like the theme.
 enum EvaluationReminderPreference {
     static let key = "evaluationRemindersEnabled"
 
@@ -42,10 +41,10 @@ enum EvaluationReminderPreference {
     }
 }
 
-/// Diffs the desired reminder set against the pending requests. Identifiers
-/// ride the Spotlight entity id, which is keyed on `platformId ?? id`, so a
-/// full-scope rewrite (sync wipes and reinserts the semester) maps each
-/// evaluation back onto its existing request instead of duplicating it.
+/// Identifiers ride the Spotlight entity id, which is keyed on
+/// `platformId ?? id`, so a full-scope rewrite (sync wipes and reinserts the
+/// semester) maps each evaluation back onto its existing request instead of
+/// duplicating it.
 enum EvaluationReminderScheduler {
     static let identifierPrefix = "evaluation-reminder/"
     /// Evening-before fire hour, device-local time.
@@ -95,9 +94,8 @@ enum EvaluationReminderScheduler {
         }
     }
 
-    /// One reminder per evaluation whose evening-before moment is still
-    /// ahead: day-only dates make "20:00 na véspera" the closest honest
-    /// stand-in for "before the exam".
+    /// Day-only dates make "20:00 na véspera" the closest honest stand-in for
+    /// "before the exam".
     static func desiredReminders(
         evaluations: [SpotlightEvaluation],
         now: Date,

@@ -4,9 +4,7 @@ import androidx.room3.Entity
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
 
-// Operation log for local-first writes (e.g., mark-message-read). The drainer
-// reads oldest-first, replays each against the server with `id` as the
-// Idempotency-Key, deletes on success.
+// The drainer replays each against the server with `id` as the Idempotency-Key.
 @Entity(
     tableName = "PendingMutation",
     indices = [Index("createdAt")],

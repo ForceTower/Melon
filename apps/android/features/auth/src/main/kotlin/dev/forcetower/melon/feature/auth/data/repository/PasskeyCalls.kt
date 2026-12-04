@@ -10,9 +10,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonObject
 
-// Shared transport-failure envelope for the authenticated passkey and
-// restore-key calls. Cancellation propagates; a bad body is Unexpected;
-// anything else on the wire is NoConnection.
 internal inline fun <T> passkeyCall(
     log: Logger,
     op: String,

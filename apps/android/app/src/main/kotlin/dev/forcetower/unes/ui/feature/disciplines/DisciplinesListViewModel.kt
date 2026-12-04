@@ -22,37 +22,20 @@ import dev.forcetower.unes.mvi.UiState
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
-// Drives `DisciplinesScreen`. Subscribes to the `ObserveDisciplinesList` flow,
-// mirroring iOS (see `DisciplinesListViewModel.swift`); each emission maps the
-// domain payload into the local UI projection types in `DisciplinesModels.kt`.
-// `download(semesterCode)` invokes `SyncSemesterUseCase` for a tapped pending
-// placeholder card — DB writes trigger the flow to re-emit and reclassify the
-// semester into `current` / `past`, so no local mutation is needed afterwards.
-// A failure leaves the placeholder in place and emits `DownloadFailed`.
 internal data class DisciplinesUiState(
     val current: Semester? = null,
     val past: List<Semester> = emptyList(),
     val pending: List<Semester> = emptyList(),
-    // Lifetime CR (hours-weighted mean of final grades) per program — feeds
-    // the "Desempenho acumulado" card on the Histórico tab. Students who only
-    // ever took graduação disciplines have a single entry.
     val score: OverallScore = OverallScore.Empty,
-    // The program the user tapped, or null to follow whichever one they are
-    // currently in. Wrapped because `null` is itself a track (the graduação).
     val selectedTrack: TrackSelection? = null,
     val downloading: Set<String> = emptySet(),
-    // Seed handover for the detail route. Set when the list-card is tapped so
-    // `DisciplineDetailRoute` can render the screen against the list payload
-    // while its own VM hydrates from `ObserveDisciplineDetailUseCase`. Mirrors
-    // the iOS pattern where `DisciplinesListView` constructs the detail VM
-    // with the tapped Discipline as the seed.
+    // Seed handover so `DisciplineDetailRoute` can render the screen against
+    // the list payload while its own VM hydrates.
     val openOfferId: String? = null,
     val openSeed: Discipline? = null,
 ) : UiState {
-    // Track the Histórico tab is showing: the tapped one, else the program
-    // the student is currently in, else the newest program on record. The
-    // selection is checked for presence, not for a non-null track — picking
-    // "Graduação" means picking `null`.
+    // The selection is checked for presence, not for a non-null track —
+    // picking "Graduação" means picking `null`.
     val shownTrack: String?
         get() = when (val selection = selectedTrack) {
             null -> score.currentTrack ?: past.firstOrNull()?.track
@@ -134,6 +117,8 @@ internal class DisciplinesListViewModel @Inject constructor(
         }
     }
 
+    // DB writes trigger the flow to re-emit and reclassify the semester into
+    // `current` / `past`, so no local mutation is needed afterwards.
     private fun download(semesterCode: String) {
         val pendingEntry = currentState.pending.firstOrNull { it.id == semesterCode }
         val dbId = pendingEntry?.dbSemesterId ?: return
@@ -148,8 +133,6 @@ internal class DisciplinesListViewModel @Inject constructor(
         }
     }
 }
-
-// ───────── Domain → UI projection ─────────
 
 private fun mapSemester(raw: KmpSemester): Semester =
     Semester(
@@ -172,9 +155,7 @@ private fun mapPending(raw: KmpPending): Semester =
     )
 
 // Per-evaluation detail from upstream lands in a single "Geral" section here —
-// section/group decomposition is a detail-view concern. Color is resolved at
-// the call site from the composable palette in `DisciplinesScreen` (we can't
-// build a Color here without a Composable context).
+// section/group decomposition is a detail-view concern.
 private fun mapItem(raw: KmpListItem): Discipline {
     val section = GradeSection(
         name = "Geral",
@@ -215,8 +196,7 @@ private fun mapGrade(raw: KmpGrade): GradeEntry =
         weight = raw.weight,
     )
 
-// "Te · Pr"-style label from the upstream slug. Empty/unknown labels become an
-// empty group list — `Discipline.hasMultipleGroups` then returns false.
+// "Te · Pr"-style label from the upstream slug.
 private fun buildGroups(label: String?): List<DisciplineGroup> {
     if (label.isNullOrEmpty()) return emptyList()
     return label.split(" · ").filter { it.isNotBlank() }.map { kind ->

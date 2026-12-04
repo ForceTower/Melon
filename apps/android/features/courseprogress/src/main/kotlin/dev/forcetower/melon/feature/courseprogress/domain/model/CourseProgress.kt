@@ -2,14 +2,6 @@ package dev.forcetower.melon.feature.courseprogress.domain.model
 
 import kotlin.time.Instant
 
-// "Progresso do curso" — how much is left to graduate, and the curriculum grid
-// the fluxograma lays out. Mirrors iOS `CourseProgress.swift`; the graph walks
-// (trail / upstream / downstream) live here so both platforms answer the same
-// question the same way.
-
-// Situation of one curriculum slot for the student. `wire` is the vocabulary
-// of `api/curriculum`.
-//
 // `Available` / `Blocked` only ever arrive when the payload says prerequisites
 // are known; otherwise untouched slots come back as `NotTaken`.
 enum class CurriculumEntryStatus(
@@ -30,8 +22,7 @@ enum class CurriculumEntryStatus(
     }
 }
 
-// The hour-type bucket a requirement belongs to. The university's own label
-// travels alongside it and is what the UI shows.
+// The university's own label travels alongside it and is what the UI shows.
 enum class CurriculumRequirementKind(
     val wire: String,
 ) {
@@ -51,9 +42,9 @@ enum class CurriculumRequirementKind(
     }
 }
 
-// How the student came to be on a curriculum version. `Manual` is their own
-// pick and outranks resolution; `Resolved` is the server's guess from the
-// entry semester; `Upstream` would be SAGRES saying so (it doesn't yet).
+// `Manual` is the student's own pick and outranks resolution; `Resolved` is
+// the server's guess from the entry semester; `Upstream` would be SAGRES
+// saying so (it doesn't yet).
 enum class CurriculumBindingSource(
     val wire: String,
 ) {
@@ -67,8 +58,6 @@ enum class CurriculumBindingSource(
     }
 }
 
-// The version that replaced another one, and the semester new entrants moved
-// over.
 data class CurriculumSupersession(
     // SAGRES's identifier for the successor: "20232".
     val code: String,
@@ -81,23 +70,15 @@ data class CurriculumSupersession(
     val effectiveFromLabel: String? get() = effectiveFrom?.let(CurriculumVersion::codeLabel)
 }
 
-// Where a version sits in its course's succession, as the picker words it.
 enum class CurriculumStanding {
-    // The newest grid — what a calouro enters on today.
     Current,
-
-    // The grid right before the current one; students were migrated off it.
     Previous,
-
-    // Older than that: nobody has entered on it in a long while.
     Retired,
 
     // Outside the course's own list (a manual pick after a transfer).
     Unplaced,
 }
 
-// One curriculum version ("matriz curricular") of the student's course — the
-// one they are bound to, or one they could switch to.
 data class CurriculumVersion(
     val id: String,
     // SAGRES's version identifier, a semester code: "20232".
@@ -110,7 +91,6 @@ data class CurriculumVersion(
     val maxPeriods: Int?,
     // The source document is old enough that required hours may have moved.
     val stale: Boolean,
-    // The newest version of the course.
     val current: Boolean = false,
     // Null on the current version; set on every older one.
     val supersededBy: CurriculumSupersession? = null,
@@ -126,8 +106,7 @@ data class CurriculumVersion(
     // at all. Null while they have no approved hours.
     val fit: Double? = null,
 ) {
-    // The version as students read it — "2024.1" for the semester code
-    // "20241". Anything not shaped like a semester code shows verbatim.
+    // "2024.1" for the semester code "20241".
     val codeLabel: String get() = codeLabel(code)
 
     val isManualPick: Boolean get() = source == CurriculumBindingSource.Manual
@@ -142,8 +121,8 @@ data class CurriculumVersion(
     }
 }
 
-// The headline numbers. `requiredHours` is null only when no curriculum is
-// held for the course — the screen then shows hours with no denominator.
+// `requiredHours` is null only when no curriculum is held for the course —
+// the screen then shows hours with no denominator.
 data class CurriculumSummary(
     val completedHours: Int,
     val requiredHours: Int?,
@@ -175,12 +154,10 @@ data class CurriculumSummary(
     }
 }
 
-// One hour-type bucket ("natureza") with the student's progress against it.
 data class CurriculumRequirementProgress(
     // Stable slug, e.g. "nucleo-comum".
     val code: String,
     val kind: CurriculumRequirementKind,
-    // The university's own pt-BR wording.
     val label: String,
     // Abbreviated for narrow rows; equals `label` when none was authored.
     val shortLabel: String,
@@ -197,7 +174,6 @@ data class CurriculumRequirementProgress(
         get() = maxOf(0, hoursRequired - hoursCompleted)
 }
 
-// One slot in the curriculum grid.
 data class CurriculumEntry(
     val code: String,
     // Arrives abbreviated and upper-case from the university system.
@@ -221,12 +197,11 @@ data class CurriculumEntry(
         get() = status != CurriculumEntryStatus.Completed && status != CurriculumEntryStatus.InProgress
 }
 
-// The entries scheduled for one período; `period == null` is the elective pool.
+// `period == null` is the elective pool.
 data class CurriculumPeriod(
     val period: Int?,
     val entries: List<CurriculumEntry>,
 ) {
-    // The pool sorts after every numbered período.
     val sortKey: Int get() = period ?: Int.MAX_VALUE
 
     val hours: Int get() = entries.sumOf { it.hours }
@@ -236,8 +211,6 @@ data class CurriculumPeriod(
     val completedCount: Int get() = count(CurriculumEntryStatus.Completed)
 }
 
-// The one payload behind the progress screen and the fluxograma, as mirrored
-// on disk.
 data class CourseProgress(
     // Null when no curriculum is held for the student's course.
     val curriculum: CurriculumVersion?,
@@ -259,14 +232,13 @@ data class CourseProgress(
 ) {
     val hasCurriculum: Boolean get() = curriculum != null
 
-    // There is a choice to make: more than one version, or none bound while
-    // some exist (the resolver refused — the student must pick by hand).
+    // None bound while some exist means the resolver refused — the student
+    // must pick by hand.
     val canPickVersion: Boolean
         get() = availableVersions.size > 1 || (curriculum == null && availableVersions.isNotEmpty())
 
-    // The version's place in the course's succession. Derived from the list:
-    // the successor of the version right behind the current one *is* the
-    // current one; further back it is not.
+    // Derived from the list: the successor of the version right behind the
+    // current one *is* the current one; further back it is not.
     fun standing(version: CurriculumVersion): CurriculumStanding {
         if (version.current) return CurriculumStanding.Current
         val successor = version.supersededBy ?: return CurriculumStanding.Unplaced
@@ -274,10 +246,8 @@ data class CourseProgress(
         return if (successorIsCurrent) CurriculumStanding.Previous else CurriculumStanding.Retired
     }
 
-    // The total is known but the per-requirement split didn't come back.
     val hasBreakdown: Boolean get() = requirements.isNotEmpty()
 
-    // Numbered períodos only — what the rail, map and grid lay out.
     val scheduledPeriods: List<CurriculumPeriod> get() = periods.filter { it.period != null }
 
     val electivePool: CurriculumPeriod?
@@ -289,7 +259,6 @@ data class CourseProgress(
         entries.associateBy { it.code }
     }
 
-    // Every entry that lists a given code as a prerequisite, keyed by that code.
     private val unlocksByCode: Map<String, List<String>> by lazy {
         val result = mutableMapOf<String, MutableList<String>>()
         entries.forEach { entry ->
@@ -304,15 +273,12 @@ data class CourseProgress(
 
     fun period(number: Int): CurriculumPeriod? = periods.firstOrNull { it.period == number }
 
-    // The período the fluxograma opens on: the student's own, else the first.
     val landingPeriod: Int
         get() = currentPeriod ?: scheduledPeriods.firstOrNull()?.period ?: 1
 
-    // Entries that list `code` as a prerequisite — what completing it unlocks.
     fun unlocks(code: String): List<CurriculumEntry> = unlocksByCode[code].orEmpty().mapNotNull(::entry)
 
-    // Disciplines to be taken alongside `code` — its own list plus every entry
-    // that names it, since the relation is symmetric in practice but upstream
+    // Merges both sides: the relation is symmetric in practice but upstream
     // only ever writes one side.
     fun corequisites(code: String): List<CurriculumEntry> {
         val seen = mutableSetOf(code)
@@ -326,30 +292,22 @@ data class CourseProgress(
         return result
     }
 
-    // The prerequisite chain through `code`, both ways: everything it depends
-    // on (transitively) and everything it eventually unlocks. Always contains
-    // `code` itself.
     fun trail(code: String): Set<String> = upstream(code) + downstream(code) + code
 
-    // Everything `code` transitively depends on — what must be done first.
     fun upstream(code: String): Set<String> = reach(code) { entriesByCode[it]?.prerequisites.orEmpty() }
 
-    // Everything `code` transitively unlocks — what it eventually opens.
     fun downstream(code: String): Set<String> = reach(code) { unlocksByCode[it].orEmpty() }
 
-    // The chain entries in reading order: by período, then code.
     fun chainEntries(codes: Set<String>): List<CurriculumEntry> =
         codes.mapNotNull(::entry).sortedWith(
             compareBy({ it.period ?: Int.MAX_VALUE }, { it.code }),
         )
 
-    // The requirement label for an entry, when the bucket is known.
     fun requirementLabel(entry: CurriculumEntry): String? {
         val code = entry.requirementCode ?: return null
         return requirements.firstOrNull { it.code == code }?.shortLabel
     }
 
-    // Transitive closure from `code` along `next`, excluding `code` itself.
     private fun reach(
         code: String,
         next: (String) -> List<String>,

@@ -45,11 +45,6 @@ import dev.forcetower.unes.ui.feature.schedule.durationMin
 import dev.forcetower.unes.ui.feature.schedule.formatShortDayMonth
 import dev.forcetower.unes.ui.feature.schedule.formatShortDayName
 
-// M3 detail sheet for a grid block / agenda row tap (dc `ScheduleGridScreen`
-// sheet): code chip + weekday caption, the discipline name, a tonal list of
-// Horário / Local / Professor (+ Conteúdo when the lecture has a subject),
-// and the "Ver disciplina" + "Fechar" button pair — everything tinted with
-// the discipline hue.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ScheduleGridSheet(

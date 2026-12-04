@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The semester progress strip: one block per week, the current one pulsing.
 struct MeSemesterWidget: View {
     var progress: SemesterProgress
 

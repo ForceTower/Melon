@@ -1,8 +1,6 @@
 import Foundation
 
-/// Display strings for the Horário screen.
 enum ScheduleFormat {
-    /// Monday-first weekday names for the day section header.
     static var dayNames: [String] {
         [
             .localized(.scheduleWeekdayMonday),
@@ -15,7 +13,6 @@ enum ScheduleFormat {
         ]
     }
 
-    /// Single-letter column labels for the week strip.
     static var dayLetters: [String] {
         [
             .localized(.scheduleWeekdayMondayLetter),
@@ -33,7 +30,7 @@ enum ScheduleFormat {
         String(format: "%02d:%02d", minutes / 60, minutes % 60)
     }
 
-    /// "1h40" / "2h" / "45min" — durations, gaps, and countdowns.
+    /// "1h40" / "2h" / "45min".
     static func durationLabel(_ minutes: Int) -> String {
         guard minutes >= 60 else { return "\(minutes)min" }
         let remainder = minutes % 60

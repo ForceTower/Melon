@@ -1,11 +1,7 @@
 import SwiftUI
 
-/// The Materiais entry point on Discipline Detail: a dark mesh card carrying
-/// the discipline's shelf count (or the contribution pitch when empty) that
-/// pushes the discipline's materials list.
 struct MaterialsEntryCard: View {
     var discipline: MaterialsDiscipline
-    /// The host screen's discipline tint, washing over the mesh.
     var color: Color
     var onTap: () -> Void
 

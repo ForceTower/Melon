@@ -62,16 +62,6 @@ import dev.forcetower.unes.ui.feature.messages.components.FilterChipRow
 import dev.forcetower.unes.ui.feature.messages.components.MessageRow
 import java.time.LocalDateTime
 
-// Messages ("Mensagens") inbox — 2026 redesign (dc project `UNES Mensagens -
-// Android`): M3 large-style app bar with the unread/total sub-line, the
-// tonal unread hero (big count, per-category segmented bar + legend, and the
-// mark-all-read tonal button), M3 filter chips, and the date-bucketed list of
-// tonal-avatar rows. Tapping a row pushes `MessageDetail` onto the Messages
-// tab's back stack (see `ConnectedNavigator`).
-//
-// Driven by `MessagesViewModel`, which subscribes to the inbox flow; the
-// per-message detail flow is started by `MessageDetailRoute` on composition
-// and torn down on dispose.
 @Composable
 internal fun MessagesScreen(
     onOpen: (id: String, seed: KmpMessageFeedItem) -> Unit,
@@ -119,8 +109,6 @@ private fun MessagesInbox(
         }
     }
 
-    // The title header stays pinned (matching iOS); the hero, chips, and the
-    // bucketed list scroll beneath it.
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -192,8 +180,6 @@ private fun MessagesInbox(
     }
 }
 
-// ══════════ Large app bar ══════════
-
 @Composable
 private fun Header(
     unreadCount: Int,
@@ -251,8 +237,6 @@ private fun Dot() {
             .background(MaterialTheme.colorScheme.outlineVariant),
     )
 }
-
-// ══════════ Unread tonal hero ══════════
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -446,8 +430,6 @@ private fun MarkAllReadButton(
         )
     }
 }
-
-// ══════════ Date buckets ══════════
 
 @Composable
 private fun BucketHeader(

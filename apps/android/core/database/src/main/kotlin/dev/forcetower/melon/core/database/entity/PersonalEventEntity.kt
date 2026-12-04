@@ -4,14 +4,12 @@ import androidx.room3.Entity
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
 
-// Calendar entries the student created themselves. The only table here with no
-// upstream counterpart — sync never writes it and never clears it, so the
-// wholesale replace `CalendarEventDao` does for the academic feed must not
-// reach these rows.
+// The only table here with no upstream counterpart — sync never writes it and
+// never clears it, so the wholesale replace `CalendarEventDao` does for the
+// academic feed must not reach these rows.
 //
-// `start`/`end` are `YYYY-MM-DD` like the academic feed, so both sort lexically
-// and parse the same way at the use-case boundary. The discipline columns are
-// denormalized on purpose: the picker only offers currently enrolled
+// `start`/`end` are `YYYY-MM-DD` like the academic feed. The discipline columns
+// are denormalized on purpose: the picker only offers currently enrolled
 // disciplines, and the chip has to keep reading right once that semester rolls
 // over.
 @Entity(

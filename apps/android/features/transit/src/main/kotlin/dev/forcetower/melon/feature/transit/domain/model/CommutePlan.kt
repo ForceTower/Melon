@@ -1,7 +1,5 @@
 package dev.forcetower.melon.feature.transit.domain.model
 
-// One saved direction of "Meu trajeto": where the student boards and which
-// lines they actually take there.
 data class CommuteLeg(
     val stopId: String,
     val stopName: String,
@@ -11,8 +9,6 @@ data class CommuteLeg(
     val walkMinutes: Int,
 )
 
-// The student's saved commute. The server owns it (`api/transit/plan`); the
-// device mirrors whatever the server last answered.
 data class CommutePlan(
     val toCampus: CommuteLeg? = null,
     val fromCampus: CommuteLeg? = null,

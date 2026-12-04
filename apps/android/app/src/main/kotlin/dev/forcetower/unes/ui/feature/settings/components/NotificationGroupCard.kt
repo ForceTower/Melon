@@ -34,10 +34,6 @@ import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 
-// One notification group (Mensagens, Notas, or Aulas) as an M3 item-group
-// card (dc `SettingsScreen` notificações): tinted header strip with the
-// "n/3 ativas" counter chip — accent-tonal when every toggle is on — and one
-// switch row per notification kind.
 @Composable
 internal fun NotificationGroupCard(
     title: String,
@@ -168,8 +164,7 @@ internal fun NotificationToggleRow(
     }
 }
 
-// Native M3 switch with the spec's check-in-thumb affordance when on. The
-// thumb stays white in both themes (`fixed.onHero`) so the accent check
+// The thumb stays white in both themes (`fixed.onHero`) so the accent check
 // reads against it.
 @Composable
 private fun NotificationSwitch(

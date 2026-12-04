@@ -21,11 +21,7 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.http.isSuccess
 import javax.inject.Inject
 
-// `api/library/*` — the Pergamum catalogue. All reads are live (nothing
-// mirrors into the local DB). Search answers fast from the catalogue; the
-// per-work availability consultation is slower and degrades to a state, not
-// an error. Mirrors iOS `LibraryRepository+Live.swift`, which defined the
-// contract client-first.
+// All reads are live (nothing mirrors into the local DB).
 internal class LibraryService @Inject constructor(
     private val client: HttpClient,
 ) {

@@ -6,10 +6,6 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.time.Instant
 
-// The UEFS bus lines as the backend's collector sees them (`api/transit/*`).
-// Mirrors iOS `Transit.swift`; `wire` values are the strings the API speaks.
-
-// `ToCampus` is "Chegar na UEFS"; `FromCampus` is "Sair da UEFS".
 enum class TransitDirection(
     val wire: String,
 ) {
@@ -80,14 +76,11 @@ data class TransitNetwork(
         direction: TransitDirection,
     ): TransitRoute? = routes.firstOrNull { it.lineNumber == line && it.direction == direction }
 
-    // Lines whose route in `direction` stops at `stopId`, in catalog order.
     fun linesServing(
         stopId: String,
         direction: TransitDirection,
     ): List<String> = lines.map { it.number }.filter { number -> route(number, direction)?.indexOf(stopId) != null }
 
-    // Where a student can board towards `direction`: every stop before the
-    // campus on the way in, deduplicated across lines and kept in route order.
     fun boardingStops(direction: TransitDirection): List<TransitStop> {
         val seen = mutableSetOf<String>()
         val stops = mutableListOf<TransitStop>()
@@ -103,7 +96,6 @@ data class TransitNetwork(
         return stops
     }
 
-    // The stop every line leaves the campus from.
     val campusDepartureStop: TransitStop?
         get() = boardingStops(TransitDirection.FromCampus).firstOrNull()
 }
@@ -173,7 +165,6 @@ data class TransitArrival(
     val missing: Boolean = false,
     val basis: TransitEstimateBasis? = null,
 ) {
-    // Ran on fewer than four of every five comparable days.
     val isFlaky: Boolean
         get() {
             val ran = ranDays ?: return false

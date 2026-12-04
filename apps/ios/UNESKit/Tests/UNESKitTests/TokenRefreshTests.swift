@@ -4,7 +4,6 @@ import Testing
 
 @testable import UNESKit
 
-/// Covers the 401 → `api/auth/token/refresh` → retry path in `APIClient.live`.
 /// Serialized because the stub transport hangs its handler off shared state.
 @Suite(.serialized)
 struct TokenRefreshTests {
@@ -27,8 +26,6 @@ struct TokenRefreshTests {
         )
     }
 
-    /// 401s anything bearing `expired`, 200s anything bearing `rotated`, and
-    /// answers the refresh with whatever `refresh` returns.
     private static func route(
         log: StubURLProtocol.Log,
         refresh: @escaping @Sendable () -> (Int, Data)
@@ -66,7 +63,6 @@ struct TokenRefreshTests {
         }
 
         #expect(log.refreshCount == 1)
-        // Both halves rotate, and the user carries over from the old session.
         #expect(store.current()?.accessToken == "rotated")
         #expect(store.current()?.refreshToken == "next")
         #expect(store.current()?.user.id == "u1")
@@ -291,10 +287,7 @@ private final class HeldResponse: Sendable {
 
 // MARK: - Stub transport
 
-/// Answers every request from a closure so `APIClient.live` can be driven
-/// end to end, including its retry.
 final class StubURLProtocol: URLProtocol {
-    /// Counts the requests the client actually put on the wire.
     final class Log: Sendable {
         private let paths = LockIsolated<[String]>([])
 

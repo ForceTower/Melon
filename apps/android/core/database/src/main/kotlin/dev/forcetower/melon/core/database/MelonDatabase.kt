@@ -85,22 +85,9 @@ import dev.forcetower.melon.core.database.entity.UserSettingsEntity
         CurriculumPrerequisiteEntity::class,
     ],
     version = 17,
-    // Adding `PersonalEvent` is purely additive, so Room can generate the
+    // Each of these versions is purely additive, so Room can generate the
     // migration from the exported schemas — the student's own entries survive
     // the upgrade instead of falling through to the destructive fallback.
-    // v10 adds the nullable Semester.dirtyAt/appliedDirtyAt staleness
-    // columns, additive as well. v11 adds the nullable User.alternateName
-    // profile-customization column. v12 adds the nullable Message.authorName
-    // (the admin behind an app message). v13 adds the five curriculum-mirror
-    // tables behind "Progresso do curso" — new tables only, so the student's
-    // synced payloads survive the upgrade. v14 turns `Curriculum` into the
-    // list of every version of the course (picker columns with defaults) and
-    // adds `CurriculumProgress.approvedHours` — additive; the next refresh
-    // fills the new columns in. v15 adds the manual-completion columns,
-    // defaulted as well. v16 adds the nullable PersonalEvent.completedAt
-    // checklist column; existing entries stay pending. v17 adds
-    // MessageState.starPending, defaulted to acknowledged so existing stars
-    // follow the server again.
     autoMigrations = [
         AutoMigration(from = 8, to = 9),
         AutoMigration(from = 9, to = 10),

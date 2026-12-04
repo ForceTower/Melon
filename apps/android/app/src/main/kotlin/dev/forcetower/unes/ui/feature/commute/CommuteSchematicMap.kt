@@ -35,9 +35,8 @@ import dev.forcetower.unes.designsystem.theme.melon
 import kotlin.math.cos
 import kotlin.math.hypot
 
-// The design's "mapa esquemático": a quiet street grid with the real
-// coordinates projected into the box, so the route, the stops and the buses
-// keep their true shape without a map SDK or a key. Equirectangular
+// Real coordinates are projected into the box, so the route, the stops and the
+// buses keep their true shape without a map SDK or a key. Equirectangular
 // projection is plenty at city scale; latitude is scaled by cos(lat) so a
 // kilometre reads the same on both axes.
 internal data class SchematicStop(
@@ -181,7 +180,6 @@ internal fun CommuteSchematicMap(
     }
 }
 
-// The quiet grid behind every schematic: gently bowed avenues and a few blocks.
 private fun DrawScope.drawStreets(
     grid: Color,
     block: Color,
@@ -222,8 +220,6 @@ private fun DrawScope.drawStreets(
     }
 }
 
-// The bounding box of everything drawn, padded, mapped onto the canvas while
-// keeping one scale for both axes.
 internal class SchematicFrame private constructor(
     private val minLat: Double,
     private val maxLat: Double,

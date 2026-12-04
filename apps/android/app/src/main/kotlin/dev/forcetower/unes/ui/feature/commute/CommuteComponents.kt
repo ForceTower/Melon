@@ -71,14 +71,8 @@ import kotlin.time.Clock
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 
-// The vocabulary every Meu trajeto screen shares (iOS `CommuteComponents`):
-// the line badge, the state chip, the freshness stamp, the big estimate, the
-// straight route line, the card plate and the section header.
-
 // Tabular figures so a ticking estimate doesn't jitter.
 private const val TABULAR = "tnum"
-
-// ───────── Line badge ─────────
 
 internal enum class TransitBadgeSize { Small, Regular, Large }
 
@@ -126,8 +120,6 @@ private data class BadgeMetrics(
     val height: Dp,
     val radius: Dp,
 )
-
-// ───────── State chip ─────────
 
 // Every state carries a symbol and a label; color only reinforces it.
 internal enum class TransitChipKind { Live, Waiting, Historical, Stale, Flaky }
@@ -221,7 +213,6 @@ private fun ChipSymbol(
         TransitChipKind.Stale -> Icons.Filled.SensorsOff
         TransitChipKind.Flaky -> Icons.AutoMirrored.Outlined.HelpOutline
     }
-    // The live symbol pulses, like the iOS `.symbolEffect(.pulse)`.
     val alpha = if (kind == TransitChipKind.Live) {
         val transition = rememberInfiniteTransition(label = "chip-pulse")
         val pulse by transition.animateFloat(
@@ -260,9 +251,6 @@ private fun Modifier.dashedBorder(color: Color): Modifier =
         )
     }
 
-// ───────── Freshness ─────────
-
-// How long ago the bus last reported a new position.
 @Composable
 internal fun TransitFreshness(
     fixAt: Instant,
@@ -312,9 +300,6 @@ internal fun TransitFreshness(
     }
 }
 
-// ───────── Estimate ─────────
-
-// The number that matters. Approximate times get a smaller, dimmer "~".
 @Composable
 internal fun TransitEstimateText(
     estimate: CommuteEstimate,
@@ -363,10 +348,6 @@ internal fun TransitEstimateText(
     }
 }
 
-// ───────── Route progress ─────────
-
-// The route as a straight line from its origin to the end, the bus on it and
-// the student's stop ringed.
 @Composable
 internal fun TransitRouteProgress(
     stopNames: List<String>,
@@ -454,9 +435,8 @@ internal fun TransitRouteProgress(
     }
 }
 
-// Places the three labels (yours, the origin, the end) at their real x along
-// the track. The origin and end labels are dropped whenever they would
-// overlap yours, which keeps a stop near the campus readable.
+// The origin and end labels are dropped whenever they would overlap yours,
+// which keeps a stop near the campus readable.
 @Composable
 private fun RouteLabels(
     first: String?,
@@ -514,9 +494,6 @@ private fun BusMarker(
     }
 }
 
-// ───────── Containers ─────────
-
-// The card: hairline border, 20dp corners, on the card surface.
 @Composable
 internal fun Modifier.commuteCard(): Modifier {
     val shape = RoundedCornerShape(20.dp)
@@ -569,7 +546,6 @@ internal fun CommuteSectionHeader(
     }
 }
 
-// A short stop name for the route line's end labels.
 @Composable
 internal fun transitShortName(
     stop: TransitStop,

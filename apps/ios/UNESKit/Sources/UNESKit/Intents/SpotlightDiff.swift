@@ -1,8 +1,6 @@
 import CryptoKit
 import Foundation
 
-/// What one projection emission changes in the index — a pure function of
-/// (ledger, snapshot); no file or index I/O in here.
 struct SpotlightDiff: Equatable, Sendable {
     var disciplinesToIndex: [SpotlightDiscipline] = []
     var disciplineIdsToDelete: [String] = []
@@ -16,7 +14,6 @@ struct SpotlightDiff: Equatable, Sendable {
     var sessionIdsToDelete: [String] = []
     var personalEventsToIndex: [SpotlightPersonalEvent] = []
     var personalEventIdsToDelete: [String] = []
-    /// The mirror was wiped while the index still has entries.
     var wipeAll = false
 
     var isEmpty: Bool {
@@ -44,8 +41,7 @@ struct SpotlightDiff: Equatable, Sendable {
         return diff
     }
 
-    /// Items whose digest changed (or are new), and ledger ids no longer
-    /// projected — sorted so the diff is deterministic.
+    /// Ledger ids no longer projected are sorted so the diff is deterministic.
     private static func delta<Item: Encodable & Identifiable>(
         _ digests: [String: String],
         _ items: [Item]
@@ -62,35 +58,18 @@ struct SpotlightDiff: Equatable, Sendable {
     }
 }
 
-/// id → stable content digest of everything ever indexed, persisted (as the
-/// mirror's `spotlightLedger` table, behind `MirrorStore`) so app launches
-/// are delta-only: the launch emission diffs against what previous runs
-/// indexed instead of re-sending the whole mirror to the index.
+/// Persisted so app launches are delta-only: the launch emission diffs
+/// against what previous runs indexed instead of re-sending the whole
+/// mirror to the index.
 struct SpotlightIndexLedger: Equatable, Codable, Sendable {
     /// Bump when the app target's projection → index-item mapping changes:
     /// digests only cover projected content, so a mapping change must force
     /// a wipe + full re-index of otherwise-unchanged items.
-    /// 3: messages became classic searchable items (entity-created items
-    /// never full-text match on their body) with bare-id identifiers.
-    /// 4: evaluations joined the index, and the ledger moved from the JSON
-    /// file into the mirror database.
-    /// 5: `deleteAll` became a true delete-all — the old domain-based wipe
-    /// never reached entity-created items, so pre-3 message entities
-    /// survived every schema wipe and lingered as stale duplicates.
-    /// 6: discipline items gained the code as a Spotlight alternate name —
-    /// an attribute-set-only change the digests can't see.
-    /// 7: Phase 4 — disciplines carry typed properties and the teacher as
-    /// an alternate name; lectures, sessions, and personal events joined;
-    /// on iOS 27 evaluations, sessions, personal events, and messages are
-    /// written as schema entities.
-    /// 8: on iOS 27 sessions became visible and messages entity-only (the
-    /// hidden twins never reached Siri AI's index) — an attribute-level
-    /// change the digests can't see.
     static let schemaVersion = 8
 
-    /// The OS major the ledger was written under. The app target picks
-    /// entity types by `#available`, so an OS upgrade changes what the
-    /// same digests map to — a mismatch is treated like a schema bump.
+    /// The app target picks entity types by `#available`, so an OS upgrade
+    /// changes what the same digests map to — a mismatch is treated like a
+    /// schema bump.
     static var currentPlatform: Int { ProcessInfo.processInfo.operatingSystemVersion.majorVersion }
 
     var version: Int = SpotlightIndexLedger.schemaVersion
@@ -146,8 +125,7 @@ struct SpotlightIndexLedger: Equatable, Codable, Sendable {
         }
     }
 
-    /// SHA-256 over the sorted-keys JSON encoding — Swift's `hashValue` is
-    /// process-seeded and can't be persisted.
+    /// Swift's `hashValue` is process-seeded and can't be persisted.
     static func digest(of value: some Encodable) -> String {
         let encoder = JSONEncoder()
         encoder.outputFormatting = .sortedKeys

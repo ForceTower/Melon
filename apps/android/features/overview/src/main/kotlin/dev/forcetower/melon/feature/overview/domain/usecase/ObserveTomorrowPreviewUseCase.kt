@@ -22,8 +22,6 @@ import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
 
-// Tomorrow's first class + how many more follow it. Feeds the hero's
-// "Dia concluído" state once every class today has wrapped.
 @OptIn(ExperimentalCoroutinesApi::class)
 class ObserveTomorrowPreviewUseCase @Inject internal constructor(
     private val clock: AppClock,

@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// The discipline card: status, what it needs and what it unlocks — the one
-/// place the prerequisite direction is spelled out. Prerequisite rows push
-/// their own card inside the sheet, so a chain like
+/// Prerequisite rows push their own card inside the sheet, so a chain like
 /// CHF299 → CHF344 → CHF345 reads with native back navigation.
 struct CurriculumEntrySheet: View {
     var progress: CourseProgress
@@ -12,9 +10,7 @@ struct CurriculumEntrySheet: View {
     var onToggleCompletion: (String) -> Void
 
     @State private var path: [String] = []
-    /// Measured content height so the sheet hugs whichever card is showing —
-    /// same pattern as `MeDocumentSheet`, including the post-presentation
-    /// re-sync (a detent write issued mid-animation is dropped).
+    /// Re-synced after presentation: a detent write issued mid-animation is dropped.
     @State private var height: CGFloat = 420
 
     var body: some View {
@@ -81,8 +77,6 @@ private struct CurriculumEntryDetail: View {
         progress.corequisites(of: entry.code)
     }
 
-    /// Prerequisites the student still owes — the ones actually holding
-    /// this discipline back.
     private var missing: [CurriculumEntry] {
         prerequisites.filter { $0.status != .completed }
     }
@@ -280,9 +274,8 @@ private struct CurriculumEntryDetail: View {
         .background(UNESColor.surface2, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
     }
 
-    /// "Depende de" / "Libera": each item carries its own status and pushes
-    /// its card. Codes with no entry in this curriculum (an equivalence, or
-    /// one not transcribed) still show as plain codes so nothing is hidden.
+    /// Codes with no entry in this curriculum (an equivalence, or one not
+    /// transcribed) still show as plain codes so nothing is hidden.
     private func relations(
         title: LocalizedStringResource,
         entries: [CurriculumEntry],

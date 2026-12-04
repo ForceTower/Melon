@@ -3,8 +3,6 @@ import SwiftUI
 // MARK: - Model
 
 enum DisciplineTasks {
-    /// The discipline's own entries: pending first, then the checked-off
-    /// ones, each by due day.
     static func tasks(for disciplineId: String, in events: [PersonalEvent]) -> [PersonalEvent] {
         events
             .filter { $0.discipline?.id == disciplineId }
@@ -15,8 +13,8 @@ enum DisciplineTasks {
     }
 }
 
-/// When a task is due, from its start day. A range that is still running
-/// reads as due today; it only turns overdue once its last day is behind.
+/// A range that is still running reads as due today; it only turns overdue
+/// once its last day is behind.
 enum DisciplineTaskDue: Equatable {
     case done
     case overdue(days: Int)
@@ -61,8 +59,6 @@ enum DisciplineTaskDue: Equatable {
 
 // MARK: - Block
 
-/// "Tarefas": the student's own entries tagged with this discipline, as a
-/// checklist. The rows are the same entries the Calendário shows.
 struct DisciplineTasksBlock: View {
     let tasks: [PersonalEvent]
     let today: Date

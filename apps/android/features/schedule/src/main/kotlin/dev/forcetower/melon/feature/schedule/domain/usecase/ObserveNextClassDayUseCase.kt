@@ -24,17 +24,9 @@ import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
 
-// First future day with at least one scheduled class in the active semester.
 // Unlike `ObserveScheduleWeekUseCase`, this looks past the current week so
-// callers (the home widget) can answer "what's next?" on
-// a Friday with no weekend classes — it'll keep scanning into next week.
-//
-// The scan walks day-by-day from tomorrow up to the semester end (capped at
-// `MAX_LOOKAHEAD_DAYS`). For each calendar day it matches against the
-// upstream day-of-week stored on each allocation, returning the first
-// populated day. Pure once you have the allocations + semester window, so
-// the heavy work happens inside `pickNextClassDay` — flow boilerplate just
-// keeps subscriptions alive across the ticker.
+// callers (the home widget) can answer "what's next?" on a Friday with no
+// weekend classes.
 @OptIn(ExperimentalCoroutinesApi::class)
 class ObserveNextClassDayUseCase @Inject internal constructor(
     private val clock: AppClock,

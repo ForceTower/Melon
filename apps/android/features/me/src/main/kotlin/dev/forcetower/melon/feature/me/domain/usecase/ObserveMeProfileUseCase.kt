@@ -32,12 +32,8 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.toLocalDateTime
 
-// One flow for the entire "Eu" hero + semester strip. Base slice (user,
-// student, semesters, enrollments, grades) is broad because CR/crDelta need
-// per-semester grade rollups across history. When an active semester exists
-// we flatMap into the two additional semester-scoped flows
-// (hours progress + next evaluation); otherwise we still emit a profile so
-// the header can render without semester context.
+// The base slice is broad because CR/crDelta need per-semester grade rollups
+// across history.
 @OptIn(ExperimentalCoroutinesApi::class)
 class ObserveMeProfileUseCase @Inject internal constructor(
     private val clock: AppClock,
@@ -131,9 +127,7 @@ class ObserveMeProfileUseCase @Inject internal constructor(
         )
     }
 
-    // "Campus · Módulo" where the student's classes most often meet — modal
-    // value per part, ties broken by name so the label is stable across
-    // emissions. Mirrors iOS `campusLabel` (SemesterSnapshot+Me.swift).
+    // Ties broken by name so the label is stable across emissions.
     private fun campusLabel(allocations: List<SemesterAllocationRow>): String? {
         val campus = modeOf(allocations.mapNotNull { it.spaceCampus?.trim()?.ifEmpty { null } })
         val modulo = modeOf(allocations.mapNotNull { it.spaceModulo?.trim()?.ifEmpty { null } })
@@ -148,9 +142,8 @@ class ObserveMeProfileUseCase @Inject internal constructor(
             .minWithOrNull(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
             ?.key
 
-    // 100 − missed/hours, gated on at least one lecture having happened
-    // (`completedHours > 0`) so a fresh semester doesn't open at a
-    // meaningless 100%. Mirrors iOS `attendanceSummary`.
+    // Gated on at least one lecture having happened so a fresh semester
+    // doesn't open at a meaningless 100%.
     private fun attendancePercent(
         attendance: AttendanceSummaryRow?,
         hours: SemesterHoursProgressRow?,
@@ -161,8 +154,7 @@ class ObserveMeProfileUseCase @Inject internal constructor(
         return ((1 - missedShare) * 100).roundToInt().coerceIn(0, 100)
     }
 
-    // 1-based position of the active semester among enrolled semesters. When
-    // the active semester has no enrollments yet (enrollment window), it
+    // When the active semester has no enrollments yet (enrollment window), it
     // still counts as the next one after the enrolled history. Extra terms
     // ("20252E") extend the regular semester before them, so they never
     // take a position of their own.
@@ -282,8 +274,7 @@ class ObserveMeProfileUseCase @Inject internal constructor(
     )
 }
 
-// Same active-semester rule as ObserveDisciplinesUseCase — today inside
-// [startDate, endDate]; otherwise fall back to the most recently started.
+// Same active-semester rule as ObserveDisciplinesUseCase.
 private fun pickActiveSemester(
     all: List<SemesterEntity>,
     todayIso: String,

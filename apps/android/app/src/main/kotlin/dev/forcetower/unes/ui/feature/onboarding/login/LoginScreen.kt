@@ -130,7 +130,6 @@ private fun LoginContent(
             .fillMaxSize()
             .background(pageBg),
     ) {
-        // Soft mesh crown behind the title — fades into the page background.
         Box(
             Modifier
                 .fillMaxWidth()
@@ -362,7 +361,7 @@ private fun LoginContent(
             )
         }
 
-        // Back chip — drawn last so it sits above the scrollable column.
+        // Drawn last so it sits above the scrollable column.
         Box(
             Modifier
                 .padding(top = 54.dp, start = 16.dp)
@@ -392,8 +391,6 @@ private fun LoginContent(
     }
 }
 
-// M3 filled text field per the dc spec: surface-2 plate, 14dp radius, static
-// mini-label, leading icon, and a 2dp accent underline that lights on focus.
 // The stock M3 TextField animates its label between two positions, which the
 // design deliberately doesn't do — hence the thin custom row.
 @Composable

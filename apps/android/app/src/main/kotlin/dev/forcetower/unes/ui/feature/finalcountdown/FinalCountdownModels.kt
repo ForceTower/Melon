@@ -2,10 +2,6 @@ package dev.forcetower.unes.ui.feature.finalcountdown
 
 import java.util.UUID
 
-// Mirrors iOS `FCRow` / `FCVerdict*` (UNESKit Features/FinalCountdown).
-// One evaluation row in the calculator. `scoreText` is what the student typed
-// (comma decimal); `score` is the parsed value, null while the grade hasn't
-// happened yet — a blank row means "still to come".
 internal data class FCRow(
     val id: String = UUID.randomUUID().toString(),
     val label: String,
@@ -16,8 +12,6 @@ internal data class FCRow(
         get() = scoreText.replace(',', '.').toDoubleOrNull()?.coerceIn(0.0, 10.0)
 
     companion object {
-        // Keep digits plus a single comma, cap at 5 chars and value 10 — same
-        // rules as iOS `FCRow.sanitizeScoreText`.
         fun sanitizeScoreText(raw: String): String {
             var sawComma = false
             val cleaned = buildString {
@@ -35,8 +29,6 @@ internal data class FCRow(
             return if (value > 10.0) "10" else cleaned
         }
 
-        // Seed text for a released grade — trailing zeros dropped, comma
-        // decimal ("8,3", "7"). Blank for unreleased grades.
         fun text(value: Double?): String {
             if (value == null) return ""
             val asLong = value.toLong()
@@ -50,8 +42,6 @@ internal data class FCRow(
     }
 }
 
-// The eight outcomes the calculator surfaces, plus `Empty` when there's not
-// enough data to compute anything yet. Mirrors iOS `FCVerdictKind`.
 internal enum class FCVerdictKind {
     Passed,
     OnTrack,
@@ -75,8 +65,6 @@ internal data class FCVerdict(
     val need: Double? = null,
 )
 
-// Verdict → hero mesh family. Resolved to `MaterialTheme.melon.verdict.*`
-// palettes at the call site (no hex literals in feature code).
 internal enum class FCVerdictFamily { Passed, Track, Warn, Ember, Lost }
 
 internal val FCVerdictKind.family: FCVerdictFamily
@@ -91,9 +79,6 @@ internal val FCVerdictKind.family: FCVerdictFamily
         FCVerdictKind.Impossible, FCVerdictKind.Failed -> FCVerdictFamily.Lost
     }
 
-// One pickable discipline in the "Trocar disciplina" sheet, plus the grades
-// used to seed the calculator rows. `null` discipline in the UI state is
-// "modo livre" — hypotheticals with no discipline attached.
 internal data class FCDiscipline(
     val offerId: String,
     val code: String,

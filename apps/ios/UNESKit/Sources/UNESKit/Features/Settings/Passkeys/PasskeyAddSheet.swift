@@ -1,8 +1,7 @@
 import SwiftUI
 
-/// The create bottom sheet: pick where the passkey lives, then "Continuar"
-/// hands off to the system passkey sheet (Face ID / key tap). We never draw
-/// that step — we just reflect its outcome as the success state.
+/// "Continuar" hands off to the system passkey sheet (Face ID / key tap). We
+/// never draw that step — we just reflect its outcome as the success state.
 struct PasskeyAddSheet: View {
     var accountName: String
     var avatarInitial: String

@@ -3,9 +3,8 @@ import Testing
 
 @testable import UNESKit
 
-/// `contracts/v1/disciplines.json`, the semesters behind the Android
-/// Disciplines journeys. Its past semester's Probabilidade was taken as a 60h
-/// offer, while the catalog row carries the 75h synced later.
+/// Its past semester's Probabilidade was taken as a 60h offer, while the
+/// catalog row carries the 75h synced later.
 private struct DisciplinesContract {
     let current: SemesterPayloadDTO
     let past: SemesterPayloadDTO

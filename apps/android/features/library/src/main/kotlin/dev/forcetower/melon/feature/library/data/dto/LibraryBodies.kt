@@ -19,8 +19,7 @@ import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.serialization.Serializable
 
-// Wire bodies for `api/library/*`. Field names/optionality mirror the iOS
-// DTOs in `LibraryRepository+Live.swift` — that file defined the contract
+// The iOS DTOs in `LibraryRepository+Live.swift` defined this contract
 // client-first, so both platforms must decode the same shapes.
 
 @Serializable

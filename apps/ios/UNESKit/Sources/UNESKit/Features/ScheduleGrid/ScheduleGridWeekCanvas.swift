@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// SEG/TER/… column labels with the day-of-month beneath, today's circled in
-/// the accent. Shares the canvas's rail inset so columns line up.
+/// Shares the canvas's rail inset so columns line up.
 struct ScheduleGridDayHeader: View {
     let days: [ScheduleDay]
     let layout: ScheduleGridLayout
@@ -39,9 +38,6 @@ struct ScheduleGridDayHeader: View {
     }
 }
 
-/// The proportional week canvas: hour rail with a dashed edge, hairlines,
-/// one column per visible day with tinted class blocks, and the red now line
-/// threading across today.
 struct ScheduleGridWeekCanvas: View {
     let days: [ScheduleDay]
     let layout: ScheduleGridLayout
@@ -133,8 +129,6 @@ struct ScheduleGridWeekCanvas: View {
         }
     }
 
-    /// Blocks pop in left to right, morning before afternoon — the design's
-    /// staggered cascade.
     private func entranceDelay(for scheduleClass: ScheduleClass, position: Int) -> Double {
         let dayProgress = Double(scheduleClass.startMinute - layout.startHour * 60)
             / Double((layout.endHour - layout.startHour) * 60)
@@ -161,8 +155,6 @@ struct ScheduleGridWeekCanvas: View {
     }
 }
 
-/// One tinted class block. Fills with the discipline color while running,
-/// fades once done; content lines appear as the block gets taller.
 private struct ScheduleGridEventBlock: View {
     let scheduleClass: ScheduleClass
     let state: ScheduleClassState

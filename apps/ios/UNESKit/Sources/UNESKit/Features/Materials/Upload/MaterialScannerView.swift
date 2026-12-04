@@ -3,7 +3,6 @@ import SwiftUI
 import UIKit
 import VisionKit
 
-/// The system document scanner, flattening the captured pages into one PDF.
 struct MaterialScannerView: UIViewControllerRepresentable {
     var onComplete: (MaterialPickedFile) -> Void
     var onCancel: () -> Void
@@ -71,7 +70,6 @@ struct MaterialScannerView: UIViewControllerRepresentable {
             onFail()
         }
 
-        /// One PDF page per captured sheet, at the capture's pixel size.
         private static func pdf(from pages: [UIImage]) -> Data {
             let bounds = CGRect(origin: .zero, size: pages[0].size)
             let renderer = UIGraphicsPDFRenderer(bounds: bounds)

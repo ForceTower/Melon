@@ -3,8 +3,7 @@ import Foundation
 
 // MARK: - Data model
 
-/// A monochrome sprite. Rows use `#` for lit pixels so the generated data
-/// file reads as pixel art.
+/// Rows use `#` for lit pixels so the generated data file reads as pixel art.
 struct SI2Sprite: Sendable {
     let width: Int
     let height: Int
@@ -17,8 +16,8 @@ struct SI2Sprite: Sendable {
     }
 }
 
-/// An enemy definition (`data/enemies/*.dat`). `lives == 127` marks the
-/// bonus-weapon carrier; crashing into it re-arms the player instead of hurting.
+/// `lives == 127` marks the bonus-weapon carrier; crashing into it re-arms
+/// the player instead of hurting.
 struct SI2EnemyType: Sendable {
     let model: Int
     let animCount: Int
@@ -32,7 +31,6 @@ struct SI2EnemyType: Sendable {
     let bottomBound: Int
 }
 
-/// One spawn entry of a level (`data/levels/*.dat`).
 struct SI2Spawn: Sendable {
     let x: Int
     let y: Int
@@ -42,11 +40,6 @@ struct SI2Spawn: Sendable {
 
 // MARK: - Game
 
-/// Faithful Swift port of the original Space Impact II game loop (main.c,
-/// enemies.c, shotlist.c, scenery.c), running the real levels on the real
-/// 84×48 LCD, with the watch control scheme from the v2-alt-mix design:
-/// the digital crown flies the ship, the standard cannon auto-fires, and a
-/// tap spends the bonus weapon (the original's Ctrl: missile / beam / wall).
 struct SI2Game {
     static let screenWidth = 84
     static let screenHeight = 48
@@ -118,7 +111,7 @@ struct SI2Game {
         let upper: Bool
     }
 
-    /// Per-level scenery bands (scenery.c ScData); level 0 flies in open space.
+    /// Level 0 flies in open space.
     private static let scenery: [ScenerySet?] = [
         nil,
         ScenerySet(firstObject: 0, count: 2, upper: false),
@@ -142,7 +135,6 @@ struct SI2Game {
     private(set) var inverted = false
     /// Bumped whenever the game repositions the ship, so the crown can re-sync.
     private(set) var shipResets = 0
-    /// Haptic-worthy moments since the last drain.
     private(set) var events: [Event] = []
 
     private var shots: [Shot] = []
@@ -160,7 +152,6 @@ struct SI2Game {
         self.best = best
     }
 
-    /// The level boss while it's alive and on screen — drives the HUD bar.
     var boss: ActiveEnemy? {
         guard let bossId else { return nil }
         guard let boss = enemies.first(where: { $0.id == bossId }),
@@ -180,7 +171,6 @@ struct SI2Game {
 
     // MARK: Input
 
-    /// Tap: skip the intro, restart after game over, or fire the bonus weapon.
     mutating func tap() {
         switch phase {
         case .intro:
@@ -201,8 +191,7 @@ struct SI2Game {
         }
     }
 
-    /// Crown: place the ship at an absolute height (clamped like the design's
-    /// `moveShip`; the tick re-clamps into the level's playable band).
+    /// The tick re-clamps into the level's playable band.
     mutating func setShipY(_ y: Int) {
         guard acceptsShipInput else { return }
         player.y = min(max(y, 0), Self.screenHeight - 1)
@@ -400,7 +389,6 @@ struct SI2Game {
             }
             shots[index] = shot
         }
-        // Opposing shots damage each other on contact.
         for index in shots.indices where !shots[index].dead {
             for otherIndex in shots.indices {
                 guard otherIndex != index, !shots[otherIndex].dead else { continue }

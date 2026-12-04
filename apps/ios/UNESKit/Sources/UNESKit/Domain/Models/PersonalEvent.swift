@@ -1,8 +1,7 @@
 import Foundation
 
-/// An entry the student created themselves. Personal events never leave the
-/// device — they live in the local mirror and share the Calendário timeline
-/// with the institutional feed from SAGRES.
+/// Personal events never leave the device — they live in the local mirror and
+/// share the Calendário timeline with the institutional feed from SAGRES.
 struct PersonalEvent: Equatable, Sendable, Identifiable {
     let id: String
     var title: String

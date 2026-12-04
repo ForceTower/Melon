@@ -146,11 +146,11 @@ struct MessagesView: View {
 
     private struct MessageBucketGroup {
         var bucket: MessageBucket
-        /// The rows actually rendered — the newest slice of the bucket once
-        /// the reveal limit is spread across sections.
+        /// The newest slice of the bucket once the reveal limit is spread
+        /// across sections.
         var messages: [MessageItem]
-        /// Everything the bucket holds under the active filter; the header
-        /// count, so revealing more never changes the numbers.
+        /// Everything the bucket holds under the active filter, so revealing
+        /// more never changes the header count.
         var totalCount: Int
     }
 
@@ -222,7 +222,6 @@ struct MessagesView: View {
         .frame(maxHeight: .infinity)
     }
 
-    /// Faint warm mesh washing down from behind the large title.
     private var ambientWash: some View {
         MeshView(variant: .warm, intensity: 0.5)
             .frame(height: 300)

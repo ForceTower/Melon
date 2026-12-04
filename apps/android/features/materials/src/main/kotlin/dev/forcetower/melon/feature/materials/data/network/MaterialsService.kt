@@ -43,11 +43,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
 
-// `api/materials/*` — the collaborative study-materials shelf. All reads are
-// live (nothing mirrors into the local DB); mutations are fire-and-confirm so
-// callers can apply optimistic UI and roll back on Err. Mirrors iOS
-// `MaterialsRepository+Live.swift`, which defined the contract client-first.
-// App-scoped: an unclosed client stays a child of the shared engine's job.
+// Mutations are fire-and-confirm so callers can apply optimistic UI and roll
+// back on Err. App-scoped: an unclosed client stays a child of the shared engine's job.
 @Singleton
 internal class MaterialsService @Inject constructor(
     private val client: HttpClient,
@@ -78,9 +75,8 @@ internal class MaterialsService @Inject constructor(
             )
         }
 
-    // One material by id — the deeplink hydration path, where no shelf
-    // context exists yet. A payload with unknown enums decodes but maps to
-    // null, which collapses to Connection like any other unusable response.
+    // A payload with unknown enums decodes but maps to null, which collapses
+    // to Connection like any other unusable response.
     suspend fun material(id: String): Outcome<Material, MaterialsError> =
         when (
             val outcome = envelope<MaterialBody> {
@@ -97,7 +93,6 @@ internal class MaterialsService @Inject constructor(
         envelope<MaterialsListBody> { client.get("api/materials/saved") }
             .map { body -> body.materials.mapNotNull { it.toDomain() } }
 
-    // Returns the authoritative new count.
     suspend fun setUseful(
         materialId: String,
         useful: Boolean,
@@ -134,8 +129,7 @@ internal class MaterialsService @Inject constructor(
             }
         }
 
-    // Two hops: the API mints a short-lived presigned URL (counting the
-    // download server-side), then the bytes come straight from storage.
+    // Minting the presigned URL counts the download server-side.
     suspend fun open(materialId: String): Outcome<FetchedMaterialFile, MaterialsError> {
         val download = envelope<MaterialDownloadBody> {
             client.post("api/materials/open") {
@@ -160,9 +154,7 @@ internal class MaterialsService @Inject constructor(
         return Outcome.Ok(FetchedMaterialFile(bytes = bytes, fileName = payload.filename))
     }
 
-    // Three hops: request a presigned slot, PUT the raw bytes to it, then
-    // register the metadata. The response is the created material, always
-    // `pending` until moderation publishes it.
+    // The created material is always `pending` until moderation publishes it.
     suspend fun submit(submission: MaterialSubmission): Outcome<Material, MaterialsError> {
         val contentType = when (submission.fileKind) {
             MaterialFileKind.Pdf -> ContentType.Application.Pdf
@@ -237,10 +229,10 @@ internal class MaterialsService @Inject constructor(
         }
     }
 
-    // Unwraps the `{ ok, data }` envelope; any transport/decoding hiccup or
-    // `ok=false` collapses to Connection — the screens only distinguish
-    // "worked" from "retry". Cancellation is not a hiccup: swallowing it would
-    // hand a cancelled caller an Err to apply to whatever screen is current.
+    // Any transport/decoding hiccup or `ok=false` collapses to Connection — the
+    // screens only distinguish "worked" from "retry". Cancellation is not a
+    // hiccup: swallowing it would hand a cancelled caller an Err to apply to
+    // whatever screen is current.
     private suspend inline fun <reified T> envelope(request: () -> HttpResponse): Outcome<T, MaterialsError> {
         val response = try {
             request()
@@ -261,7 +253,6 @@ internal class MaterialsService @Inject constructor(
         return Outcome.Ok(data)
     }
 
-    // For mutations whose envelope carries no data payload.
     private suspend inline fun confirm(request: () -> HttpResponse): Outcome<Unit, MaterialsError> {
         val response = try {
             request()

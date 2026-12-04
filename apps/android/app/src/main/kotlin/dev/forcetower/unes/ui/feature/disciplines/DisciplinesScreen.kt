@@ -73,13 +73,6 @@ import java.util.Locale
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
-// "Disciplinas" tab — 2026 redesign (dc project `UNES Disciplinas - Android`):
-// M3 large-style app bar with the semester eyebrow, primary tabs
-// Atual · Histórico backed by a swipeable pager, tonal course cards with the
-// média ring on Atual, and the accumulated-performance card + semester
-// accordions (+ tap-to-download placeholders) on Histórico. Consumes the same
-// disciplines feed as before (`ObserveDisciplinesListUseCase`, `SyncSemesterUseCase`)
-// through `DisciplinesListViewModel`.
 @Composable
 internal fun DisciplinesScreen(
     onOpenDiscipline: (Discipline) -> Unit,
@@ -90,8 +83,6 @@ internal fun DisciplinesScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val palette = MaterialTheme.melon.palette
 
-    // Color resolution depends on the palette CompositionLocal, so we tint the
-    // mapped projection here (the ViewModel left `color = Unspecified`).
     val current = remember(state.current, palette) { state.current?.tinted(palette) }
     val past = remember(state.past, palette) { state.past.map { it.tinted(palette) } }
 
@@ -136,9 +127,8 @@ internal fun DisciplinesScreen(
     }
 }
 
-// The programs present in the history, newest first. Empty for the students
-// who only ever took graduação disciplines — the Histórico keeps its
-// single-program layout instead of offering a choice of one.
+// Empty for students who only ever took graduação disciplines — the Histórico
+// keeps its single-program layout instead of offering a choice of one.
 private fun programTracks(state: DisciplinesUiState): List<String?> {
     val tracks = (state.past + state.pending).map { it.track }.distinct()
     return if (tracks.size <= 1) emptyList() else tracks
@@ -312,8 +302,6 @@ private fun Dot() {
     )
 }
 
-// ══════════ Atual ══════════
-
 @Composable
 private fun CurrentPane(
     semester: Semester?,
@@ -428,8 +416,6 @@ private fun attentionDetail(flagged: List<Discipline>): String =
         }
         .joinToString(" · ")
 
-// ══════════ Histórico ══════════
-
 @Composable
 private fun HistoryPane(
     past: List<Semester>,
@@ -445,7 +431,7 @@ private fun HistoryPane(
 ) {
     // A student enrolled in more than one program (a mestrado after the
     // graduação, say) reads one program at a time: mixing their semesters
-    // into a single list is what made the accumulated CR meaningless.
+    // into a single list makes the accumulated CR meaningless.
     val visiblePast = remember(past, programTracks, selectedTrack) {
         if (programTracks.isEmpty()) past else past.filter { it.track == selectedTrack }
     }
@@ -453,8 +439,6 @@ private fun HistoryPane(
         if (programTracks.isEmpty()) pending else pending.filter { it.track == selectedTrack }
     }
 
-    // Single-open accordion — the most recent semester starts expanded,
-    // matching the dc prototype's `openSem` behavior.
     var openSemester by rememberSaveable(visiblePast.firstOrNull()?.id) {
         mutableStateOf(visiblePast.firstOrNull()?.id)
     }
@@ -505,9 +489,6 @@ private fun HistoryPane(
                 modifier = Modifier.fadeUpOnAppear(delayMs = 180 + index * 60),
             )
         }
-        // Pending placeholders — tap kicks off `SyncSemesterUseCase`. The
-        // flow re-emits with the semester moved into `past`, so the placeholder
-        // disappears once the fetch lands.
         itemsIndexed(
             items = visiblePending,
             key = { _, sem -> "pending-${sem.id}" },

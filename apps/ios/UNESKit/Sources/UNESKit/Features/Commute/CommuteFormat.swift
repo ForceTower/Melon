@@ -1,13 +1,8 @@
 import Foundation
 
-/// The display rules for a bus estimate: a minute band while the bus is on
-/// its way, a clock band while it waits at its origin, and only an
-/// approximate time when there is no bus or it is more than 30 minutes out.
-/// Never seconds.
 enum CommuteFormat {
     struct Estimate: Equatable {
         var text: String
-        /// Rendered with a smaller, dimmer leading "~".
         var isApproximate: Bool
     }
 
@@ -54,9 +49,7 @@ enum CommuteFormat {
         return Estimate(text: text, isApproximate: false)
     }
 
-    /// The countdown of a bus on its way, in whole minutes: the earliest edge
-    /// rounded down but never below one, the latest rounded up. Nil whenever
-    /// `estimate` shows a clock time or a word instead.
+    /// Nil whenever `estimate` shows a clock time or a word instead.
     static func minuteBand(for arrival: TransitArrival, now: Date, frozen: Bool = false) -> ClosedRange<Int>? {
         guard arrival.state == .live, !arrival.signalLost, !frozen, arrival.phase != .atStop,
               arrival.expected.timeIntervalSince(now) <= approximateBeyond
@@ -88,7 +81,6 @@ enum CommuteFormat {
             .joined(separator: " · ")
     }
 
-    /// "linhas 087 e 088" — natural-language list of line numbers.
     static func lineList(_ numbers: [String]) -> String {
         numbers.formatted(.list(type: .and))
     }

@@ -6,30 +6,22 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 
-// Campus event — integration weeks and extraordinary course events. Mirrors
-// iOS `CampusEvent.swift`; the whole payload arrives in one fetch so every
-// screen (and offline access) works from it.
-
-// Where the event sits relative to now. Drives the Home card, the welcome
-// reveal and the hub hero.
 enum class CampusEventPhase { Upcoming, Live, Ended }
 
-// Where one activity sits relative to now.
 enum class CampusEventActivityState { Upcoming, Live, Past }
 
-// The activity taxonomy. Unknown server kinds land on `Other` so newer
-// categories degrade to a generic activity instead of dropping rows.
+// Unknown server kinds land on `Other` so newer categories degrade to a
+// generic activity instead of dropping rows.
 enum class CampusEventCategory { Quest, Workshop, Lecture, Presentation, GroupDynamic, Other }
 
-// Who an activity is aimed at. Events that don't split their audience send
-// `everyone` for every activity, which hides the filter entirely.
+// Events that don't split their audience send `everyone` for every activity,
+// which hides the filter entirely.
 enum class CampusEventAudience {
     Everyone,
     Freshmen,
     Veterans,
     ;
 
-    // Whether an activity aimed at `audience` shows under this filter.
     fun includes(audience: CampusEventAudience): Boolean = this == Everyone || audience == Everyone || audience == this
 }
 
@@ -107,7 +99,6 @@ data class CampusEventOrganization(
     val details: String?,
 )
 
-// One calendar day of the schedule, derived from activity dates.
 data class CampusEventDay(
     val date: LocalDate,
     val activities: List<CampusEventActivity>,
@@ -115,18 +106,12 @@ data class CampusEventDay(
 
 data class CampusEvent(
     val id: String,
-    // Bumped by the server on every publish; the repository skips identical
-    // revisions so observers only wake for real changes.
+    // Bumped by the server on every publish.
     val revision: Int,
-    // Short display name ("SIECOMP").
     val name: String,
-    // Edition marker rendered above the name ("XXXIII").
     val edition: String?,
-    // Long descriptive line ("Semana de Integração dos Estudantes…").
     val tagline: String?,
-    // Welcome-screen eyebrow ("UEFS · Eng. de Computação").
     val institution: String?,
-    // Footer credit ("Uma realização do DAECOMP · Gestão Bittencourt").
     val credit: String?,
     // IANA identifier of the campus zone ("America/Bahia"). Days and times
     // render in it so the schedule doesn't shift for a traveling student.
@@ -151,8 +136,6 @@ data class CampusEvent(
             else -> CampusEventPhase.Upcoming
         }
 
-    // Activities grouped into calendar days (event zone), both levels
-    // sorted by time.
     fun days(): List<CampusEventDay> {
         val zone = timeZone
         return activities
@@ -163,8 +146,6 @@ data class CampusEvent(
             .sortedBy { it.date }
     }
 
-    // The day the schedule should open on: today while live, the first day
-    // before the event, the last one after.
     fun currentDayDate(now: Instant): LocalDate? {
         val days = days()
         return when (phase(now)) {
@@ -186,13 +167,11 @@ data class CampusEvent(
 
     val dayCount: Int get() = days().size
 
-    // Whether `instant` falls on `day` in the event zone.
     fun isOnDay(
         instant: Instant,
         day: LocalDate,
     ): Boolean = instant.toLocalDateTime(timeZone).date == day
 
-    // The activity opening the event — the hero's "Abertura" block.
     val opener: CampusEventActivity? get() = activities.minByOrNull { it.startsAt }
 
     fun activities(
@@ -209,8 +188,6 @@ data class CampusEvent(
         filter: CampusEventAudience,
     ): Int = activities(day, filter).size
 
-    // Whether the schedule splits by audience at all; a single-audience
-    // event renders without the filter.
     val hasAudienceSplit: Boolean
         get() = activities.any { it.audience != CampusEventAudience.Everyone }
 
@@ -222,8 +199,7 @@ data class CampusEvent(
             filter.includes(it.audience) && it.state(now) == CampusEventActivityState.Live
         }
 
-    // The activity the live hero spotlights: the one running now, else the
-    // next to start, else the closing one. `second` flags a running one.
+    // `second` flags a running one.
     fun liveOrNextActivity(
         filter: CampusEventAudience,
         now: Instant,
@@ -238,8 +214,6 @@ data class CampusEvent(
         return matching.lastOrNull()?.let { it to false }
     }
 
-    // Resolves one of an activity's hosts: by id when linked, by display
-    // name otherwise (ad-hoc hosts have neither and return null).
     fun speakerFor(
         activity: CampusEventActivity,
         index: Int,
@@ -251,8 +225,6 @@ data class CampusEvent(
         return speakers.firstOrNull { it.name == name }
     }
 
-    // Resolves an activity's venue: by id when linked, by display name
-    // otherwise (ad-hoc rooms like "Google Meet" return null).
     fun venueFor(activity: CampusEventActivity): CampusEventVenue? {
         activity.venueId?.let { id ->
             venues.firstOrNull { it.id == id }?.let { return it }

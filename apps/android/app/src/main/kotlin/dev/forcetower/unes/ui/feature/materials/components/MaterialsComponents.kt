@@ -50,8 +50,6 @@ import dev.forcetower.unes.ui.feature.materials.hue
 import dev.forcetower.unes.ui.feature.materials.icon
 import dev.forcetower.unes.ui.feature.materials.labelRes
 
-// Shared building blocks for the Materiais screens (dc `MateriaisScreen`).
-
 @Composable
 internal fun MaterialsBackButton(
     onBack: () -> Unit,
@@ -66,7 +64,6 @@ internal fun MaterialsBackButton(
     }
 }
 
-// "MEUS ENVIOS" / "ACERVO" / "SUAS DISCIPLINAS" eyebrow.
 @Composable
 internal fun MaterialsSectionLabel(
     text: String,
@@ -84,8 +81,6 @@ internal fun MaterialsSectionLabel(
     )
 }
 
-// White-on-tint rounded square with the type glyph — the leading badge on
-// every material row.
 @Composable
 internal fun MaterialTypeBadge(
     material: Material,
@@ -107,8 +102,6 @@ internal fun MaterialTypeBadge(
     }
 }
 
-// One row of the public acervo card: type eyebrow (+ saved bookmark), title,
-// "2025.2 · 4 págs · Camila" meta, and the useful/file-kind trailing stack.
 @Composable
 internal fun MaterialRow(
     material: Material,
@@ -198,8 +191,6 @@ internal fun MaterialRow(
     }
 }
 
-// One row of the "Meus envios" card — the student's own pending/rejected
-// submissions, with the moderation status pill.
 @Composable
 internal fun MineMaterialRow(
     material: Material,
@@ -246,7 +237,6 @@ internal fun MineMaterialRow(
     }
 }
 
-// "Em análise" (amber schedule) / "Não aprovado" (coral warning) chip.
 @Composable
 internal fun MaterialStatusPill(
     status: MaterialStatus,
@@ -281,7 +271,6 @@ internal fun MaterialStatusPill(
     }
 }
 
-// Rounded-square tile carrying the discipline short code in its stable tint.
 @Composable
 internal fun DisciplineCodeTile(
     code: String,
@@ -309,7 +298,6 @@ internal fun DisciplineCodeTile(
     }
 }
 
-// Card plate used by every grouped list on these screens.
 @Composable
 internal fun MaterialsCard(
     modifier: Modifier = Modifier,
@@ -327,7 +315,6 @@ internal fun MaterialsCard(
     }
 }
 
-// "2025.2 · 4 págs · Camila" — semester, page count, professor first name.
 @Composable
 private fun Material.rowMeta(): String {
     val pages = pluralStringResource(R.plurals.materials_pages_short, pages, pages)
@@ -350,5 +337,4 @@ internal fun MaterialFileKind.label(): String =
         },
     )
 
-// Compact download tally with locale-aware thousands ("1,2 mil").
 internal fun formatDownloads(count: Int): String = MaterialsFormat.compactCount(count)

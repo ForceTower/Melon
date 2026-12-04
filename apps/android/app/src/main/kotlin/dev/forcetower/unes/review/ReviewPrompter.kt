@@ -24,14 +24,13 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
 
-// Play In-App Reviews. Play grants roughly one sheet per user per quota window
-// and never reports whether it appeared, so choosing the moment is the whole
-// feature: screens report what just happened, and everything that decides
-// whether it is worth the one prompt lives here.
+// Play grants roughly one sheet per user per quota window and never reports
+// whether it appeared, so choosing the moment is the whole feature: screens
+// report what just happened, and everything that decides whether it is worth
+// the one prompt lives here.
 //
-// Same activity-agnostic singleton shape as `InAppUpdater`: signals arrive from
-// ViewModels, the sheet needs an activity, so an eligible trigger parks on a
-// conflated channel until `MainActivity` is resumed. Every failure path is
+// Signals arrive from ViewModels but the sheet needs an activity, so an
+// eligible trigger parks on a conflated channel until `MainActivity` is resumed. Every failure path is
 // silent — without Play (sideloads, emulators, `.debug`) this is a no-op.
 @Singleton
 internal class ReviewPrompter @Inject constructor(

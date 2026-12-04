@@ -14,14 +14,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Visual tokens for each category, routed through the theme — never hex.
-// The dc `CalendarScreen` category map lands exactly on existing adaptive
-// tokens:
-//   - Deadline → status.bad    (#D64A3C light / lifted red dark)
-//   - Exam     → palette.violet (#7C4DD6 light / #B08CF0 dark)
-//   - Holiday  → status.warn   (#C77F16 light / brand amber dark)
-// The student's own kinds reuse the discipline palette, which already carries
-// the dc values: Entrega → magenta (#B23A7A), Estudo → teal (#3B9EAE).
 // Pessoal takes `palette.green`; the dc olive has no token and reads as the
 // same "not academic" green.
 @Composable
@@ -36,8 +28,6 @@ internal fun CalendarCategory.color(): Color =
         CalendarCategory.Life -> MaterialTheme.melon.palette.green
     }
 
-// Filled glyph rendered inside the category tiles (agenda rows, hero chip,
-// event sheet) — mirrors the dc Material Symbols picks.
 internal fun CalendarCategory.icon(): ImageVector =
     when (this) {
         CalendarCategory.Holiday -> Icons.Filled.WbSunny

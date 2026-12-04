@@ -59,10 +59,6 @@ import dev.forcetower.unes.ui.feature.schedule.durationMin
 import dev.forcetower.unes.ui.feature.schedule.endMin
 import dev.forcetower.unes.ui.feature.schedule.startMin
 
-// Connected timeline for the selected day (dc `UNES Horário - Android`): a
-// vertical spine linking one tonal card per class, with "livre" gap dividers
-// between non-adjacent sessions. Tapping a card expands the quick-actions
-// row (Turma · Materiais · Lembrar).
 @Composable
 internal fun ScheduleTimeline(
     classes: List<ScheduleClass>,
@@ -79,8 +75,7 @@ internal fun ScheduleTimeline(
             .fillMaxWidth()
             .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
     ) {
-        // Spine behind the nodes — x centers on the 16dp node column that
-        // follows the 52dp time column.
+        // x centers on the 16dp node column that follows the 52dp time column.
         Box(
             modifier = Modifier
                 .matchParentSize()
@@ -448,9 +443,8 @@ private fun FooterRow(
     }
     val initials = remember(cls.prof) { profInitials(cls.prof) }
 
-    // Location and teacher stack on their own lines (unlike the dc mock's
-    // single footer row) — real data runs much longer than "T. Pires", so
-    // both lines wrap instead of fighting for one row.
+    // Location and teacher stack on their own lines — real data runs much
+    // longer than "T. Pires", so both lines wrap instead of fighting for one row.
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -550,7 +544,7 @@ private fun QuickAction(
     }
 }
 
-// "2h", "1h40", "45min" — hour-first compact duration/gap label.
+// "2h", "1h40", "45min"
 internal fun formatHourLabel(minutes: Int): String {
     val hours = minutes / 60
     val rest = minutes % 60
@@ -561,7 +555,7 @@ internal fun formatHourLabel(minutes: Int): String {
     }
 }
 
-// "T. Pires" → "TP". First letter of the first two name tokens.
+// "T. Pires" → "TP"
 private fun profInitials(prof: String): String =
     prof.split(" ")
         .mapNotNull { token -> token.firstOrNull { it.isLetter() } }

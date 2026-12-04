@@ -1,8 +1,7 @@
 import SwiftUI
 
-/// Live Activity-style hero: the next class over a drifting cool mesh, with a
-/// ticking countdown. Without an accessory the whole card is the tap target;
-/// with one (the commute line) each part is its own.
+/// Without an accessory the whole card is the tap target; with one (the
+/// commute line) each part is its own.
 struct HomeHeroCard<Accessory: View>: View {
     let hero: HomeHeroClass
     var showsAccessory = false
@@ -108,7 +107,6 @@ struct HomeHeroCard<Accessory: View>: View {
         return .localized(.homeHeroNowEndsIn(remaining))
     }
 
-    /// The live class bar: elapsed fill with the started/ends labels under it.
     private func progressSection(endsAt: Date, now: Date) -> some View {
         let total = endsAt.timeIntervalSince(hero.startsAt)
         let fraction = total > 0 ? min(1, max(0, now.timeIntervalSince(hero.startsAt) / total)) : 0

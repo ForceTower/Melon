@@ -28,8 +28,6 @@ import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 
-// Sign-out pill at the bottom of the Eu screen — dc `EuScreen` logout button:
-// full-width 52dp pill washed in the status red at low alpha.
 @Composable
 internal fun MeSignOutButton(
     onClick: () -> Unit,

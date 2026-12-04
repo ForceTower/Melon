@@ -19,11 +19,8 @@ import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-// "Mensagens" tab. Mirrors `MessagesListViewModel` + `MessageDetailViewModel`
-// on iOS, collapsed into a single MVI VM: the inbox flow lives here, and the
-// per-message detail flow is started/cancelled as a child job whenever a row
-// is opened. Mark-as-read is idempotent in the use case, so list-tap and
-// detail-appear can both call it without coordinating.
+// Mark-as-read is idempotent in the use case, so list-tap and detail-appear
+// can both call it without coordinating.
 //
 // Open/close are driven from `MessageDetailRoute`'s composition lifecycle,
 // not stored in `SavedStateHandle` — the route itself lives on the Messages

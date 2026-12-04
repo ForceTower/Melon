@@ -6,9 +6,8 @@ struct LicensesFeature {
     @ObservableState
     struct State: Equatable {
         var query = ""
-        /// The active filter chip; `nil` is "Todos".
+        /// `nil` is "Todos".
         var family: LicenseFamily?
-        /// The one open row — tapping another collapses the previous.
         var expandedID: LicensePackage.ID?
         /// Which package's pin just landed on the pasteboard — drives the
         /// transient "copiado" feedback.
@@ -97,8 +96,8 @@ struct LicensesFeature {
     }
 }
 
-/// One license-family card: the packages that survived the filter, plus the
-/// family's full size for the "N de M" pill.
+/// The packages that survived the filter, plus the family's full size for the
+/// "N de M" pill.
 struct LicenseGroup: Equatable, Identifiable {
     let family: LicenseFamily
     let packages: [LicensePackage]

@@ -3,9 +3,8 @@ import Testing
 
 @testable import UNESKit
 
-/// The Prova Final verdict mapping — the same rules the detail screen and
-/// FinalCountdown render, so Siri can never disagree with the app. Floor
-/// rule for averages, ceil rule for needed grades, both pinned.
+/// The same rules the detail screen and FinalCountdown render, so Siri can
+/// never disagree with the app.
 struct FinalExamVerdictTests {
     private func grade(
         _ id: String,

@@ -8,7 +8,7 @@ import kotlin.test.assertEquals
 
 internal class FinalCountdownSeedTest {
     // Teachers also name regular evaluations "Prova Final"; only the row that
-    // also carries the "Adicional" short label is the final exam, as on iOS.
+    // also carries the "Adicional" short label is the final exam.
     @Test
     fun onlyTheFinalExamRowIsLeftOutOfTheCalculator() {
         val choice = mapChoice(

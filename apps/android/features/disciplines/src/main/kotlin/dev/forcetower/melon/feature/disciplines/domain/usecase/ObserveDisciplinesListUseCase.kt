@@ -19,11 +19,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 
-// Reactive feed for the Disciplinas screen. Combines the full semester list
-// (metadata) with every enrolled StudentClass row and every StudentGrade row
-// so one emission carries the complete screen state. Grouping happens in
-// Kotlin: the SQL stays simple and composable with the Overview/Schedule
-// queries that already read the same tables.
+// Grouping happens in Kotlin: the SQL stays simple and composable with the
+// Overview/Schedule queries that already read the same tables.
 class ObserveDisciplinesListUseCase @Inject internal constructor(
     private val clock: AppClock,
     private val semesterDao: SemesterDao,
@@ -86,9 +83,6 @@ private fun SemesterEntity.toGroup(items: List<DisciplineListItem>): SemesterDis
         disciplines = items.sortedBy { it.code },
     )
 
-// Merges every StudentClass row belonging to the same DisciplineOffer into
-// one card-ready item. All rows in `rows` share (semesterId, disciplineId,
-// offerId) by construction.
 private fun buildItem(
     rows: List<EnrolledDisciplineRow>,
     gradesByStudentClass: Map<String, List<PartialGradeRow>>,
@@ -114,7 +108,7 @@ private fun buildItem(
     val partialAverage = weightedAverage(allGrades.filterNot { isFinalExam(it.name, it.nameShort) })
 
     // finalGrade / approved typically land on one of the StudentClass rows
-    // (the discipline's main group). Take the first non-null.
+    // (the discipline's main group).
     val finalGradeString = rows.firstOrNull { !it.finalGrade.isNullOrBlank() }?.finalGrade
     val finalGrade = finalGradeString?.replace(",", ".")?.toDoubleOrNull()
     val approved = rows.firstOrNull { it.approved != null }?.approved
@@ -173,8 +167,6 @@ private fun weightedAverage(grades: List<PartialGradeRow>): Double? {
 private fun PartialGradeRow.parsedValue(): Double? =
     value?.takeIf { it.isNotBlank() }?.replace(",", ".")?.toDoubleOrNull()
 
-// Two-letter slugs joined with " · " — matches the iOS card label format.
-// Deduplicates so the same type appearing on multiple groups shows once.
 private fun buildGroupsLabel(rows: List<EnrolledDisciplineRow>): String? {
     if (rows.size <= 1) return null
     val slugs = rows

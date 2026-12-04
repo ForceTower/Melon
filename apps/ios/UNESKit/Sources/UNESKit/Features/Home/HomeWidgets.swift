@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The 2×2 iOS-widget-style grid under the hero.
 struct HomeWidgetGrid: View {
     let overview: HomeOverview
     var onMessagesTap: () -> Void

@@ -12,7 +12,6 @@ import dev.forcetower.melon.core.database.entity.CurriculumProgressEntity
 import dev.forcetower.melon.core.database.entity.CurriculumRequirementEntity
 import kotlinx.coroutines.flow.Flow
 
-// The curriculum mirror behind "Progresso do curso" and the fluxograma.
 // `Curriculum` holds every version of the student's course (the picker's
 // list), but the student is bound to exactly one at a time, so the grid tables
 // hold that one version's rows and the queries need no scoping — the invariant

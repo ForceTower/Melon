@@ -1,8 +1,6 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Opened from the Hoje banner while the network intercepts the API's TLS.
-/// Informational: swiping it away leaves the app fully usable on saved data.
 struct InterceptionSheet: View {
     let store: StoreOf<InterceptionFeature>
 

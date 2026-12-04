@@ -135,8 +135,6 @@ struct LibraryWorkDetailView: View {
 
     // MARK: The answer
 
-    /// The screen's answer: how many copies are free right now, and how much
-    /// to trust that number.
     private var availabilityCard: some View {
         VStack(alignment: .leading, spacing: 0) {
             switch store.reading {
@@ -516,8 +514,6 @@ struct LibraryWorkDetailView: View {
         .disabled(onTap == nil)
     }
 
-    /// Honest small print: what the catalogue doesn't provide, and the raw
-    /// title string as registered — junk suffix and all.
     private var footer: some View {
         Text(footerText)
             .font(.system(size: 11.5, weight: .medium))
@@ -561,7 +557,6 @@ extension LibraryWorkDetailFeature.State.Toast {
 
 // MARK: - Volume card
 
-/// One branch + call-number bundle of physical copies.
 struct LibraryCopyGroup {
     var branch: LibraryBranch
     var callNumber: String
@@ -579,8 +574,6 @@ struct LibraryCopyGroup {
     /// Loans with no credible return: a nil due (the backend already dropped
     /// a decades-old date) or one that lapsed while cached.
     var staleLoans = 0
-    /// Earliest lapsed due still on record, when any survived — feeds the
-    /// "vencido desde" sub-line.
     var staleSince: Date?
     var localUseNotes: [String] = []
     private var pendingLoans: [Date?] = []
@@ -594,8 +587,7 @@ struct LibraryCopyGroup {
         }
     }
 
-    /// Splits loans into "coming back" and "record never closed" — a due
-    /// date years in the past is a stale record, not a forecast.
+    /// A due date years in the past is a stale record, not a forecast.
     mutating func settle(now: Date) {
         futureDues = pendingLoans.compactMap { $0 }.filter { $0 > now }.sorted()
         staleLoans = pendingLoans.count - futureDues.count

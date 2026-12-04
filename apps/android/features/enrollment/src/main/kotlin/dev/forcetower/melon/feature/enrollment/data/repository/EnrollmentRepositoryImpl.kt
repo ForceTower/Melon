@@ -72,9 +72,6 @@ internal class EnrollmentRepositoryImpl @Inject constructor(
             classifyEmpty(api.submit(body))
         }
 
-    // Wraps a network call: rethrows cancellation, maps a decode failure to
-    // Unexpected and any other throwable (transport) to NoConnection. Mirrors the
-    // sync/settings repositories so errors surface as `Outcome` values instead of throws.
     private suspend fun <T> guard(
         op: String,
         block: suspend () -> Outcome<T, EnrollmentError>,

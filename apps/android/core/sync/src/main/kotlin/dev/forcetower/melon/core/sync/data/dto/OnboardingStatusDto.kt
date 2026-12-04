@@ -5,9 +5,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 internal data class OnboardingStatusResponse(
     val courseLinked: Boolean,
-    // Phase 1 of the two-phase onboarding split. Nullable so a fresh
-    // client talking to a pre-split server still deserializes — the
-    // mapper falls back to activeSemesterReady to synthesize a state.
+    // Nullable so a fresh client talking to a pre-split server still
+    // deserializes — the mapper falls back to activeSemesterReady.
     val initial: OnboardingInitialStatusDto? = null,
     val semesters: OnboardingSemestersStatusDto,
     val messages: OnboardingMessagesStatusDto,

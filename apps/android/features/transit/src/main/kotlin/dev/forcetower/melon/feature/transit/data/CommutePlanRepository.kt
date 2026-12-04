@@ -19,13 +19,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 
-// The student's saved Meu trajeto. The server is the source of truth: `save`
-// and `remove` only touch the local mirror after the server accepted them,
-// with what it answered; `refresh` pulls another device's changes. The mirror
-// is one JSON snapshot in `KeyValueStorage` (like the campus event), and
-// `observe` replays it on subscription and after every write so Hoje, Eu and
-// the setup steps all see the same plan. Requests run one at a time, in
-// order, so an older answer can never overwrite a newer one.
+// The server is the source of truth: `save` and `remove` only touch the local
+// mirror after the server accepted them, with what it answered. Requests run
+// one at a time, in order, so an older answer can never overwrite a newer one.
 @Singleton
 class CommutePlanRepository @Inject internal constructor(
     private val service: TransitService,
@@ -128,7 +124,6 @@ class CommutePlanRepository @Inject internal constructor(
             generation
         }
 
-    // Whether a logout came between the call and its turn.
     private suspend fun signedOut(
         began: Int,
         operation: String,

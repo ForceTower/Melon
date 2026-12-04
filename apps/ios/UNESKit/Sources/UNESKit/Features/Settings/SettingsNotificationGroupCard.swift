@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// One notification group (Mensagens / Notas / Aulas): a titled card with a
-/// live "n/3 ativas" counter and one switch per push kind.
 struct SettingsNotificationGroupCard: View {
     var group: SettingsNotificationGroup
     var settings: UserSettings
@@ -87,7 +85,7 @@ struct SettingsNotificationGroupCard: View {
     }
 }
 
-/// The three groups, mirroring the wire fields on `PATCH api/me/settings`.
+/// Mirrors the wire fields on `PATCH api/me/settings`.
 struct SettingsNotificationGroup: Identifiable {
     let id: String
     let title: String

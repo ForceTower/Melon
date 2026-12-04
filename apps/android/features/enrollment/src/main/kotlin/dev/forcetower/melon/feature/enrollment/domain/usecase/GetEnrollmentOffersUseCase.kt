@@ -6,7 +6,6 @@ import dev.forcetower.melon.feature.enrollment.domain.repository.EnrollmentError
 import dev.forcetower.melon.feature.enrollment.domain.repository.EnrollmentRepository
 import javax.inject.Inject
 
-// The full disciplines tree for the current step.
 class GetEnrollmentOffersUseCase @Inject internal constructor(
     private val repository: EnrollmentRepository,
 ) {

@@ -18,16 +18,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 
-// Reactive detail feed for the `DisciplineDetailView`. Composes four scoped
-// DAO flows — enrollments (class/group rows), grades, lectures, attachments —
-// and groups them in Kotlin so the SQL stays flat and the detail payload lands
-// in one emission. Mirrors `ObserveDisciplinesListUseCase`'s shape: fan-in via
-// `combine`, distinct emissions, aggregation in memory.
-//
 // Emits `null` when the offer has no enrollment rows — which happens in the
-// gap between wiping and re-inserting a semester during sync. The native
-// layer keeps the seed discipline on the screen while it waits for the next
-// non-null emission.
+// gap between wiping and re-inserting a semester during sync.
 class ObserveDisciplineDetailUseCase @Inject internal constructor(
     private val clock: AppClock,
     private val academicDao: AcademicDao,
@@ -57,7 +49,6 @@ internal fun buildDisciplineDetail(
 ): DisciplineDetail {
     val head = enrollments.first()
 
-    // Deduplicate by classId while preserving the SQL ordering (type, groupName).
     val classRows = enrollments.distinctBy { it.classId }
 
     // Upstream repeats the discipline's nominal `cargaHoraria` on every class
@@ -83,20 +74,14 @@ internal fun buildDisciplineDetail(
         )
     }
 
-    // Dedup grades by the upstream id (`gradePlatformId`). Backend writes the
-    // same grade set once per class row — see `applyDiscipline` — but upstream
-    // exposes a single shared list. Collapse back to that single list so the
-    // UI doesn't show N copies of every grade on multi-group disciplines.
-    // `distinctBy` keeps the first occurrence, and SQL already orders by
-    // (classId, evaluation.position, ordinal), so "first" lands on the
-    // alphabetically-first class's copy — arbitrary but consistent. Upstream
-    // can reuse one id across a discipline's evaluations, hence the ordinal.
+    // Backend writes the same grade set once per class row — see
+    // `applyDiscipline` — but upstream exposes a single shared list, so collapse
+    // back to it. Upstream can reuse one id across a discipline's evaluations,
+    // hence the ordinal.
     val dedupedGrades = grades
         .distinctBy { it.gradePlatformId to it.ordinal }
         .sortedWith(compareBy({ it.evaluationPosition }, { it.ordinal }))
 
-    // One merged section; null classId / groupName make it render across
-    // every group pill (iOS filters `section.group == selected || == nil`).
     // Multi-group: `kind` stays blank so the section header reads as plain
     // "NOTAS" rather than picking one group's label arbitrarily.
     val sectionKind = if (classRows.size == 1) classRows.first().classType else ""
@@ -115,11 +100,8 @@ internal fun buildDisciplineDetail(
 
     val classIdToGroupName = classRows.associate { it.classId to it.groupName }
 
-    // Full lesson plan, minus placeholder rows (no subject and no materials —
-    // upstream emits these for cancelled / TBD slots). The native side windows
-    // the list around today for the collapsed view and expands to the full
-    // plan on demand. `isPast` / `isCurrent` are classified here against
-    // `today` so the native layer doesn't need its own clock to agree with ours.
+    // Placeholder rows (no subject and no materials) are what upstream emits
+    // for cancelled / TBD slots.
     val filteredRows = lectures
         .filter { !it.subject.isNullOrBlank() || it.attachmentCount > 0 }
     val anchorIndex = filteredRows.indexOfFirst {

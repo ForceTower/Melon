@@ -1,19 +1,15 @@
 import ComposableArchitecture
 import Foundation
 
-/// The matrícula entry screen: resolves the window, loads the offers tree
-/// behind it, and seeds the shared session every other step edits. Pushes
-/// stay on the Me stack — this feature only emits routing delegates.
+/// Pushes stay on the Me stack — this feature only emits routing delegates.
 @Reducer
 struct EnrollmentFeature {
     @ObservableState
     struct State: Equatable {
         @Shared(.enrollmentSession) var session
-        /// Identity strip garnish; seeded from the Me hub, fetched if absent.
         var profile: Profile?
         var isLoading = false
         var errorMessage: String?
-        /// "Now" pinned at the latest appearance — the countdown's anchor.
         var referenceDate = Date.distantPast
         /// Set only once a load settles: one cancelled with the view's task
         /// restarts on the next appearance instead of wedging the spinner.
@@ -35,12 +31,8 @@ struct EnrollmentFeature {
         case offersLoaded([EnrollmentDiscipline])
         case loadFailed(String)
         case profileLoaded(Profile)
-        /// Montar / continuar — the editable paths into the catalogue.
         case startTapped
-        /// "Reabrir matrícula" on the comprovante state: unlocks editing and
-        /// resubmission, then opens the catalogue.
         case reopenTapped
-        /// Revisar or "Ver comprovante" once the proposal is sent.
         case reviewTapped
         case proposalRowTapped(Int64)
         case delegate(Delegate)

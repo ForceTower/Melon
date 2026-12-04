@@ -1,8 +1,7 @@
 import Foundation
 import SwiftUI
 
-/// One academic-calendar entry with its day stamps resolved to local
-/// midnights, so view math never parses strings.
+/// Day stamps resolved to local midnights, so view math never parses strings.
 struct CalendarEvent: Equatable, Identifiable, Sendable {
     let id: String
     /// Display title — the " — Estudante" suffix SAGRES appends to
@@ -11,15 +10,13 @@ struct CalendarEvent: Equatable, Identifiable, Sendable {
     let start: Date
     /// Midnight of the last day; nil for single-day events.
     let end: Date?
-    /// Repeats every year — surfaces the "data fixa" chip in the detail sheet.
+    /// Repeats every year.
     let fixed: Bool
     /// Campus-shut day. Closed events render as holidays regardless of origin.
     let closed: Bool
     let scope: AcademicEvent.Scope
     let origin: AcademicEvent.Origin
-    /// The student's own entry behind this row — nil for the institutional
-    /// feed. Set means the row is editable and carries the personal extras
-    /// (class tag, reminder, notes).
+    /// Nil for the institutional feed.
     let personal: PersonalEvent?
 
     var isPersonal: Bool { personal != nil }
@@ -42,8 +39,6 @@ struct CalendarEvent: Equatable, Identifiable, Sendable {
         }
     }
 
-    /// What follows the category on a row: the linked class code when there
-    /// is one, "meu" for the student's own entries, the âmbito otherwise.
     var provenanceLabel: String {
         if let personal {
             return personal.discipline?.code ?? .localized(.calendarPersonalBadge)
@@ -87,8 +82,8 @@ struct CalendarEvent: Equatable, Identifiable, Sendable {
         )
     }
 
-    /// Personal entries join the same timeline. They carry no scope of their
-    /// own — the scope filter routes them through its "Meus" segment.
+    /// Personal entries carry no scope of their own — the scope filter routes
+    /// them through its "Meus" segment.
     init?(_ event: PersonalEvent, calendar: Calendar = .current) {
         guard let start = CalendarFormat.parse(event.start, calendar: calendar) else { return nil }
         self.init(
@@ -143,8 +138,6 @@ extension PersonalEvent.Reminder {
     }
 }
 
-/// One entry of the composer's class picker: the tag that gets stored plus
-/// the palette slot the discipline already uses elsewhere in the app.
 struct PersonalEventDisciplineOption: Equatable, Identifiable, Sendable {
     let tag: PersonalEvent.DisciplineTag
     let colorIndex: Int
@@ -152,8 +145,7 @@ struct PersonalEventDisciplineOption: Equatable, Identifiable, Sendable {
     var id: String { tag.id }
 }
 
-/// Visual category behind the tone tiles, dots and filter segments. The last
-/// three only ever come from the student's own entries.
+/// The last three only ever come from the student's own entries.
 enum CalendarCategory: CaseIterable, Hashable, Sendable {
     case deadline, exam, holiday, task, study, life
 
@@ -192,8 +184,6 @@ enum CalendarCategory: CaseIterable, Hashable, Sendable {
         }
     }
 
-    /// coral / violet / tangerine, then magenta / teal / moss for the
-    /// student's own kinds — all lifted for dark surfaces.
     var color: Color {
         switch self {
         case .deadline: UNESColor.readable(0xE85D4E)
@@ -205,7 +195,6 @@ enum CalendarCategory: CaseIterable, Hashable, Sendable {
         }
     }
 
-    /// Mesh behind the hero when this category headlines it.
     var mesh: MeshView.Variant {
         switch self {
         case .deadline, .task, .life: .rose
@@ -219,15 +208,13 @@ enum CalendarStatus: Equatable, Sendable {
     case past, active, future
 }
 
-/// One decoration dot under a day in the month grid — filled for the
-/// institutional feed, a ring for the student's own entries.
 struct CalendarDayDot: Hashable, Sendable {
     let category: CalendarCategory
     let isPersonal: Bool
 }
 
-/// The agenda-row countdown, pre-split so the hero and detail sheet can
-/// render the number at display size.
+/// Pre-split so the hero and detail sheet can render the number at display
+/// size.
 struct CalendarCountdown: Equatable, Sendable {
     /// Full phrase — "em 12 dias", "termina amanhã".
     let phrase: String
@@ -303,10 +290,8 @@ enum CalendarMath {
         }
     }
 
-    /// The hero pick: the active event closing soonest, else the next
-    /// upcoming one. Closed (holiday) events never headline while running,
-    /// and checked-off entries never headline at all — there is nothing to
-    /// act on.
+    /// Closed (holiday) events never headline while running, and checked-off
+    /// entries never headline at all — there is nothing to act on.
     static func nextDeadline(in events: [CalendarEvent], today: Date, calendar: Calendar = .current) -> CalendarEvent? {
         let events = events.filter { !$0.isCompleted }
         let active = events.filter { !$0.closed && status($0, today: today, calendar: calendar) == .active }
@@ -318,8 +303,7 @@ enum CalendarMath {
             .min { $0.start < $1.start }
     }
 
-    /// Events overlapping `day`, earliest first. All dates are local
-    /// midnights, so plain comparison is the overlap test.
+    /// All dates are local midnights, so plain comparison is the overlap test.
     static func events(on day: Date, in events: [CalendarEvent]) -> [CalendarEvent] {
         events
             .filter { $0.start <= day && day <= $0.endOrStart }
@@ -345,7 +329,6 @@ enum CalendarCategoryFilter: String, CaseIterable, Equatable, Sendable {
         }
     }
 
-    /// The segment's leading dot; the "Tudo" segment has none.
     var category: CalendarCategory? {
         switch self {
         case .all: nil
@@ -398,7 +381,6 @@ enum CalendarScopeFilter: String, CaseIterable, Equatable, Sendable {
 }
 
 extension AcademicEvent.Scope {
-    /// "Âmbito" display label.
     var label: String {
         switch self {
         case .general: .localized(.calendarScopeGeneral)
@@ -423,7 +405,6 @@ struct CalendarMonthGroup: Equatable, Identifiable, Sendable {
 }
 
 extension [CalendarEvent] {
-    /// Buckets by start month, both levels in chronological order.
     func groupedByMonth(calendar: Calendar = .current) -> [CalendarMonthGroup] {
         var buckets: [String: (year: Int, month: Int, events: [CalendarEvent])] = [:]
         for event in self {
@@ -442,8 +423,6 @@ extension [CalendarEvent] {
 // MARK: - Fixtures
 
 extension [CalendarEvent] {
-    /// The institutional feed and the student's own entries on one timeline —
-    /// the same merge the screen renders.
     static func preview(today: Date = .now) -> [CalendarEvent] {
         let institutional = [AcademicEvent].preview(now: today).compactMap { CalendarEvent($0) }
         let personal = [PersonalEvent].preview(now: today).compactMap { CalendarEvent($0) }

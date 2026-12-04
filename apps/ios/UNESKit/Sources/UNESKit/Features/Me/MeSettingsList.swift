@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// The "Definições" card: one row per app-level surface. Rows highlight on
-/// press; navigation arrives with the features they point at.
 struct MeSettingsList: View {
     var onSelect: (MeSettingsRow) -> Void
 
@@ -98,7 +96,6 @@ extension MeSettingsRow {
     }
 }
 
-/// The v2 `.eu-row` treatment: rows tint instead of scaling.
 struct RowPressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
