@@ -81,7 +81,7 @@ struct LicensesFeatureTests {
         await store.receive(.copyFeedbackExpired) {
             $0.copiedID = nil
         }
-        #expect(copied.value == ["swift-composable-architecture@1.26.0"])
+        #expect(copied.value == ["swift-composable-architecture@1.26.2"])
     }
 
     @Test

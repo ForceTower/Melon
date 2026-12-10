@@ -19,13 +19,13 @@
       "kind": "remote",
       "repository": "https://github.com/firebase/firebase-ios-sdk",
       "version": {
-        "up-to-next-major-version": "12.16.0",
+        "up-to-next-major-version": "13.2.0",
       },
     }, {
       "kind": "remote",
       "repository": "https://github.com/PostHog/posthog-ios.git",
       "version": {
-        "up-to-next-major-version": "3.66.1",
+        "up-to-next-major-version": "4.2.5",
       },
     }, {
       "kind": "remote",

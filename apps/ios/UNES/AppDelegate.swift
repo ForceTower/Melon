@@ -62,6 +62,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         )
         config.sessionReplay = false
         config.captureScreenViews = false
+        // On by default since 3.69: swizzles our push delegates and records notification titles and bodies.
+        config.capturePushNotificationSubscriptions = false
+        config.capturePushNotificationOpened = false
         #if DEBUG
         config.debug = true
         config.optOut = true

@@ -58,7 +58,7 @@ enum LicenseCatalog {
     static let packages: [LicensePackage] = [
         LicensePackage(
             name: "swift-composable-architecture",
-            version: "1.26.0",
+            version: "1.26.2",
             family: .mit,
             author: "Point-Free, Inc.",
             category: .licensesCategoryArchitecture,
@@ -66,7 +66,7 @@ enum LicenseCatalog {
         ),
         LicensePackage(
             name: "GRDB.swift",
-            version: "7.11.1",
+            version: "7.12.1",
             family: .mit,
             author: "Gwendal Roué",
             category: .licensesCategoryDatabase,
@@ -74,7 +74,7 @@ enum LicenseCatalog {
         ),
         LicensePackage(
             name: "combine-schedulers",
-            version: "1.2.0",
+            version: "1.2.2",
             family: .mit,
             author: "Point-Free, Inc.",
             category: .licensesCategoryConcurrency,
@@ -82,7 +82,7 @@ enum LicenseCatalog {
         ),
         LicensePackage(
             name: "swift-case-paths",
-            version: "1.8.0",
+            version: "1.10.0",
             family: .mit,
             author: "Point-Free, Inc.",
             category: .licensesCategoryArchitecture,
@@ -90,7 +90,7 @@ enum LicenseCatalog {
         ),
         LicensePackage(
             name: "swift-clocks",
-            version: "1.1.0",
+            version: "1.1.1",
             family: .mit,
             author: "Point-Free, Inc.",
             category: .licensesCategoryConcurrency,
@@ -98,7 +98,7 @@ enum LicenseCatalog {
         ),
         LicensePackage(
             name: "swift-concurrency-extras",
-            version: "1.4.0",
+            version: "1.4.3",
             family: .mit,
             author: "Point-Free, Inc.",
             category: .licensesCategoryConcurrency,
@@ -106,7 +106,7 @@ enum LicenseCatalog {
         ),
         LicensePackage(
             name: "swift-custom-dump",
-            version: "1.6.1",
+            version: "1.7.3",
             family: .mit,
             author: "Point-Free, Inc.",
             category: .licensesCategoryDiagnostics,
@@ -114,7 +114,7 @@ enum LicenseCatalog {
         ),
         LicensePackage(
             name: "swift-dependencies",
-            version: "1.14.1",
+            version: "1.17.2",
             family: .mit,
             author: "Point-Free, Inc.",
             category: .licensesCategoryArchitecture,
@@ -130,7 +130,7 @@ enum LicenseCatalog {
         ),
         LicensePackage(
             name: "swift-navigation",
-            version: "2.10.2",
+            version: "2.11.2",
             family: .mit,
             author: "Point-Free, Inc.",
             category: .licensesCategoryNavigation,
@@ -138,7 +138,7 @@ enum LicenseCatalog {
         ),
         LicensePackage(
             name: "swift-perception",
-            version: "2.0.10",
+            version: "2.0.12",
             family: .mit,
             author: "Point-Free, Inc.",
             category: .licensesCategoryArchitecture,
@@ -146,23 +146,23 @@ enum LicenseCatalog {
         ),
         LicensePackage(
             name: "swift-sharing",
-            version: "2.9.1",
+            version: "2.10.1",
             family: .mit,
             author: "Point-Free, Inc.",
             category: .licensesCategoryArchitecture,
             homepage: "github.com/pointfreeco/swift-sharing"
         ),
         LicensePackage(
-            name: "xctest-dynamic-overlay",
-            version: "1.10.1",
+            name: "swift-issue-reporting",
+            version: "2.1.2",
             family: .mit,
             author: "Point-Free, Inc.",
             category: .licensesCategoryDiagnostics,
-            homepage: "github.com/pointfreeco/xctest-dynamic-overlay"
+            homepage: "github.com/pointfreeco/swift-issue-reporting"
         ),
         LicensePackage(
             name: "swift-collections",
-            version: "1.6.0",
+            version: "1.7.7",
             family: .apache2,
             author: "Apple & projeto Swift",
             category: .licensesCategoryDataStructures,
@@ -170,7 +170,7 @@ enum LicenseCatalog {
         ),
         LicensePackage(
             name: "swift-syntax",
-            version: "601.0.1",
+            version: "604.0.0",
             family: .apache2,
             author: "Apple & projeto Swift",
             category: .licensesCategoryMacros,
