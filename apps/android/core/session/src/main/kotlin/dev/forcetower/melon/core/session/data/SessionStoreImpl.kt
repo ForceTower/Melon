@@ -72,9 +72,6 @@ internal class SessionStoreImpl @Inject constructor(
     // can't interleave with a login or a logout.
     private val tokens = Mutex()
     private val tokenPresent = MutableStateFlow(false)
-    private val sessionInvalidState = MutableStateFlow(false)
-    private val credentialsInvalidState = MutableStateFlow(false)
-    private val upstreamUsernameState = MutableStateFlow<String?>(null)
 
     override val authState: StateFlow<AuthState> =
         combine(tokenPresent, userDao.observeCurrent()) { hasToken, entity ->
@@ -85,23 +82,26 @@ internal class SessionStoreImpl @Inject constructor(
             }
         }.stateIn(scope, SharingStarted.Eagerly, AuthState.Unauthenticated)
 
-    override val sessionInvalid: StateFlow<Boolean> = sessionInvalidState
+    override val sessionInvalid: StateFlow<Boolean>
+        field = MutableStateFlow(false)
 
-    override val credentialsInvalid: StateFlow<Boolean> = credentialsInvalidState
+    override val credentialsInvalid: StateFlow<Boolean>
+        field = MutableStateFlow(false)
 
-    override val upstreamUsername: StateFlow<String?> = upstreamUsernameState
+    override val upstreamUsername: StateFlow<String?>
+        field = MutableStateFlow<String?>(null)
 
     init {
         scope.launch {
             val present = storage.get(ACCESS_TOKEN_KEY) != null
             tokenPresent.value = present
             // Persisted so the banner renders on a cold start while offline.
-            sessionInvalidState.value = storage.get(SESSION_INVALID_KEY) == "true"
-            credentialsInvalidState.value = storage.get(CREDENTIALS_INVALID_KEY) == "true"
-            upstreamUsernameState.value = storage.get(UPSTREAM_USERNAME_KEY)
+            sessionInvalid.value = storage.get(SESSION_INVALID_KEY) == "true"
+            credentialsInvalid.value = storage.get(CREDENTIALS_INVALID_KEY) == "true"
+            upstreamUsername.value = storage.get(UPSTREAM_USERNAME_KEY)
             log.i {
-                "session bootstrapped tokenPresent=$present invalid=${sessionInvalidState.value} " +
-                    "credentialsInvalid=${credentialsInvalidState.value}"
+                "session bootstrapped tokenPresent=$present invalid=${sessionInvalid.value} " +
+                    "credentialsInvalid=${credentialsInvalid.value}"
             }
         }
     }
@@ -127,23 +127,23 @@ internal class SessionStoreImpl @Inject constructor(
         }
 
     override suspend fun setSessionInvalid(invalid: Boolean) {
-        if (sessionInvalidState.value == invalid) return
+        if (sessionInvalid.value == invalid) return
         storage.put(SESSION_INVALID_KEY, invalid.toString())
-        sessionInvalidState.value = invalid
+        sessionInvalid.value = invalid
         log.i { "sessionInvalid=$invalid" }
     }
 
     override suspend fun setCredentialsInvalid(invalid: Boolean) {
-        if (credentialsInvalidState.value == invalid) return
+        if (credentialsInvalid.value == invalid) return
         storage.put(CREDENTIALS_INVALID_KEY, invalid.toString())
-        credentialsInvalidState.value = invalid
+        credentialsInvalid.value = invalid
         log.i { "credentialsInvalid=$invalid" }
     }
 
     override suspend fun setUpstreamUsername(username: String) {
-        if (upstreamUsernameState.value == username) return
+        if (upstreamUsername.value == username) return
         storage.put(UPSTREAM_USERNAME_KEY, username)
-        upstreamUsernameState.value = username
+        upstreamUsername.value = username
     }
 
     override suspend fun currentAuthState(): AuthState {
@@ -249,7 +249,7 @@ internal class SessionStoreImpl @Inject constructor(
                 storage.remove(REFRESH_TOKEN_KEY)
             }
             storage.remove(UPSTREAM_USERNAME_KEY)
-            upstreamUsernameState.value = null
+            upstreamUsername.value = null
             tokenPresent.value = false
             setSessionInvalid(false)
             setCredentialsInvalid(false)

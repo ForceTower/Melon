@@ -40,12 +40,12 @@ internal class FeatureFlags @Inject constructor(
 ) {
     // Seeded before any fetch: lever serves its last activated values from
     // disk, so gates hold their state offline and across launches.
-    private val gatesFlow = MutableStateFlow(readGates())
-    val gates: StateFlow<FeatureGates> = gatesFlow
+    val gates: StateFlow<FeatureGates>
+        field = MutableStateFlow(readGates())
 
     fun useScenarioGates(gates: FeatureGates) {
         check(BuildConfig.SCENARIO) { "Feature overrides require an isolated scenario build" }
-        gatesFlow.value = gates
+        this.gates.value = gates
     }
 
     fun start() {
@@ -55,7 +55,7 @@ internal class FeatureFlags @Inject constructor(
             // moment its client exists, so that window is real.
             settings.changes
                 .onStart { emit(Unit) }
-                .collect { gatesFlow.value = readGates() }
+                .collect { gates.value = readGates() }
         }
     }
 

@@ -234,11 +234,11 @@ private class FakeSessionStore(
     private var access: String?,
     private var refresh: String?,
 ) : SessionStore {
-    private val _authState = MutableStateFlow<AuthState>(AuthState.Unauthenticated)
-    override val authState: StateFlow<AuthState> = _authState
+    override val authState: StateFlow<AuthState>
+        field = MutableStateFlow<AuthState>(AuthState.Unauthenticated)
 
-    private val _sessionInvalid = MutableStateFlow(false)
-    override val sessionInvalid: StateFlow<Boolean> = _sessionInvalid
+    override val sessionInvalid: StateFlow<Boolean>
+        field = MutableStateFlow(false)
 
     override suspend fun getAccessToken(): String? = access
 
@@ -256,24 +256,24 @@ private class FakeSessionStore(
     }
 
     override suspend fun setSessionInvalid(invalid: Boolean) {
-        _sessionInvalid.value = invalid
+        sessionInvalid.value = invalid
     }
 
-    private val _credentialsInvalid = MutableStateFlow(false)
-    override val credentialsInvalid: StateFlow<Boolean> = _credentialsInvalid
+    override val credentialsInvalid: StateFlow<Boolean>
+        field = MutableStateFlow(false)
 
-    private val _upstreamUsername = MutableStateFlow<String?>(null)
-    override val upstreamUsername: StateFlow<String?> = _upstreamUsername
+    override val upstreamUsername: StateFlow<String?>
+        field = MutableStateFlow<String?>(null)
 
     override suspend fun setCredentialsInvalid(invalid: Boolean) {
-        _credentialsInvalid.value = invalid
+        credentialsInvalid.value = invalid
     }
 
     override suspend fun setUpstreamUsername(username: String) {
-        _upstreamUsername.value = username
+        upstreamUsername.value = username
     }
 
-    override suspend fun currentAuthState(): AuthState = _authState.value
+    override suspend fun currentAuthState(): AuthState = authState.value
 
     override suspend fun persist(
         accessToken: String,
@@ -284,7 +284,7 @@ private class FakeSessionStore(
     ) {
         access = accessToken
         refresh = refreshToken
-        _authState.value = AuthState.Authenticated(user)
+        authState.value = AuthState.Authenticated(user)
     }
 
     override suspend fun getCredentials(): UserCredentials? = null
@@ -299,6 +299,6 @@ private class FakeSessionStore(
     override suspend fun logout() {
         access = null
         refresh = null
-        _authState.value = AuthState.Unauthenticated
+        authState.value = AuthState.Unauthenticated
     }
 }

@@ -58,8 +58,8 @@ internal class InAppUpdater @Inject constructor(
 ) {
     private val dataStore = context.updateDataStore
 
-    private val _updateDownloaded = MutableStateFlow(false)
-    val updateDownloaded: StateFlow<Boolean> = _updateDownloaded
+    val updateDownloaded: StateFlow<Boolean>
+        field = MutableStateFlow(false)
 
     private var checked = false
     private var startedImmediate = false
@@ -84,7 +84,7 @@ internal class InAppUpdater @Inject constructor(
         // Bits already on disk (download finished while the process was dead)
         // — surface the restart banner, never re-run the consent sheet.
         if (info.installStatus() == InstallStatus.DOWNLOADED) {
-            _updateDownloaded.value = true
+            updateDownloaded.value = true
             return
         }
         val type = chooseUpdateType(
@@ -153,7 +153,7 @@ internal class InAppUpdater @Inject constructor(
     // Session-only: the banner returns on next cold start through the
     // DOWNLOADED short-circuit, which is the desired gentle re-ask.
     fun dismissUpdateBanner() {
-        _updateDownloaded.value = false
+        updateDownloaded.value = false
     }
 
     private fun registerDownloadListener() {
@@ -161,7 +161,7 @@ internal class InAppUpdater @Inject constructor(
             override fun onStateUpdate(state: InstallState) {
                 when (state.installStatus()) {
                     InstallStatus.DOWNLOADED -> {
-                        _updateDownloaded.value = true
+                        updateDownloaded.value = true
                         unregisterDownloadListener()
                     }
                     InstallStatus.INSTALLED, InstallStatus.FAILED, InstallStatus.CANCELED ->

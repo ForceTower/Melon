@@ -132,14 +132,14 @@ private class FakeSessionStore(
 
     override val authState: StateFlow<AuthState> = MutableStateFlow(AuthState.Unauthenticated)
 
-    private val sessionInvalidState = MutableStateFlow(false)
-    override val sessionInvalid: StateFlow<Boolean> = sessionInvalidState
+    override val sessionInvalid: StateFlow<Boolean>
+        field = MutableStateFlow(false)
 
-    private val credentialsInvalidState = MutableStateFlow(false)
-    override val credentialsInvalid: StateFlow<Boolean> = credentialsInvalidState
+    override val credentialsInvalid: StateFlow<Boolean>
+        field = MutableStateFlow(false)
 
-    private val upstreamUsernameState = MutableStateFlow<String?>(null)
-    override val upstreamUsername: StateFlow<String?> = upstreamUsernameState
+    override val upstreamUsername: StateFlow<String?>
+        field = MutableStateFlow<String?>(null)
 
     override suspend fun getAccessToken(): String? = "access"
 
@@ -162,15 +162,15 @@ private class FakeSessionStore(
     ) = false
 
     override suspend fun setSessionInvalid(invalid: Boolean) {
-        sessionInvalidState.value = invalid
+        sessionInvalid.value = invalid
     }
 
     override suspend fun setCredentialsInvalid(invalid: Boolean) {
-        credentialsInvalidState.value = invalid
+        credentialsInvalid.value = invalid
     }
 
     override suspend fun setUpstreamUsername(username: String) {
-        upstreamUsernameState.value = username
+        upstreamUsername.value = username
     }
 
     override suspend fun getCredentials(): UserCredentials? = credentials.value

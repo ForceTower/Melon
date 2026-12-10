@@ -2,7 +2,6 @@ package dev.forcetower.melon.core.network
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 data class TlsInterception(
@@ -15,17 +14,17 @@ data class TlsInterception(
 // so this is what lets Home explain why sync stopped. Any later response from
 // the same host clears it.
 class TlsInterceptionMonitor {
-    private val state = MutableStateFlow<TlsInterception?>(null)
-    val interception: StateFlow<TlsInterception?> = state.asStateFlow()
+    val interception: StateFlow<TlsInterception?>
+        field = MutableStateFlow<TlsInterception?>(null)
 
     internal fun report(
         host: String,
         issuerName: String?,
     ) {
-        state.value = TlsInterception(host, issuerName)
+        interception.value = TlsInterception(host, issuerName)
     }
 
     internal fun clear(host: String) {
-        state.update { current -> current?.takeUnless { it.host.equals(host, ignoreCase = true) } }
+        interception.update { current -> current?.takeUnless { it.host.equals(host, ignoreCase = true) } }
     }
 }

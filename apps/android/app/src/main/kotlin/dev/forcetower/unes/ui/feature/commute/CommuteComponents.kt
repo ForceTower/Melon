@@ -85,7 +85,7 @@ internal fun TransitLineBadge(
     ghost: Boolean = false,
 ) {
     val color = MaterialTheme.melon.transit.line(number)
-    val (fontSize, minWidth, height, radius) = when (size) {
+    (val fontSize, val minWidth, val height, val radius) = when (size) {
         TransitBadgeSize.Small -> BadgeMetrics(10.5.sp, 30.dp, 19.dp, 5.dp)
         TransitBadgeSize.Regular -> BadgeMetrics(13.sp, 40.dp, 25.dp, 7.dp)
         TransitBadgeSize.Large -> BadgeMetrics(17.sp, 50.dp, 32.dp, 9.dp)
