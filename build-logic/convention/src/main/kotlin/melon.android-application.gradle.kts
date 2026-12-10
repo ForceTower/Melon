@@ -13,7 +13,11 @@ kotlin {
 }
 
 android {
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     defaultConfig {
         minSdk = 28
         targetSdk = 37
@@ -44,3 +48,9 @@ android {
         )
     }
 }
+
+// dagger-compiler's kotlin-metadata-jvm lags Kotlin; Hilt's javac aggregation can't read newer metadata.
+val kotlinMetadataJvm = the<VersionCatalogsExtension>().named("libs").findLibrary("kotlin-metadata-jvm").get()
+configurations
+    .matching { it.name.startsWith("hiltAnnotationProcessor") }
+    .configureEach { dependencyConstraints.add(project.dependencies.constraints.create(kotlinMetadataJvm.get())) }

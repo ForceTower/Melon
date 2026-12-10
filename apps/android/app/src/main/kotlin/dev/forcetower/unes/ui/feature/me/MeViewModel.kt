@@ -415,16 +415,16 @@ internal class MeViewModel @Inject constructor(
         setState { copy(logoutStep = LogoutStep.Flashing, logoutFirstName = firstName) }
         viewModelScope.launch {
             // Before the session ends — the DELETEs need the session bearer.
-            runCatching { commuteLiveUpdates.stop() }
+            val _ = runCatching { commuteLiveUpdates.stop() }
             restoreKeys.deactivateOnServer()
-            runCatching { pushRegistrar.unregisterAll(endSession = sessionStore::logout) }
+            val _ = runCatching { pushRegistrar.unregisterAll(endSession = sessionStore::logout) }
             // User-scoped snapshot in KeyValueStorage, outside the DB teardown.
-            runCatching { clearCampusEvent() }
+            val _ = runCatching { clearCampusEvent() }
             // The saved commute is the student's own; same key-value mirror,
             // same explicit wipe.
-            runCatching { clearCommutePlan() }
+            val _ = runCatching { clearCommutePlan() }
             // The offline Comprovante/Histórico PDFs live outside the DB wipe.
-            runCatching { localDocuments.clear() }
+            val _ = runCatching { localDocuments.clear() }
             kotlinx.coroutines.delay(LogoutFlashMs)
             setState { copy(logoutStep = LogoutStep.LoggedOut) }
         }

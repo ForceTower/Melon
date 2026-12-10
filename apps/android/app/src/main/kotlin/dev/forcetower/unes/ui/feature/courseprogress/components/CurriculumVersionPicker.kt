@@ -29,7 +29,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,6 +46,7 @@ import dev.forcetower.melon.feature.courseprogress.domain.model.CourseProgress
 import dev.forcetower.melon.feature.courseprogress.domain.model.CurriculumStanding
 import dev.forcetower.melon.feature.courseprogress.domain.model.CurriculumVersion
 import dev.forcetower.unes.R
+import dev.forcetower.unes.designsystem.components.rememberExpandedSheetState
 import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.courseprogress.AUTOMATIC_VERSION_SWITCH
@@ -192,7 +192,7 @@ internal fun CurriculumVersionPickerSheet(
         // Mid-switch the sheet has to stay up: the request is out and the
         // rebuilt payload lands behind it.
         onDismissRequest = { if (!switching) onDismiss() },
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = rememberExpandedSheetState(),
     ) {
         Column(
             modifier = Modifier

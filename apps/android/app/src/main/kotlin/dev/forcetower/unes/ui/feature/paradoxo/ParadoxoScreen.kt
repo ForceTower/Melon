@@ -26,6 +26,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -92,6 +93,7 @@ import dev.forcetower.unes.ui.feature.paradoxo.components.ParadoxoPulseHero
 import dev.forcetower.unes.ui.feature.paradoxo.components.ParadoxoSparkline
 import dev.forcetower.unes.ui.feature.paradoxo.components.paradoxoTierLabel
 import dev.forcetower.unes.ui.feature.paradoxo.components.paradoxoTone
+import dev.forcetower.unes.ui.text.rememberBoundTextFieldState
 
 @Composable
 internal fun ParadoxoScreen(
@@ -599,9 +601,8 @@ private fun ParadoxoSearchContent(
                         )
                     }
                     BasicTextField(
-                        value = state.query,
-                        onValueChange = onQueryChanged,
-                        singleLine = true,
+                        state = rememberBoundTextFieldState(state.query, onQueryChanged),
+                        lineLimits = TextFieldLineLimits.SingleLine,
                         textStyle = MaterialTheme.typography.bodyMedium.copy(
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Medium,

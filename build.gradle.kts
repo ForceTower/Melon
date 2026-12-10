@@ -16,15 +16,20 @@ plugins {
 
 val ktlint = configurations.create("ktlint") {
     isCanBeConsumed = false
+    // ktlint-cli and its dependencies also publish shaded and Android variants; take plain JVM jars.
+    attributes {
+        attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
+        attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category.LIBRARY))
+        attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling.EXTERNAL))
+        attribute(
+            TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE,
+            objects.named(TargetJvmEnvironment.STANDARD_JVM),
+        )
+    }
 }
 
 dependencies {
-    ktlint(libs.ktlint.cli) {
-        // ktlint-cli also publishes a shaded variant; take the plain jar with its transitive dependencies.
-        attributes {
-            attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling.EXTERNAL))
-        }
-    }
+    ktlint(libs.ktlint.cli)
 }
 
 val ktlintIncludes = listOf("**/*.kt", "**/*.kts")
@@ -41,7 +46,7 @@ val ktlintCheck = tasks.register<JavaExec>("ktlintCheck") {
     group = LifecycleBasePlugin.VERIFICATION_GROUP
     description = "Checks Kotlin code style with ktlint."
     classpath = ktlint
-    mainClass.set("com.pinterest.ktlint.Main")
+    mainClass.set("io.github.ktlint.core.Main")
     val report = layout.buildDirectory.file("reports/ktlint/ktlint.xml")
     inputs.files(
         fileTree(layout.projectDirectory) {
@@ -57,7 +62,7 @@ tasks.register<JavaExec>("ktlintFormat") {
     group = "formatting"
     description = "Formats Kotlin code with ktlint."
     classpath = ktlint
-    mainClass.set("com.pinterest.ktlint.Main")
+    mainClass.set("io.github.ktlint.core.Main")
     args(listOf("--format") + ktlintArgs)
 }
 

@@ -20,11 +20,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -277,10 +279,13 @@ private fun WalkCard(
                     color = MaterialTheme.colorScheme.onBackground,
                 )
             }
+            val walkSlider = remember {
+                SliderState(trackRange = range.first.toFloat()..range.last.toFloat())
+            }
+            walkSlider.value = state.walkMinutes.toFloat()
             Slider(
-                value = state.walkMinutes.toFloat(),
+                state = walkSlider,
                 onValueChange = { onIntent(CommuteSetupIntent.WalkChanged(it.roundToInt())) },
-                valueRange = range.first.toFloat()..range.last.toFloat(),
                 modifier = Modifier.padding(top = 4.dp),
             )
             Row(

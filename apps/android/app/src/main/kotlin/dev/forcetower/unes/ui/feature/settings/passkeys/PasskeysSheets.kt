@@ -24,8 +24,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CloudDone
@@ -40,7 +40,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -64,7 +63,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import dev.forcetower.unes.R
+import dev.forcetower.unes.designsystem.components.rememberExpandedSheetState
 import dev.forcetower.unes.designsystem.theme.melon
+import dev.forcetower.unes.ui.text.rememberBoundTextFieldState
 
 // A real Material 3 ModalBottomSheet: it renders in its own window, so it sits
 // above the Connected shell's bottom navigation bar. A plain in-content overlay
@@ -77,7 +78,7 @@ private fun PasskeyModalSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = rememberExpandedSheetState(),
         containerColor = MaterialTheme.melon.surface.card,
         contentColor = MaterialTheme.colorScheme.onBackground,
         shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp),
@@ -487,9 +488,8 @@ private fun RenameField(
             contentAlignment = Alignment.Center,
         ) {
             BasicTextField(
-                value = value,
-                onValueChange = onValue,
-                singleLine = true,
+                state = rememberBoundTextFieldState(value, onValue),
+                lineLimits = TextFieldLineLimits.SingleLine,
                 textStyle = MaterialTheme.typography.titleSmall.copy(
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
@@ -498,7 +498,7 @@ private fun RenameField(
                 ),
                 cursorBrush = SolidColor(accent),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { onSave() }),
+                onKeyboardAction = { onSave() },
                 modifier = Modifier
                     .fillMaxWidth()
                     .focusRequester(focusRequester),

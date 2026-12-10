@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Check
@@ -40,7 +41,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -72,12 +72,15 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import coil3.compose.AsyncImage
 import dev.forcetower.unes.R
+import dev.forcetower.unes.designsystem.components.rememberExpandedSheetState
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.me.MeIntent
 import dev.forcetower.unes.ui.feature.me.PendingPhotoAction
 import dev.forcetower.unes.ui.feature.me.ProfileEditState
 import dev.forcetower.unes.ui.feature.me.ProfileIdentity
 import dev.forcetower.unes.ui.feature.me.ProfileNameMaxLength
+import dev.forcetower.unes.ui.text.rememberBoundTextFieldState
+import dev.forcetower.unes.ui.text.truncateTo
 import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -90,8 +93,7 @@ internal fun ProfileEditSheet(
     // A save in flight keeps the sheet up, like Cancel already does — its
     // result belongs to this sheet.
     val saving by rememberUpdatedState(state.saving)
-    val sheetState = rememberModalBottomSheetState(
-        skipPartiallyExpanded = true,
+    val sheetState = rememberExpandedSheetState(
         confirmValueChange = { it != SheetValue.Hidden || !saving },
     )
     var sourceOpen by rememberSaveable { mutableStateOf(false) }
@@ -415,10 +417,11 @@ private fun NameField(
                 tint = if (focused) accent else MaterialTheme.colorScheme.outline,
                 modifier = Modifier.size(21.dp),
             )
+            val name = rememberBoundTextFieldState(value, onValueChange)
             BasicTextField(
-                value = value,
-                onValueChange = { onValueChange(it.take(ProfileNameMaxLength)) },
-                singleLine = true,
+                state = name,
+                inputTransformation = NameInput,
+                lineLimits = TextFieldLineLimits.SingleLine,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -426,9 +429,9 @@ private fun NameField(
                     color = MaterialTheme.colorScheme.onBackground,
                 ),
                 cursorBrush = SolidColor(accent),
-                decorationBox = { innerTextField ->
+                decorator = { innerTextField ->
                     Box(contentAlignment = Alignment.CenterStart) {
-                        if (value.isEmpty()) {
+                        if (name.text.isEmpty()) {
                             Text(
                                 text = stringResource(R.string.me_edit_name_placeholder),
                                 style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp),
@@ -652,7 +655,7 @@ private fun PhotoSourceSheet(
     onCamera: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberExpandedSheetState()
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -745,3 +748,5 @@ private fun SourceRow(
         }
     }
 }
+
+private val NameInput = truncateTo(ProfileNameMaxLength)

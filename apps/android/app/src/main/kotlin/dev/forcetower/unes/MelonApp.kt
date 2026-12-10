@@ -80,13 +80,14 @@ internal class MelonApp : Application() {
             PostHogAndroid.setup(
                 this,
                 PostHogAndroidConfig(
-                    apiKey = BuildConfig.POSTHOG_API_KEY,
+                    projectToken = BuildConfig.POSTHOG_API_KEY,
                     host = BuildConfig.POSTHOG_HOST,
                 ).apply {
                     debug = BuildConfig.DEBUG
                     optOut = BuildConfig.DEBUG
                     captureScreenViews = false
                     sessionReplay = false
+                    surveys = false
                 },
             )
         }

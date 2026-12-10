@@ -72,7 +72,7 @@ internal class ReadyViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            runCatching { loadStats() }
+            val _ = runCatching { loadStats() }
         }
     }
 

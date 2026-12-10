@@ -34,7 +34,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,6 +53,7 @@ import androidx.core.content.FileProvider
 import dev.forcetower.melon.feature.me.domain.model.AcademicDocument
 import dev.forcetower.melon.feature.me.domain.model.DocumentFetchError
 import dev.forcetower.unes.R
+import dev.forcetower.unes.designsystem.components.rememberExpandedSheetState
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.disciplines.formatGrade
 import dev.forcetower.unes.ui.feature.me.DocumentSheetState
@@ -86,7 +86,7 @@ internal fun MeDocumentSheet(
         onDismissRequest = onDismiss,
         // Content-hugging sheets must open fully — the half-expanded stop
         // clips the secondary button.
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = rememberExpandedSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
         Column(modifier = Modifier.padding(start = 22.dp, end = 22.dp, bottom = 26.dp)) {

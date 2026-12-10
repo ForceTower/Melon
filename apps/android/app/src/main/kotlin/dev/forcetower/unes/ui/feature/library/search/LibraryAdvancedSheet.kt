@@ -28,7 +28,6 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,6 +48,7 @@ import dev.forcetower.melon.feature.library.domain.model.LibrarySearchScope
 import dev.forcetower.melon.feature.library.domain.model.LibrarySearchTerm
 import dev.forcetower.melon.feature.library.domain.model.LibraryWorkType
 import dev.forcetower.unes.R
+import dev.forcetower.unes.designsystem.components.rememberExpandedSheetState
 import dev.forcetower.unes.ui.feature.library.components.LibraryFilterChip
 import dev.forcetower.unes.ui.feature.library.labelRes
 import dev.forcetower.unes.ui.feature.library.pluralLabelRes
@@ -62,7 +62,7 @@ internal fun LibraryAdvancedSheet(
     onDismiss: () -> Unit,
     onSubmit: (terms: List<LibrarySearchTerm>, initialFacets: LibraryFacetSelection) -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberExpandedSheetState()
 
     data class TermRow(
         val query: String,

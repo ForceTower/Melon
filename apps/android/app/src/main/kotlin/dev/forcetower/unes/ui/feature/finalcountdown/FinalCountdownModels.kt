@@ -12,6 +12,8 @@ internal data class FCRow(
         get() = scoreText.replace(',', '.').toDoubleOrNull()?.coerceIn(0.0, 10.0)
 
     companion object {
+        const val LabelMaxLength = 6
+
         fun sanitizeScoreText(raw: String): String {
             var sawComma = false
             val cleaned = buildString {

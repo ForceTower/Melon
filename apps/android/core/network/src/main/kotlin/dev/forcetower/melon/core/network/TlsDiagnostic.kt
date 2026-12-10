@@ -41,7 +41,7 @@ internal object TlsDiagnosticReporter {
         val current = slot.load() ?: return null
         if (!current.host.equals(host, ignoreCase = true)) return null
         if (nowEpochMs - current.capturedAtEpochMs > FRESHNESS_WINDOW_MS) {
-            slot.compareAndSet(current, null)
+            val _ = slot.compareAndSet(current, null)
             return null
         }
         return if (slot.compareAndSet(current, null)) current else null

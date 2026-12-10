@@ -32,7 +32,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -46,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.R
+import dev.forcetower.unes.designsystem.components.rememberExpandedSheetState
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.calendar.CalendarEvent
 import dev.forcetower.unes.ui.feature.calendar.CalendarFormat
@@ -72,7 +72,7 @@ internal fun CalEventSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = rememberExpandedSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
     ) {
@@ -336,7 +336,7 @@ private fun AddToCalendarButton(
                 putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, true)
             }
             // No-op when the device has no calendar app to handle the insert.
-            runCatching { context.startActivity(intent) }
+            val _ = runCatching { context.startActivity(intent) }
         },
         modifier = Modifier
             .fillMaxWidth()

@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Check
@@ -65,6 +66,7 @@ import dev.forcetower.unes.ui.feature.enrollment.components.EnrollmentDock
 import dev.forcetower.unes.ui.feature.enrollment.components.EnrollmentTagPill
 import dev.forcetower.unes.ui.feature.enrollment.components.workloadSignal
 import dev.forcetower.unes.ui.feature.overview.ColorFor
+import dev.forcetower.unes.ui.text.rememberBoundTextFieldState
 import java.text.Normalizer
 
 @Composable
@@ -297,9 +299,8 @@ private fun OffersSearchField(
                 )
             }
             BasicTextField(
-                value = query,
-                onValueChange = onQueryChanged,
-                singleLine = true,
+                state = rememberBoundTextFieldState(query, onQueryChanged),
+                lineLimits = TextFieldLineLimits.SingleLine,
                 textStyle = MaterialTheme.typography.bodyMedium.copy(
                     fontSize = 15.sp,
                     color = MaterialTheme.colorScheme.onBackground,

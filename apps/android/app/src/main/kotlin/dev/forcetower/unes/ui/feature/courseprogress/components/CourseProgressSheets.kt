@@ -31,7 +31,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,6 +52,7 @@ import dev.forcetower.melon.feature.courseprogress.domain.model.CurriculumEntry
 import dev.forcetower.melon.feature.courseprogress.domain.model.CurriculumEntryStatus
 import dev.forcetower.melon.feature.courseprogress.domain.model.CurriculumRequirementProgress
 import dev.forcetower.unes.R
+import dev.forcetower.unes.designsystem.components.rememberExpandedSheetState
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.courseprogress.CourseProgressFormat
 import dev.forcetower.unes.ui.feature.courseprogress.CurriculumStatusBadge
@@ -67,7 +67,7 @@ internal fun ComplementaryHoursSheet(
     val warn = MaterialTheme.melon.palette.orange
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = rememberExpandedSheetState(),
     ) {
         Column(modifier = Modifier.padding(start = 22.dp, end = 22.dp, bottom = 28.dp)) {
             Row(
@@ -158,7 +158,7 @@ internal fun CurriculumEntrySheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = rememberExpandedSheetState(),
     ) {
         Column(
             modifier = Modifier

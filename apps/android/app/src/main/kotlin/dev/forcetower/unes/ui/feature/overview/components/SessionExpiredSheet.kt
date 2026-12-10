@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -24,9 +25,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,8 +36,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -45,11 +44,13 @@ import dev.forcetower.melon.core.analytics.Screens
 import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.components.MelonGhostButton
 import dev.forcetower.unes.designsystem.components.MelonPrimaryButton
+import dev.forcetower.unes.designsystem.components.rememberExpandedSheetState
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.mvi.collectAsEffect
 import dev.forcetower.unes.ui.feature.onboarding.login.LoginEffect
 import dev.forcetower.unes.ui.feature.onboarding.login.LoginIntent
 import dev.forcetower.unes.ui.feature.onboarding.login.LoginViewModel
+import dev.forcetower.unes.ui.text.rememberBoundTextFieldState
 
 /**
  * The refresh token was spent, but the local mirror is intact, so this swaps
@@ -63,7 +64,7 @@ internal fun SessionExpiredSheet(
     vm: LoginViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberExpandedSheetState()
     val activity = LocalActivity.current
 
     LaunchedEffect(Unit) { vm.onIntent(LoginIntent.Started(Screens.SESSION_EXPIRED)) }
@@ -119,17 +120,18 @@ internal fun SessionExpiredSheet(
 
             Spacer(Modifier.height(10.dp))
 
-            OutlinedTextField(
-                value = state.password,
-                onValueChange = { vm.onIntent(LoginIntent.PasswordChanged(it)) },
+            val password = rememberBoundTextFieldState(state.password) {
+                vm.onIntent(LoginIntent.PasswordChanged(it))
+            }
+            OutlinedSecureTextField(
+                state = password,
                 label = { Text(stringResource(R.string.session_expired_sheet_password)) },
-                singleLine = true,
                 enabled = !state.isLoading,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                visualTransformation = if (state.showPassword) {
-                    VisualTransformation.None
+                textObfuscationMode = if (state.showPassword) {
+                    TextObfuscationMode.Visible
                 } else {
-                    PasswordVisualTransformation()
+                    TextObfuscationMode.Hidden
                 },
                 trailingIcon = {
                     IconButton(onClick = { vm.onIntent(LoginIntent.TogglePasswordVisibility) }) {

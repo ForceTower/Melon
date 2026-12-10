@@ -181,7 +181,9 @@ private fun AttachmentRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(enabled = url != null) {
-                if (url != null) runCatching { uriHandler.openUri(url) }
+                if (url != null) {
+                    val _ = runCatching { uriHandler.openUri(url) }
+                }
             }
             .padding(horizontal = 16.dp, vertical = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),

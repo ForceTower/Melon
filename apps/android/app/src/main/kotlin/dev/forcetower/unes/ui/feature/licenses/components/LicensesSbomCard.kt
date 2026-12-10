@@ -129,7 +129,7 @@ private fun rememberManifestExport(): () -> Unit {
             scope.launch {
                 withContext(Dispatchers.IO) {
                     val bytes = LicensesAssetLoader.rawManifest(context) ?: return@withContext
-                    runCatching {
+                    val _ = runCatching {
                         context.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
                     }
                 }

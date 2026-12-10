@@ -119,12 +119,12 @@ internal class MessagesViewModel @Inject constructor(
     }
 
     private fun markRead(id: String) {
-        viewModelScope.launch { runCatching { markReadUseCase.invoke(id) } }
+        viewModelScope.launch { val _ = runCatching { markReadUseCase.invoke(id) } }
     }
 
     private fun markAllRead() {
         analytics.selectContent(contentType = ContentTypes.MESSAGE, properties = mapOf("action" to "mark_all_read"))
-        viewModelScope.launch { runCatching { markAllReadUseCase.invoke() } }
+        viewModelScope.launch { val _ = runCatching { markAllReadUseCase.invoke() } }
     }
 
     private fun toggleStar(id: String) {
@@ -134,7 +134,7 @@ internal class MessagesViewModel @Inject constructor(
             itemId = id,
             properties = mapOf("action" to if (wasStarred) "unstar" else "star"),
         )
-        viewModelScope.launch { runCatching { toggleStarUseCase.invoke(id) } }
+        viewModelScope.launch { val _ = runCatching { toggleStarUseCase.invoke(id) } }
     }
 }
 

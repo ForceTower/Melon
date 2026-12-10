@@ -46,7 +46,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -69,6 +68,7 @@ import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
 import dev.forcetower.melon.feature.materials.domain.model.MaterialType
 import dev.forcetower.melon.feature.materials.domain.model.MaterialsDiscipline
 import dev.forcetower.unes.R
+import dev.forcetower.unes.designsystem.components.rememberExpandedSheetState
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.materials.MaterialTypeOrder
 import dev.forcetower.unes.ui.feature.materials.components.DisciplineCodeTile
@@ -84,7 +84,7 @@ internal fun MaterialsUploadSheet(vm: MaterialsUploadViewModel) {
     val state by vm.state.collectAsStateWithLifecycle()
     if (!state.isOpen) return
 
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberExpandedSheetState()
     ModalBottomSheet(
         onDismissRequest = { vm.onIntent(MaterialsUploadIntent.Dismiss) },
         sheetState = sheetState,

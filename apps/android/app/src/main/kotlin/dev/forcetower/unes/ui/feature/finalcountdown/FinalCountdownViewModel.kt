@@ -125,7 +125,7 @@ internal class FinalCountdownViewModel @Inject constructor(
         if (intent.editsRows) rowsEdited = true
         when (intent) {
             is FinalCountdownIntent.RowLabelChanged -> updateRow(intent.id) {
-                copy(label = intent.label.take(6))
+                copy(label = intent.label.take(FCRow.LabelMaxLength))
             }
             is FinalCountdownIntent.RowScoreChanged -> updateRow(intent.id) {
                 copy(scoreText = FCRow.sanitizeScoreText(intent.text))
@@ -200,7 +200,7 @@ internal fun mapChoice(
         // pending evaluation and drag every projection down.
         seedGrades = raw.grades.filterNot { isFinalExam(it.name, it.nameShort) }.map { grade ->
             FCSeedGrade(
-                label = (grade.nameShort ?: grade.name).take(6),
+                label = (grade.nameShort ?: grade.name).take(FCRow.LabelMaxLength),
                 value = grade.value,
                 weight = grade.weight,
             )

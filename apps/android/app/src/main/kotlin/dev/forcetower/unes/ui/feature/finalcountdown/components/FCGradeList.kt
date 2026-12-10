@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
@@ -45,6 +46,9 @@ import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.finalcountdown.FCRow
 import dev.forcetower.unes.ui.feature.finalcountdown.FinalCountdownIntent
+import dev.forcetower.unes.ui.text.rememberBoundTextFieldState
+import dev.forcetower.unes.ui.text.sanitizeWith
+import dev.forcetower.unes.ui.text.truncateTo
 
 @Composable
 internal fun FCGradeList(
@@ -133,9 +137,11 @@ private fun GradeRow(
         horizontalArrangement = Arrangement.spacedBy(11.dp),
     ) {
         BasicTextField(
-            value = row.label,
-            onValueChange = { onIntent(FinalCountdownIntent.RowLabelChanged(row.id, it)) },
-            singleLine = true,
+            state = rememberBoundTextFieldState(row.label) {
+                onIntent(FinalCountdownIntent.RowLabelChanged(row.id, it))
+            },
+            inputTransformation = LabelInput,
+            lineLimits = TextFieldLineLimits.SingleLine,
             textStyle = MaterialTheme.typography.bodyMedium.copy(
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -201,16 +207,19 @@ private fun ScoreField(
         textAlign = TextAlign.Center,
     )
 
+    val score = rememberBoundTextFieldState(row.scoreText) {
+        onIntent(FinalCountdownIntent.RowScoreChanged(row.id, it))
+    }
     BasicTextField(
-        value = row.scoreText,
-        onValueChange = { onIntent(FinalCountdownIntent.RowScoreChanged(row.id, it)) },
-        singleLine = true,
+        state = score,
+        inputTransformation = ScoreInput,
+        lineLimits = TextFieldLineLimits.SingleLine,
         textStyle = textStyle,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
         interactionSource = interaction,
         modifier = modifier,
-        decorationBox = { innerField ->
+        decorator = { innerField ->
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
@@ -219,7 +228,7 @@ private fun ScoreField(
                     .padding(horizontal = 10.dp, vertical = 9.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                if (row.scoreText.isEmpty()) {
+                if (score.text.isEmpty()) {
                     Text(
                         text = stringResource(R.string.final_countdown_row_score_placeholder),
                         style = textStyle,
@@ -295,3 +304,7 @@ private fun StepperButton(
         )
     }
 }
+
+private val LabelInput = truncateTo(FCRow.LabelMaxLength)
+
+private val ScoreInput = sanitizeWith { FCRow.sanitizeScoreText(it) }

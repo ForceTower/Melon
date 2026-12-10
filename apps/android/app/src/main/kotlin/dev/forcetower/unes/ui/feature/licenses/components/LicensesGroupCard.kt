@@ -430,7 +430,7 @@ private fun openUrl(
     val intent = Intent(Intent.ACTION_VIEW, url.toUri()).apply {
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
-    runCatching { context.startActivity(intent) }
+    val _ = runCatching { context.startActivity(intent) }
 }
 
 // Uses the platform `ClipboardManager` directly — `LocalClipboardManager` is

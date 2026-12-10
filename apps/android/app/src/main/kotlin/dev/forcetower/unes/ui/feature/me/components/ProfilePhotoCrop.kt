@@ -31,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -283,14 +284,15 @@ private fun CropStage(
                     tint = onNight.copy(alpha = 0.5f),
                     modifier = Modifier.size(18.dp),
                 )
+                val zoomSlider = remember { SliderState(trackRange = MinZoom..MaxZoom) }
+                zoomSlider.value = zoom
                 Slider(
-                    value = zoom,
+                    state = zoomSlider,
                     onValueChange = { value ->
                         val zoomed = if (zoom > 0f) offset * (value / zoom) else offset
                         zoom = value
                         offset = clampOffset(zoomed, value)
                     },
-                    valueRange = MinZoom..MaxZoom,
                     colors = SliderDefaults.colors(
                         thumbColor = accent,
                         activeTrackColor = accent,

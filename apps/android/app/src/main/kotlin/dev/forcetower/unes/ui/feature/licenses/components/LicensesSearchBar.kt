@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
@@ -42,6 +43,7 @@ import androidx.compose.ui.unit.sp
 import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.theme.MelonMotion
 import dev.forcetower.unes.designsystem.theme.melon
+import dev.forcetower.unes.ui.text.rememberBoundTextFieldState
 
 // Built on `BasicTextField` because the stock outlined/filled `TextField`
 // chrome can't collapse into a borderless pill.
@@ -98,9 +100,8 @@ internal fun LicensesSearchBar(
                 )
             }
             BasicTextField(
-                value = query,
-                onValueChange = onQueryChange,
-                singleLine = true,
+                state = rememberBoundTextFieldState(query, onQueryChange),
+                lineLimits = TextFieldLineLimits.SingleLine,
                 textStyle = textStyle,
                 cursorBrush = SolidColor(accent),
                 interactionSource = interactionSource,

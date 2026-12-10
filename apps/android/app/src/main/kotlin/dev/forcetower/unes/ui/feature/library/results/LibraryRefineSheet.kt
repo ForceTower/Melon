@@ -26,7 +26,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import dev.forcetower.melon.feature.library.domain.model.LibraryFacetGroup
 import dev.forcetower.melon.feature.library.domain.model.LibrarySort
 import dev.forcetower.unes.R
+import dev.forcetower.unes.designsystem.components.rememberExpandedSheetState
 import dev.forcetower.unes.ui.feature.library.LibrarySearchSession
 import dev.forcetower.unes.ui.feature.library.components.LibraryInfoNote
 import dev.forcetower.unes.ui.feature.library.facetValueLabel
@@ -63,7 +63,7 @@ internal fun LibraryRefineSheet(
     onSetOnlyAvailable: (Boolean) -> Unit,
     onSetGroupByType: (Boolean) -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberExpandedSheetState()
     var openGroups by rememberSaveable {
         mutableStateOf(setOf(LibraryFacetGroup.Type.wire, LibraryFacetGroup.Branch.wire))
     }

@@ -22,8 +22,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicSecureTextField
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldDecorator
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -62,8 +66,6 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
@@ -82,6 +84,7 @@ import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.mvi.collectAsEffect
 import dev.forcetower.unes.ui.feature.onboarding.components.OnboardingPillButton
+import dev.forcetower.unes.ui.text.rememberBoundTextFieldState
 
 private enum class LoginField { Id, Password }
 
@@ -213,7 +216,6 @@ private fun LoginContent(
                         }
                     },
                     keyboardType = KeyboardType.Text,
-                    visualTransformation = VisualTransformation.None,
                 )
                 LoginFieldRow(
                     icon = Icons.Filled.Lock,
@@ -230,10 +232,10 @@ private fun LoginContent(
                         }
                     },
                     keyboardType = KeyboardType.Password,
-                    visualTransformation = if (state.showPassword) {
-                        VisualTransformation.None
+                    obfuscation = if (state.showPassword) {
+                        TextObfuscationMode.Visible
                     } else {
-                        PasswordVisualTransformation()
+                        TextObfuscationMode.Hidden
                     },
                     trailing = {
                         val toggleLabel = stringResource(
@@ -403,7 +405,7 @@ private fun LoginFieldRow(
     isFocused: Boolean,
     onFocusChanged: (Boolean) -> Unit,
     keyboardType: KeyboardType,
-    visualTransformation: VisualTransformation,
+    obfuscation: TextObfuscationMode? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val ink = MaterialTheme.colorScheme.onBackground
@@ -455,39 +457,48 @@ private fun LoginFieldRow(
                 color = labelColor,
             )
             Spacer(Modifier.height(3.dp))
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                singleLine = true,
-                cursorBrush = SolidColor(ink),
-                keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-                visualTransformation = visualTransformation,
-                textStyle = LocalTextStyle.current.copy(
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = (-0.16).sp,
-                    color = ink,
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .onFocusChanged { onFocusChanged(it.isFocused) },
-                decorationBox = { inner ->
-                    Box {
-                        if (value.isEmpty()) {
-                            Text(
-                                text = placeholder,
-                                style = LocalTextStyle.current.copy(
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    letterSpacing = (-0.16).sp,
-                                    color = ink4,
-                                ),
-                            )
-                        }
-                        inner()
-                    }
-                },
+            val fieldState = rememberBoundTextFieldState(value, onValueChange)
+            val textStyle = LocalTextStyle.current.copy(
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = (-0.16).sp,
+                color = ink,
             )
+            val fieldModifier = Modifier
+                .fillMaxWidth()
+                .onFocusChanged { onFocusChanged(it.isFocused) }
+            val decorator = TextFieldDecorator { inner ->
+                Box {
+                    if (fieldState.text.isEmpty()) {
+                        Text(
+                            text = placeholder,
+                            style = textStyle.copy(color = ink4),
+                        )
+                    }
+                    inner()
+                }
+            }
+            if (obfuscation == null) {
+                BasicTextField(
+                    state = fieldState,
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                    cursorBrush = SolidColor(ink),
+                    keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+                    textStyle = textStyle,
+                    modifier = fieldModifier,
+                    decorator = decorator,
+                )
+            } else {
+                BasicSecureTextField(
+                    state = fieldState,
+                    textObfuscationMode = obfuscation,
+                    cursorBrush = SolidColor(ink),
+                    keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+                    textStyle = textStyle,
+                    modifier = fieldModifier,
+                    decorator = decorator,
+                )
+            }
         }
         if (trailing != null) {
             trailing()

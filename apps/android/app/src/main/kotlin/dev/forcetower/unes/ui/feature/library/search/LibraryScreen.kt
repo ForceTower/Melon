@@ -25,8 +25,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.LibraryBooks
@@ -87,6 +87,7 @@ import dev.forcetower.unes.ui.feature.library.components.LibraryWorkMark
 import dev.forcetower.unes.ui.feature.library.formatLibraryCount
 import dev.forcetower.unes.ui.feature.library.labelRes
 import dev.forcetower.unes.ui.feature.library.libraryPreviewWork
+import dev.forcetower.unes.ui.text.rememberBoundTextFieldState
 
 @Composable
 internal fun LibraryScreen(
@@ -305,20 +306,20 @@ private fun LibrarySearchField(
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(24.dp),
         )
+        val queryState = rememberBoundTextFieldState(query, onQueryChange)
         BasicTextField(
-            value = query,
-            onValueChange = onQueryChange,
-            singleLine = true,
+            state = queryState,
+            lineLimits = TextFieldLineLimits.SingleLine,
             textStyle = MaterialTheme.typography.bodyLarge.copy(
                 fontSize = 16.sp,
                 color = MaterialTheme.colorScheme.onSurface,
             ),
             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = { onSubmit() }),
-            decorationBox = { innerTextField ->
+            onKeyboardAction = { onSubmit() },
+            decorator = { innerTextField ->
                 Box(contentAlignment = Alignment.CenterStart) {
-                    if (query.isEmpty()) {
+                    if (queryState.text.isEmpty()) {
                         Text(
                             text = stringResource(R.string.library_search_placeholder),
                             style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp),

@@ -26,7 +26,7 @@ internal class TlsDiagnosticInterceptor : Interceptor {
         try {
             return chain.proceed(request)
         } catch (cause: SSLException) {
-            runCatching { captureDiagnostic(request.url.host, request.url.port, cause) }
+            val _ = runCatching { captureDiagnostic(request.url.host, request.url.port, cause) }
             throw cause
         }
     }
@@ -82,7 +82,7 @@ internal class TlsDiagnosticInterceptor : Interceptor {
             (ctx.socketFactory.createSocket() as SSLSocket).use { socket ->
                 socket.soTimeout = PROBE_TIMEOUT_MS
                 socket.connect(java.net.InetSocketAddress(host, port), PROBE_TIMEOUT_MS)
-                runCatching { socket.startHandshake() }
+                val _ = runCatching { socket.startHandshake() }
             }
         } catch (_: Throwable) {
             // Probe failures are expected (the probe TM throws by design) and any

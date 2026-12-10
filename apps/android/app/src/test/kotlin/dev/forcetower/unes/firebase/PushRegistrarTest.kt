@@ -64,7 +64,7 @@ internal class PushRegistrarTest {
             deleted.complete(Unit)
             coEvery { identifierStore.clear() } throws IllegalStateException("disk full")
 
-            runCatching { registrar.unregisterAll(endSession = sessionStore::logout) }
+            val _ = runCatching { registrar.unregisterAll(endSession = sessionStore::logout) }
 
             coVerify(exactly = 1) { sessionStore.logout() }
         }

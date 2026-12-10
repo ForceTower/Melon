@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.LocationOff
@@ -67,6 +68,7 @@ import dev.forcetower.unes.designsystem.theme.MelonMotion
 import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.mvi.collectAsEffect
+import dev.forcetower.unes.ui.text.rememberBoundTextFieldState
 
 @Composable
 internal fun CommuteStopPickerScreen(
@@ -388,9 +390,8 @@ private fun StopSearchBar(
                 Text(text = stringResource(R.string.commute_setup_stop_search), style = textStyle.copy(color = ink3))
             }
             BasicTextField(
-                value = query,
-                onValueChange = onQueryChange,
-                singleLine = true,
+                state = rememberBoundTextFieldState(query, onQueryChange),
+                lineLimits = TextFieldLineLimits.SingleLine,
                 textStyle = textStyle,
                 cursorBrush = SolidColor(accent),
                 interactionSource = interactionSource,

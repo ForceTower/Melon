@@ -275,7 +275,7 @@ internal class SyncViewModel @Inject constructor(
             val extraIds = extras.map { it.id }
             applicationScope.launch(Dispatchers.IO) {
                 for (id in extraIds) {
-                    runCatching { syncSemester(id) }
+                    val _ = runCatching { syncSemester(id) }
                 }
             }
         }
@@ -394,7 +394,7 @@ internal class SyncViewModel @Inject constructor(
             if (waitForStep(step) is StepResult.Fail) {
                 stopWork()
                 if (anyAuthBroken) {
-                    runCatching { pushRegistrar.unregisterAll(endSession = sessionStore::logout) }
+                    val _ = runCatching { pushRegistrar.unregisterAll(endSession = sessionStore::logout) }
                     emitEffect(SyncEffect.AuthFailed)
                 } else {
                     setState { copy(failed = true) }
@@ -406,7 +406,7 @@ internal class SyncViewModel @Inject constructor(
         waitForReadiness()
         if (anyAuthBroken) {
             Timber.tag(TAG).i("sync: finish -> AuthFailed")
-            runCatching { pushRegistrar.unregisterAll(endSession = sessionStore::logout) }
+            val _ = runCatching { pushRegistrar.unregisterAll(endSession = sessionStore::logout) }
             emitEffect(SyncEffect.AuthFailed)
         } else {
             Timber.tag(TAG).i("sync: finish -> Done")

@@ -8,7 +8,11 @@ kotlin {
 
 android {
     namespace = "dev.forcetower.unes.benchmark"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     defaultConfig {
         minSdk = 33
         targetSdk = 37
