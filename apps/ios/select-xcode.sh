@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Pinned by build, not version: the Xcode 27.1 beta (27A9269) and release
-# (27A9275, unchanged from the RC) both report 27.1, and the beta isn't licensed
-# as one, so `latest-stable` once archived a TestFlight build with it. App Store
-# Connect needs a release Xcode. The hosted image names it Xcode_27.1_Release_Candidate.app.
-release=27A9275
+# Pinned by build, not version: a beta and its release report the same version, so
+# `latest-stable` once archived a TestFlight build with the 27.1 beta. App Store
+# Connect needs a release Xcode. 27B52 is the Xcode 27.2 release.
+release=27B52
 
 build_of() {
   /usr/libexec/PlistBuddy -c "Print :ProductBuildVersion" "$1/Contents/version.plist" 2>/dev/null || true

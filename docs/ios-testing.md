@@ -1,6 +1,6 @@
 # Native iOS verification
 
-Run from the repository root with Xcode 27.1 and an iOS 27 simulator. Install
+Run from the repository root with Xcode 27.2 and an iOS 27 simulator. Install
 Bun through `mise install bun` for simulator selection and the hermetic HTTP
 server.
 
