@@ -1,6 +1,11 @@
 package dev.forcetower.unes.firebase
 
 import dev.forcetower.melon.core.common.Outcome
+import dev.forcetower.melon.core.session.domain.SessionStore
+import dev.forcetower.melon.feature.sync.domain.usecase.RefreshSessionUseCase
+import io.mockk.coEvery
+import io.mockk.coVerify
+import io.mockk.mockk
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Duration.Companion.seconds
@@ -14,141 +19,103 @@ import kotlinx.coroutines.test.runTest
 // scheduler's idleness.
 @OptIn(ExperimentalCoroutinesApi::class)
 class PushSyncCoordinatorTest {
+    private val sessionStore = mockk<SessionStore>().also { store ->
+        coEvery { store.getAccessToken() } returns "access-token"
+    }
+    private val refreshSession = mockk<RefreshSessionUseCase>().also { useCase ->
+        coEvery { useCase() } returns Outcome.Ok(Unit)
+    }
 
     @Test
     fun `a burst of requests collapses into one refresh`() =
         runTest {
-            var runs = 0
-            val coordinator = PushSyncCoordinator(
-                scope = backgroundScope,
-                hasSession = { true },
-                refresh = {
-                    runs++
-                    Outcome.Ok(Unit)
-                },
-            )
+            val coordinator = PushSyncCoordinator(backgroundScope, sessionStore, refreshSession)
 
             repeat(5) { coordinator.request() }
             advanceTimeBy(10.seconds)
 
-            assertEquals(1, runs)
+            coVerify(exactly = 1) { refreshSession() }
         }
 
     @Test
     fun `each request restarts the debounce window`() =
         runTest {
-            var runs = 0
-            val coordinator = PushSyncCoordinator(
-                scope = backgroundScope,
-                hasSession = { true },
-                refresh = {
-                    runs++
-                    Outcome.Ok(Unit)
-                },
-            )
+            val coordinator = PushSyncCoordinator(backgroundScope, sessionStore, refreshSession)
 
             coordinator.request()
             advanceTimeBy(1.5.seconds)
-            assertEquals(0, runs)
+            coVerify(exactly = 0) { refreshSession() }
             coordinator.request()
             advanceTimeBy(1.5.seconds)
-            assertEquals(0, runs)
+            coVerify(exactly = 0) { refreshSession() }
             advanceTimeBy(1.seconds)
 
-            assertEquals(1, runs)
+            coVerify(exactly = 1) { refreshSession() }
         }
 
     @Test
     fun `separate bursts refresh separately`() =
         runTest {
-            var runs = 0
-            val coordinator = PushSyncCoordinator(
-                scope = backgroundScope,
-                hasSession = { true },
-                refresh = {
-                    runs++
-                    Outcome.Ok(Unit)
-                },
-            )
+            val coordinator = PushSyncCoordinator(backgroundScope, sessionStore, refreshSession)
 
             coordinator.request()
             advanceTimeBy(10.seconds)
-            assertEquals(1, runs)
+            coVerify(exactly = 1) { refreshSession() }
             coordinator.request()
             advanceTimeBy(10.seconds)
 
-            assertEquals(2, runs)
+            coVerify(exactly = 2) { refreshSession() }
         }
 
     @Test
     fun `a request arriving mid-refresh runs once more, never concurrently`() =
         runTest {
-            var runs = 0
             var inFlight = 0
             var maxInFlight = 0
-            val coordinator = PushSyncCoordinator(
-                scope = backgroundScope,
-                hasSession = { true },
-                refresh = {
-                    runs++
-                    inFlight++
-                    maxInFlight = maxOf(maxInFlight, inFlight)
-                    delay(10.seconds)
-                    inFlight--
-                    Outcome.Ok(Unit)
-                },
-            )
+            coEvery { refreshSession() } coAnswers {
+                inFlight++
+                maxInFlight = maxOf(maxInFlight, inFlight)
+                delay(10.seconds)
+                inFlight--
+                Outcome.Ok(Unit)
+            }
+            val coordinator = PushSyncCoordinator(backgroundScope, sessionStore, refreshSession)
 
             coordinator.request()
             // Past the debounce window — the first refresh is now in flight.
             advanceTimeBy(3.seconds)
-            assertEquals(1, runs)
+            coVerify(exactly = 1) { refreshSession() }
             coordinator.request()
             advanceTimeBy(30.seconds)
 
-            assertEquals(2, runs)
+            coVerify(exactly = 2) { refreshSession() }
             assertEquals(1, maxInFlight)
         }
 
     @Test
     fun `requests without a session refresh nothing`() =
         runTest {
-            var runs = 0
-            val coordinator = PushSyncCoordinator(
-                scope = backgroundScope,
-                hasSession = { false },
-                refresh = {
-                    runs++
-                    Outcome.Ok(Unit)
-                },
-            )
+            coEvery { sessionStore.getAccessToken() } returns null
+            val coordinator = PushSyncCoordinator(backgroundScope, sessionStore, refreshSession)
 
             coordinator.request()
             advanceTimeBy(10.seconds)
 
-            assertEquals(0, runs)
+            coVerify(exactly = 0) { refreshSession() }
         }
 
     @Test
     fun `a crashing refresh does not kill the pipeline`() =
         runTest {
-            var runs = 0
-            val coordinator = PushSyncCoordinator(
-                scope = backgroundScope,
-                hasSession = { true },
-                refresh = {
-                    runs++
-                    if (runs == 1) error("boom")
-                    Outcome.Ok(Unit)
-                },
-            )
+            coEvery { refreshSession() } throws IllegalStateException("boom") andThen Outcome.Ok(Unit)
+            val coordinator = PushSyncCoordinator(backgroundScope, sessionStore, refreshSession)
 
             coordinator.request()
             advanceTimeBy(10.seconds)
-            assertEquals(1, runs)
+            coVerify(exactly = 1) { refreshSession() }
             coordinator.request()
             advanceTimeBy(10.seconds)
 
-            assertEquals(2, runs)
+            coVerify(exactly = 2) { refreshSession() }
         }
 }
