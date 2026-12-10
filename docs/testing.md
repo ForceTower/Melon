@@ -4,7 +4,7 @@ Run commands from the repository root. Install the versions in `.mise.toml`
 (`mise install`, then `mise exec -- <command>`) and run
 `bun install --frozen-lockfile` for TypeScript checks. Android also needs its SDK,
 accepted SDK licenses, and JDK 21. Native iOS needs the Xcode build pinned in
-`apps/ios/select-xcode.sh` and an iOS 27 iPhone simulator.
+`apps/ios/select-xcode.sh` and an iPhone simulator on that Xcode's iOS version.
 
 Native app, package and UI commands are documented in [iOS testing](ios-testing.md).
 Dedicated-device measurement and profile generation are in

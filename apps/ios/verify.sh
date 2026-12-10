@@ -5,13 +5,14 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 lane=${1:-kit}
 destination=${IOS_DESTINATION:-}
 if [[ -z "$destination" ]]; then
-  simulator_id=$(xcrun simctl list devices available --json | bun -e '
+  # AppIntentsTesting links against the runtime matching Xcode's SDK and fails to load on older ones.
+  runtime="com.apple.CoreSimulator.SimRuntime.iOS-$(xcrun --sdk iphonesimulator --show-sdk-version | tr . -)"
+  simulator_id=$(xcrun simctl list devices available --json | SIM_RUNTIME="$runtime" bun -e '
     const { devices } = await Bun.stdin.json();
-    const simulator = Object.entries(devices)
-      .filter(([runtime]) => runtime.includes("SimRuntime.iOS-27"))
-      .flatMap(([, entries]) => entries)
+    const runtime = process.env.SIM_RUNTIME;
+    const simulator = (devices[runtime] ?? [])
       .find(device => device.isAvailable && device.name.startsWith("iPhone"));
-    if (!simulator) { console.error("Install an iOS 27 iPhone simulator or set IOS_DESTINATION."); process.exit(1); }
+    if (!simulator) { console.error(`Install an iPhone simulator for ${runtime} or set IOS_DESTINATION.`); process.exit(1); }
     console.log(simulator.udid);
   ')
   destination="platform=iOS Simulator,id=$simulator_id"
