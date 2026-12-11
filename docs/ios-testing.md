@@ -47,6 +47,9 @@ the shared catalog: `auth.login`, `auth.invalid-credentials`, `home.populated`,
 HTTP requests; the offline check waits for a request to reach the unavailable
 backend before asserting that cached content remains visible.
 
+Before testing, the UI command boots the simulator and waits for the boot to
+finish, so first-boot work on a fresh CI simulator can't stall the test runner.
+
 The UI command owns a hermetic mock server on `127.0.0.1:8788`, separate from
 Android's default port 8787. It never enables the production proxy. The Debug
 app launch environment `MELON_SCENARIO=auth.login` selects a fresh in-memory

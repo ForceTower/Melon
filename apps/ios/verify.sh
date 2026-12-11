@@ -48,6 +48,10 @@ case "$lane" in
       printf 'Port 8788 is already in use; stop that server before running the iOS UI suite.\n' >&2
       exit 1
     fi
+    # A cold boot inside `xcodebuild test` can stall the runner's accessibility load past its watchdog.
+    if [[ "$destination" =~ id=([0-9A-Fa-f-]+) ]]; then
+      xcrun simctl bootstatus "${BASH_REMATCH[1]}" -b
+    fi
     MELON_MOCK_PORT=8788 bun scripts/mock-melon.ts >"$artifacts/mock.log" 2>&1 &
     mock_pid=$!
     trap 'kill "$mock_pid" 2>/dev/null || true' EXIT
