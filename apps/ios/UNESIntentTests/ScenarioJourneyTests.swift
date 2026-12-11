@@ -23,8 +23,8 @@ final class ScenarioJourneyTests: XCTestCase {
         XCTAssertFalse(app.buttons["auth.submit"].isEnabled)
         capture(app, scenario: "auth.login")
 
-        typeText("scenario", into: username, of: app)
-        typeText("synthetic-only\n", into: app.secureTextFields["auth.password"], of: app)
+        typeText("scenario\n", into: username, of: app)
+        typeText("synthetic-only\n", intoFocused: app.secureTextFields["auth.password"], of: app)
 
         let enter = app.buttons["sync.enter"]
         XCTAssertTrue(enter.waitForExistence(timeout: 30), "Initial sync must reach Ready")
@@ -53,8 +53,8 @@ final class ScenarioJourneyTests: XCTestCase {
         let app = launch()
         let username = app.textFields["auth.username"]
         XCTAssertTrue(username.waitForExistence(timeout: 10))
-        typeText("scenario", into: username, of: app)
-        typeText("wrong\n", into: app.secureTextFields["auth.password"], of: app)
+        typeText("scenario\n", into: username, of: app)
+        typeText("wrong\n", intoFocused: app.secureTextFields["auth.password"], of: app)
         XCTAssertTrue(app.staticTexts["auth.error"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.staticTexts["auth.error"].label, "Usuário ou senha incorretos. Confira suas credenciais do SAGRES.")
         try await waitForRequest("POST /api/auth/login")
@@ -82,15 +82,24 @@ final class ScenarioJourneyTests: XCTestCase {
     /// On a slow simulator `tap()` can return before the keyboard moves to the
     /// field, and `typeText` then fails at once instead of waiting for focus.
     private func typeText(_ text: String, into field: XCUIElement, of app: XCUIApplication) {
-        let focused = app.descendants(matching: field.elementType)
-            .matching(NSPredicate(format: "identifier == %@ AND hasKeyboardFocus == true", field.identifier))
-            .firstMatch
         field.tap()
-        if !focused.waitForExistence(timeout: 5) {
+        if !waitForFocus(on: field, of: app) {
             field.tap()
         }
-        XCTAssertTrue(focused.waitForExistence(timeout: 5), "\(field.identifier) never took keyboard focus")
+        typeText(text, intoFocused: field, of: app)
+    }
+
+    /// Reached via Next: with the keyboard up, the pinned actions bar can cover the field.
+    private func typeText(_ text: String, intoFocused field: XCUIElement, of app: XCUIApplication) {
+        XCTAssertTrue(waitForFocus(on: field, of: app), "\(field.identifier) never took keyboard focus")
         field.typeText(text)
+    }
+
+    private func waitForFocus(on field: XCUIElement, of app: XCUIApplication) -> Bool {
+        app.descendants(matching: field.elementType)
+            .matching(NSPredicate(format: "identifier == %@ AND hasKeyboardFocus == true", field.identifier))
+            .firstMatch
+            .waitForExistence(timeout: 5)
     }
 
     /// `swipeDown()` doesn't trigger `.refreshable`; a pressed drag does.
