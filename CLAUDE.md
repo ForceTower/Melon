@@ -6,8 +6,6 @@
   The backend they talk to is a separate, closed-source service; API contracts are
   consumed over HTTP by each native app.
 - Code readability matters most.
-- ALWAYS read and understand relevant files before proposing edits. Do not speculate
-  about code you have not inspected.
 
 ## Tooling
 
@@ -58,7 +56,6 @@
 - The project builds with **Swift 6** and `SWIFT_STRICT_CONCURRENCY = complete`. Code that
   compiles can still crash at runtime when actor-isolation preconditions are violated —
   write isolation-safe code, don't just satisfy the compiler.
-- If you make big changes to iOS and are on macOS, try to compile the app.
 - English identifiers/comments always; pt-BR only for user-facing copy (folder is
   `Features/Enrollment`, not `Matricula`).
 - Native back chevrons only; multi-step flows value-route on the host `NavigationStack`
