@@ -4,8 +4,8 @@ import Split from "./split.astro";
 import StoreButtons from "./store-buttons.astro";
 
 const facts = [
-  { big: "Agora", small: "A próxima aula, a sala e quanto falta." },
-  { big: "7,4", small: "Média, avaliações e faltas livres." },
+  { big: "Hoje", small: "A próxima aula, a sala e o professor." },
+  { big: "7,7", small: "Média, avaliações e faltas livres." },
   { big: "6 min", small: "O ônibus das suas linhas, ao vivo." },
   { big: "0 anúncios", small: "Grátis, e funciona sem o portal." },
 ];
@@ -22,7 +22,7 @@ const facts = [
   </div>
 
   <div slot="object" class="hero-object">
-    <Phone screen="inicio" alt="Tela inicial do UNES, com a aula de agora em destaque" eager />
+    <Phone screen="hoje" alt="Tela Hoje do UNES, com a próxima aula em destaque" eager />
   </div>
 
   <ul slot="dark" class="facts">

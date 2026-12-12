@@ -1,6 +1,6 @@
 ---
 interface Props {
-  screen: "inicio" | "disciplinas" | "detalhe";
+  screen: "hoje" | "turmas" | "turma" | "mensagens";
   alt: string;
   eager?: boolean;
 }
@@ -14,7 +14,7 @@ const { screen, alt, eager = false } = Astro.props;
       src={`/screens/${screen}.webp`}
       alt={alt}
       width="720"
-      height="1603"
+      height="1564"
       loading={eager ? "eager" : "lazy"}
       decoding="async"
     />

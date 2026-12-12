@@ -5,11 +5,11 @@ import Split from "./split.astro";
 <div id="recursos">
   <Split glow="b" flip>
     <div slot="light" class="stack">
-      <div class="eyebrow">Agora</div>
+      <div class="eyebrow">Hoje</div>
       <h2 class="title">O que vem agora, na primeira tela.</h2>
       <p class="lead">
-        A aula em destaque, com sala, professor e um cronômetro até ela acabar. Logo abaixo, o resto
-        do seu dia, em ordem.
+        A próxima aula em destaque, com horário, sala, professor e o ônibus que te leva. Logo abaixo,
+        o resto do seu dia, em ordem.
       </p>
       <ul class="ticks">
         <li>Sem abrir quatro sites às 7 da manhã</li>
@@ -19,10 +19,10 @@ import Split from "./split.astro";
     </div>
     <div slot="dark" class="shot">
       <img
-        src="/screens/cartao-agora.webp"
-        alt="Cartão Agora do UNES: a disciplina, o horário, a sala, o professor e o progresso da aula"
+        src="/screens/cartao-aula.webp"
+        alt="Cartão da próxima aula no UNES: a disciplina, o horário, a sala, o professor e o próximo ônibus"
         width="880"
-        height="575"
+        height="571"
         loading="lazy"
         decoding="async"
       />
@@ -34,8 +34,8 @@ import Split from "./split.astro";
       <div class="eyebrow">Notas e faltas</div>
       <h2 class="title">Notas com contexto.</h2>
       <p class="lead">
-        Cada disciplina mostra a média, as avaliações que já saíram e quantas faltas você ainda tem
-        livres. Sem fazer conta de cabeça.
+        A média do semestre num cartão, e cada disciplina com as avaliações que já saíram e quantas
+        faltas você ainda tem livres. Sem fazer conta de cabeça.
       </p>
       <ul class="ticks">
         <li>Média parcial atualizada a cada nota</li>
@@ -43,12 +43,20 @@ import Split from "./split.astro";
         <li>O semestre atual e o histórico</li>
       </ul>
     </div>
-    <div slot="dark" class="shot">
+    <div slot="dark" class="shot shot--pair">
+      <img
+        src="/screens/cartao-resumo.webp"
+        alt="Média parcial do semestre no UNES, com a média de cada disciplina em barras"
+        width="880"
+        height="599"
+        loading="lazy"
+        decoding="async"
+      />
       <img
         src="/screens/cartao-disciplina.webp"
-        alt="Cartão de uma disciplina no UNES: média 7,0, notas de cada avaliação e 15 faltas livres"
+        alt="Cartão de uma disciplina no UNES: média, nota de cada avaliação e faltas livres"
         width="880"
-        height="518"
+        height="457"
         loading="lazy"
         decoding="async"
       />
@@ -57,31 +65,24 @@ import Split from "./split.astro";
 
   <Split glow="d" flip>
     <div slot="light" class="stack">
-      <div class="eyebrow">Prova final</div>
+      <div class="eyebrow">Cada turma</div>
       <h2 class="title">Sem surpresa no final.</h2>
       <p class="lead">
-        Foi pra final? O UNES mostra a média parcial e calcula o mínimo que você precisa tirar pra
-        passar.
+        Cada turma mostra a média parcial, as notas lançadas e a sua situação. Se você for pra final,
+        o UNES calcula o mínimo que precisa tirar pra passar.
       </p>
       <ul class="ticks">
         <li>A conta da final, feita pra você</li>
         <li>Data, nota e peso de cada avaliação</li>
+        <li>Carga horária e faltas disponíveis</li>
       </ul>
     </div>
-    <div slot="dark" class="shot shot--pair">
+    <div slot="dark" class="shot">
       <img
-        src="/screens/cartao-final.webp"
-        alt="Média parcial 4,5 com o aviso de prova final"
+        src="/screens/cartao-media.webp"
+        alt="Média parcial de uma turma no UNES, com a situação e a nota de cada avaliação"
         width="880"
-        height="420"
-        loading="lazy"
-        decoding="async"
-      />
-      <img
-        src="/screens/cartao-notas.webp"
-        alt="Lista de avaliações de uma turma, com a prova final marcada"
-        width="880"
-        height="533"
+        height="430"
         loading="lazy"
         decoding="async"
       />
