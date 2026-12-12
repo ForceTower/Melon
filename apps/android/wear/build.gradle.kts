@@ -20,7 +20,7 @@ fun gitOutput(vararg args: String): String? {
 }
 
 // Bumped by hand on every release, together with the phone app's.
-val marketingVersion = "12.11.0"
+val marketingVersion = "12.12.0"
 
 val gitVersionCode = gitOutput("rev-list", "--count", "HEAD")?.toIntOrNull() ?: 1
 
