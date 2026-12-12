@@ -180,6 +180,7 @@ dependencies {
 
     implementation(project(":apps:android:core:analytics"))
     implementation(project(":apps:android:core:common"))
+    implementation(project(":apps:android:core:companion"))
     implementation(project(":apps:android:core:logging"))
     implementation(project(":apps:android:core:network"))
     implementation(project(":apps:android:core:session"))
@@ -262,6 +263,9 @@ dependencies {
     implementation(libs.play.app.update.ktx)
 
     implementation(libs.play.review.ktx)
+
+    implementation(libs.play.services.wearable)
+    implementation(libs.androidx.wear.remote.interactions)
 
     implementation(libs.lever.android)
 

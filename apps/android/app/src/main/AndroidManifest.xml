@@ -74,6 +74,22 @@
             </intent-filter>
         </service>
 
+        <!-- The watch app asks for a session of its own through the Wearable Data Layer.
+             Play services binds to it, so it is exported without a permission:
+             WearableListenerService itself rejects any other caller. -->
+        <service
+            android:name=".wear.WearLinkService"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.REQUEST_RECEIVED" />
+                <data
+                    android:host="*"
+                    android:pathPrefix="/melon/companion-session"
+                    android:scheme="wear" />
+            </intent-filter>
+        </service>
+
         <!-- `notification`-payload pushes are drawn by the FCM SDK itself, not
              by MelonFirebaseMessagingService. Without these it falls back to
              `android:icon` for the small icon — and since the launcher icon is

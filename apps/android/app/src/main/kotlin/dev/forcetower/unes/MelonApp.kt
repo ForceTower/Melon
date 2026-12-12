@@ -21,6 +21,8 @@ import dev.forcetower.unes.reminders.PersonalEventReminderScheduler
 import dev.forcetower.unes.remote.FeatureFlags
 import dev.forcetower.unes.restore.RestoreKeyManager
 import dev.forcetower.unes.review.ReviewPrompter
+import dev.forcetower.unes.wear.WearAccountPublisher
+import dev.forcetower.unes.wear.WearNudge
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.collectLatest
@@ -63,6 +65,12 @@ internal class MelonApp : Application() {
 
     @Inject
     lateinit var restoreKeys: RestoreKeyManager
+
+    @Inject
+    lateinit var wearAccountPublisher: WearAccountPublisher
+
+    @Inject
+    lateinit var wearNudge: WearNudge
 
     @Inject
     @ApplicationScope
@@ -137,6 +145,10 @@ internal class MelonApp : Application() {
                         }
                     }
                 }
+        }
+        if (!BuildConfig.SCENARIO) {
+            wearAccountPublisher.start()
+            wearNudge.start()
         }
         featureFlags.start()
         if (!BuildConfig.SCENARIO) reviewPrompter.start()

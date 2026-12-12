@@ -329,6 +329,19 @@
     <string name="overview_time_day_short">%1$dd</string>
     <!-- endregion -->
 
+    <!-- region Overview · Watch app prompt -->
+    <string name="overview_watch_title">UNES no seu relógio</string>
+    <!-- %1$s is the watch's name, e.g. "Pixel Watch 3". -->
+    <string name="overview_watch_card_body">Instale no %1$s e veja suas aulas no pulso.</string>
+    <string name="overview_watch_sheet_body">A próxima aula, o seu dia e as mensagens direto no pulso. O %1$s está conectado, mas ainda não tem o UNES.</string>
+    <string name="overview_watch_sheet_hint">A Play Store abre no relógio para você concluir a instalação.</string>
+    <string name="overview_watch_install">Instalar no relógio</string>
+    <string name="overview_watch_not_now">Agora não</string>
+    <string name="overview_watch_dismiss">Dispensar</string>
+    <string name="overview_watch_opened_toast">Continue a instalação no relógio</string>
+    <string name="overview_watch_failed_toast">Não foi possível abrir a Play Store no relógio</string>
+    <!-- endregion -->
+
     <!-- region Messages -->
     <string name="messages_title">Mensagens</string>
     <plurals name="messages_unread_count_format">

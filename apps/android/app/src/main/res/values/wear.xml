@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Play services reads the array by name; nothing in the app references it. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@array/android_wear_capabilities">
+    <!-- The watch app finds the phone through this capability (`CompanionLink.PHONE_CAPABILITY`). -->
+    <string-array name="android_wear_capabilities" translatable="false">
+        <item>melon_phone</item>
+    </string-array>
+</resources>

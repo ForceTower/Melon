@@ -1,5 +1,6 @@
 package dev.forcetower.melon.feature.auth.data.network
 
+import dev.forcetower.melon.feature.auth.data.dto.CompanionSessionRequest
 import dev.forcetower.melon.feature.auth.data.dto.LoginRequest
 import dev.forcetower.melon.feature.auth.data.dto.PasskeyAuthOptionsRequest
 import dev.forcetower.melon.feature.auth.data.dto.PasskeyAuthVerifyRequest
@@ -42,6 +43,12 @@ internal class AuthService @Inject constructor(
 
     suspend fun restoreKeyAuthVerify(body: RestoreKeyAuthVerifyRequest): HttpResponse =
         client.post("api/restore-key/authenticate/verify") {
+            contentType(ContentType.Application.Json)
+            setBody(body)
+        }
+
+    suspend fun companionSession(body: CompanionSessionRequest): HttpResponse =
+        client.post("api/auth/companion-session") {
             contentType(ContentType.Application.Json)
             setBody(body)
         }

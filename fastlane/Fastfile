@@ -91,4 +91,20 @@ platform :android do
       skip_upload_screenshots: true,
     )
   end
+
+  desc "Build the Wear OS release bundle signed with the upload key and send it to the Wear OS internal track"
+  lane :wear_beta do
+    gradle(task: ":apps:android:wear:bundleRelease")
+    upload_to_play_store(
+      package_name: "com.forcetower.uefs",
+      json_key_data: ENV.fetch("PLAY_SERVICE_ACCOUNT_JSON"),
+      # Form-factor tracks carry their form factor as a prefix.
+      track: "wear:internal",
+      aab: "apps/android/wear/build/outputs/bundle/release/wear-release.aab",
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+    )
+  end
 end

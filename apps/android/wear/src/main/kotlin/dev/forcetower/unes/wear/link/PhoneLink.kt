@@ -1,0 +1,34 @@
+package dev.forcetower.unes.wear.link
+
+import dev.forcetower.melon.core.companion.CompanionSession
+
+internal sealed interface PhoneAccount {
+    // Until the phone app has run once with a watch paired.
+    data object Unknown : PhoneAccount
+
+    data object SignedOut : PhoneAccount
+
+    data class SignedIn(
+        val userId: String,
+    ) : PhoneAccount
+}
+
+internal sealed interface SessionReply {
+    // No phone in reach: the request never left the watch.
+    data object Unreachable : SessionReply
+
+    // The phone answered without a session: it is signed out, or the mint failed.
+    data object Refused : SessionReply
+
+    data class Minted(
+        val session: CompanionSession,
+    ) : SessionReply
+}
+
+internal interface PhoneLink {
+    suspend fun account(): PhoneAccount
+
+    suspend fun requestSession(machineId: String): SessionReply
+
+    suspend fun openOnPhone(deeplink: String): Boolean
+}

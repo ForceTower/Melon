@@ -303,6 +303,18 @@
     <string name="overview_time_day_short">%1$dd</string>
     <!-- endregion -->
 
+    <!-- region Overview · Watch app prompt -->
+    <string name="overview_watch_title">UNES on your watch</string>
+    <string name="overview_watch_card_body">Install it on %1$s and see your classes on your wrist.</string>
+    <string name="overview_watch_sheet_body">Your next class, your day and your messages on your wrist. %1$s is connected, but doesn\'t have UNES yet.</string>
+    <string name="overview_watch_sheet_hint">The Play Store opens on the watch for you to finish installing.</string>
+    <string name="overview_watch_install">Install on watch</string>
+    <string name="overview_watch_not_now">Not now</string>
+    <string name="overview_watch_dismiss">Dismiss</string>
+    <string name="overview_watch_opened_toast">Finish installing on your watch</string>
+    <string name="overview_watch_failed_toast">Couldn\'t open the Play Store on your watch</string>
+    <!-- endregion -->
+
     <!-- region Messages -->
     <string name="messages_title">Messages</string>
     <plurals name="messages_unread_count_format">

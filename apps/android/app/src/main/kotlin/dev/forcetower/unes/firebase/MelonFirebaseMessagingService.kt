@@ -5,6 +5,7 @@ import com.google.firebase.messaging.RemoteMessage
 import dagger.hilt.android.AndroidEntryPoint
 import dev.forcetower.unes.commute.CommuteLiveUpdates
 import dev.forcetower.unes.di.ApplicationScope
+import dev.forcetower.unes.wear.WearNudge
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -17,6 +18,7 @@ internal class MelonFirebaseMessagingService : FirebaseMessagingService() {
     @Inject lateinit var pushRegistrar: PushRegistrar
     @Inject lateinit var pushSyncCoordinator: PushSyncCoordinator
     @Inject lateinit var commuteLiveUpdates: CommuteLiveUpdates
+    @Inject lateinit var wearNudge: WearNudge
     @Inject @ApplicationScope
     lateinit var applicationScope: CoroutineScope
 
@@ -48,6 +50,7 @@ internal class MelonFirebaseMessagingService : FirebaseMessagingService() {
         // fire while the app stays open.
         if (message.data["kind"] != null) {
             pushSyncCoordinator.request()
+            wearNudge.onPush()
         }
     }
 

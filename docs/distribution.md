@@ -9,6 +9,11 @@ runs the fastlane lanes in `fastlane/Fastfile` for the platforms that
 | --- | --- | --- | --- |
 | iOS | `fastlane ios beta` | TestFlight, internal testers | fastlane match App Store certificate and profiles |
 | Android | `fastlane android beta` | Play internal testing track | Upload key from the `stores` environment |
+| Wear OS | `fastlane android wear_beta` | Play Wear OS internal testing track (`wear:internal`) | Same upload key |
+
+The Wear OS lane runs in the Android job, right after the phone upload, so a push
+that selects Android uploads both. It needs the Wear OS form factor enabled for the
+app in Play Console.
 
 To upload a commit whose run was superseded or skipped, run **Distribute** from the
 Actions tab on `main` and pick the platforms. Review submission and production
@@ -20,6 +25,11 @@ Marketing versions are still bumped by hand: `MARKETING_VERSION` in the Xcode pr
 and `marketingVersion` in `apps/android/app/build.gradle.kts`. Build numbers come from
 `git rev-list --count HEAD`. iOS uses the count as the build number, and Android adds it
 to 2130000 for the version code, so every `main` commit gets a unique, increasing build.
+
+The Wear OS app (`apps/android/wear`) ships under the same application id, which the
+Wearable Data Layer needs to pair it with the phone app. It repeats `marketingVersion`
+in its own `build.gradle.kts`, bumped together with the phone's, and adds the commit
+count to 3130000 so its version codes never collide with the phone's.
 
 App Store Connect stops accepting builds of a version once it is approved. Bump
 `MARKETING_VERSION` after a release goes out, or the next TestFlight upload fails.

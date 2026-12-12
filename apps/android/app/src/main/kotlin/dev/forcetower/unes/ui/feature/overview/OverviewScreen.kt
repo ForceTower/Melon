@@ -60,6 +60,8 @@ import dev.forcetower.unes.ui.feature.overview.components.OverviewHeader
 import dev.forcetower.unes.ui.feature.overview.components.ReauthSheet
 import dev.forcetower.unes.ui.feature.overview.components.SessionExpiredSheet
 import dev.forcetower.unes.ui.feature.overview.components.TodayTimeline
+import dev.forcetower.unes.ui.feature.overview.components.WatchAppCard
+import dev.forcetower.unes.ui.feature.overview.components.WatchAppSheet
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -111,6 +113,43 @@ internal fun OverviewScreen(
             }
             OverviewEffect.ShowInterception -> showInterceptionSheet = true
         }
+    }
+
+    val watchVm: WatchAppPromptViewModel = hiltViewModel()
+    val watchState by watchVm.state.collectAsStateWithLifecycle()
+    var showWatchSheet by remember { mutableStateOf(false) }
+    watchVm.effects.collectAsEffect { effect ->
+        when (effect) {
+            WatchAppPromptEffect.ShowSheet -> showWatchSheet = true
+            is WatchAppPromptEffect.StoreOpened -> {
+                showWatchSheet = false
+                val message = if (effect.onWatch) {
+                    R.string.overview_watch_opened_toast
+                } else {
+                    R.string.overview_watch_failed_toast
+                }
+                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+    val watch = watchState.watch
+    if (showWatchSheet && watch != null) {
+        WatchAppSheet(
+            watchName = watch.name,
+            onInstall = { watchVm.onIntent(WatchAppPromptIntent.InstallTapped) },
+            onDismiss = { showWatchSheet = false },
+        )
+    }
+    val watchApp: (@Composable () -> Unit)? = if (watch != null && watchState.showCard) {
+        {
+            WatchAppCard(
+                watchName = watch.name,
+                onInstall = { watchVm.onIntent(WatchAppPromptIntent.InstallTapped) },
+                onDismiss = { watchVm.onIntent(WatchAppPromptIntent.CardDismissed) },
+            )
+        }
+    } else {
+        null
     }
     val interception = state.tlsInterception
     // Closes the sheet once any response gets through — the retry or a
@@ -178,6 +217,7 @@ internal fun OverviewScreen(
             onOpenCampusEvent()
         },
         commute = commute,
+        watchApp = watchApp,
     )
 }
 
@@ -196,6 +236,8 @@ internal fun OverviewContent(
     // `separated` draws the hairline that splits it from the class above.
     // Null hides it (gate off, switch off, or tests).
     commute: (@Composable (separated: Boolean) -> Unit)? = null,
+    // Null while no connected watch is missing the app, or once the card was dismissed.
+    watchApp: (@Composable () -> Unit)? = null,
 ) {
     val hero = deriveHeroState(state)
     val finalStretch = deriveFinalStretch(state)
@@ -323,6 +365,11 @@ internal fun OverviewContent(
                     commute(false)
                 }
                 Spacer(Modifier.height(26.dp))
+            }
+
+            if (watchApp != null) {
+                watchApp()
+                Spacer(Modifier.height(24.dp))
             }
 
             if (finalStretch != null) {

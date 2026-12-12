@@ -21,3 +21,10 @@ internal data class LoginUserDto(
     val name: String,
     val imageUrl: String?,
 )
+
+// Proves the caller's refresh token, not just its access token; answered with a `LoginResponse`.
+@Serializable
+internal data class CompanionSessionRequest(
+    val refreshToken: String,
+    val machineId: String?,
+)

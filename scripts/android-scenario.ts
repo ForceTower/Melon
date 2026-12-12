@@ -112,7 +112,7 @@ try {
   );
   await Bun.write(`${output}/instrumentation.txt`, result);
   passed =
-    /OK \([12] tests?\)/.test(result) &&
+    /OK \([1-9]\d* tests?\)/.test(result) &&
     !/FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=/.test(result);
   if (!passed) failure = result;
 } catch (error) {
