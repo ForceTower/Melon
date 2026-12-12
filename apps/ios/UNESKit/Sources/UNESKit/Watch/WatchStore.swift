@@ -6,109 +6,122 @@ private let log = Log.scoped("WatchStore")
 struct WatchStore: Sendable {
     var writer: any DatabaseWriter
 
-    // MARK: Write path (the WatchConnectivity receiver is the only caller)
+    // MARK: Write path
 
-    /// The local read overlay survives pushes — only rows for messages that
-    /// left the payload (or a sign-out) go.
+    /// Replaces whatever is stored: a sign-out, or another account's first push.
     func apply(_ snapshot: WatchSnapshot?) async throws {
+        try await writer.write { db in try Self.replace(with: snapshot, db) }
+        log.info("apply ok hasSnapshot=\(snapshot != nil) disciplines=\(snapshot?.disciplines.count ?? 0) sessions=\(snapshot?.schedule.sessions.count ?? 0) messages=\(snapshot?.messages.count ?? 0)")
+    }
+
+    /// For the stored account's own data, whether the phone pushed it or the watch fetched it.
+    func merge(_ incoming: WatchSnapshot) async throws {
         try await writer.write { db in
-            try WatchStatusRecord.deleteAll(db)
-            try WatchDisciplineRecord.deleteAll(db)
-            try WatchGradeRecord.deleteAll(db)
-            try WatchSessionRecord.deleteAll(db)
-            try WatchTopicRecord.deleteAll(db)
-            try WatchMessageRecord.deleteAll(db)
-            guard let snapshot else {
-                try WatchMessageReadRecord.deleteAll(db)
-                return
-            }
-            let messageIds = snapshot.messages.map(\.id)
-            try WatchMessageReadRecord.filter(!messageIds.contains(Column("messageId"))).deleteAll(db)
+            let merged = try Self.snapshot(db)?.merging(incoming) ?? incoming
+            try Self.replace(with: merged, db)
+        }
+        log.info("merge ok disciplines=\(incoming.disciplines.count) messages=\(incoming.messages.count)")
+    }
 
-            try WatchStatusRecord(
-                semesterCode: snapshot.schedule.semesterCode,
-                coefficient: snapshot.coefficient,
-                coefficientDelta: snapshot.coefficientDelta,
-                attendancePercent: snapshot.attendancePercent,
-                remainingAbsences: snapshot.remainingAbsences,
-                examLabel: snapshot.nextExam?.label,
-                examDisciplineName: snapshot.nextExam?.disciplineName,
-                examDate: snapshot.nextExam?.date,
-                examTime: snapshot.nextExam?.time,
-                syncedAt: snapshot.syncedAt
+    /// The local read overlay survives — only rows for messages that
+    /// left the payload (or a sign-out) go.
+    private static func replace(with snapshot: WatchSnapshot?, _ db: Database) throws {
+        try WatchStatusRecord.deleteAll(db)
+        try WatchDisciplineRecord.deleteAll(db)
+        try WatchGradeRecord.deleteAll(db)
+        try WatchSessionRecord.deleteAll(db)
+        try WatchTopicRecord.deleteAll(db)
+        try WatchMessageRecord.deleteAll(db)
+        guard let snapshot else {
+            try WatchMessageReadRecord.deleteAll(db)
+            return
+        }
+        let messageIds = snapshot.messages.map(\.id)
+        try WatchMessageReadRecord.filter(!messageIds.contains(Column("messageId"))).deleteAll(db)
+
+        try WatchStatusRecord(
+            semesterCode: snapshot.schedule.semesterCode,
+            coefficient: snapshot.coefficient,
+            coefficientDelta: snapshot.coefficientDelta,
+            attendancePercent: snapshot.attendancePercent,
+            remainingAbsences: snapshot.remainingAbsences,
+            examLabel: snapshot.nextExam?.label,
+            examDisciplineName: snapshot.nextExam?.disciplineName,
+            examDate: snapshot.nextExam?.date,
+            examTime: snapshot.nextExam?.time,
+            syncedAt: snapshot.syncedAt,
+            messagesSyncedAt: snapshot.messagesSyncedAt
+        ).insert(db)
+
+        for discipline in snapshot.disciplines {
+            try WatchDisciplineRecord(
+                id: discipline.id,
+                code: discipline.code,
+                name: discipline.name,
+                teacherName: discipline.teacherName,
+                hours: discipline.hours,
+                missedHours: discipline.missedHours,
+                partialAverage: discipline.partialAverage,
+                colorIndex: discipline.colorIndex
             ).insert(db)
-
-            for discipline in snapshot.disciplines {
-                try WatchDisciplineRecord(
-                    id: discipline.id,
-                    code: discipline.code,
-                    name: discipline.name,
-                    teacherName: discipline.teacherName,
-                    hours: discipline.hours,
-                    missedHours: discipline.missedHours,
-                    partialAverage: discipline.partialAverage,
-                    colorIndex: discipline.colorIndex
-                ).insert(db)
-                for (ordinal, grade) in discipline.grades.enumerated() {
-                    try WatchGradeRecord(
-                        id: grade.id,
-                        disciplineId: discipline.id,
-                        ordinal: ordinal,
-                        label: grade.label,
-                        name: grade.name,
-                        value: grade.value,
-                        date: grade.date
-                    ).insert(db)
-                }
-            }
-            for session in snapshot.schedule.sessions {
-                try WatchSessionRecord(
-                    classId: session.classId,
-                    day: session.day,
-                    startMinute: session.startMinute,
-                    endMinute: session.endMinute,
-                    code: session.code,
-                    title: session.title,
-                    room: session.room,
-                    teacherName: session.teacherName,
-                    colorIndex: session.colorIndex,
-                    disciplineId: session.disciplineId
-                ).insert(db)
-            }
-            for topic in snapshot.schedule.topics {
-                try WatchTopicRecord(
-                    classId: topic.classId,
-                    dayStamp: topic.dayStamp,
-                    subject: topic.subject
-                ).insert(db)
-            }
-            for (ordinal, message) in snapshot.messages.enumerated() {
-                try WatchMessageRecord(
-                    id: message.id,
+            for (ordinal, grade) in discipline.grades.enumerated() {
+                try WatchGradeRecord(
+                    id: grade.id,
+                    disciplineId: discipline.id,
                     ordinal: ordinal,
-                    origin: message.origin.rawValue,
-                    disciplineCode: message.disciplineCode,
-                    disciplineName: message.disciplineName,
-                    disciplineColorIndex: message.disciplineColorIndex,
-                    subject: message.subject,
-                    body: message.body,
-                    senderName: message.senderName,
-                    receivedAt: message.receivedAt,
-                    unread: message.unread
+                    label: grade.label,
+                    name: grade.name,
+                    value: grade.value,
+                    date: grade.date
                 ).insert(db)
-                for (position, attachment) in message.attachments.enumerated() {
-                    try WatchMessageAttachmentRecord(
-                        messageId: message.id,
-                        position: position,
-                        id: attachment.id,
-                        kind: attachment.kind.rawValue,
-                        name: attachment.name,
-                        url: attachment.url
-                    ).insert(db)
-                }
             }
         }
-        log.info("apply ok hasSnapshot=\(snapshot != nil) disciplines=\(snapshot?.disciplines.count ?? 0) sessions=\(snapshot?.schedule.sessions.count ?? 0) messages=\(snapshot?.messages.count ?? 0)")
+        for session in snapshot.schedule.sessions {
+            try WatchSessionRecord(
+                classId: session.classId,
+                day: session.day,
+                startMinute: session.startMinute,
+                endMinute: session.endMinute,
+                code: session.code,
+                title: session.title,
+                room: session.room,
+                teacherName: session.teacherName,
+                colorIndex: session.colorIndex,
+                disciplineId: session.disciplineId
+            ).insert(db)
+        }
+        for topic in snapshot.schedule.topics {
+            try WatchTopicRecord(
+                classId: topic.classId,
+                dayStamp: topic.dayStamp,
+                subject: topic.subject
+            ).insert(db)
+        }
+        for (ordinal, message) in snapshot.messages.enumerated() {
+            try WatchMessageRecord(
+                id: message.id,
+                ordinal: ordinal,
+                origin: message.origin.rawValue,
+                disciplineCode: message.disciplineCode,
+                disciplineName: message.disciplineName,
+                disciplineColorIndex: message.disciplineColorIndex,
+                subject: message.subject,
+                body: message.body,
+                senderName: message.senderName,
+                receivedAt: message.receivedAt,
+                unread: message.unread
+            ).insert(db)
+            for (position, attachment) in message.attachments.enumerated() {
+                try WatchMessageAttachmentRecord(
+                    messageId: message.id,
+                    position: position,
+                    id: attachment.id,
+                    kind: attachment.kind.rawValue,
+                    name: attachment.name,
+                    url: attachment.url
+                ).insert(db)
+            }
+        }
     }
 
     /// The watch-local read overlay: opening a message flips it immediately,
@@ -222,7 +235,8 @@ struct WatchStore: Sendable {
             nextExam: exam,
             disciplines: disciplines,
             messages: messages,
-            syncedAt: status.syncedAt
+            syncedAt: status.syncedAt,
+            messagesSyncedAt: status.messagesSyncedAt
         )
     }
 }
@@ -346,6 +360,11 @@ extension WatchStore {
                 t.column("readAt", .datetime).notNull()
             }
         }
+        migrator.registerMigration("v3-messages-synced-at") { db in
+            try db.alter(table: "status") { t in
+                t.add(column: "messagesSyncedAt", .datetime)
+            }
+        }
         return migrator
     }
 }
@@ -365,6 +384,7 @@ private struct WatchStatusRecord: Codable, FetchableRecord, PersistableRecord {
     var examDate: String?
     var examTime: String?
     var syncedAt: Date
+    var messagesSyncedAt: Date?
 }
 
 private struct WatchDisciplineRecord: Codable, FetchableRecord, PersistableRecord {

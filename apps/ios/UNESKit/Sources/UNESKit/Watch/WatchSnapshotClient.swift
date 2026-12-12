@@ -3,8 +3,9 @@ import Foundation
 
 private let log = Log.scoped("WatchRepository")
 
-/// The WatchConnectivity receiver is the only writer; screens and widget
-/// timelines are the readers.
+/// The WatchConnectivity receiver is the only writer, for the phone's pushes
+/// and the watch's own fetches alike; screens and widget timelines are the
+/// readers.
 extension WatchStore: DependencyKey {
     static let liveValue: WatchStore = {
         do {
@@ -40,9 +41,12 @@ struct WatchRepository: Sendable {
     /// Entering Space Impact is the NowShip icon's discovery path — reported
     /// to the phone once, which unlocks it in the phone's Settings.
     var reportSpaceImpactOpened: @Sendable () -> Void
-    /// Wakes the phone to refresh the messages mirror and re-push the
-    /// snapshot — a tapped message push always outruns a locked phone.
-    var requestSnapshot: @Sendable () -> Void
+    /// Fetches with the watch's own session once the snapshot has gone
+    /// stale; until then the phone's pushes keep it current.
+    var refreshIfStale: @Sendable () async -> Void
+    /// A tapped message push always outruns the snapshot: fetches it, or
+    /// wakes the phone to push it when the watch can't.
+    var fetchMessage: @Sendable (_ id: String) async -> Void
 }
 
 extension WatchRepository: DependencyKey {
@@ -85,8 +89,11 @@ extension WatchRepository: DependencyKey {
         reportSpaceImpactOpened: {
             WatchSessionReceiver.shared.reportSpaceImpactOpened()
         },
-        requestSnapshot: {
-            WatchSessionReceiver.shared.requestSnapshot()
+        refreshIfStale: {
+            await WatchSessionReceiver.shared.refreshIfStale()
+        },
+        fetchMessage: { id in
+            await WatchSessionReceiver.shared.fetchMessage(id: id)
         }
     )
 
@@ -97,7 +104,8 @@ extension WatchRepository: DependencyKey {
         observe: { AsyncStream { $0.yield(.preview()) } },
         markMessageRead: { _ in },
         reportSpaceImpactOpened: {},
-        requestSnapshot: {}
+        refreshIfStale: {},
+        fetchMessage: { _ in }
     )
 }
 
@@ -108,12 +116,83 @@ extension DependencyValues {
     }
 }
 
+/// Runs each job to completion before the next, in the order they were enqueued.
+private final class SerialJobs: Sendable {
+    private let continuation: AsyncStream<@Sendable () async -> Void>.Continuation
+
+    init() {
+        let (stream, continuation) = AsyncStream.makeStream(of: (@Sendable () async -> Void).self)
+        self.continuation = continuation
+        Task {
+            for await job in stream {
+                await job()
+            }
+        }
+    }
+
+    func enqueue(_ job: @escaping @Sendable () async -> Void) {
+        continuation.yield(job)
+    }
+
+    func run(_ job: @escaping @Sendable () async -> Void) async {
+        await withCheckedContinuation { finished in
+            enqueue {
+                await job()
+                finished.resume()
+            }
+        }
+    }
+}
+
 private final class WatchSessionReceiver: NSObject, WCSessionDelegate, Sendable {
     static let shared = WatchSessionReceiver()
 
     /// Minting is a server round trip, and context pushes arrive in bursts.
     private static let sessionRequestCooldown: TimeInterval = 5 * 60
     private let lastSessionRequest = LockIsolated<Date?>(nil)
+
+    /// The phone's pushes and the watch's own fetches change the same session
+    /// and data; interleaved across an account change they would mix accounts.
+    private let jobs = SerialJobs()
+
+    func refreshIfStale() async {
+        await jobs.run {
+            @Dependency(\.watchStore) var store
+            @Dependency(\.date) var date
+            guard WatchSync.isStale(try? store.current(), now: date.now) else { return }
+            await self.refresh()
+        }
+    }
+
+    func fetchMessage(id: String) async {
+        await jobs.run {
+            @Dependency(\.watchStore) var store
+            let isStored = { (try? store.current())?.messages.contains { $0.id == id } == true }
+            // The foreground fetch queued ahead may already have brought it.
+            guard !isStored() else { return }
+            await self.refresh()
+            // No session to fetch with, or an inbox still behind: the phone can push it.
+            if !isStored() {
+                self.requestSnapshot()
+            }
+        }
+    }
+
+    private func refresh() async {
+        if await WatchSync.refresh() {
+            reloadTimelines()
+        } else {
+            // A fetch that burned the session leaves it to be replaced.
+            @Dependency(\.defaultAppStorage) var defaults
+            reconcileSession(phoneUserId: defaults.string(forKey: WatchSync.accountKey))
+        }
+    }
+
+    private func reloadTimelines() {
+        #if canImport(WidgetKit)
+        WidgetCenter.shared.reloadAllTimelines()
+        #endif
+    }
 
     func activate() {
         let session = WCSession.default
@@ -148,7 +227,7 @@ private final class WatchSessionReceiver: NSObject, WCSessionDelegate, Sendable 
     /// Live-first like `reportRead`; delivering `sendMessage` from the active
     /// watch app launches the iOS counterpart in the background — the wake the
     /// phone needs to refresh a mirror its locked screen never updated.
-    func requestSnapshot() {
+    private func requestSnapshot() {
         let session = WCSession.default
         guard session.activationState == .activated else {
             log.warn("requestSnapshot skipped reason=inactive")
@@ -261,7 +340,7 @@ private final class WatchSessionReceiver: NSObject, WCSessionDelegate, Sendable 
         // A payload pushed while the app wasn't running is delivered here.
         let context = session.receivedApplicationContext
         guard !context.isEmpty else {
-            reconcileSession(phoneUserId: nil)
+            jobs.enqueue { self.reconcileSession(phoneUserId: nil) }
             return
         }
         apply(context: context)
@@ -282,45 +361,40 @@ private final class WatchSessionReceiver: NSObject, WCSessionDelegate, Sendable 
             log.warn("session dropped: phone account changed")
             return
         }
-        @Dependency(\.sessionStore) var sessionStore
-        @Dependency(\.sessionInvalidation) var sessionInvalidation
-        do {
-            try sessionStore.save(minted)
-        } catch {
-            log.error("session save failed", error: error)
-            return
+        jobs.enqueue {
+            @Dependency(\.sessionStore) var sessionStore
+            @Dependency(\.sessionInvalidation) var sessionInvalidation
+            do {
+                try sessionStore.save(minted)
+            } catch {
+                log.error("session save failed", error: error)
+                return
+            }
+            sessionInvalidation.clear()
+            self.lastSessionRequest.setValue(nil)
+            log.info("session received userId=\(minted.user.id)")
         }
-        sessionInvalidation.clear()
-        lastSessionRequest.setValue(nil)
-        log.info("session received userId=\(minted.user.id)")
     }
 
     private func apply(context: [String: Any]) {
-        reconcileSession(phoneUserId: context["userId"] as? String)
+        let phoneUserId = context["userId"] as? String
+        let payload = context["snapshot"] as? Data
+        jobs.enqueue {
+            self.reconcileSession(phoneUserId: phoneUserId)
 
-        let snapshot: WatchSnapshot?
-        if let data = context["snapshot"] as? Data {
-            guard let decoded = try? JSONDecoder().decode(WatchSnapshot.self, from: data) else {
-                log.warn("apply failed reason=decode")
-                return
+            let snapshot: WatchSnapshot?
+            if let payload {
+                guard let decoded = try? JSONDecoder().decode(WatchSnapshot.self, from: payload) else {
+                    log.warn("apply failed reason=decode")
+                    return
+                }
+                snapshot = decoded
+            } else {
+                // The phone signed out, or hasn't synced since signing in.
+                snapshot = nil
             }
-            snapshot = decoded
-        } else {
-            // The phone signed out, or hasn't synced since signing in.
-            snapshot = nil
-        }
-
-        Task {
-            @Dependency(\.watchStore) var store
-            do {
-                try await store.apply(snapshot)
-            } catch {
-                log.error("apply failed reason=store", error: error)
-                return
-            }
-            #if canImport(WidgetKit)
-            WidgetCenter.shared.reloadAllTimelines()
-            #endif
+            await WatchSync.receive(phoneUserId: phoneUserId, snapshot: snapshot)
+            self.reloadTimelines()
         }
     }
 }

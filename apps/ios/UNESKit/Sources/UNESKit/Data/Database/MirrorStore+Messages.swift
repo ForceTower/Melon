@@ -289,7 +289,7 @@ extension MirrorStore {
         return indexes
     }
 
-    private static func messagesSyncedAt(_ db: Database) throws -> Date? {
+    static func messagesSyncedAt(_ db: Database) throws -> Date? {
         try SyncStateRecord.fetchOne(db, key: messagesSyncedAtKey)
             .flatMap { try? Date($0.value, strategy: timestampFormat) }
     }

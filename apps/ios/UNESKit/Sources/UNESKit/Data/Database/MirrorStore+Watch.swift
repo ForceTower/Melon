@@ -13,10 +13,14 @@ extension MirrorStore {
             .values(in: writer)
     }
 
+    func watchSnapshot(now: Date) async throws -> WatchSnapshot? {
+        try await writer.read { db in try Self.watchSnapshot(db, now: now) }
+    }
+
     private static func watchSnapshot(_ db: Database, now: Date) throws -> WatchSnapshot? {
         guard let syncedAt = try lastSyncedAt(db) else { return nil }
 
-        var payload = WatchSnapshot(syncedAt: syncedAt)
+        var payload = WatchSnapshot(syncedAt: syncedAt, messagesSyncedAt: try messagesSyncedAt(db))
         let semesters = try SemesterRecord.order(Column("startDate").desc).fetchAll(db)
         if let active = semesters.map(\.domain).active(today: now.dayStamp),
            let record = semesters.first(where: { $0.id == active.id }) {
