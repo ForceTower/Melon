@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates SI2Data.swift from the original Space-Impact-II data files.
+"""Generates SI2Data.swift.
 
 Usage: generate-si2-data.py <Space-Impact-II checkout>/data <output SI2Data.swift>
 
@@ -96,7 +96,7 @@ def main() -> None:
 
     lines = []
     a = lines.append
-    a("// Generated from the Space-Impact-II clone's data files")
+    a("// Generated file")
     a("// (data/{objects,enemies,levels}/*.dat plus the compressed intro sprites")
     a("// hardcoded in graphics.c). Regenerate with tools/generate-si2-data.py")
     a("// rather than editing by hand.")
