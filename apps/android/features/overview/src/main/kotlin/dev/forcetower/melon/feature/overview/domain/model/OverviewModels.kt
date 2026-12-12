@@ -100,3 +100,10 @@ data class OverviewGradeTile(
     val crDelta: Double?,
     val comparisonSemesterCode: String?,
 )
+
+// Dates are ISO yyyy-MM-dd.
+data class OverviewActiveSemester(
+    val code: String,
+    val startDate: String,
+    val endDate: String,
+)

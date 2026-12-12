@@ -34,6 +34,12 @@
   application; `core/` (database, network, session, …) and `features/` (auth, dashboard,
   …) are Android library modules holding the data and domain layers, which the app
   depends on directly. `design-system/` and `mvi/` are UI libraries.
+- `apps/android/wear` — Wear OS app (Wear Compose Material 3, Navigation 3, Tiles,
+  complications). It shares the phone's application id and reuses `core/` and
+  `features/`, with a mirror database and session of its own; `core/companion` is the
+  Wearable Data Layer contract between the two apps. Colors come from
+  `MaterialTheme.colorScheme` and `MaterialTheme.melon` (`MelonWearTheme`), which tiles
+  and complications read directly.
 - `apps/ios` — Native iOS app (Swift + SwiftUI + The Composable Architecture); local
   SPM package `UNESKit`.
 - `apps/landing` — Marketing site (Astro), deployed to Cloudflare.

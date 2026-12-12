@@ -6,6 +6,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
+import kotlin.math.absoluteValue
 
 // `brand` colors don't flip with light/dark but are still theme-routed (not
 // top-level `val`s) so all color access goes through one CompositionLocal
@@ -143,7 +144,15 @@ data class MelonPaletteColors(
     val green: Color,
     val jade: Color,
     val orange: Color,
-)
+) {
+    // djb2 with seed 5381 over Char codes, byte-identical to iOS `ColorFor`.
+    fun forDiscipline(code: String): Color {
+        val slots = listOf(coral, amber, magenta, teal, plum, rose, sky, emerald, indigo, mustard)
+        var hash = 5381
+        for (char in code) hash = ((hash shl 5) + hash) + char.code
+        return slots[hash.absoluteValue % slots.size]
+    }
+}
 
 private val MelonBrandDefaults = MelonBrandColors(
     plum = BrandPlum,

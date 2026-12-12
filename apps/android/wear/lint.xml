@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- The launcher icon must stay in mipmap-anydpi-v26: in plain mipmap-anydpi
+         (as this check suggests) AGP drops the adaptive-icon XML and the
+         manifest's icon no longer resolves. -->
+    <issue id="ObsoleteSdkInt">
+        <ignore path="src/main/res/mipmap-anydpi-v26" />
+    </issue>
+</lint>

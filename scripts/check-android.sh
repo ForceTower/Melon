@@ -9,6 +9,7 @@ java scripts/CompareScreenshots.java --self-test
     ktlintCheck \
     :apps:android:lint-checks:test \
     :apps:android:app:assembleRelease \
+    :apps:android:wear:assembleRelease \
     :apps:android:benchmark:assembleBenchmark \
     :apps:android:benchmark:assembleProfile \
     testDebugUnitTest lintDebug --stacktrace --profile "$@"

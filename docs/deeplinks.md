@@ -48,3 +48,15 @@ projected onto the watch's smaller destination set:
 | `unes://messages` | Inbox |
 | `unes://messages/{messageId}` | Message detail when mirrored; otherwise inbox + a phone-wake refresh that upgrades to the detail if the message arrives in time |
 | everything else | Hoje (plain open) |
+
+## Wear OS
+
+The Wear OS app consumes no deeplinks: notifications bridged from the phone open
+on the phone, and its tiles and complications open its own screens through
+`WearLaunch` intent extras. It composes two for "No celular", which opens the phone
+app through `RemoteActivityHelper`:
+
+| Watch screen | URI sent to the phone |
+| --- | --- |
+| Mensagem | `unes://messages/{messageId}` |
+| Disciplina | `unes://classes` (there is no URI for one discipline) |

@@ -240,7 +240,7 @@ class LoginFlowTest {
         )
 }
 
-private const val STORED_ACCESS_TOKEN = "stored-access"
+internal const val STORED_ACCESS_TOKEN = "stored-access"
 
 private val RESTORE_REQUEST_OPTIONS =
     """
@@ -272,7 +272,7 @@ private val RESTORE_ASSERTION =
     }
     """.trimIndent()
 
-private class RecordingSessionStore(
+internal class RecordingSessionStore(
     storedUser: User? = null,
 ) : SessionStore,
     AuthTokenSource {

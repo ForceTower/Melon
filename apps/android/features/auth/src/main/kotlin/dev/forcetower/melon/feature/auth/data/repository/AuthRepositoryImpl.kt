@@ -7,6 +7,7 @@ import dev.forcetower.melon.core.network.NetworkError
 import dev.forcetower.melon.core.session.domain.SessionStore
 import dev.forcetower.melon.core.session.domain.model.AuthState
 import dev.forcetower.melon.core.session.domain.model.User
+import dev.forcetower.melon.feature.auth.data.dto.CompanionSessionRequest
 import dev.forcetower.melon.feature.auth.data.dto.LoginRequest
 import dev.forcetower.melon.feature.auth.data.dto.LoginResponse
 import dev.forcetower.melon.feature.auth.data.dto.PasskeyAuthOptionsRequest
@@ -17,6 +18,8 @@ import dev.forcetower.melon.feature.auth.data.dto.RestoreKeyAuthVerifyRequest
 import dev.forcetower.melon.feature.auth.data.mapper.toDomain
 import dev.forcetower.melon.feature.auth.data.mapper.toDto
 import dev.forcetower.melon.feature.auth.data.network.AuthService
+import dev.forcetower.melon.feature.auth.domain.model.CompanionSessionError
+import dev.forcetower.melon.feature.auth.domain.model.CompanionSessionGrant
 import dev.forcetower.melon.feature.auth.domain.model.LoginError
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyAssertion
 import dev.forcetower.melon.feature.auth.domain.model.PasskeyChallenge
@@ -24,6 +27,7 @@ import dev.forcetower.melon.feature.auth.domain.model.RestoreKeyChallenge
 import dev.forcetower.melon.feature.auth.domain.repository.AuthRepository
 import io.ktor.client.call.body
 import io.ktor.client.statement.HttpResponse
+import io.ktor.http.HttpStatusCode
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
@@ -98,6 +102,60 @@ internal class AuthRepositoryImpl @Inject constructor(
         return completeAssertion("restore key") {
             val credential = json.decodeFromString<JsonObject>(responseJson)
             api.restoreKeyAuthVerify(RestoreKeyAuthVerifyRequest(sessionId = sessionId, response = credential))
+        }
+    }
+
+    override suspend fun mintCompanionSession(
+        machineId: String?,
+    ): Outcome<CompanionSessionGrant, CompanionSessionError> {
+        val refreshToken = sessionStore.getRefreshToken()
+        if (sessionStore.getAccessToken() == null || refreshToken.isNullOrEmpty()) {
+            log.w { "companion session skipped: no refreshable session" }
+            return Outcome.Err(CompanionSessionError.NotSignedIn)
+        }
+        return try {
+            var response = api.companionSession(CompanionSessionRequest(refreshToken, machineId))
+            // A rotated access token replays the request with the spent refresh token still in its body.
+            val rotated = sessionStore.getRefreshToken()
+            if (response.status == HttpStatusCode.Forbidden && !rotated.isNullOrEmpty() && rotated != refreshToken) {
+                response = api.companionSession(CompanionSessionRequest(rotated, machineId))
+            }
+            when (val status = response.status.value) {
+                in 200..299 -> {
+                    val payload = response.body<ApiEnvelope<LoginResponse>>().data ?: run {
+                        log.w { "companion session 2xx with null data" }
+                        return Outcome.Err(CompanionSessionError.Unexpected)
+                    }
+                    log.i { "companion session ok userId=${payload.user.id}" }
+                    Outcome.Ok(
+                        CompanionSessionGrant(
+                            accessToken = payload.accessToken,
+                            refreshToken = payload.refreshToken,
+                            user = payload.user.toDomain(),
+                        ),
+                    )
+                }
+                401, 403 -> {
+                    log.w { "companion session rejected status=$status" }
+                    Outcome.Err(CompanionSessionError.Rejected)
+                }
+                429 -> {
+                    log.w { "companion session rate limited" }
+                    Outcome.Err(CompanionSessionError.RateLimited)
+                }
+                else -> {
+                    log.w { "companion session unexpected status $status" }
+                    Outcome.Err(CompanionSessionError.Unexpected)
+                }
+            }
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (ex: SerializationException) {
+            log.e(throwable = ex) { "companion session failed: deserialization" }
+            Outcome.Err(CompanionSessionError.Unexpected)
+        } catch (ex: Throwable) {
+            log.w(throwable = ex) { "companion session failed: transport" }
+            Outcome.Err(CompanionSessionError.NoConnection)
         }
     }
 

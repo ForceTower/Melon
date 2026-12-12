@@ -1,7 +1,7 @@
 import { backingTokenNames, findingKey, inspectKotlin } from "./verification/kotlin-conventions";
 import baseline from "./verification/android-conventions-baseline.json";
 
-const glob = new Bun.Glob("apps/android/app/src/{main,debug,scenario}/**/*.kt");
+const glob = new Bun.Glob("apps/android/{app,wear}/src/{main,debug,scenario}/**/*.kt");
 const themePath =
   "apps/android/design-system/src/main/kotlin/dev/forcetower/unes/designsystem/theme";
 const backing = backingTokenNames(

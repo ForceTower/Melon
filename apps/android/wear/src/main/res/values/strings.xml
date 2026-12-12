@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">UNES</string>
+    <!-- Quoted, or the spaces around the dot are trimmed. -->
+    <string name="separator" translatable="false">" · "</string>
+    <!-- "19:00 – 20:40" -->
+    <string name="time_range" translatable="false">%1$s – %2$s</string>
+    <string name="value_missing" translatable="false">—</string>
+
+    <!-- region Shared -->
+    <plurals name="class_count">
+        <item quantity="one">%1$d aula</item>
+        <item quantity="other">%1$d aulas</item>
+    </plurals>
+    <string name="day_today">Hoje</string>
+    <string name="day_yesterday">Ontem</string>
+    <string name="day_tomorrow">Amanhã</string>
+    <plurals name="day_in_days">
+        <item quantity="one">em %1$d dia</item>
+        <item quantity="other">em %1$d dias</item>
+    </plurals>
+    <string name="time_now">agora</string>
+    <string name="time_minutes">%1$d min</string>
+    <string name="time_hours">%1$d h</string>
+    <string name="time_yesterday">ontem</string>
+    <string name="time_days">%1$d d</string>
+    <string name="open_on_phone">No celular</string>
+    <string name="open_on_phone_opened">Continue no celular</string>
+    <string name="open_on_phone_failed">Celular fora de alcance</string>
+    <!-- endregion -->
+
+    <!-- region Signed out and first sync -->
+    <string name="signed_out_title">Entre pelo celular</string>
+    <string name="signed_out_body">Abra o UNES no celular e entre na sua conta para ver suas aulas aqui.</string>
+    <string name="empty_mirror_title">Ainda sem dados</string>
+    <string name="empty_mirror_body">Mantenha o celular por perto para o relógio buscar suas aulas.</string>
+    <!-- endregion -->
+
+    <!-- region Hoje -->
+    <string name="today_title">Hoje</string>
+    <!-- "Seu dia · 4 aulas" -->
+    <string name="today_day_header">Seu dia · %1$s</string>
+    <string name="today_day_empty">Sem aulas hoje</string>
+    <string name="hero_next">Próxima</string>
+    <string name="hero_now">Agora</string>
+    <string name="hero_in_minutes">em %1$d min</string>
+    <string name="hero_in_hours">em %1$d h</string>
+    <plurals name="hero_in_days">
+        <item quantity="one">em %1$d dia</item>
+        <item quantity="other">em %1$d dias</item>
+    </plurals>
+    <string name="hero_remaining_minutes">restam %1$d min</string>
+    <string name="hero_remaining_hours">restam %1$d h</string>
+    <!-- "10:00 · concluída" -->
+    <string name="class_done">%1$s · concluída</string>
+    <!-- "19:00 · PA 204" -->
+    <string name="class_time_room">%1$s · %2$s</string>
+    <string name="class_chip_next">Próxima</string>
+    <string name="class_chip_now">Agora</string>
+    <plurals name="final_stretch_days">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
+    <!-- "Reta final 2025.1" -->
+    <string name="final_stretch_label">Reta final %1$s</string>
+    <!-- endregion -->
+
+    <!-- region Semana and Dia -->
+    <string name="week_title">Semana</string>
+    <string name="week_no_classes">Sem aulas</string>
+    <!-- "4 aulas · 10:00–22:40" -->
+    <string name="week_day_summary">%1$s · %2$s–%3$s</string>
+    <!-- "13 mar · 3 aulas" -->
+    <string name="day_kicker">%1$s · %2$s</string>
+    <!-- "Terça · hoje" -->
+    <string name="day_today_title">%1$s · hoje</string>
+    <!-- endregion -->
+
+    <!-- region Disciplina -->
+    <!-- "Hoje · 19:00" or "Qui 13 · 19:00" -->
+    <string name="discipline_next_class">%1$s · %2$s</string>
+    <string name="discipline_no_class_this_week">Sem aulas na semana</string>
+    <string name="discipline_partial_average">Média parcial</string>
+    <!-- "2 de 3 notas"; the quantity is the total. -->
+    <plurals name="discipline_grades_released">
+        <item quantity="one">%1$d de %2$d nota</item>
+        <item quantity="other">%1$d de %2$d notas</item>
+    </plurals>
+    <string name="discipline_out_of_ten" translatable="false">/10</string>
+    <string name="discipline_grades">Notas</string>
+    <string name="discipline_absences">Faltas</string>
+    <!-- "de 15", after the count of missed class-hours. -->
+    <string name="discipline_absences_limit">de %1$d</string>
+    <plurals name="discipline_absences_left">
+        <item quantity="one">%1$d restante</item>
+        <item quantity="other">%1$d restantes</item>
+    </plurals>
+    <string name="discipline_unavailable">Esta disciplina não está mais disponível.</string>
+    <!-- endregion -->
+
+    <!-- region Mensagens -->
+    <string name="messages_title">Mensagens</string>
+    <plurals name="messages_unread">
+        <item quantity="one">%1$d não lida</item>
+        <item quantity="other">%1$d não lidas</item>
+    </plurals>
+    <string name="messages_all_read">Tudo lido</string>
+    <string name="messages_mark_all_read">Marcar lidas</string>
+    <string name="messages_empty">Nenhuma mensagem</string>
+    <string name="message_save">Salvar</string>
+    <string name="message_saved">Salva</string>
+    <!-- "Hoje · 16:20" or "10 mar · 17:40" -->
+    <string name="message_received">%1$s · %2$s</string>
+    <string name="message_origin_discipline">Disciplina</string>
+    <string name="message_origin_secretariat">Secretaria</string>
+    <string name="message_origin_campus">Universidade</string>
+    <string name="message_origin_app">App</string>
+    <string name="message_origin_direct">Pessoal</string>
+    <!-- endregion -->
+
+    <!-- region Tiles, complications and ongoing activity -->
+    <string name="surface_next_class">Próxima aula</string>
+    <!-- "até 20:40", the end of the class that is running -->
+    <string name="surface_class_until">até %1$s</string>
+    <string name="surface_unit_minutes" translatable="false">min</string>
+    <string name="surface_unit_hours" translatable="false">h</string>
+    <string name="surface_unit_days" translatable="false">d</string>
+    <string name="surface_open_app">Abrir</string>
+    <string name="tile_next_class_description">Quanto falta para a sua próxima aula</string>
+    <string name="tile_next_class_empty">Sem aulas por agora</string>
+    <string name="tile_next_class_action">Meu dia</string>
+    <string name="tile_day_label">Seu dia</string>
+    <string name="tile_day_description">As suas aulas de hoje</string>
+    <!-- "Hoje · 4 aulas" -->
+    <string name="tile_day_title">Hoje · %1$s</string>
+    <string name="tile_messages_description">A sua mensagem mais recente</string>
+    <string name="tile_messages_action">Ver todas</string>
+    <!-- The unread messages besides the one shown -->
+    <plurals name="tile_messages_more_unread">
+        <item quantity="one">+%1$d não lida</item>
+        <item quantity="other">+%1$d não lidas</item>
+    </plurals>
+    <string name="complication_final_stretch_label">Reta final</string>
+    <string name="complication_unread_label">Mensagens não lidas</string>
+    <!-- "23d" -->
+    <string name="complication_final_stretch_text" translatable="false">%1$dd</string>
+    <!-- "Próxima aula: Cálculo III, 19:00 · PA 204" -->
+    <string name="complication_next_class_description">Próxima aula: %1$s, %2$s</string>
+    <string name="complication_running_class_description">Aula em andamento: %1$s, %2$s</string>
+    <!-- "Reta final: 23 dias" -->
+    <string name="complication_final_stretch_description">Reta final: %1$s</string>
+    <!-- "Mensagens: 2 não lidas" -->
+    <string name="complication_unread_description">Mensagens: %1$s</string>
+    <string name="complication_preview_class_title">Cálculo III</string>
+    <string name="complication_preview_class_start" translatable="false">19:00</string>
+    <string name="complication_preview_class_room" translatable="false">PA 204</string>
+    <string name="ongoing_class_channel">Aula em andamento</string>
+    <!-- endregion -->
+</resources>

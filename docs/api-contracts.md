@@ -119,6 +119,42 @@ the inbox each keep whichever side fetched them last. A context with another
 `userId` replaces the watch's snapshot and wipes its mirror. Swift `WatchSyncTests`
 cover the merge, the account change and the fetch.
 
+The Wear OS app holds a session of its own the same way, over the Wearable Data
+Layer (`core/companion` names the paths and payloads). The phone keeps a
+`/melon/account` data item with `{ "userId" }`, null once it signs out, and declares
+the `melon_phone` capability. The watch asks with a request to
+`/melon/companion-session` carrying `{ "machineId" }`, and the phone answers in the
+same round trip with `{ "session" }`: the login response, or null when it is signed
+out or the mint failed. Nothing queues the token, so it only ever reaches the watch
+that asked. The watch asks when it has no session, when its session belongs to
+another user, or when its refresh has failed for good; it waits five minutes after
+an answer without a session. It drops a session minted for an account the phone has
+since left, and signs out, wiping its mirror, once the account item carries no
+`userId` or names another user.
+
+The watch app declares the `melon_watch` capability in turn. A phone with a
+connected watch that lacks it offers the watch app on Início: a sheet the first
+time, then a card until it is dismissed or the app is installed. Installing opens
+the app's Play Store page on the watch through `RemoteActivityHelper`. Android
+`WatchAppPromptViewModelTest` covers when each shows.
+
+The Wear OS watch has no snapshot from the phone: its mirror database is the only
+store, and its screens, tiles and complications observe it. It fetches
+`GET /api/sync/semesters`, `GET /api/sync/semesters/{id}` for the running semester
+and `GET /api/sync/messages` when it comes to the foreground with a mirror older
+than 15 minutes, right after it receives a session, and when an opened message is
+not mirrored yet. The phone also tells it when to fetch, through two data items
+under `/melon/nudge`: `mirror` carries a revision of the phone's mirror (the server's
+last sync and the head of the inbox) and changes five seconds after that settles;
+`push` carries the receipt time of a push with a `kind`. Either change makes the
+watch fetch at once, in a WorkManager job that waits for a connection. A push that
+reaches the phone in the background with a `notification` payload is drawn by the
+FCM SDK and wakes neither app, so the watch also fetches hourly when its mirror is
+stale. Read receipts, mark-all-read and stars go to the API with the
+watch's own session, like on the phone. Android `CompanionSessionTest` covers the
+mint request, `WatchSessionHandoffTest` the watch's decisions, `WatchSyncTest`
+the account change, the cooldown and the fetch, and `WearNudgeTest` the revision.
+
 ## Restore keys
 
 Android restore keys (Google Play's restore-credentials requirement) are WebAuthn

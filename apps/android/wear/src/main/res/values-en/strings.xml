@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- region Shared -->
+    <plurals name="class_count">
+        <item quantity="one">%1$d class</item>
+        <item quantity="other">%1$d classes</item>
+    </plurals>
+    <string name="day_today">Today</string>
+    <string name="day_yesterday">Yesterday</string>
+    <string name="day_tomorrow">Tomorrow</string>
+    <plurals name="day_in_days">
+        <item quantity="one">in %1$d day</item>
+        <item quantity="other">in %1$d days</item>
+    </plurals>
+    <string name="time_now">now</string>
+    <string name="time_minutes">%1$d min</string>
+    <string name="time_hours">%1$d h</string>
+    <string name="time_yesterday">yesterday</string>
+    <string name="time_days">%1$d d</string>
+    <string name="open_on_phone">On phone</string>
+    <string name="open_on_phone_opened">Continue on your phone</string>
+    <string name="open_on_phone_failed">Phone out of reach</string>
+    <!-- endregion -->
+
+    <!-- region Signed out and first sync -->
+    <string name="signed_out_title">Sign in on your phone</string>
+    <string name="signed_out_body">Open UNES on your phone and sign in to see your classes here.</string>
+    <string name="empty_mirror_title">Nothing here yet</string>
+    <string name="empty_mirror_body">Keep your phone nearby so the watch can fetch your classes.</string>
+    <!-- endregion -->
+
+    <!-- region Hoje -->
+    <string name="today_title">Today</string>
+    <string name="today_day_header">Your day · %1$s</string>
+    <string name="today_day_empty">No classes today</string>
+    <string name="hero_next">Next</string>
+    <string name="hero_now">Now</string>
+    <string name="hero_in_minutes">in %1$d min</string>
+    <string name="hero_in_hours">in %1$d h</string>
+    <plurals name="hero_in_days">
+        <item quantity="one">in %1$d day</item>
+        <item quantity="other">in %1$d days</item>
+    </plurals>
+    <string name="hero_remaining_minutes">%1$d min left</string>
+    <string name="hero_remaining_hours">%1$d h left</string>
+    <string name="class_done">%1$s · done</string>
+    <string name="class_time_room">%1$s · %2$s</string>
+    <string name="class_chip_next">Next</string>
+    <string name="class_chip_now">Now</string>
+    <plurals name="final_stretch_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="final_stretch_label">Final stretch %1$s</string>
+    <!-- endregion -->
+
+    <!-- region Semana and Dia -->
+    <string name="week_title">Week</string>
+    <string name="week_no_classes">No classes</string>
+    <string name="week_day_summary">%1$s · %2$s–%3$s</string>
+    <string name="day_kicker">%1$s · %2$s</string>
+    <string name="day_today_title">%1$s · today</string>
+    <!-- endregion -->
+
+    <!-- region Disciplina -->
+    <string name="discipline_next_class">%1$s · %2$s</string>
+    <string name="discipline_no_class_this_week">No classes this week</string>
+    <string name="discipline_partial_average">Partial average</string>
+    <plurals name="discipline_grades_released">
+        <item quantity="one">%1$d of %2$d grade</item>
+        <item quantity="other">%1$d of %2$d grades</item>
+    </plurals>
+    <string name="discipline_grades">Grades</string>
+    <string name="discipline_absences">Absences</string>
+    <string name="discipline_absences_limit">of %1$d</string>
+    <plurals name="discipline_absences_left">
+        <item quantity="one">%1$d left</item>
+        <item quantity="other">%1$d left</item>
+    </plurals>
+    <string name="discipline_unavailable">This class is no longer available.</string>
+    <!-- endregion -->
+
+    <!-- region Mensagens -->
+    <string name="messages_title">Messages</string>
+    <plurals name="messages_unread">
+        <item quantity="one">%1$d unread</item>
+        <item quantity="other">%1$d unread</item>
+    </plurals>
+    <string name="messages_all_read">All read</string>
+    <string name="messages_mark_all_read">Mark all read</string>
+    <string name="messages_empty">No messages</string>
+    <string name="message_save">Save</string>
+    <string name="message_saved">Saved</string>
+    <string name="message_received">%1$s · %2$s</string>
+    <string name="message_origin_discipline">Class</string>
+    <string name="message_origin_secretariat">Office</string>
+    <string name="message_origin_campus">University</string>
+    <string name="message_origin_app">App</string>
+    <string name="message_origin_direct">Personal</string>
+    <!-- endregion -->
+
+    <!-- region Tiles, complications and ongoing activity -->
+    <string name="surface_next_class">Next class</string>
+    <string name="surface_class_until">until %1$s</string>
+    <string name="surface_open_app">Open</string>
+    <string name="tile_next_class_description">How long until your next class</string>
+    <string name="tile_next_class_empty">No classes for now</string>
+    <string name="tile_next_class_action">My day</string>
+    <string name="tile_day_label">Your day</string>
+    <string name="tile_day_description">Your classes today</string>
+    <string name="tile_day_title">Today · %1$s</string>
+    <string name="tile_messages_description">Your latest message</string>
+    <string name="tile_messages_action">See all</string>
+    <plurals name="tile_messages_more_unread">
+        <item quantity="one">+%1$d unread</item>
+        <item quantity="other">+%1$d unread</item>
+    </plurals>
+    <string name="complication_final_stretch_label">Final stretch</string>
+    <string name="complication_unread_label">Unread messages</string>
+    <string name="complication_next_class_description">Next class: %1$s, %2$s</string>
+    <string name="complication_running_class_description">Class in progress: %1$s, %2$s</string>
+    <string name="complication_final_stretch_description">Final stretch: %1$s</string>
+    <string name="complication_unread_description">Messages: %1$s</string>
+    <string name="complication_preview_class_title">Calculus III</string>
+    <string name="ongoing_class_channel">Class in progress</string>
+    <!-- endregion -->
+</resources>

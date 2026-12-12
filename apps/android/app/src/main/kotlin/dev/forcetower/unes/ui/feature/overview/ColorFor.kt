@@ -9,8 +9,6 @@ import dev.forcetower.unes.designsystem.theme.MelonPaletteColors
 import dev.forcetower.unes.designsystem.theme.melon
 import kotlin.math.absoluteValue
 
-// djb2 with seed 5381 over Char codes, byte-identical to iOS `ColorFor` so a
-// code resolves to the same bucket on both platforms.
 internal object ColorFor {
     @Composable
     @ReadOnlyComposable
@@ -19,19 +17,14 @@ internal object ColorFor {
     fun discipline(
         palette: MelonPaletteColors,
         code: String,
-    ): Color {
-        val slots = listOf(
-            palette.coral, palette.amber, palette.magenta, palette.teal, palette.plum,
-            palette.rose, palette.sky, palette.emerald, palette.indigo, palette.mustard,
-        )
-        return slots[stableHash(code).absoluteValue % slots.size]
-    }
+    ): Color = palette.forDiscipline(code)
 
     fun meshVariant(code: String): MeshVariant {
         val variants = listOf(MeshVariant.Cool, MeshVariant.Warm, MeshVariant.Rose)
         return variants[stableHash(code).absoluteValue % variants.size]
     }
 
+    // The same djb2 as `MelonPaletteColors.forDiscipline`.
     private fun stableHash(s: String): Int {
         var h = 5381
         for (c in s) h = ((h shl 5) + h) + c.code

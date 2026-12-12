@@ -18,7 +18,7 @@ This keeps nested commands on Bun's runtime instead of the system executable.
 | --- | --- |
 | `bun run check` | Oxlint and Oxfmt checks for the TypeScript repository. |
 | `bun run verify:repository` | Verification-tool tests, Android conventions, fixture/credential checks and hermetic mock-server tests. |
-| `bun run android:check` | ktlint, release and benchmark test-APK assembly, Android debug unit tests (app, core and feature modules), custom lint tests and Android lint. |
+| `bun run android:check` | ktlint, release (phone and Wear OS) and benchmark test-APK assembly, Android debug unit tests (app, Wear OS app, core and feature modules), custom lint tests and Android lint. |
 | `bun run android:scenario home.populated --serial emulator-5554` | Installed scenario build, synthetic-account journey and captured device evidence. |
 | `bun run landing:check` | Astro type checking and production build. |
 
@@ -38,6 +38,18 @@ Core and feature module tests run on the host JVM. Tests that open a `MelonDatab
 use the real bundled SQLite (the build swaps in its desktop natives) and depend on
 `testFixtures(project(":apps:android:core:database"))`, which restores the exception
 messages Room's `@Upsert` relies on.
+
+The Wear OS app's screens are drawn from fixed state by `WearScreensTest`, which
+needs a Wear OS emulator or watch and is not part of `android:check` or CI:
+
+```sh
+./gradlew :apps:android:wear:connectedDebugAndroidTest
+```
+
+It keeps a frame of every screen under the app's external files (`screens/`); Gradle
+uninstalls the app when it finishes, so install both APKs and run `am instrument`
+by hand to pull them. The watch app has no scenario build or journeys yet, so its
+session handoff and fetches are covered by host tests only.
 
 Use `bun run fix` for TypeScript formatting and lint fixes, and
 `./gradlew ktlintFormat` for Kotlin. `ktlintCheck` covers every `*.kt`/`*.kts` file
@@ -134,13 +146,13 @@ established, so capture alone is not a pixel-difference gate.
 
 ## Android source conventions
 
-`bun run check:conventions` lexes Kotlin in the Android app's main, debug and
-scenario source sets. It checks direct raw/preset Compose colors, direct backing
+`bun run check:conventions` lexes Kotlin in the Android and Wear OS apps' main, debug
+and scenario source sets. It checks direct raw/preset Compose colors, direct backing
 theme tokens, `FontFamily` overrides, inline `Text`/`contentDescription` literals,
 unqualified springs and top-level declarations without `internal` or `private`.
 Backing names come from the existing theme color/font definitions. The design
 system may define tokens and expose cross-module APIs, so this first checker is
-scoped to the app. Unit/instrumentation test fixtures are excluded.
+scoped to the two apps. Unit/instrumentation test fixtures are excluded.
 
 This fast lexer handles comments, string literals and declaration nesting. The
 `apps/android/lint-checks` JVM module adds symbol-resolving checks to the app's
