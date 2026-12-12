@@ -18,6 +18,7 @@ Evolve by addition only — never repurpose an existing URI.
 | `unes://messages` | Mensagens tab (inbox) |
 | `unes://me` | Eu tab |
 | `unes://calendar` | Calendário, pushed on the Eu tab (personal-event reminders) |
+| `unes://assistants` | Assistentes de IA, pushed on the Eu tab |
 | `unes://reauth` | Home / Hoje tab, which opens the portal-password sheet (credentials-invalid push) |
 | `unes://messages/{messageId}` | Message detail, or the inbox when the message can't be found (below) |
 | `unes://materials/{materialId}` | Material detail |

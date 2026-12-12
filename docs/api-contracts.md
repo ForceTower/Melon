@@ -67,6 +67,20 @@ instants are Unix seconds, not ISO strings. Swift decodes them in
 Android body; the backend's contract test serializes the same arrivals into
 them.
 
+`contracts/v1/connected-apps.json` covers "Assistentes de IA": its `list`
+property is the response **data** for `GET /api/connected-apps` (signed-in
+only), the AI assistants and other apps the student connected through the UNES
+sign-in page and can still cut off. Each has the `name` the app gave when it
+registered, `connectedAt`, `lastRefreshedAt` (`null` until its first token
+refresh, so a rough signal of use rather than an exact one) and `scopes`:
+`student:read`, plus any of `materials:write`, `profile:write` and
+`personal:write` the student turned on. Clients count every scope other than
+`student:read` as a permission, known or not, and treat a missing `scopes` as
+empty. `DELETE /api/connected-apps/{id}` ends one connection at once and
+answers 404 when there is no such live connection, which clients treat as
+already removed. The provider's contract test builds the example from its own
+grant rows.
+
 Keep nullable fields distinct from missing required fields. Opaque IDs remain
 strings, platform numeric IDs retain 64-bit capacity, and schedule weekdays stay
 Sunday=0 through Saturday=6. Date-only semester boundaries differ from timestamped

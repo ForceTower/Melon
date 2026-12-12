@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "origin": "Hand-authored synthetic list of connected assistants for Assistentes de IA; the ids and times are invented and the names are only the public names of the assistants.",
+  "list": {
+    "apps": [
+      {
+        "id": "0b8f6c1e-2a4d-4e7b-9c1a-5d3e7f9a1b2c",
+        "name": "Claude",
+        "connectedAt": "2026-10-01T19:51:33.965Z",
+        "lastRefreshedAt": "2026-10-02T11:02:10.000Z",
+        "scopes": ["student:read", "materials:write", "profile:write", "personal:write"]
+      },
+      {
+        "id": "3f1d9a7c-6b2e-4c58-8a0d-1e4f7b9c2d6a",
+        "name": "ChatGPT",
+        "connectedAt": "2026-10-01T20:21:46.483Z",
+        "lastRefreshedAt": "2026-10-02T12:20:00.000Z",
+        "scopes": ["student:read"]
+      },
+      {
+        "id": "9c4e2b7a-1d3f-4a6b-b5c8-7e0f2a4c6d8e",
+        "name": "Google",
+        "connectedAt": "2026-09-23T14:05:00.000Z",
+        "lastRefreshedAt": null,
+        "scopes": ["student:read"]
+      }
+    ]
+  }
+}
