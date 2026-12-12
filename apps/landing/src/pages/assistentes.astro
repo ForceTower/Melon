@@ -7,8 +7,7 @@ import Nav from "../components/nav.astro";
 import Split from "../components/split.astro";
 import Base from "../layouts/base.astro";
 
-const API_URL = import.meta.env.PUBLIC_API_URL ?? "https://melon.forcetower.dev";
-const MCP_URL = `${API_URL}/mcp`;
+const MCP_URL = import.meta.env.PUBLIC_MCP_URL ?? "https://mcp.unes.forcetower.dev/mcp";
 
 const facts = [
   { big: "Só leitura", small: "Por padrão, o assistente só consulta os seus dados." },
