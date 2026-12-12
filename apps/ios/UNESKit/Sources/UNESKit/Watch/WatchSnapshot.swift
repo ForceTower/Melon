@@ -19,6 +19,8 @@ struct WatchSnapshot: Codable, Equatable, Sendable {
     /// budget.
     var messages: [Message] = []
     var syncedAt: Date
+    /// The inbox is fetched apart from the semester, so it carries its own stamp.
+    var messagesSyncedAt: Date?
 
     struct Exam: Codable, Equatable, Sendable {
         /// Evaluation name as posted upstream, e.g. "P2".
@@ -79,6 +81,18 @@ struct WatchSnapshot: Codable, Equatable, Sendable {
             var name: String?
             var url: String
         }
+    }
+}
+
+extension WatchSnapshot {
+    /// The phone's pushes and the watch's own fetches both land in the store, in no fixed order:
+    /// the semester and the inbox each keep whichever side fetched them last.
+    func merging(_ incoming: WatchSnapshot) -> WatchSnapshot {
+        var merged = incoming.syncedAt >= syncedAt ? incoming : self
+        let inbox = (incoming.messagesSyncedAt ?? .distantPast) >= (messagesSyncedAt ?? .distantPast) ? incoming : self
+        merged.messages = inbox.messages
+        merged.messagesSyncedAt = inbox.messagesSyncedAt
+        return merged
     }
 }
 
@@ -262,7 +276,8 @@ extension WatchSnapshot {
                     receivedAt: now.addingTimeInterval(-3 * 86_400), unread: false
                 ),
             ],
-            syncedAt: now
+            syncedAt: now,
+            messagesSyncedAt: now
         )
     }
 }

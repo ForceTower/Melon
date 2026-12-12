@@ -110,6 +110,15 @@ replaces them. Swift `CompanionSessionTests` and `WatchSessionHandoffTests` cove
 the request and the watch's decisions. The backend's route test covers the
 endpoint, and the mock server answers it.
 
+With that session the watch fetches for itself, into a mirror database of its own:
+`GET /api/sync/semesters`, `GET /api/sync/semesters/{id}` and
+`GET /api/sync/messages`. It does so when it comes to the foreground with a snapshot
+older than 15 minutes, and when a tapped message isn't in the snapshot yet. The
+phone keeps pushing its `snapshot`, and the watch merges the two: the semester and
+the inbox each keep whichever side fetched them last. A context with another
+`userId` replaces the watch's snapshot and wipes its mirror. Swift `WatchSyncTests`
+cover the merge, the account change and the fetch.
+
 ## Restore keys
 
 Android restore keys (Google Play's restore-credentials requirement) are WebAuthn

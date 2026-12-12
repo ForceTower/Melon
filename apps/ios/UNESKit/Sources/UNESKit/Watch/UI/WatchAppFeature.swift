@@ -13,8 +13,8 @@ struct WatchAppFeature {
         /// A content deeplink that arrived before the store's first emission —
         /// newest wins, resolved on the next `snapshotUpdated`.
         var pendingRoute: IntentRoute?
-        /// A tapped message the mirror doesn't hold yet; the inbox upgrades to
-        /// its detail if the id lands within the back-channel grace window.
+        /// A tapped message the snapshot doesn't hold yet; the inbox upgrades
+        /// to its detail if the id lands within the grace window.
         var awaitingMessageId: String?
     }
 
@@ -82,7 +82,8 @@ struct WatchAppFeature {
                             await send(.deeplink(route))
                         }
                     }
-                    .cancellable(id: CancelID.routes, cancelInFlight: true)
+                    .cancellable(id: CancelID.routes, cancelInFlight: true),
+                    .run { _ in await repository.refreshIfStale() }
                 )
 
             case let .snapshotUpdated(snapshot):
@@ -172,15 +173,14 @@ struct WatchAppFeature {
         case .messages:
             state.path = [.messages]
             guard case let .message(id) = route else { return .none }
-            // The announced message isn't mirrored yet — the push that
-            // mirrored to the watch is the same one the locked phone hasn't
-            // synced. Wake the phone for a messages refresh and upgrade to
-            // the detail if the id lands within the grace window.
+            // The announced message isn't in the snapshot yet — its push
+            // outran every sync. Fetch it and upgrade to the detail if the
+            // id lands within the grace window.
             state.awaitingMessageId = id
             let repository = repository
             let clock = clock
             return .merge(
-                .run { _ in repository.requestSnapshot() },
+                .run { _ in await repository.fetchMessage(id: id) },
                 .run { send in
                     try await clock.sleep(for: Self.messageGraceWindow)
                     await send(.deeplinkGraceExpired)
