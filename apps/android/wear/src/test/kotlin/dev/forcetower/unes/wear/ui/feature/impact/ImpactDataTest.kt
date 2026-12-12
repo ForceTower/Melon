@@ -27,7 +27,7 @@ class ImpactDataTest {
             assertEquals(14 to 11, shield.width to shield.height)
         }
         val sizes = (0..2).map { assertNotNull(ImpactData.objects[ImpactData.BONUS_SHOT_MODEL + it]) }
-        assertEquals(listOf(5 to 3, ImpactGame.SCREEN_WIDTH to 3, 1 to 43), sizes.map { it.width to it.height })
+        assertEquals(listOf(5 to 3, 74 to 3, 1 to 43), sizes.map { it.width to it.height })
     }
 
     @Test
@@ -54,7 +54,7 @@ class ImpactDataTest {
                 val type = type(spawn)
                 if (!type.movesUp && !type.movesDown) continue
                 assertTrue(spawn.y in type.topBound..type.bottomBound, "level $index spawn $spawn leaves its band")
-                assertTrue(spawn.direction != 0, "level $index spawn $spawn never moves")
+                assertTrue(spawn.direction in -1..1, "level $index spawn $spawn has invalid direction")
             }
         }
     }

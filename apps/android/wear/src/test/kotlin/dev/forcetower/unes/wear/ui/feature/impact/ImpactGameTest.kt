@@ -10,8 +10,8 @@ import kotlin.test.assertTrue
 
 class ImpactGameTest {
     private val drone = 0
-    private val carrier = 6
-    private val warden = 7
+    private val carrier = 255
+    private val boss = 4
 
     private fun game(
         vararg spawns: ImpactSpawn,
@@ -116,7 +116,7 @@ class ImpactGameTest {
 
     @Test
     fun `an enemy shot costs a ship that stays in its line a life`() {
-        val game = game(ImpactSpawn(x = 100, y = 15, enemy = warden, direction = 1))
+        val game = game(ImpactSpawn(x = 100, y = 15, enemy = boss, direction = 1))
         game.tap()
         game.drainEvents()
         game.runUntil { player.lives < 3 }
@@ -151,7 +151,7 @@ class ImpactGameTest {
 
     @Test
     fun `the boss shows its health once it is on screen and the level ends when it dies`() {
-        val game = game(ImpactSpawn(x = 100, y = 15, enemy = warden, direction = 1))
+        val game = game(ImpactSpawn(x = 100, y = 15, enemy = boss, direction = 1))
         game.tap()
         game.tick()
         assertNull(game.bossHealth)
@@ -163,7 +163,7 @@ class ImpactGameTest {
             if (phase == ImpactGame.Phase.Playing && player.bonus == 0 && bossHealth != null) setShipY(20)
             phase == ImpactGame.Phase.GameOver
         }
-        assertTrue(game.player.score >= 30 * 5)
+        assertTrue(game.player.score >= 50 * 5)
     }
 
     @Test
