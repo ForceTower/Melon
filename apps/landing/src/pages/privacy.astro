@@ -13,7 +13,7 @@ import Footer from "../components/footer.astro";
     <header class="legal-head">
       <div class="section-eyebrow">◦ documento legal</div>
       <h1 class="legal-title">Política de <em>Privacidade</em></h1>
-      <p class="legal-meta">Última atualização: 20 de outubro de 2026</p>
+      <p class="legal-meta">Última atualização: 12 de dezembro de 2026</p>
     </header>
 
     <article class="legal-body">
@@ -67,6 +67,11 @@ import Footer from "../components/footer.astro";
           aparelho: <strong>não é enviada aos nossos servidores nem guardada</strong>.
         </li>
         <li>
+          <strong>Conexões com assistentes de IA, só se você conectar um:</strong> o nome do
+          assistente, quando você conectou e quais permissões deu. Servem pra manter a
+          conexão funcionando e pra que ela possa ser encerrada.
+        </li>
+        <li>
           <strong>Dados técnicos do dispositivo:</strong> modelo do aparelho, versão do
           sistema operacional, identificador do dispositivo (necessário pra notificações
           push) e idioma. Usados pra entregar o app e diagnosticar problemas.
@@ -113,8 +118,54 @@ import Footer from "../components/footer.astro";
           contrato, e recebem o mínimo necessário pra entregar o serviço.
         </li>
         <li>
+          <strong>O assistente de IA que você conectar, se conectar algum.</strong> Quando
+          você liga um assistente (como o Claude) à sua conta, ele passa a poder consultar os
+          seus dados do UNES pra responder às suas perguntas. Isso só acontece por decisão
+          sua, e está explicado logo abaixo.
+        </li>
+        <li>
           <strong>Mais ninguém.</strong> Não vendemos, alugamos nem cedemos seus dados pra
           terceiros pra fins comerciais.
+        </li>
+      </ul>
+
+      <h2 id="assistentes">Assistentes de IA</h2>
+      <p>
+        Você pode conectar um assistente de IA à sua conta UNES (<a href="/assistentes"
+          >veja como</a
+        >). É opcional: enquanto você não conectar nenhum, nada do que está aqui se aplica.
+      </p>
+      <ul>
+        <li>
+          <strong>O que ele pode consultar:</strong> os mesmos dados que você vê no app —
+          perfil, horários, notas e faltas, mensagens, calendário, currículo, materiais das
+          disciplinas, atividades complementares e documentos oficiais do portal. Ele
+          consulta quando você pergunta; o UNES não envia nada por conta própria.
+        </li>
+        <li>
+          <strong>O que ele pode alterar:</strong> nada, a não ser que você ligue uma
+          permissão na hora de conectar — enviar materiais de estudo em seu nome, alterar o
+          seu nome de exibição ou organizar as suas coisas no UNES. Nenhuma delas alcança o
+          portal da universidade.
+        </li>
+        <li>
+          <strong>O que fica com o assistente:</strong> as respostas que o UNES dá passam a
+          estar com o serviço que você conectou, que pode tratá-las fora do Brasil. A gente
+          não controla o que ele faz com elas: vale a política de privacidade dele.
+        </li>
+        <li>
+          <strong>A sua senha:</strong> nunca é enviada ao assistente. Você entra numa página
+          do próprio UNES, e ele recebe só uma chave de acesso que vale pra aquela conexão.
+        </li>
+        <li>
+          <strong>O que a gente registra:</strong> que a conexão existe, e quais tipos de
+          consulta o assistente fez e quando — não o conteúdo das respostas. Um material
+          enviado por um assistente fica marcado com o nome dele pra moderação.
+        </li>
+        <li>
+          <strong>Como encerrar:</strong> remova o conector no próprio assistente, ou escreva
+          pra <a href="mailto:me@forcetower.dev">me@forcetower.dev</a> que a gente corta o
+          acesso do nosso lado.
         </li>
       </ul>
 
