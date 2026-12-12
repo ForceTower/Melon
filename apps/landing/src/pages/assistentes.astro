@@ -66,17 +66,21 @@ const guides = [
     label: "ChatGPT",
     steps: [
       {
-        title: "Ligue o modo desenvolvedor",
-        body: "Nas configurações do ChatGPT, abra Conectores, vá em Avançado e ligue o modo desenvolvedor.",
+        title: "Abra os servidores MCP",
+        body: "No app do ChatGPT para computador, abra as Configurações e vá em Servidores MCP (MCP servers).",
       },
       {
-        title: "Crie o conector",
-        body: "Escolha criar um conector, dê o nome UNES, cole o endereço do conector e deixe a autenticação em OAuth.",
+        title: "Adicione o UNES",
+        body: "Escolha adicionar um servidor, dê o nome unes, marque Streamable HTTP e cole o endereço do conector. Salve e reinicie o app.",
       },
-      signIn,
+      {
+        title: "Entre com a sua conta",
+        body: "Na lista de servidores, escolha Autenticar (Authenticate) ao lado do UNES. Você escolhe o que permitir e entra com passkey ou com o usuário e a senha do SAGRES.",
+      },
       ask,
     ],
-    note: "No ChatGPT, conectores personalizados dependem do seu plano, e o nome dos menus pode variar.",
+    note: "Usa o Codex? Um comando no terminal faz o mesmo:",
+    command: `codex mcp add unes --url ${MCP_URL}`,
   },
   {
     id: "gemini",
