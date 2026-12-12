@@ -22,6 +22,7 @@ enum Screens {
     static let messageDetail = "message_detail"
     static let settings = "settings"
     static let passkeys = "passkeys"
+    static let assistants = "assistants"
     static let calendar = "calendar"
     static let finalCountdown = "final_countdown"
     static let licenses = "licenses"

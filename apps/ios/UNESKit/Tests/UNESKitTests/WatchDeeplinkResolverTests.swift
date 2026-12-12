@@ -31,6 +31,15 @@ struct WatchDeeplinkResolverTests {
     }
 
     @Test
+    func assistantsIsAPlainOpen() {
+        // Connecting an assistant is a phone flow; the watch has no screen for it.
+        #expect(WatchDeeplinkResolver.route(for: ["url": "unes://assistants"]) == .assistants)
+        #expect(resolve("unes://assistants") == .root)
+        #expect(WatchDeeplinkResolver.resolve(.assistants, snapshot: nil) == .root)
+        #expect(!WatchDeeplinkResolver.needsSnapshot(.assistants))
+    }
+
+    @Test
     func gradePushDataRefinesClassesToTheDiscipline() {
         let route = WatchDeeplinkResolver.route(for: [
             "url": "unes://classes", "kind": "grade_added", "disciplineCode": "CALC",

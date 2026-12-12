@@ -106,6 +106,61 @@ struct MeFeatureTests {
     }
 
     @Test
+    func assistantsShortcutLeadsTheGridAndPushesTheScreen() async {
+        #expect(MeShortcut.allCases.first == .assistants)
+        #expect(MeShortcut.assistants.tag == .new)
+
+        let store = TestStore(initialState: MeFeature.State()) {
+            MeFeature()
+        }
+
+        await store.send(.shortcutTapped(.assistants)) {
+            $0.path.append(.assistants(AssistantsFeature.State()))
+        }
+    }
+
+    @Test
+    func assistantsDeeplinkLandsOnTheScreenWhateverWasOpen() async {
+        var initialState = MeFeature.State()
+        initialState.path.append(.calendar(CalendarFeature.State()))
+
+        let store = TestStore(initialState: initialState) {
+            MeFeature()
+        }
+
+        await store.send(.deeplinkOpened(.assistants)) {
+            $0.path = StackState([.assistants(AssistantsFeature.State())])
+        }
+    }
+
+    /// Connecting happens in the assistant's own app, so coming back has to
+    /// show the new connection without leaving the screen.
+    @Test
+    func resumeRereadsAPushedAssistantsList() async {
+        let apps = ConnectedApp.previews(now: Self.referenceDate)
+        var initialState = MeFeature.State(userName: "Mariana Souza")
+        initialState.overview = .preview
+        initialState.path.append(.assistants(AssistantsFeature.State()))
+
+        let store = TestStore(initialState: initialState) {
+            MeFeature()
+        } withDependencies: {
+            $0.date = .constant(Self.referenceDate)
+            $0.sessionStore = .inMemory(initial: .preview)
+            $0.meRepository.observe = { .finished }
+            $0.connectedAppsRepository.list = { apps }
+        }
+
+        await store.send(.task)
+        await store.receive(.path(.element(id: 0, action: .assistants(.refreshRequested))))
+        await store.receive(.path(.element(id: 0, action: .assistants(.appsLoaded(apps))))) {
+            $0.path[id: 0, case: \.assistants]?.apps = IdentifiedArray(uniqueElements: apps)
+            $0.path[id: 0, case: \.assistants]?.phase = .loaded
+            $0.path[id: 0, case: \.assistants]?.loadedAt = Self.referenceDate
+        }
+    }
+
+    @Test
     func deeplinkRewritesThePathToTheOrganicStack() async {
         // Existing depth on the tab — the deeplink must land predictably
         // anyway, replacing the stack rather than piling on top of it.
@@ -366,7 +421,7 @@ struct MeFeatureTests {
             state.$isCommuteEnabled.withLock { $0 = false }
             // `shortcuts` returns allCases in DEBUG, so assert the gating on
             // `gatedShortcuts`, which always applies the flag filter.
-            #expect(state.gatedShortcuts == [.calendar, .countdown])
+            #expect(state.gatedShortcuts == [.assistants, .calendar, .countdown])
 
             state.$isEnrollmentEnabled.withLock { $0 = true }
             state.$isCertificateEnabled.withLock { $0 = true }

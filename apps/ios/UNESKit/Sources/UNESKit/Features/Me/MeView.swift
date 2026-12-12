@@ -20,6 +20,8 @@ struct MeView: View {
                 SettingsView(store: store)
             case let .passkeys(store):
                 PasskeysView(store: store)
+            case let .assistants(store):
+                AssistantsView(store: store)
             case let .calendar(store):
                 CalendarView(store: store)
             case let .countdown(store):

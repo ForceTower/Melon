@@ -14,6 +14,7 @@ enum IntentRoute: Equatable, Sendable {
     /// `unes://reauth` — the credentials-invalid push.
     case reauth
     case calendar
+    case assistants
     case commuteFollow
 
     /// Log label — never carries ids or names (remote log).
@@ -27,6 +28,7 @@ enum IntentRoute: Equatable, Sendable {
         case .classesDiscipline: "classesDiscipline"
         case .reauth: "reauth"
         case .calendar: "calendar"
+        case .assistants: "assistants"
         case .commuteFollow: "commuteFollow"
         }
     }

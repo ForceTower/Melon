@@ -119,6 +119,9 @@ struct AppFeature {
                             case .calendar:
                                 await send(.intentRoute(.me))
                                 await send(.me(.deeplinkOpened(.calendar)))
+                            case .assistants:
+                                await send(.intentRoute(.me))
+                                await send(.me(.deeplinkOpened(.assistants)))
                             case .commuteFollow:
                                 await send(.intentOpenCommuteFollow)
                             }

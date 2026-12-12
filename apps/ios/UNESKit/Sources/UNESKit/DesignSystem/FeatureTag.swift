@@ -1,10 +1,27 @@
 import SwiftUI
 
-struct BetaTag: View {
+struct FeatureTag: View {
+    enum Kind: Equatable, Sendable {
+        case beta, new
+
+        var label: LocalizedStringResource {
+            switch self {
+            case .beta: .commonBeta
+            case .new: .commonNew
+            }
+        }
+    }
+
+    var kind: Kind
+
     private let tone = UNESColor.readable(0xE85D4E)
 
+    init(_ kind: Kind) {
+        self.kind = kind
+    }
+
     var body: some View {
-        Text(.commonBeta)
+        Text(kind.label)
             .textCase(.uppercase)
             .font(.system(size: 8.5, weight: .heavy))
             .tracking(0.5)
@@ -19,7 +36,10 @@ struct BetaTag: View {
 }
 
 #Preview {
-    BetaTag()
-        .padding(28)
-        .background(UNESColor.card)
+    HStack(spacing: 12) {
+        FeatureTag(.beta)
+        FeatureTag(.new)
+    }
+    .padding(28)
+    .background(UNESColor.card)
 }

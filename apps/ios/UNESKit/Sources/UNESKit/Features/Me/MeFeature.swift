@@ -2,8 +2,8 @@ import ComposableArchitecture
 import Foundation
 
 enum MeShortcut: String, Equatable, Sendable, Identifiable, CaseIterable {
-    case commute, enrollment, calendar, countdown, courseProgress, certificate, history, paradoxo, materials, library,
-         retrospective
+    case assistants, commute, enrollment, calendar, countdown, courseProgress, certificate, history, paradoxo,
+         materials, library, retrospective
 
     var id: String { rawValue }
 }
@@ -79,7 +79,7 @@ struct MeFeature {
                 case .retrospective: isRetrospectiveEnabled && retrospectiveSemester != nil
                 case .courseProgress: isCourseProgressEnabled
                 case .commute: isCommuteEnabled
-                case .calendar, .countdown: true
+                case .assistants, .calendar, .countdown: true
                 }
             }
         }
@@ -103,6 +103,7 @@ struct MeFeature {
     enum Path {
         case settings(SettingsFeature)
         case passkeys(PasskeysFeature)
+        case assistants(AssistantsFeature)
         case calendar(CalendarFeature)
         case countdown(FinalCountdownFeature)
         case licenses(LicensesFeature)
@@ -160,6 +161,7 @@ struct MeFeature {
 
         /// The hub is the fallback floor when the target can't be fetched.
         enum Deeplink: Equatable {
+            case assistants
             case calendar
             case materialsHub
             case material(Material)
@@ -199,10 +201,11 @@ struct MeFeature {
                 // every appearance rehydrates; the one-shot fetch only runs
                 // on the first one. A pushed calendar sits outside the tab's
                 // own task, so the resume wake-up is forwarded — it re-anchors
-                // "hoje" and refreshes the feed.
+                // "hoje" and refreshes the feed. Assistentes rereads its list
+                // the same way: connecting happens in the assistant's own app.
                 let effects = [observeMirror(), checkRetrospectiveWindow(state)]
                     + (state.overview == nil ? [loadProfile()] : [])
-                    + wakeCalendar(in: state)
+                    + wakePushedScreens(in: state)
                 return .merge(effects)
 
             case let .retrospectiveWindowChecked(semester):
@@ -220,6 +223,8 @@ struct MeFeature {
             case let .shortcutTapped(shortcut):
                 analytics.selectContent(contentType: ContentTypes.shortcut, itemId: shortcut.analyticsItemId)
                 switch shortcut {
+                case .assistants:
+                    state.path.open(.assistants(AssistantsFeature.State()))
                 case .commute:
                     // The mirror answers on subscription, so the flow opens
                     // on the saved stop (or the intro) without flashing the other.
@@ -299,6 +304,8 @@ struct MeFeature {
                 // the tab already had depth.
                 var path = StackState<Path.State>()
                 switch deeplink {
+                case .assistants:
+                    path.append(.assistants(AssistantsFeature.State()))
                 case .calendar:
                     path.append(.calendar(CalendarFeature.State()))
                 case .materialsHub:
@@ -584,10 +591,13 @@ struct MeFeature {
         return .none
     }
 
-    private func wakeCalendar(in state: State) -> [Effect<Action>] {
+    private func wakePushedScreens(in state: State) -> [Effect<Action>] {
         state.path.ids.compactMap { id in
-            guard case .calendar = state.path[id: id] else { return nil }
-            return .send(.path(.element(id: id, action: .calendar(.task))))
+            switch state.path[id: id] {
+            case .calendar: .send(.path(.element(id: id, action: .calendar(.task))))
+            case .assistants: .send(.path(.element(id: id, action: .assistants(.refreshRequested))))
+            default: nil
+            }
         }
     }
 
@@ -640,6 +650,7 @@ struct MeFeature {
 extension MeShortcut {
     var analyticsItemId: String {
         switch self {
+        case .assistants: "assistants"
         case .commute: "commute"
         case .enrollment: "enrollment"
         case .calendar: "calendar"

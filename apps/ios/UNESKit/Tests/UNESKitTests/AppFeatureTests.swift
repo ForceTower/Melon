@@ -70,6 +70,35 @@ struct AppFeatureTests {
     }
 
     @Test
+    func assistantsRouteLandsOnTheScreenOverTheMeTab() async {
+        let store = TestStore(initialState: AppFeature.State()) {
+            AppFeature()
+        } withDependencies: {
+            $0.credentialStatusRepository.current = { CredentialHealth(status: .ok, username: nil) }
+            $0.credentialInvalidation.apply = { _ in }
+            $0.push.requestAuthorization = {}
+            $0.push.dataEvents = { .finished }
+            $0.syncRepository.ping = {}
+            $0.syncRepository.backfillMirror = {}
+            $0.intentRouter.routes = {
+                AsyncStream { continuation in
+                    continuation.yield(.assistants)
+                    continuation.finish()
+                }
+            }
+        }
+        store.exhaustivity = .off
+
+        await store.send(.task)
+        await store.receive(.intentRoute(.me)) {
+            $0.tab = .me
+        }
+        await store.receive(.me(.deeplinkOpened(.assistants))) {
+            $0.me.path[id: 0] = .assistants(AssistantsFeature.State())
+        }
+    }
+
+    @Test
     func disciplineEntityRouteOpensTheDetail() async {
         let discipline = DisciplineSummary(
             id: "d1", code: "ALGI", name: "Algoritmos I", hours: 60, missedHours: 0

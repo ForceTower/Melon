@@ -40,9 +40,9 @@ struct MeShortcutGrid: View {
                         .frame(width: 40, height: 40)
                         .background(shortcut.tone, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         .shadow(color: shortcut.tone.opacity(0.33), radius: 6, y: 5)
-                    if shortcut.isBeta {
+                    if let tag = shortcut.tag {
                         Spacer(minLength: 6)
-                        BetaTag()
+                        FeatureTag(tag)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -77,6 +77,7 @@ struct MeShortcutGrid: View {
 extension MeShortcut {
     var label: String {
         switch self {
+        case .assistants: .localized(.meShortcutAssistants)
         case .commute: .localized(.meShortcutCommute)
         case .enrollment: .localized(.meShortcutEnrollment)
         case .calendar: .localized(.meShortcutCalendar)
@@ -93,6 +94,7 @@ extension MeShortcut {
 
     var hint: String? {
         switch self {
+        case .assistants: .localized(.meShortcutAssistantsHint)
         case .commute: .localized(.meShortcutCommuteHint)
         case .enrollment: .localized(.meShortcutEnrollmentHint)
         case .calendar: .localized(.meShortcutCalendarHint)
@@ -109,6 +111,7 @@ extension MeShortcut {
 
     var icon: String {
         switch self {
+        case .assistants: "bubble.left.and.bubble.right"
         case .commute: "bus"
         case .enrollment: "checklist"
         case .calendar: "calendar"
@@ -123,15 +126,16 @@ extension MeShortcut {
         }
     }
 
-    var isBeta: Bool {
+    var tag: FeatureTag.Kind? {
         switch self {
-        case .commute, .enrollment, .library: true
-        default: false
+        case .assistants: .new
+        default: nil
         }
     }
 
     var tone: Color {
         switch self {
+        case .assistants: UNESColor.violet
         case .commute: UNESColor.readable(0xE85D4E)
         case .enrollment: UNESColor.readable(0x3B9EAE)
         case .calendar: UNESColor.readable(0xE85D4E)

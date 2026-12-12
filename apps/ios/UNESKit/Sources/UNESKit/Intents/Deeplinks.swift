@@ -78,6 +78,7 @@ public enum Deeplinks {
         case "me": .tab(.me)
         case "reauth": .reauth
         case "calendar": .calendar
+        case "assistants": .assistants
         default: nil
         }
     }

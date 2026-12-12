@@ -21,6 +21,15 @@ struct DeeplinksTests {
     }
 
     @Test
+    func assistantsResolvesToTheAssistantsRoute() {
+        #expect(Deeplinks.parse("unes://assistants") == .assistants)
+        #expect(Deeplinks.parse("UNES://Assistants") == .assistants)
+        #expect(Deeplinks.parse("unes://assistants/") == .assistants)
+        #expect(Deeplinks.parse("unes://assistants?utm=push") == .assistants)
+        #expect(Deeplinks.parse("unes://assistants/0b8f6c1e") == nil)
+    }
+
+    @Test
     func schemeAndHostAreCaseInsensitiveIdsAreNot() {
         #expect(Deeplinks.parse("UNES://Messages") == .tab(.messages))
         #expect(Deeplinks.parse("unes://messages/AbC") == .message(id: "AbC"))
