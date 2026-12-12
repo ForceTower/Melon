@@ -15,6 +15,13 @@
     <!-- Lets the followed-bus notification become a Live Update on Android 16+
          (pinned, with a status-bar chip); without it, a plain ongoing one. -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- Firebase Analytics merges these in; UNES shows no ads and reads no advertising ID. -->
+    <uses-permission
+        android:name="com.google.android.gms.permission.AD_ID"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_AD_ID"
+        tools:node="remove" />
 
     <queries>
         <intent>
@@ -128,6 +135,9 @@
              fully opaque, the platform's alpha-only tint turns it into a solid
              blob, which OEM skins then stack the launcher badge on top of.
              A payload-level `icon` still overrides both. -->
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
+            android:value="false" />
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_stat_unes" />
