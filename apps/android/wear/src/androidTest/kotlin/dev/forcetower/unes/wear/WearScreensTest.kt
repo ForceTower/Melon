@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
+import androidx.test.platform.app.InstrumentationRegistry
 import androidx.wear.compose.material3.AppScaffold
 import dev.forcetower.melon.feature.messages.domain.model.MessageFeedDetail
 import dev.forcetower.melon.feature.messages.domain.model.MessageFeedItem
@@ -50,7 +51,7 @@ import kotlinx.datetime.TimeZone
 import org.junit.Rule
 import org.junit.Test
 
-// Each screen is drawn from fixed state, and its frame is kept under the app's external files as evidence.
+// Each screen is drawn from fixed state, and its frame is kept as evidence.
 internal class WearScreensTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -218,7 +219,10 @@ internal class WearScreensTest {
 
     private fun capture(name: String) {
         compose.waitForIdle()
-        val folder = File(compose.activity.getExternalFilesDir(null), "screens").apply { mkdirs() }
+        // Gradle pulls this directory off the device before it uninstalls the app.
+        val evidence = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")?.let(::File)
+            ?: compose.activity.getExternalFilesDir(null)
+        val folder = File(evidence, "screens").apply { mkdirs() }
         File(folder, "$name.png").outputStream().use { output ->
             compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, output)
         }

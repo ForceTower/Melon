@@ -40,16 +40,17 @@ use the real bundled SQLite (the build swaps in its desktop natives) and depend 
 messages Room's `@Upsert` relies on.
 
 The Wear OS app's screens are drawn from fixed state by `WearScreensTest`, which
-needs a Wear OS emulator or watch and is not part of `android:check` or CI:
+needs a Wear OS emulator or watch. It is not part of `android:check`; the Android
+workflow runs it in its own job on a Wear OS emulator:
 
 ```sh
 ./gradlew :apps:android:wear:connectedDebugAndroidTest
 ```
 
-It keeps a frame of every screen under the app's external files (`screens/`); Gradle
-uninstalls the app when it finishes, so install both APKs and run `am instrument`
-by hand to pull them. The watch app has no scenario build or journeys yet, so its
-session handoff and fetches are covered by host tests only.
+It keeps a frame of every screen, which Gradle collects under
+`apps/android/wear/build/outputs/connected_android_test_additional_output/` and CI
+uploads as `wear-screen-evidence`. The watch app has no scenario build or journeys
+yet, so its session handoff and fetches are covered by host tests only.
 
 Use `bun run fix` for TypeScript formatting and lint fixes, and
 `./gradlew ktlintFormat` for Kotlin. `ktlintCheck` covers every `*.kt`/`*.kts` file
