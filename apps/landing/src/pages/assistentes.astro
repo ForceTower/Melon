@@ -79,6 +79,24 @@ const guides = [
     note: "No ChatGPT, conectores personalizados dependem do seu plano, e o nome dos menus pode variar.",
   },
   {
+    id: "gemini",
+    label: "Gemini",
+    steps: [
+      {
+        title: "Abra os apps conectados",
+        body: "Nas configurações do Gemini, vá em Apps conectados e escolha adicionar um app personalizado.",
+      },
+      {
+        title: "Cole o endereço",
+        body: "Cole o endereço do conector e avance para autorizar a conexão.",
+      },
+      signIn,
+      ask,
+    ],
+    note: "Usa o Gemini CLI? Um comando no terminal faz o mesmo:",
+    command: `gemini mcp add --transport http unes ${MCP_URL}`,
+  },
+  {
     id: "outro",
     label: "Outro",
     steps: [
@@ -134,7 +152,7 @@ const questions = [
   },
   {
     q: "Com quais assistentes funciona?",
-    a: "Com os que aceitam conectores MCP remotos com login, como o Claude e o ChatGPT. A gente testou com o Claude; como o MCP é um protocolo aberto, outros assistentes compatíveis também devem funcionar.",
+    a: "Com os que aceitam conectores MCP remotos com login, como o Claude, o ChatGPT e o Gemini. A gente testou com o Claude; como o MCP é um protocolo aberto, outros assistentes compatíveis também devem funcionar.",
   },
   {
     q: "Os dados estão sempre atualizados?",
@@ -157,7 +175,7 @@ const questions = [
 
 <Base
   title="UNES com assistentes de IA — pergunte ao seu semestre"
-  description="Conecte o Claude, o ChatGPT ou outro assistente de IA à sua conta UNES e pergunte sobre notas, horários, faltas, ônibus e biblioteca. Só leitura por padrão; você decide o resto."
+  description="Conecte o Claude, o ChatGPT, o Gemini ou outro assistente de IA à sua conta UNES e pergunte sobre notas, horários, faltas, ônibus e biblioteca. Só leitura por padrão; você decide o resto."
 >
   <Nav current="assistentes" />
   <main>
@@ -166,8 +184,8 @@ const questions = [
         <div class="pill">Novo · UNES + assistentes de IA</div>
         <h1 class="hero-title">Pergunte ao seu semestre.</h1>
         <p class="lead">
-          Conecte o Claude, o ChatGPT ou outro assistente de IA à sua conta UNES e pergunte sobre
-          notas, horários, faltas, ônibus e biblioteca, em português.
+          Conecte o Claude, o ChatGPT, o Gemini ou outro assistente de IA à sua conta UNES e
+          pergunte sobre notas, horários, faltas, ônibus e biblioteca, em português.
         </p>
         <div class="address">
           <code>{MCP_URL}</code>
@@ -277,7 +295,8 @@ const questions = [
           <button class="btn address-copy" type="button" data-copy={MCP_URL}>Copiar</button>
         </div>
         <p class="hint">
-          Funciona com o Claude, o ChatGPT e outros assistentes que aceitam conectores MCP.
+          Funciona com o Claude, o ChatGPT, o Gemini e outros assistentes que aceitam conectores
+          MCP.
         </p>
       </div>
     </Split>
