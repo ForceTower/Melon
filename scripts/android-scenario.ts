@@ -43,6 +43,8 @@ function fixtureFiles(scenario: ScenarioId) {
     return ["contracts/v1/pilot.json", "contracts/v1/messages.json"];
   if (isDisciplinesScenario(scenario))
     return ["contracts/v1/pilot.json", "contracts/v1/disciplines.json"];
+  if (scenario.startsWith("assistants."))
+    return ["contracts/v1/pilot.json", "contracts/v1/connected-apps.json"];
   return ["contracts/v1/pilot.json"];
 }
 

@@ -185,6 +185,7 @@ dependencies {
     implementation(project(":apps:android:core:network"))
     implementation(project(":apps:android:core:session"))
     implementation(project(":apps:android:core:sync"))
+    implementation(project(":apps:android:features:assistants"))
     implementation(project(":apps:android:features:auth"))
     implementation(project(":apps:android:features:calendar"))
     implementation(project(":apps:android:features:campusevent"))

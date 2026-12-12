@@ -51,6 +51,8 @@ override guarded by the isolated build flag; ordinary builds cannot activate it.
 | `disciplines.download-retry` | The past semester fails to download (backfill and a tap); a snackbar names it and the download card stays, and a retry after the server recovers lists the semester. |
 | `discipline.detail.finals` | A discipline in finals keeps its partial mean, lists the pending Prova Final in its own section and shows the grade the final needs. |
 | `discipline.detail.attendance` | Absences near the allowance warn on the detail, which matches the list card's free absences. |
+| `assistants.connected` | From Eu, Assistentes de IA lists three connected assistants with their permissions and last use; disconnecting one asks first, sends a single DELETE and removes only that row. |
+| `assistants.empty` | `unes://assistants` opens the screen over Eu with nothing connected: the guide leads, choosing ChatGPT swaps the steps, the list is empty and back returns to Eu. |
 
 The notification journeys deliver the tap as a backend message push does: an
 intent to the running app carrying `kind`, `messageId` and `url` extras. The
@@ -74,6 +76,19 @@ through the backfill that starts with the main screen, which tries it once per
 session. Histórico's CR includes the discipline still in finals, using the mean
 upstream reports as its final grade (the fixture uses its 4,5 partial mean);
 iOS counts it the same way.
+
+The Assistentes journeys use `contracts/v1/connected-apps.json`, hand-authored
+with invented connection ids and times. Its `list` is what
+`GET /api/connected-apps` answers in every scenario but `assistants.empty`, minus
+the connections already disconnected; `DELETE /api/connected-apps/{id}` answers
+200 once and 404 for an id that is not connected. A scenario switch or reset
+reconnects all three. At the fixed clock Claude holds three permissions beyond
+reading, ChatGPT was last used 40 minutes ago and Google never. The shortcut has
+no feature gate. `assistants.connected` reaches the screen through the Eu
+shortcut, checks that nothing is sent before the confirmation, and reads the
+remaining connections back from `/debug/state`. `assistants.empty` enters by the
+deeplink instead and checks the list was requested once. A failed disconnect and
+the load error are covered by `AssistantsViewModelTest`, not by a journey.
 
 `artifacts/android/<id>/index.html` links the latest immutable run directory with screenshots, hierarchy, Compose semantics,
 instrumentation assertions, available app logcat, mock request counts, device,
@@ -128,8 +143,9 @@ curl -X POST http://127.0.0.1:8787/debug/scenario/home.offline-with-cache
 
 The default server never proxies. Unknown method/path pairs return 501, including
 during simulated outages, and remain recorded across scenario switches. Full
-reset restores enrollment submission, event phase/revision, credentials,
-reauthentication, session expiry, token counters, scenario, and diagnostic counts.
+reset restores enrollment submission, connected assistants, event
+phase/revision, credentials, reauthentication, session expiry, token counters,
+scenario, and diagnostic counts.
 Independent handler instances have independent state. Dates do not use the host
 timezone. `MELON_MOCK_NOW` overrides server time; use the canonical clock when
 running the fixed-clock Android build. `MELON_MOCK_PORT` changes the listening port.

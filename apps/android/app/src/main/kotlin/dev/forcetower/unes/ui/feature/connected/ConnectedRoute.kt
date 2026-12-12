@@ -30,6 +30,7 @@ internal sealed interface ConnectedRoute : NavKey {
         val offerId: String? = null,
     ) : ConnectedRoute
     @Serializable data object Licenses : ConnectedRoute
+    @Serializable data object Assistants : ConnectedRoute
 
     // Detail routes carry the aggregate id plus an optional seed name so the
     // top bar has a title while the fetch is in flight; `Explore` carries a

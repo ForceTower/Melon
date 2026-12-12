@@ -45,6 +45,7 @@ import dev.forcetower.unes.remote.FeatureGates
 import dev.forcetower.unes.ui.feature.me.MeFixtures
 import dev.forcetower.unes.ui.feature.me.Shortcut
 import dev.forcetower.unes.ui.feature.me.ShortcutKind
+import dev.forcetower.unes.ui.feature.me.ShortcutTag
 import dev.forcetower.unes.ui.feature.me.hue
 
 @Composable
@@ -118,9 +119,7 @@ private fun ShortcutCard(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             IconContainer(shortcut = shortcut, hue = hue, size = 38.dp, iconSize = 21.dp)
-            if (shortcut.beta) {
-                BetaBadge()
-            }
+            shortcut.tag?.let { ShortcutTagBadge(tag = it) }
         }
         Spacer(Modifier.height(12.dp))
         Text(
@@ -169,10 +168,10 @@ private fun IconContainer(
 }
 
 @Composable
-private fun BetaBadge() {
+private fun ShortcutTagBadge(tag: ShortcutTag) {
     val accent = MaterialTheme.colorScheme.primary
     Text(
-        text = stringResource(R.string.me_shortcut_beta).uppercase(LocalConfiguration.current.locales[0]),
+        text = stringResource(tag.labelRes).uppercase(LocalConfiguration.current.locales[0]),
         style = MaterialTheme.typography.labelSmall.copy(
             fontSize = 8.sp,
             fontWeight = FontWeight.ExtraBold,

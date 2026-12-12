@@ -94,6 +94,7 @@ internal class ConnectedViewModelDeepLinkTest {
     fun otherTargetsPassThroughWithoutTouchingTheInbox() =
         runTest {
             assertEquals(DeepLinkTarget.Calendar, open("unes://calendar"))
+            assertEquals(DeepLinkTarget.Assistants, open("unes://assistants"))
             assertEquals(DeepLinkTarget.MaterialDetail("mat-1"), open("unes://materials/mat-1"))
             coVerify(exactly = 0) { syncMessages(any(), any()) }
         }

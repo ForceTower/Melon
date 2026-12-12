@@ -93,6 +93,10 @@ internal fun MeScreen(
 
     val openShortcut: (ShortcutKind) -> Unit = { kind ->
         when (kind) {
+            ShortcutKind.Assistants -> {
+                vm.trackShortcutOpen("assistants")
+                connectedNavigator.navigate(ConnectedRoute.Assistants)
+            }
             // The board picks the leg from the time of day (or opens the
             // intro when nothing is saved).
             ShortcutKind.Commute -> {

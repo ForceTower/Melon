@@ -38,6 +38,16 @@ internal class DeepLinkNavigationTest {
     }
 
     @Test
+    fun assistantsOpenOverMeSoBackReturnsThere() {
+        navigator.open(DeepLinkTarget.Assistants)
+        assertEquals(ConnectedTab.Me, navigator.activeTab)
+        assertEquals(listOf(ConnectedRoute.Me, ConnectedRoute.Assistants), stack())
+
+        navigator.goBack()
+        assertEquals(listOf<NavKey>(ConnectedRoute.Me), stack())
+    }
+
+    @Test
     fun materialLinksOpenThroughTheMaterialsHubOnMe() {
         navigator.open(DeepLinkTarget.MaterialDetail("mat-1"))
         assertEquals(ConnectedTab.Me, navigator.activeTab)

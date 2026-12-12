@@ -1,3 +1,4 @@
+import connectedApps from "../contracts/v1/connected-apps.json";
 import disciplines from "../contracts/v1/disciplines.json";
 import messages from "../contracts/v1/messages.json";
 import pilot from "../contracts/v1/pilot.json";
@@ -124,6 +125,20 @@ export const scenarioCatalog = [
     stage: "disciplines",
     expected: "Absences near the floored allowance warn and match the list card's free absences",
   },
+  {
+    id: "assistants.connected",
+    route: "unes://me",
+    stage: "assistants",
+    expected:
+      "Three connected assistants show their permissions; a confirmed disconnect removes one",
+  },
+  {
+    id: "assistants.empty",
+    route: "unes://assistants",
+    stage: "assistants",
+    expected:
+      "With nothing connected the guide leads, the selector swaps the steps and the list is empty",
+  },
 ] as const;
 
 export type ScenarioId = (typeof scenarioCatalog)[number]["id"];
@@ -136,4 +151,4 @@ export function isDisciplinesScenario(id: ScenarioId) {
   return id.startsWith("disciplines.") || id.startsWith("discipline.");
 }
 
-export { disciplines, messages, pilot };
+export { connectedApps, disciplines, messages, pilot };

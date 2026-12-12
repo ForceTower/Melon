@@ -25,6 +25,7 @@ internal sealed interface DeepLinkTarget {
     ) : DeepLinkTarget
     data object Reauth : DeepLinkTarget
     data object Calendar : DeepLinkTarget
+    data object Assistants : DeepLinkTarget
 
     // `ConnectedViewModel` fills in `bus` from the notification's last update;
     // without one the board opens alone.
@@ -47,6 +48,7 @@ internal fun parseDeepLink(url: String): DeepLinkTarget? {
     return when {
         host == "reauth" && rest.isEmpty() -> DeepLinkTarget.Reauth
         host == "calendar" && rest.isEmpty() -> DeepLinkTarget.Calendar
+        host == "assistants" && rest.isEmpty() -> DeepLinkTarget.Assistants
         rest.isEmpty() -> tabFor(host)?.let(DeepLinkTarget::Tab)
         host == "messages" && rest.size == 1 -> DeepLinkTarget.Message(rest[0])
         host == "materials" && rest.size == 2 && rest[0].equals("discipline", ignoreCase = true) ->
@@ -80,6 +82,10 @@ internal fun ConnectedNavigator.open(target: DeepLinkTarget) {
         DeepLinkTarget.Calendar -> setStack(
             ConnectedTab.Me,
             listOf(ConnectedRoute.Me, ConnectedRoute.Calendar),
+        )
+        DeepLinkTarget.Assistants -> setStack(
+            ConnectedTab.Me,
+            listOf(ConnectedRoute.Me, ConnectedRoute.Assistants),
         )
         is DeepLinkTarget.Message -> setStack(
             ConnectedTab.Messages,

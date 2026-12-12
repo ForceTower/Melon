@@ -707,6 +707,7 @@
     <string name="me_shortcut_commute_label">My commute</string>
     <string name="me_shortcut_commute_hint">when yours comes</string>
     <string name="me_shortcut_beta">Beta</string>
+    <string name="me_shortcut_new">New</string>
     <!-- endregion -->
 
     <!-- region Me · Settings rows -->
@@ -2568,6 +2569,80 @@
     <string name="commute_setup_walk_minutes_value">%1$d min</string>
     <string name="commute_setup_save">Save my commute</string>
     <string name="commute_setup_save_failed">Couldn\'t save your commute</string>
+    <!-- endregion -->
+
+    <!-- region Assistentes de IA -->
+    <string name="me_shortcut_assistants_label">AI assistants</string>
+    <string name="me_shortcut_assistants_hint">ask your semester</string>
+
+    <string name="assistants_back">Back</string>
+    <string name="assistants_title">AI assistants</string>
+    <string name="assistants_intro">Connect Claude, ChatGPT, Gemini or another assistant to your account and ask your semester.</string>
+    <plurals name="assistants_connected_count">
+        <item quantity="one">%1$d assistant has access to your account.</item>
+        <item quantity="other">%1$d assistants have access to your account.</item>
+    </plurals>
+
+    <string name="assistants_example_label">Example</string>
+    <string name="assistants_example_question">What do I need on the Calculus II final?</string>
+    <string name="assistants_example_answer">Your partial mean is 6.2. To pass, you need at least 3.2 on the final.</string>
+
+    <string name="assistants_address_label">Connector address</string>
+    <string name="assistants_address_copy">Copy address</string>
+    <string name="assistants_address_copied">Address copied</string>
+
+    <!-- Como conectar -->
+    <string name="assistants_steps_section">How to connect</string>
+    <string name="assistants_guide_other">Other</string>
+    <string name="assistants_step_paste_title">Paste the address</string>
+    <string name="assistants_step_sign_in_title">Sign in to your account</string>
+    <string name="assistants_step_sign_in_body">The assistant opens the UNES sign-in page. You choose what to allow and sign in with a passkey or your SAGRES username and password.</string>
+    <string name="assistants_step_ask_title">Ask</string>
+    <string name="assistants_step_ask_body">That\'s it. Just ask the way you would ask a classmate.</string>
+    <string name="assistants_claude_open_title">Open connectors</string>
+    <string name="assistants_claude_open_body">In Claude\'s settings, go to Connectors and choose to add a custom connector.</string>
+    <string name="assistants_claude_paste_body">Name it UNES and paste the connector address. Nothing else to fill in.</string>
+    <string name="assistants_chatgpt_open_title">Open MCP servers</string>
+    <string name="assistants_chatgpt_open_body">In the ChatGPT desktop app, open Settings and go to MCP servers.</string>
+    <string name="assistants_chatgpt_add_title">Add UNES</string>
+    <string name="assistants_chatgpt_add_body">Choose to add a server, name it unes, pick Streamable HTTP and paste the connector address. Save and restart the app.</string>
+    <string name="assistants_chatgpt_sign_in_body">In the server list, choose Authenticate next to UNES. You choose what to allow and sign in with a passkey or your SAGRES username and password.</string>
+    <string name="assistants_gemini_open_title">Open connected apps</string>
+    <string name="assistants_gemini_open_body">In Gemini\'s settings, go to Connected apps and choose to add a custom app.</string>
+    <string name="assistants_gemini_paste_body">Paste the connector address and continue to authorize the connection.</string>
+    <string name="assistants_other_open_title">Look for MCP</string>
+    <string name="assistants_other_open_body">In the assistant\'s settings, look for the option to add a remote MCP server or connector.</string>
+    <string name="assistants_other_paste_body">Use the connector address, with HTTP transport and OAuth sign-in. The assistant registers itself.</string>
+
+    <!-- Você no controle -->
+    <string name="assistants_control_section">You\'re in control</string>
+    <string name="assistants_control_read_title">Read-only by default</string>
+    <string name="assistants_control_read_body">The assistant reads your data. Nothing reaches the university\'s portal.</string>
+    <string name="assistants_control_password_title">Your password isn\'t shared</string>
+    <string name="assistants_control_password_body">You sign in on a UNES page. The assistant only gets a key for that connection.</string>
+
+    <!-- Conectados -->
+    <string name="assistants_connected_section">Connected</string>
+    <string name="assistants_connect_another_section">Connect another</string>
+    <string name="assistants_empty_title">No assistant connected</string>
+    <string name="assistants_empty_body">When you connect one it shows up here, and you can disconnect it at any time.</string>
+    <string name="assistants_load_error">Couldn\'t load your connections.</string>
+    <string name="assistants_retry">Try again</string>
+    <string name="assistants_permissions_none">Read-only</string>
+    <plurals name="assistants_permissions">
+        <item quantity="one">Read and %1$d permission</item>
+        <item quantity="other">Read and %1$d permissions</item>
+    </plurals>
+    <string name="assistants_since">since %1$s</string>
+    <string name="assistants_last_use">last used %1$s</string>
+    <string name="assistants_disconnect">Disconnect</string>
+    <string name="assistants_disconnect_named">Disconnect %1$s</string>
+    <string name="assistants_footnote">The name is what the assistant gave when it connected. A connection unused for 90 days ends on its own.</string>
+    <string name="assistants_disconnect_title">Disconnect %1$s?</string>
+    <string name="assistants_disconnect_message">It stops reading your UNES data right away. To use it again, just connect once more.</string>
+    <string name="assistants_disconnect_cancel">Cancel</string>
+    <string name="assistants_disconnect_error">Couldn\'t disconnect. Try again.</string>
+    <string name="assistants_site_link">See more on the site</string>
     <!-- endregion -->
 
 </resources>

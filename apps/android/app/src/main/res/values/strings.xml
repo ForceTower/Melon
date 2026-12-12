@@ -749,6 +749,7 @@
     <string name="me_shortcut_commute_label">Meu trajeto</string>
     <string name="me_shortcut_commute_hint">quando o seu passa</string>
     <string name="me_shortcut_beta">Beta</string>
+    <string name="me_shortcut_new">Novo</string>
     <!-- endregion -->
 
     <!-- region Me · Settings rows -->
@@ -2656,6 +2657,90 @@
     <string name="commute_setup_walk_minutes_value">%1$d min</string>
     <string name="commute_setup_save">Salvar meu trajeto</string>
     <string name="commute_setup_save_failed">Não deu para salvar seu trajeto</string>
+    <!-- endregion -->
+
+    <!-- region Assistentes de IA -->
+    <string name="me_shortcut_assistants_label">Assistentes de IA</string>
+    <string name="me_shortcut_assistants_hint">pergunte ao seu semestre</string>
+
+    <string name="assistants_back">Voltar</string>
+    <string name="assistants_title">Assistentes de IA</string>
+    <string name="assistants_intro">Conecte o Claude, o ChatGPT, o Gemini ou outro assistente à sua conta e pergunte ao seu semestre.</string>
+    <plurals name="assistants_connected_count">
+        <item quantity="one">%1$d assistente tem acesso à sua conta.</item>
+        <item quantity="other">%1$d assistentes têm acesso à sua conta.</item>
+    </plurals>
+
+    <string name="assistants_example_label">Exemplo</string>
+    <string name="assistants_example_question">Quanto preciso tirar na final de Cálculo II?</string>
+    <string name="assistants_example_answer">Sua média parcial é 6,2. Pra passar, você precisa de pelo menos 3,2 na final.</string>
+
+    <string name="assistants_connector_address" translatable="false">https://mcp.unes.forcetower.dev/mcp</string>
+    <string name="assistants_site_url" translatable="false">https://unes.forcetower.dev/assistentes</string>
+    <string name="assistants_address_label">Endereço do conector</string>
+    <string name="assistants_address_copy">Copiar endereço</string>
+    <string name="assistants_address_copied">Endereço copiado</string>
+
+    <!-- Como conectar -->
+    <string name="assistants_steps_section">Como conectar</string>
+    <string name="assistants_guide_claude" translatable="false">Claude</string>
+    <string name="assistants_guide_chatgpt" translatable="false">ChatGPT</string>
+    <string name="assistants_guide_gemini" translatable="false">Gemini</string>
+    <string name="assistants_guide_other">Outro</string>
+    <string name="assistants_step_paste_title">Cole o endereço</string>
+    <string name="assistants_step_sign_in_title">Entre com a sua conta</string>
+    <string name="assistants_step_sign_in_body">O assistente abre a página de entrada do UNES. Você escolhe o que permitir e entra com passkey ou com o usuário e a senha do SAGRES.</string>
+    <string name="assistants_step_ask_title">Pergunte</string>
+    <string name="assistants_step_ask_body">Pronto. É só perguntar em português, do jeito que você perguntaria pra um colega.</string>
+    <string name="assistants_claude_open_title">Abra os conectores</string>
+    <string name="assistants_claude_open_body">Nas configurações do Claude, vá em Conectores e escolha adicionar um conector personalizado.</string>
+    <string name="assistants_claude_paste_body">Dê o nome UNES e cole o endereço do conector. Não precisa preencher mais nada.</string>
+    <string name="assistants_chatgpt_open_title">Abra os servidores MCP</string>
+    <string name="assistants_chatgpt_open_body">No app do ChatGPT para computador, abra as Configurações e vá em Servidores MCP (MCP servers).</string>
+    <string name="assistants_chatgpt_add_title">Adicione o UNES</string>
+    <string name="assistants_chatgpt_add_body">Escolha adicionar um servidor, dê o nome unes, marque Streamable HTTP e cole o endereço do conector. Salve e reinicie o app.</string>
+    <string name="assistants_chatgpt_sign_in_body">Na lista de servidores, escolha Autenticar (Authenticate) ao lado do UNES. Você escolhe o que permitir e entra com passkey ou com o usuário e a senha do SAGRES.</string>
+    <string name="assistants_gemini_open_title">Abra os apps conectados</string>
+    <string name="assistants_gemini_open_body">Nas configurações do Gemini, vá em Apps conectados e escolha adicionar um app personalizado.</string>
+    <string name="assistants_gemini_paste_body">Cole o endereço do conector e avance para autorizar a conexão.</string>
+    <string name="assistants_other_open_title">Procure por MCP</string>
+    <string name="assistants_other_open_body">Nas configurações do assistente, procure a opção de adicionar um servidor ou conector MCP remoto.</string>
+    <string name="assistants_other_paste_body">Use o endereço do conector, com transporte HTTP e login por OAuth. O assistente se registra sozinho.</string>
+
+    <!-- Você no controle -->
+    <string name="assistants_control_section">Você no controle</string>
+    <string name="assistants_control_read_title">Só leitura por padrão</string>
+    <string name="assistants_control_read_body">O assistente consulta os seus dados. Nada chega ao portal da universidade.</string>
+    <string name="assistants_control_password_title">Sua senha não é compartilhada</string>
+    <string name="assistants_control_password_body">Você entra numa página do UNES. O assistente recebe só uma chave daquela conexão.</string>
+
+    <!-- Conectados -->
+    <string name="assistants_connected_section">Conectados</string>
+    <string name="assistants_connect_another_section">Conectar outro</string>
+    <string name="assistants_empty_title">Nenhum assistente conectado</string>
+    <string name="assistants_empty_body">Quando você conectar um, ele aparece aqui, e dá pra desconectar a qualquer momento.</string>
+    <string name="assistants_load_error">Não deu pra carregar as conexões.</string>
+    <string name="assistants_retry">Tentar de novo</string>
+    <string name="assistants_permissions_none">Só leitura</string>
+    <plurals name="assistants_permissions">
+        <item quantity="one">Leitura e %1$d permissão</item>
+        <item quantity="other">Leitura e %1$d permissões</item>
+    </plurals>
+    <!-- "desde 1 out" — the day the assistant was connected. -->
+    <string name="assistants_since">desde %1$s</string>
+    <!-- "último uso há 2 h" — %1$s is the system's relative time. -->
+    <string name="assistants_last_use">último uso %1$s</string>
+    <!-- "desde 1 out · último uso há 2 h" -->
+    <string name="assistants_detail_format" translatable="false">%1$s · %2$s</string>
+    <string name="assistants_disconnect">Desconectar</string>
+    <!-- Screen-reader label of a row's button, which otherwise reads the same on every row. -->
+    <string name="assistants_disconnect_named">Desconectar %1$s</string>
+    <string name="assistants_footnote">O nome é o que o assistente informou ao se conectar. Uma conexão sem uso por 90 dias se encerra sozinha.</string>
+    <string name="assistants_disconnect_title">Desconectar %1$s?</string>
+    <string name="assistants_disconnect_message">Ele deixa de acessar os seus dados do UNES na hora. Pra usar de novo, é só conectar outra vez.</string>
+    <string name="assistants_disconnect_cancel">Cancelar</string>
+    <string name="assistants_disconnect_error">Não deu pra desconectar. Tenta de novo.</string>
+    <string name="assistants_site_link">Ver mais no site</string>
     <!-- endregion -->
 
 </resources>

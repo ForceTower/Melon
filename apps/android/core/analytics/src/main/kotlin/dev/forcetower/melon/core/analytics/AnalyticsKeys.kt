@@ -38,6 +38,8 @@ object Screens {
     const val LIBRARY_RESULTS = "library_results"
     const val LIBRARY_WORK = "library_work"
 
+    const val ASSISTANTS = "assistants"
+
     const val PARADOXO = "paradoxo"
     const val PARADOXO_DISCIPLINE = "paradoxo_discipline"
     const val PARADOXO_TEACHER = "paradoxo_teacher"

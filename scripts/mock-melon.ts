@@ -2,6 +2,7 @@
 // Run bun run mock. See docs/scenarios.md for controls and device launch commands.
 
 import {
+  connectedApps,
   disciplines as semesters,
   isDisciplinesScenario,
   isScenarioId,
@@ -38,6 +39,12 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
 
   let submitted: { sectionId: number; allowsOther: boolean; waitlist: boolean }[] | null = null;
   const submissionAttempts: EnrollmentSelection[][] = [];
+
+  const disconnectedApps = new Set<string>();
+  const liveConnectedApps = () =>
+    scenario === "assistants.empty"
+      ? []
+      : connectedApps.list.apps.filter((app) => !disconnectedApps.has(app.id));
 
   const slot = (day: number, start: string, end: string) => ({ day, start, end });
   const meeting = (
@@ -954,6 +961,7 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
   function reset(next: ScenarioId = "home.populated", clearEvidence = true) {
     submitted = null;
     submissionAttempts.length = 0;
+    disconnectedApps.clear();
     campusPhase = "upcoming";
     campusRevision = Math.floor(now() / 60_000) % 1_000_000;
     sessionExpired = next === "auth.session-expired";
@@ -987,6 +995,7 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
         campusRevision,
         submitted,
         submissionAttempts,
+        connectedApps: liveConnectedApps().map((app) => app.id),
         unexpectedRequests,
         requestCounts,
       });
@@ -1026,8 +1035,17 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
       "GET /api/enrollment/window",
       "GET /api/enrollment/offers",
       "POST /api/enrollment/submit",
+      "GET /api/connected-apps",
     ]);
-    if (!options.proxy && url.pathname.startsWith("/api/") && !knownApi.has(tag)) {
+    // Any id is a deliberate route: one that is not connected answers 404.
+    const connectedAppId =
+      req.method === "DELETE" ? url.pathname.match(/^\/api\/connected-apps\/([^/]+)$/)?.[1] : null;
+    if (
+      !options.proxy &&
+      url.pathname.startsWith("/api/") &&
+      !knownApi.has(tag) &&
+      !connectedAppId
+    ) {
       unexpectedRequests.push(tag);
       return Response.json(
         { ok: false, message: `Unmocked request: ${tag}`, data: null },
@@ -1108,6 +1126,17 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
         if (url.pathname === "/api/me/credentials")
           return ok({ credentials: credentialsStatus === "ok" ? pilot.account : null });
         if (url.pathname === "/api/campus-events/current") return ok({ event: null });
+        if (url.pathname === "/api/connected-apps") return ok({ apps: liveConnectedApps() });
+      }
+      if (connectedAppId) {
+        if (!liveConnectedApps().some((app) => app.id === connectedAppId)) {
+          return Response.json(
+            { ok: false, message: "Connected app not found", data: null },
+            { status: 404 },
+          );
+        }
+        disconnectedApps.add(connectedAppId);
+        return ok({});
       }
       if (url.pathname === "/api/auth/companion-session" && req.method === "POST") {
         const body: unknown = await req.json().catch(() => null);

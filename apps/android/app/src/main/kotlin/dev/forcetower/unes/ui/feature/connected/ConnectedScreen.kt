@@ -38,6 +38,7 @@ import dev.forcetower.unes.designsystem.foundation.RevealWindowHost
 import dev.forcetower.unes.designsystem.theme.MelonMotion
 import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
+import dev.forcetower.unes.ui.feature.assistants.AssistantsScreen
 import dev.forcetower.unes.ui.feature.calendar.CalendarScreen
 import dev.forcetower.unes.ui.feature.campusevent.CampusEventActivityScreen
 import dev.forcetower.unes.ui.feature.campusevent.CampusEventOrganizationsScreen
@@ -360,6 +361,12 @@ internal fun ConnectedScreen(
                 }
                 entry<ConnectedRoute.Licenses> {
                     LicensesScreen(
+                        onBack = { navigator.goBack() },
+                        bottomInset = bottomInset,
+                    )
+                }
+                entry<ConnectedRoute.Assistants> {
+                    AssistantsScreen(
                         onBack = { navigator.goBack() },
                         bottomInset = bottomInset,
                     )

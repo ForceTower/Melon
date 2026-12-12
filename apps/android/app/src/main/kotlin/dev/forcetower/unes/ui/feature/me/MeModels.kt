@@ -1,6 +1,7 @@
 package dev.forcetower.unes.ui.feature.me
 
 import androidx.compose.ui.graphics.vector.ImageVector
+import dev.forcetower.unes.R
 
 internal data class ProfileIdentity(
     // The profile-customization alternate name when set, the registry name otherwise.
@@ -36,7 +37,15 @@ internal data class ProfileIdentity(
 
 internal enum class ShortcutTone { Teal, Coral, Magenta, Indigo, Violet, Amber, Green, Mustard }
 
+internal enum class ShortcutTag(
+    val labelRes: Int,
+) {
+    Beta(R.string.me_shortcut_beta),
+    New(R.string.me_shortcut_new),
+}
+
 internal enum class ShortcutKind {
+    Assistants,
     Commute,
     Enrollment,
     Calendar,
@@ -55,7 +64,7 @@ internal data class Shortcut(
     val hintRes: Int? = null,
     val tone: ShortcutTone,
     val icon: ImageVector,
-    val beta: Boolean = false,
+    val tag: ShortcutTag? = null,
 )
 
 internal enum class SettingsRowKind { Settings, About, Feedback, Licenses }

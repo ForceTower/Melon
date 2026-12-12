@@ -1,14 +1,14 @@
 import { describe, expect, test } from "bun:test";
 import { createMockHandler } from "./mock-melon";
-import { disciplines, messages, pilot } from "./scenarios";
+import { connectedApps, disciplines, messages, pilot } from "./scenarios";
 import enrollment from "../contracts/v1/enrollment.json";
 
-function request(path: string, method: "GET" | "POST" = "GET", body?: unknown) {
+function request(path: string, method: "GET" | "POST" | "DELETE" = "GET", body?: unknown) {
   const headers = {
     authorization: "Bearer synthetic-access-0",
     "content-type": "application/json",
   };
-  if (method === "GET") return new Request(`http://localhost${path}`, { method, headers });
+  if (method !== "POST") return new Request(`http://localhost${path}`, { method, headers });
   return new Request(`http://localhost${path}`, {
     method: "POST",
     headers,
@@ -165,6 +165,61 @@ describe("hermetic scenario server", () => {
     expect(await (await handle(request("/debug/state"))).json()).toMatchObject({
       data: { unexpectedRequests: [`GET ${past}`] },
     });
+  });
+
+  test("a disconnected assistant leaves the list until reset, and an unknown one is not found", async () => {
+    const handle = createMockHandler();
+    const [claude, chatGpt, google] = connectedApps.list.apps;
+    const listed = async () => (await (await handle(request("/api/connected-apps"))).json()).data;
+    const disconnect = (id: string) => handle(request(`/api/connected-apps/${id}`, "DELETE"));
+    expect(await listed()).toEqual(connectedApps.list);
+
+    const removed = await disconnect(chatGpt.id);
+    expect(removed.status).toBe(200);
+    expect(await removed.json()).toMatchObject({ ok: true });
+    expect(await listed()).toEqual({ apps: [claude, google] });
+    expect((await disconnect(chatGpt.id)).status).toBe(404);
+    expect((await disconnect("00000000-0000-4000-8000-000000000404")).status).toBe(404);
+    expect(await listed()).toEqual({ apps: [claude, google] });
+    expect(await (await handle(request("/debug/state"))).json()).toMatchObject({
+      data: { connectedApps: [claude.id, google.id], unexpectedRequests: [] },
+    });
+
+    await handle(request("/debug/scenario/assistants.connected", "POST"));
+    expect(await listed()).toEqual(connectedApps.list);
+  });
+
+  test("the empty assistants variant lists nothing and has nothing to disconnect", async () => {
+    const handle = createMockHandler();
+    const [claude] = connectedApps.list.apps;
+    await handle(request("/debug/scenario/assistants.empty", "POST"));
+    expect(await (await handle(request("/api/connected-apps"))).json()).toEqual({
+      ok: true,
+      message: null,
+      data: { apps: [] },
+    });
+    expect((await handle(request(`/api/connected-apps/${claude.id}`, "DELETE"))).status).toBe(404);
+    await handle(request("/debug/scenario/assistants.connected", "POST"));
+    expect((await handle(request(`/api/connected-apps/${claude.id}`, "DELETE"))).status).toBe(200);
+  });
+
+  test("connected assistants need a session and follow the simulated outage", async () => {
+    const handle = createMockHandler();
+    const [claude] = connectedApps.list.apps;
+    expect((await handle(new Request("http://localhost/api/connected-apps"))).status).toBe(401);
+    expect((await handle(request("/api/connected-apps", "POST"))).status).toBe(501);
+    expect(
+      (await handle(request(`/api/connected-apps/${claude.id}/scopes`, "DELETE"))).status,
+    ).toBe(501);
+    await handle(request("/debug/scenario/home.offline-with-cache", "POST"));
+    expect((await handle(request("/api/connected-apps"))).status).toBe(503);
+    expect((await handle(request(`/api/connected-apps/${claude.id}`, "DELETE"))).status).toBe(503);
+    await handle(request("/debug/scenario/home.populated", "POST"));
+    expect(
+      (await (await handle(request("/api/connected-apps"))).json()).data.apps.map(
+        ({ id }: { id: string }) => id,
+      ),
+    ).toContain(claude.id);
   });
 
   test("malformed clock fails before serving", () => {

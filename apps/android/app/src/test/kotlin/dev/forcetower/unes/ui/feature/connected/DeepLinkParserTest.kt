@@ -73,6 +73,14 @@ class DeepLinkParserTest {
     }
 
     @Test
+    fun `assistants resolves to the assistants target`() {
+        assertEquals(DeepLinkTarget.Assistants, parseDeepLink("unes://assistants"))
+        assertEquals(DeepLinkTarget.Assistants, parseDeepLink("UNES://Assistants"))
+        assertEquals(DeepLinkTarget.Assistants, parseDeepLink("unes://assistants/?src=site"))
+        assertNull(parseDeepLink("unes://assistants/0b8f6c1e-2a4d-4e7b-9c1a-5d3e7f9a1b2c"))
+    }
+
+    @Test
     fun `the followed-bus notification resolves to its follow target`() {
         assertEquals(DeepLinkTarget.CommuteFollow(), parseDeepLink("unes://commute/follow"))
         assertNull(parseDeepLink("unes://commute"))

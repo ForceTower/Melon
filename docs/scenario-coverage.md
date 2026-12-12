@@ -42,6 +42,8 @@ login and initial sync with an in-memory GRDB mirror in the
 | `disciplines.download-retry` | Device journey checks the failure snackbar, that the download card stays, and that a retry lists the semester. | `DisciplinesFeature` alerts on a failed download; no installed-app case yet. |
 | `discipline.detail.finals` | Device journey checks the partial mean, finals pill, separate Prova Final row and the grade the final needs. | No installed-app case yet. |
 | `discipline.detail.attendance` | Device journey checks the near-limit warning and that the detail's remaining absences match the list card. | No installed-app case yet. |
+| `assistants.connected` | Device journey opens Assistentes de IA from Eu, checks three connections' permissions and last use, confirms one disconnect and checks a single DELETE, the remaining rows and the server's remaining connections. | No installed-app case yet. |
+| `assistants.empty` | Device journey opens `unes://assistants`, checks the guide-first layout, the ChatGPT steps replacing Claude's, the empty list after one request, and back landing on Eu. | No installed-app case yet. |
 
 `sync.ready` is an iOS screenshot attachment name reached by the login journey,
 not an independently registered backend scenario. Native artifacts contain seven
@@ -132,6 +134,7 @@ The suggested family is a naming prefix, not a supported CLI argument yet.
 | Certificate/history document sheet — `documents.*` | Intro, saved, captcha, generating, fresh, stale cached copy, no-copy failure; retry/refresh; open/share/export a synthetic document; a copy saved by another account (or before owners were recorded) opens as Intro. | Android `DocumentStage`; native `MeDocumentFeature.Stage`. Connection/unavailable failures differ from stale fallback. Gate-off certificate/history entries must also be covered. Ownership is covered by `LocalDocumentStoreTest`/`LocalDocumentStoreTests`. |
 | Settings — `settings.*` | System/light/dark theme; agenda/grid preference; app icon in use, secret icon locked (hint) or unlocked, unlock celebration; spoiler levels; notification toggles; reminder flag and preference; credential hidden/revealed/copied; failed credential retrieval or mutation where represented. | [Android SettingsUiState][a-settings], [native SettingsFeature][i-settings]. Android has the default icon and the watch-found secret; native also has biometric password reveal, more icons and the version-tap discovery with its toasts. Scenario builds never hear a watch, so the Android unlock is covered by host tests only. Neither has a generic full-screen loading/error state. |
 | Passkeys list/add/detail — `passkeys.*` | No keys/populated/loading/load failure where represented; choose device/security key; platform auth/cancel/failure/success; edit name in flight/failure; delete confirmation/in flight/failure/success. | [Android PasskeysContract][a-passkeys], [native PasskeysFeature][i-passkeys]. Native declares creation/mutation errors and `hasLoaded`, but no independent list-load error field. Platform auth should be injected for deterministic tests. |
+| Assistentes de IA — `assistants.*` | Nothing connected (guide first, empty card); list loading/load failure/retry; connected with permissions and last use; assistant selector steps; copy address; disconnect confirmation/cancel/in flight/success/already gone (404)/failure with the row kept. | [Android AssistantsContract][a-assistants], [native AssistantsFeature][i-assistants]. `assistants.connected` covers the populated list and a successful disconnect, `assistants.empty` the guide, selector and empty list; load failure, an already-gone connection and a failed disconnect are host tests only (`AssistantsViewModelTest`), and copying the address is not automated. The guide is bundled, so offline only affects the list. No feature gate. |
 | About and license screens — `about.*`, `licenses.*` | About/build info and copy feedback; license groups/search/filter/expanded entry/copy; Android asset loading, missing manifest, and export availability. | Android [licenses][a-licenses] and Me; native [LicensesFeature][i-licenses] and Me. Remote offline/auth-expired/permission states are N/A for bundled license content. |
 
 ## Cross-cutting cases still needing fixtures
@@ -187,6 +190,7 @@ HTTP requests failing and update this inventory in the same change.
 [a-settings]: ../apps/android/app/src/main/kotlin/dev/forcetower/unes/ui/feature/settings
 [a-passkeys]: ../apps/android/app/src/main/kotlin/dev/forcetower/unes/ui/feature/settings/passkeys/PasskeysContract.kt
 [a-licenses]: ../apps/android/app/src/main/kotlin/dev/forcetower/unes/ui/feature/licenses
+[a-assistants]: ../apps/android/app/src/main/kotlin/dev/forcetower/unes/ui/feature/assistants/AssistantsContract.kt
 [a-gates]: ../apps/android/app/src/main/kotlin/dev/forcetower/unes/remote/FeatureFlags.kt
 [i-root]: ../apps/ios/UNESKit/Sources/UNESKit/App/RootFeature.swift
 [i-onboarding]: ../apps/ios/UNESKit/Sources/UNESKit/Features/Onboarding
@@ -214,3 +218,4 @@ HTTP requests failing and update this inventory in the same change.
 [i-settings]: ../apps/ios/UNESKit/Sources/UNESKit/Features/Settings/SettingsFeature.swift
 [i-passkeys]: ../apps/ios/UNESKit/Sources/UNESKit/Features/Settings/Passkeys/PasskeysFeature.swift
 [i-licenses]: ../apps/ios/UNESKit/Sources/UNESKit/Features/Licenses/LicensesFeature.swift
+[i-assistants]: ../apps/ios/UNESKit/Sources/UNESKit/Features/Assistants/AssistantsFeature.swift

@@ -3,6 +3,7 @@ package dev.forcetower.unes.ui.feature.me
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
+import androidx.compose.material.icons.filled.Assistant
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Copyright
@@ -45,12 +46,19 @@ internal object MeFixtures {
 
     private val gridLibrary = listOf(
         Shortcut(
+            id = ShortcutKind.Assistants,
+            labelRes = R.string.me_shortcut_assistants_label,
+            hintRes = R.string.me_shortcut_assistants_hint,
+            tone = ShortcutTone.Violet,
+            icon = Icons.Filled.Assistant,
+            tag = ShortcutTag.New,
+        ),
+        Shortcut(
             id = ShortcutKind.Commute,
             labelRes = R.string.me_shortcut_commute_label,
             hintRes = R.string.me_shortcut_commute_hint,
             tone = ShortcutTone.Coral,
             icon = Icons.Filled.DirectionsBus,
-            beta = true,
         ),
         Shortcut(
             id = ShortcutKind.Enrollment,
@@ -58,7 +66,6 @@ internal object MeFixtures {
             hintRes = R.string.me_shortcut_enrollment_hint,
             tone = ShortcutTone.Teal,
             icon = Icons.Filled.EditNote,
-            beta = true,
         ),
         Shortcut(
             id = ShortcutKind.Calendar,
@@ -105,7 +112,6 @@ internal object MeFixtures {
             hintRes = R.string.me_shortcut_library_hint,
             tone = ShortcutTone.Teal,
             icon = Icons.Filled.LocalLibrary,
-            beta = true,
         ),
         Shortcut(
             id = ShortcutKind.Materials,

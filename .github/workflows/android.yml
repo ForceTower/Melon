@@ -140,6 +140,8 @@ jobs:
             bun run android:scenario disciplines.download-retry --serial emulator-5554 --no-build
             bun run android:scenario discipline.detail.finals --serial emulator-5554 --no-build
             bun run android:scenario discipline.detail.attendance --serial emulator-5554 --no-build
+            bun run android:scenario assistants.connected --serial emulator-5554 --no-build
+            bun run android:scenario assistants.empty --serial emulator-5554 --no-build
       - name: Upload journey evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

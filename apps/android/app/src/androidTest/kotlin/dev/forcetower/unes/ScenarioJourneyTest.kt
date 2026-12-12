@@ -14,10 +14,13 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -112,6 +115,8 @@ internal class ScenarioJourneyTest {
         if (scenario.startsWith("notification.")) runNotification()
         if (isEnrollment) runEnrollment()
         if (isDisciplines) runDisciplines()
+        if (scenario == "assistants.connected") runAssistants()
+        if (scenario == "assistants.empty") runAssistantsGuide()
         assertEquals(
             "Unmocked requests must fail the journey",
             0,
@@ -286,6 +291,79 @@ internal class ScenarioJourneyTest {
             }
             else -> error("Unsupported disciplines scenario: $scenario")
         }
+    }
+
+    // Expected values follow contracts/v1/connected-apps.json at the fixed
+    // clock: every scope but student:read is a permission, ChatGPT was used 40
+    // minutes ago and Google never. Switching the scenario zeroes the request
+    // counts, so the DELETE counted below is the confirmed one.
+    private fun runAssistants() {
+        val chatGpt = "3f1d9a7c-6b2e-4c58-8a0d-1e4f7b9c2d6a"
+        selectScenario(scenario)
+        open("unes://me")
+        scrollClick(string(R.string.me_shortcut_assistants_label))
+        waitForText(quantity(R.plurals.assistants_connected_count, 3))
+        assertAssistant("Claude", "Leitura e 3 permissões", lastUse = "último uso")
+        assertAssistant("ChatGPT", "Só leitura", lastUse = "último uso há 40 min")
+        assertAssistant("Google", "Só leitura", lastUse = null)
+        capture("connected")
+
+        val disconnectChatGpt = hasContentDescription(string(R.string.assistants_disconnect_named, "ChatGPT"))
+        compose.onNode(disconnectChatGpt).performScrollTo().performClick()
+        waitForText(string(R.string.assistants_disconnect_title, "ChatGPT"))
+        waitFor(R.string.assistants_disconnect_message)
+        assertEquals(0, serverState().getJSONObject("requestCounts").optInt("DELETE /api/connected-apps/$chatGpt"))
+        capture("confirm")
+        compose.onNode(hasText(string(R.string.assistants_disconnect)) and hasAnyAncestor(isDialog())).performClick()
+
+        waitForText(quantity(R.plurals.assistants_connected_count, 2))
+        // The assistant selector keeps its own "ChatGPT" chip; only the connection is gone.
+        compose.onAllNodes(hasText("ChatGPT") and hasText("desde", substring = true)).assertCountEquals(0)
+        compose.onAllNodes(disconnectChatGpt).assertCountEquals(0)
+        assertAssistant("Claude", "Leitura e 3 permissões", lastUse = "último uso")
+        assertAssistant("Google", "Só leitura", lastUse = null)
+        val state = serverState()
+        assertEquals(1, state.getJSONObject("requestCounts").optInt("DELETE /api/connected-apps/$chatGpt"))
+        assertEquals(
+            listOf("0b8f6c1e-2a4d-4e7b-9c1a-5d3e7f9a1b2c", "9c4e2b7a-1d3f-4a6b-b5c8-7e0f2a4c6d8e"),
+            state.getJSONArray("connectedApps").let { ids -> List(ids.length(), ids::getString) },
+        )
+    }
+
+    // The link lands on the screen over Eu. With nothing connected the guide
+    // leads and the list, fetched once, comes last and empty.
+    private fun runAssistantsGuide() {
+        selectScenario(scenario)
+        open("unes://assistants")
+        waitFor(R.string.assistants_intro)
+        scrollToText(string(R.string.assistants_example_question))
+        capture("guide")
+        scrollToText(string(R.string.assistants_claude_open_title))
+        scrollClick(string(R.string.assistants_guide_chatgpt))
+        scrollToText(string(R.string.assistants_chatgpt_open_title))
+        scrollToText(string(R.string.assistants_chatgpt_sign_in_body))
+        compose.onAllNodesWithText(string(R.string.assistants_claude_open_title)).assertCountEquals(0)
+        capture("steps")
+        scrollToText(string(R.string.assistants_control_password_title))
+        scrollToText(string(R.string.assistants_empty_title))
+        compose.onAllNodes(hasText(string(R.string.assistants_disconnect))).assertCountEquals(0)
+        assertEquals(1, serverState().getJSONObject("requestCounts").optInt("GET /api/connected-apps"))
+        capture("empty")
+        awaitWindowFocus()
+        Espresso.pressBack()
+        waitFor(R.string.me_shortcut_assistants_hint)
+    }
+
+    // A connected row merges its name and both lines into one node, so
+    // matching them together pins the permissions to that assistant.
+    private fun assertAssistant(
+        name: String,
+        permissions: String,
+        lastUse: String?,
+    ) {
+        val row = hasText(name) and hasText(permissions) and hasText("desde", substring = true)
+        val used = hasText(lastUse ?: "último uso", substring = true)
+        compose.onNode(if (lastUse == null) row and !used else row and used).performScrollTo().assertIsDisplayed()
     }
 
     // Discipline cards and history rows are clickable, so each merges its
