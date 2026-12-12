@@ -1,0 +1,22 @@
+---
+interface Props {
+  screen: "inicio" | "disciplinas" | "detalhe";
+  alt: string;
+  eager?: boolean;
+}
+
+const { screen, alt, eager = false } = Astro.props;
+---
+
+<div class="phone-wrap">
+  <div class="phone">
+    <img
+      src={`/screens/${screen}.webp`}
+      alt={alt}
+      width="720"
+      height="1603"
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  </div>
+</div>

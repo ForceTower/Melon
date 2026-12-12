@@ -2,6 +2,7 @@
 import Base from "../layouts/base.astro";
 import Nav from "../components/nav.astro";
 import Footer from "../components/footer.astro";
+import PageHead from "../components/page-head.astro";
 ---
 
 <Base
@@ -9,12 +10,15 @@ import Footer from "../components/footer.astro";
   description="Como o UNES trata seus dados, alinhado à Lei Geral de Proteção de Dados (LGPD)."
 >
   <Nav />
-  <main class="legal">
-    <header class="legal-head">
-      <div class="section-eyebrow">◦ documento legal</div>
-      <h1 class="legal-title">Política de <em>Privacidade</em></h1>
-      <p class="legal-meta">Última atualização: 12 de dezembro de 2026</p>
-    </header>
+  <main>
+    <PageHead
+      eyebrow="Documento legal"
+      title="Política de Privacidade"
+      facts={[
+        { big: "12 dez 2026", small: "Última atualização" },
+        { big: "LGPD", small: "A gente busca seguir a Lei nº 13.709/2018." },
+      ]}
+    />
 
     <article class="legal-body">
       <p class="lede">
@@ -42,7 +46,7 @@ import Footer from "../components/footer.astro";
         <li>
           <strong>Credenciais de acesso ao portal da UEFS.</strong> Sua matrícula e a senha
           do portal acadêmico, usadas exclusivamente no momento do login pra autenticar
-          você no SAGRES. A senha trafega cifrada e <strong>não fica armazenada</strong>
+          você no SAGRES. A senha trafega cifrada e <strong>não fica armazenada</strong>{" "}
           nos nossos servidores — a sessão depois é mantida com tokens devolvidos pelo
           próprio portal.
         </li>
@@ -233,7 +237,5 @@ import Footer from "../components/footer.astro";
       </p>
     </article>
   </main>
-  <div class="land-shell">
-    <Footer />
-  </div>
+  <Footer />
 </Base>

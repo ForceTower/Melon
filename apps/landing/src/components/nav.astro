@@ -1,25 +1,23 @@
 ---
+interface Props {
+  current?: "assistentes";
+}
+
+const { current } = Astro.props;
 ---
 
-<nav class="land-nav">
-  <div class="land-shell land-nav-inner">
-    <a href="/" class="land-logo">unes<span class="dot"></span></a>
-    <div class="land-nav-links">
-      <a class="nav-anchor" href="/#recursos">Recursos</a>
-      <a class="nav-anchor" href="/#telas">Telas</a>
-      <a href="/assistentes">Assistentes</a>
-      <a class="nav-anchor" href="/#duvidas">Dúvidas</a>
-    </div>
-    <a href="/#baixar" class="land-cta-mini">
-      Baixar
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-        <path
-          d="M3 7h8m0 0L7.5 3.5M11 7L7.5 10.5"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"></path>
-      </svg>
+<nav class="site-nav" aria-label="Principal">
+  <div class="nav-start">
+    <a href="/" class="brand">
+      <img src="/icons/icon-192.png" alt="" width="34" height="34" />
+      UNES
     </a>
+  </div>
+  <div class="nav-end">
+    <a class="nav-anchor" href="/#recursos">Recursos</a>
+    <a href="/assistentes" aria-current={current === "assistentes" ? "page" : undefined}>
+      Assistentes
+    </a>
+    <a class="nav-anchor" href="/#duvidas">Dúvidas</a>
   </div>
 </nav>

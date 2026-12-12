@@ -1,0 +1,28 @@
+---
+import Split from "./split.astro";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  facts: { big: string; small: string }[];
+}
+
+const { eyebrow, title, facts } = Astro.props;
+---
+
+<Split class="page-head" glow="a">
+  <div slot="light" class="stack">
+    <div class="eyebrow">{eyebrow}</div>
+    <h1 class="page-title">{title}</h1>
+  </div>
+  <ul slot="dark" class="facts">
+    {
+      facts.map((fact) => (
+        <li class="fact">
+          <strong>{fact.big}</strong>
+          <span>{fact.small}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Split>

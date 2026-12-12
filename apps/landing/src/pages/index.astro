@@ -1,22 +1,53 @@
 ---
-import Base from "../layouts/base.astro";
-import Nav from "../components/nav.astro";
-import Hero from "../components/hero.astro";
-import Pillars from "../components/pillars.astro";
-import Showcase from "../components/showcase.astro";
-import Faq from "../components/faq.astro";
+import AssistantsTeaser from "../components/assistants-teaser.astro";
 import Cta from "../components/cta.astro";
+import Faq from "../components/faq.astro";
+import Features from "../components/features.astro";
 import Footer from "../components/footer.astro";
+import Hero from "../components/hero.astro";
+import More from "../components/more.astro";
+import Nav from "../components/nav.astro";
+import Screens from "../components/screens.astro";
+import Base from "../layouts/base.astro";
+
+const questions = [
+  {
+    q: "É oficial da UEFS?",
+    a: "Não. UNES é um app independente, feito por estudantes da UEFS pra estudantes da UEFS. A gente conecta sua matrícula no portal oficial e organiza a informação melhor, mas todo dado vem do SAGRES e dos sistemas oficiais da universidade.",
+  },
+  {
+    q: "Como conecto minha matrícula?",
+    a: "No primeiro acesso, você entra com seu nome de usuário e a mesma senha que usa no portal. A gente puxa horário, notas e mensagens em segundo plano.",
+  },
+  {
+    q: "É grátis mesmo?",
+    a: "Sim! Para você, do começo do semestre até a colação.",
+  },
+  {
+    q: "Funciona em iPhone e Android?",
+    a: "Sim, os dois. iPhone a partir do iOS 18, Android a partir do 9.",
+  },
+  {
+    q: "E se cair o sistema da UEFS?",
+    a: "Seu horário, suas notas e seu calendário ficam guardados localmente. Se o portal cair (e ele cai), você ainda consegue ver tudo. Quando voltar, a gente sincroniza sozinho.",
+  },
+  {
+    q: "Outras universidades já podem usar?",
+    a: "Hoje, só UEFS.",
+  },
+];
 ---
 
 <Base>
   <Nav />
-  <div class="land-shell">
+  <main>
     <Hero />
-    <Pillars />
-    <Showcase />
-    <Faq />
+    <Features />
+    <More />
+    <Screens />
+    <AssistantsTeaser />
+    <Faq title="Antes de você perguntar." items={questions} />
     <Cta />
-    <Footer />
-  </div>
+  </main>
+  <Footer />
 </Base>

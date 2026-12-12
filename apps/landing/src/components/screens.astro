@@ -1,0 +1,46 @@
+---
+import Phone from "./phone.astro";
+
+const screens = [
+  {
+    screen: "inicio",
+    alt: "Tela inicial do UNES",
+    title: "Início",
+    body: "A aula de agora e o resto do dia.",
+  },
+  {
+    screen: "disciplinas",
+    alt: "Tela de disciplinas do UNES",
+    title: "Disciplinas",
+    body: "Média e faltas de cada matéria.",
+  },
+  {
+    screen: "detalhe",
+    alt: "Tela de detalhes de uma turma no UNES",
+    title: "Prova final",
+    body: "Quanto falta pra passar.",
+  },
+] as const;
+---
+
+<section class="band band--night glow-b on-night" id="telas">
+  <div class="shell">
+    <div class="stack band-head">
+      <div class="eyebrow">Por dentro do app</div>
+      <h2 class="title">As telas, do jeito que elas são.</h2>
+    </div>
+    <ul class="screens">
+      {
+        screens.map((item) => (
+          <li class="screen">
+            <Phone screen={item.screen} alt={item.alt} />
+            <div>
+              <strong>{item.title}</strong>
+              <span>{item.body}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

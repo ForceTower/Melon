@@ -1,0 +1,90 @@
+---
+import Split from "./split.astro";
+---
+
+<div id="recursos">
+  <Split glow="b" flip>
+    <div slot="light" class="stack">
+      <div class="eyebrow">Agora</div>
+      <h2 class="title">O que vem agora, na primeira tela.</h2>
+      <p class="lead">
+        A aula em destaque, com sala, professor e um cronômetro até ela acabar. Logo abaixo, o resto
+        do seu dia, em ordem.
+      </p>
+      <ul class="ticks">
+        <li>Sem abrir quatro sites às 7 da manhã</li>
+        <li>Aviso quando sai nota ou chega recado</li>
+        <li>Abre mesmo quando o portal cai</li>
+      </ul>
+    </div>
+    <div slot="dark" class="shot">
+      <img
+        src="/screens/cartao-agora.webp"
+        alt="Cartão Agora do UNES: a disciplina, o horário, a sala, o professor e o progresso da aula"
+        width="880"
+        height="575"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </Split>
+
+  <Split glow="c">
+    <div slot="light" class="stack">
+      <div class="eyebrow">Notas e faltas</div>
+      <h2 class="title">Notas com contexto.</h2>
+      <p class="lead">
+        Cada disciplina mostra a média, as avaliações que já saíram e quantas faltas você ainda tem
+        livres. Sem fazer conta de cabeça.
+      </p>
+      <ul class="ticks">
+        <li>Média parcial atualizada a cada nota</li>
+        <li>Faltas livres calculadas pela carga horária</li>
+        <li>O semestre atual e o histórico</li>
+      </ul>
+    </div>
+    <div slot="dark" class="shot">
+      <img
+        src="/screens/cartao-disciplina.webp"
+        alt="Cartão de uma disciplina no UNES: média 7,0, notas de cada avaliação e 15 faltas livres"
+        width="880"
+        height="518"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </Split>
+
+  <Split glow="d" flip>
+    <div slot="light" class="stack">
+      <div class="eyebrow">Prova final</div>
+      <h2 class="title">Sem surpresa no final.</h2>
+      <p class="lead">
+        Foi pra final? O UNES mostra a média parcial e calcula o mínimo que você precisa tirar pra
+        passar.
+      </p>
+      <ul class="ticks">
+        <li>A conta da final, feita pra você</li>
+        <li>Data, nota e peso de cada avaliação</li>
+      </ul>
+    </div>
+    <div slot="dark" class="shot shot--pair">
+      <img
+        src="/screens/cartao-final.webp"
+        alt="Média parcial 4,5 com o aviso de prova final"
+        width="880"
+        height="420"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src="/screens/cartao-notas.webp"
+        alt="Lista de avaliações de uma turma, com a prova final marcada"
+        width="880"
+        height="533"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </Split>
+</div>

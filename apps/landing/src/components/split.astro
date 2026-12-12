@@ -1,0 +1,20 @@
+---
+interface Props {
+  id?: string;
+  glow?: "a" | "b" | "c" | "d";
+  flip?: boolean;
+  class?: string;
+}
+
+const { id, glow = "a", flip = false, class: extra } = Astro.props;
+---
+
+<section id={id} class:list={["split", `glow-${glow}`, flip && "split--flip", extra]}>
+  <div class:list={["half", "half--light", flip ? "half--end" : "half--start"]}>
+    <slot name="light" />
+  </div>
+  <slot name="object" />
+  <div class:list={["half", "half--dark", flip ? "half--start" : "half--end"]}>
+    <slot name="dark" />
+  </div>
+</section>

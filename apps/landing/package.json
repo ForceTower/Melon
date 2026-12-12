@@ -12,6 +12,7 @@
     "icons": "bun run scripts/generate-icons.ts"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.0",
     "astro": "^7.4.11"
   },
   "devDependencies": {

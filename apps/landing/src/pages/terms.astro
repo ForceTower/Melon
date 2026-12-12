@@ -2,6 +2,7 @@
 import Base from "../layouts/base.astro";
 import Nav from "../components/nav.astro";
 import Footer from "../components/footer.astro";
+import PageHead from "../components/page-head.astro";
 ---
 
 <Base
@@ -9,12 +10,15 @@ import Footer from "../components/footer.astro";
   description="As regras do jogo pra usar o UNES. Escritas pra ser legíveis."
 >
   <Nav />
-  <main class="legal">
-    <header class="legal-head">
-      <div class="section-eyebrow">◦ documento legal</div>
-      <h1 class="legal-title">Termos de <em>Uso</em></h1>
-      <p class="legal-meta">Última atualização: 21 de julho de 2026</p>
-    </header>
+  <main>
+    <PageHead
+      eyebrow="Documento legal"
+      title="Termos de Uso"
+      facts={[
+        { big: "21 jul 2026", small: "Última atualização" },
+        { big: "Sem juridiquês", small: "Escritos pra ser legíveis." },
+      ]}
+    />
 
     <article class="legal-body">
       <p class="lede">
@@ -161,7 +165,5 @@ import Footer from "../components/footer.astro";
       </p>
     </article>
   </main>
-  <div class="land-shell">
-    <Footer />
-  </div>
+  <Footer />
 </Base>

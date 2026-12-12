@@ -1,60 +1,112 @@
 ---
-import Base from "../layouts/base.astro";
-import Nav from "../components/nav.astro";
+import Chat from "../components/chat.astro";
 import Cta from "../components/cta.astro";
+import Faq from "../components/faq.astro";
 import Footer from "../components/footer.astro";
+import Nav from "../components/nav.astro";
+import Split from "../components/split.astro";
+import Base from "../layouts/base.astro";
 
 const API_URL = import.meta.env.PUBLIC_API_URL ?? "https://melon.forcetower.dev";
 const MCP_URL = `${API_URL}/mcp`;
 
-const questions = [
+const facts = [
+  { big: "Só leitura", small: "Por padrão, o assistente só consulta os seus dados." },
+  { big: "Você decide", small: "O que altera alguma coisa vem desligado." },
+  { big: "2 min", small: "Pra conectar. Você só faz isso uma vez." },
+];
+
+const topics = [
   {
-    num: "01",
-    title: "Suas <em>notas</em> e faltas",
+    title: "Suas notas e faltas",
     body: "O que já saiu, o que falta, e quanto você ainda pode faltar em cada disciplina.",
     asks: ["Quanto preciso tirar na final de Cálculo II?", "Em que matéria estou com mais faltas?"],
   },
   {
-    num: "02",
-    title: "O seu <em>dia</em>",
+    title: "O seu dia",
     body: "Aulas, sala e professor, recados da coordenação, calendário e o ônibus que você pega.",
     asks: ["Que aula eu tenho agora, e onde?", "Que horas passa o próximo ônibus pra UEFS?"],
   },
   {
-    num: "03",
-    title: "A <em>universidade</em>",
+    title: "A universidade",
     body: "Estatísticas de notas por disciplina e professor (o Paradoxo), a biblioteca e o seu currículo.",
     asks: ["Quais disciplinas eu já posso pegar?", "Tem exemplar do Cormen disponível?"],
   },
 ];
 
-const steps = [
+const signIn = {
+  title: "Entre com a sua conta",
+  body: "O assistente abre a página de entrada do UNES. Você escolhe o que permitir e entra com passkey ou com o usuário e a senha do SAGRES.",
+};
+const ask = {
+  title: "Pergunte",
+  body: "Pronto. É só perguntar em português, do jeito que você perguntaria pra um colega.",
+};
+
+const guides = [
   {
-    title: "Abra os conectores",
-    body: "Nas configurações do Claude, vá em Conectores e escolha adicionar um conector personalizado.",
+    id: "claude",
+    label: "Claude",
+    steps: [
+      {
+        title: "Abra os conectores",
+        body: "Nas configurações do Claude, vá em Conectores e escolha adicionar um conector personalizado.",
+      },
+      {
+        title: "Cole o endereço",
+        body: "Dê o nome UNES e cole o endereço do conector. Não precisa preencher mais nada.",
+      },
+      signIn,
+      ask,
+    ],
+    note: "Usa o Claude Code? Um comando no terminal faz o mesmo:",
+    command: `claude mcp add --transport http unes ${MCP_URL}`,
   },
   {
-    title: "Cole o endereço",
-    body: "Dê o nome UNES e cole o endereço desta página. Não precisa preencher mais nada.",
+    id: "chatgpt",
+    label: "ChatGPT",
+    steps: [
+      {
+        title: "Ligue o modo desenvolvedor",
+        body: "Nas configurações do ChatGPT, abra Conectores, vá em Avançado e ligue o modo desenvolvedor.",
+      },
+      {
+        title: "Crie o conector",
+        body: "Escolha criar um conector, dê o nome UNES, cole o endereço do conector e deixe a autenticação em OAuth.",
+      },
+      signIn,
+      ask,
+    ],
+    note: "No ChatGPT, conectores personalizados dependem do seu plano, e o nome dos menus pode variar.",
   },
   {
-    title: "Entre com a sua conta",
-    body: "O Claude abre a página de entrada do UNES. Você escolhe o que permitir e entra com passkey ou com o usuário e a senha do SAGRES.",
-  },
-  {
-    title: "Pergunte",
-    body: "Pronto. É só perguntar em português, do jeito que você perguntaria pra um colega.",
+    id: "outro",
+    label: "Outro",
+    steps: [
+      {
+        title: "Procure por MCP",
+        body: "Nas configurações do assistente, procure a opção de adicionar um servidor ou conector MCP remoto.",
+      },
+      {
+        title: "Cole o endereço",
+        body: "Use o endereço do conector, com transporte HTTP e login por OAuth. O assistente se registra sozinho.",
+      },
+      signIn,
+      ask,
+    ],
+    note: "Funciona com assistentes que aceitam servidores MCP remotos com login.",
   },
 ];
 
 const always = [
   "Perfil, curso e currículo",
   "Horários, notas e faltas",
-  "Mensagens e calendário acadêmico",
-  "Aulas e materiais das suas disciplinas",
+  "Mensagens e calendário",
+  "Aulas e materiais",
   "Estatísticas de notas (Paradoxo)",
   "Biblioteca e ônibus",
-  "Atividades complementares e documentos oficiais",
+  "Atividades complementares",
+  "Documentos oficiais",
 ];
 
 const optional = [
@@ -72,15 +124,18 @@ const optional = [
   },
 ];
 
-const faq = [
+const questions = [
   {
     q: "O assistente vê a minha senha?",
     a: "Não. Você entra numa página do próprio UNES. O assistente recebe só uma chave de acesso que vale pra aquela conexão.",
-    open: true,
   },
   {
     q: "Ele pode mexer nas minhas notas ou na minha matrícula?",
     a: "Não. Nada do que o assistente faz chega ao portal da universidade. Por padrão ele só consulta; o que ele pode alterar fica dentro do UNES, e só se você ligar a permissão.",
+  },
+  {
+    q: "Com quais assistentes funciona?",
+    a: "Com os que aceitam conectores MCP remotos com login, como o Claude e o ChatGPT. A gente testou com o Claude; como o MCP é um protocolo aberto, outros assistentes compatíveis também devem funcionar.",
   },
   {
     q: "Os dados estão sempre atualizados?",
@@ -89,10 +144,6 @@ const faq = [
   {
     q: "Pra onde vão as minhas informações?",
     a: "O que você pergunta, e a resposta que o UNES dá, é enviado ao assistente que você conectou, e passa a seguir a política de privacidade dele. O UNES não envia nada sem uma pergunta sua.",
-  },
-  {
-    q: "Com quais assistentes funciona?",
-    a: "A gente testou com o Claude. O conector usa o MCP, um protocolo aberto, então outros assistentes que aceitam conectores remotos com login devem funcionar também.",
   },
   {
     q: "Como eu desconecto?",
@@ -107,185 +158,169 @@ const faq = [
 
 <Base
   title="UNES com assistentes de IA — pergunte ao seu semestre"
-  description="Conecte o Claude à sua conta UNES e pergunte sobre notas, horários, faltas, ônibus e biblioteca. Só leitura por padrão; você decide o resto."
+  description="Conecte o Claude, o ChatGPT ou outro assistente de IA à sua conta UNES e pergunte sobre notas, horários, faltas, ônibus e biblioteca. Só leitura por padrão; você decide o resto."
 >
-  <Nav />
-  <div class="land-shell">
-    <section class="hero hero--compact">
-      <div class="hero-mesh">
-        <div class="b b1"></div>
-        <div class="b b2"></div>
-        <div class="b b3"></div>
-        <div class="b b4"></div>
+  <Nav current="assistentes" />
+  <main>
+    <Split class="hero hero--chat" glow="a">
+      <div slot="light" class="stack hero-copy">
+        <div class="pill">Novo · UNES + assistentes de IA</div>
+        <h1 class="hero-title">Pergunte ao seu semestre.</h1>
+        <p class="lead">
+          Conecte o Claude, o ChatGPT ou outro assistente de IA à sua conta UNES e pergunte sobre
+          notas, horários, faltas, ônibus e biblioteca, em português.
+        </p>
+        <div class="address">
+          <code>{MCP_URL}</code>
+          <button class="btn btn--ink address-copy" type="button" data-copy={MCP_URL}>Copiar</button>
+        </div>
+        <p class="hint">É o endereço do conector. <a href="#conectar">Veja como usar</a>.</p>
       </div>
 
-      <div class="hero-grid">
-        <div>
-          <div class="hero-eyebrow">
-            <span class="pulse"></span>
-            novo · UNES + assistentes de IA
-          </div>
-          <h1 class="hero-h1">
-            Pergunte ao<br />
-            seu <em>semestre</em>.
-          </h1>
-          <p class="hero-sub">
-            Conecte o Claude à sua conta UNES e pergunte sobre notas, horários, faltas, ônibus e
-            biblioteca, em português, como se fosse pra um colega.
-          </p>
+      <div slot="object" class="hero-object">
+        <Chat />
+      </div>
 
-          <div class="mcp-address">
-            <code id="mcp-url">{MCP_URL}</code>
-            <button class="mcp-copy" type="button" data-copy={MCP_URL}>Copiar</button>
-          </div>
-          <p class="mcp-hint">
-            É o endereço do conector. <a href="#conectar">Veja como usar</a>.
+      <ul slot="dark" class="facts">
+        {
+          facts.map((fact) => (
+            <li class="fact">
+              <strong>{fact.big}</strong>
+              <span>{fact.small}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </Split>
+
+    <section class="band" id="perguntas">
+      <div class="shell">
+        <div class="stack band-head">
+          <div class="eyebrow">O que dá pra perguntar</div>
+          <h2 class="title">Tudo que está no app, numa conversa.</h2>
+          <p class="lead">
+            O assistente consulta o UNES na hora, com a sua conta. Ele responde com os seus dados,
+            não com um palpite.
           </p>
         </div>
-
-        <div class="chat-mock" aria-label="Exemplo de conversa com um assistente">
-          <div class="chat-tag">exemplo</div>
-          <p class="chat-q">Quanto eu preciso tirar na final de Cálculo II?</p>
-          <div class="chat-a">
-            <p>
-              Sua média parcial em <strong>Cálculo II</strong> é <strong>6,2</strong>. Pra fechar
-              com 5,0 depois da final, você precisa de pelo menos <strong>3,2</strong>.
-            </p>
-            <p>A prova final está marcada pra 18 de dezembro, às 13h30, na MT-14.</p>
-          </div>
-          <p class="chat-q">E dá tempo de pegar o ônibus depois?</p>
-          <div class="chat-a">
-            <p>
-              O <strong>087</strong> costuma passar na frente da UEFS às 15h40. Dá tempo com folga.
-            </p>
-          </div>
+        <div class="cards">
+          {
+            topics.map((topic, index) => (
+              <div class="card">
+                <div class="card-num">0{index + 1}</div>
+                <h3>{topic.title}</h3>
+                <p>{topic.body}</p>
+                <ul class="asks">
+                  {topic.asks.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
         </div>
       </div>
     </section>
 
-    <section class="land" id="perguntas">
-      <div class="section-eyebrow">◦ o que dá pra perguntar</div>
-      <h2 class="section-title">Tudo que está no app,<br />numa <em>conversa</em>.</h2>
-      <p class="section-sub">
-        O assistente consulta o UNES na hora, com a sua conta. Ele responde com os seus dados, não
-        com um palpite.
-      </p>
+    <Split id="conectar" glow="b" flip>
+      <div slot="light" class="stack">
+        <div class="eyebrow">Como conectar</div>
+        <h2 class="title">Quatro passos, dois minutos.</h2>
+        <p class="lead">Escolha o seu assistente. Você só faz isso uma vez.</p>
 
-      <div class="pillars">
+        <div class="tabs" role="tablist" aria-label="Assistente">
+          {
+            guides.map((guide, index) => (
+              <button
+                class="tab"
+                type="button"
+                role="tab"
+                id={`tab-${guide.id}`}
+                aria-controls={`guide-${guide.id}`}
+                aria-selected={index === 0 ? "true" : "false"}
+              >
+                {guide.label}
+              </button>
+            ))
+          }
+        </div>
+
         {
-          questions.map((item) => (
-            <div class="pillar pillar--asks">
-              <div class="pillar-num">{item.num}</div>
-              <div class="pillar-title" set:html={item.title} />
-              <div class="pillar-body">{item.body}</div>
-              <ul class="asks">
-                {item.asks.map((ask) => (
-                  <li>{ask}</li>
+          guides.map((guide, index) => (
+            <div
+              class="guide"
+              role="tabpanel"
+              id={`guide-${guide.id}`}
+              aria-labelledby={`tab-${guide.id}`}
+              hidden={index !== 0}
+            >
+              <ol class="steps">
+                {guide.steps.map((step) => (
+                  <li>
+                    <strong>{step.title}</strong>
+                    <span>{step.body}</span>
+                  </li>
                 ))}
-              </ul>
+              </ol>
+              <p class="hint">
+                {guide.note} {guide.command && <code>{guide.command}</code>}
+              </p>
             </div>
           ))
         }
       </div>
-    </section>
 
-    <section class="land" id="conectar">
-      <div class="section-eyebrow">◦ como conectar</div>
-      <h2 class="section-title">Quatro passos, <em>dois minutos</em>.</h2>
-      <p class="section-sub">
-        No Claude, no computador ou no celular. Você só faz isso uma vez.
-      </p>
-
-      <ol class="steps">
-        {
-          steps.map((step, index) => (
-            <li class="step">
-              <div class="step-num">{index + 1}</div>
-              <div class="step-title">{step.title}</div>
-              <div class="step-body">{step.body}</div>
-            </li>
-          ))
-        }
-      </ol>
-
-      <div class="mcp-address mcp-address--page">
-        <code>{MCP_URL}</code>
-        <button class="mcp-copy" type="button" data-copy={MCP_URL}>Copiar</button>
-      </div>
-
-      <details class="dev-note">
-        <summary>Usa o Claude Code?</summary>
-        <p>Um comando no terminal faz o mesmo:</p>
-        <code>claude mcp add --transport http unes {MCP_URL}</code>
-      </details>
-    </section>
-
-    <section class="land" id="permissoes">
-      <div class="section-eyebrow">◦ você no controle</div>
-      <h2 class="section-title">Só leitura, <em>até você dizer</em> o contrário.</h2>
-      <p class="section-sub">
-        Na hora de entrar, o UNES mostra o que o assistente vai poder fazer. O que altera alguma
-        coisa vem desligado, e nada chega ao portal da universidade.
-      </p>
-
-      <div class="perms">
-        <div class="perm-card">
-          <div class="perm-head">Sempre que você conecta</div>
-          <div class="perm-title">Consultar os seus dados</div>
-          <ul class="perm-list">
-            {always.map((item) => <li>{item}</li>)}
-          </ul>
+      <div slot="dark" class="connect-panel">
+        <div class="eyebrow">Endereço do conector</div>
+        <h3>É só isso que você precisa colar.</h3>
+        <div class="address address--night">
+          <code>{MCP_URL}</code>
+          <button class="btn address-copy" type="button" data-copy={MCP_URL}>Copiar</button>
         </div>
-        <div class="perm-card">
-          <div class="perm-head">Só se você ligar</div>
-          <div class="perm-title">Três permissões opcionais</div>
-          <div class="perm-options">
-            {
-              optional.map((item) => (
-                <div class="perm-option">
-                  <span class="perm-switch" aria-hidden="true">
-                    <span />
-                  </span>
-                  <div>
-                    <div class="perm-option-title">{item.title}</div>
-                    <div class="perm-option-body">{item.body}</div>
-                  </div>
-                </div>
-              ))
-            }
-          </div>
-        </div>
+        <p class="hint">
+          Funciona com o Claude, o ChatGPT e outros assistentes que aceitam conectores MCP.
+        </p>
       </div>
-    </section>
+    </Split>
 
-    <section class="land" id="duvidas">
-      <div style="text-align:center;">
-        <div class="section-eyebrow">◦ dúvidas</div>
-        <h2 class="section-title">Antes de você <em>conectar</em>.</h2>
+    <Split id="permissoes" glow="d">
+      <div slot="light" class="stack">
+        <div class="eyebrow">Você no controle</div>
+        <h2 class="title">Só leitura, até você dizer o contrário.</h2>
+        <p class="lead">
+          Na hora de entrar, o UNES mostra o que o assistente vai poder fazer. O que altera alguma
+          coisa vem desligado, e nada chega ao portal da universidade.
+        </p>
+        <ul class="checks">
+          {always.map((item) => <li>{item}</li>)}
+        </ul>
       </div>
 
-      <div class="faq">
+      <div slot="dark" class="perm-card">
+        <div class="eyebrow">Só se você ligar</div>
+        <h3>Três permissões opcionais</h3>
         {
-          faq.map((item) => (
-            <details class="q" open={item.open}>
-              <summary>
-                {item.q}
-                <span class="ic" />
-              </summary>
-              <div class="ans">{item.a}</div>
-            </details>
+          optional.map((item) => (
+            <div class="perm-row">
+              <span class="switch" aria-hidden="true" />
+              <div>
+                <strong>{item.title}</strong>
+                <span>{item.body}</span>
+              </div>
+            </div>
           ))
         }
       </div>
-    </section>
+    </Split>
 
+    <Faq title="Antes de você conectar." items={questions} />
     <Cta />
-    <Footer />
-  </div>
+  </main>
+  <Footer />
 </Base>
 
 <script>
-  for (const button of document.querySelectorAll<HTMLButtonElement>(".mcp-copy")) {
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
     button.addEventListener("click", async () => {
       const address = button.dataset.copy;
       if (!address) return;
@@ -299,6 +334,17 @@ const faq = [
       window.setTimeout(() => {
         button.textContent = "Copiar";
       }, 2000);
+    });
+  }
+
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>(".tab")];
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      for (const other of tabs) {
+        const panel = document.getElementById(other.getAttribute("aria-controls") ?? "");
+        other.setAttribute("aria-selected", String(other === tab));
+        if (panel) panel.hidden = other !== tab;
+      }
     });
   }
 </script>

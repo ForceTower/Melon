@@ -1,6 +1,7 @@
 ---
 import Footer from "../components/footer.astro";
 import Nav from "../components/nav.astro";
+import PageHead from "../components/page-head.astro";
 import Base from "../layouts/base.astro";
 ---
 
@@ -9,12 +10,15 @@ import Base from "../layouts/base.astro";
   description="Solicite a exclusão dos seus dados do UNES. Vamos te responder pelo email informado pra confirmar a identidade antes de apagar."
 >
   <Nav />
-  <main class="legal">
-    <header class="legal-head">
-      <div class="section-eyebrow">◦ seus dados</div>
-      <h1 class="legal-title">Excluir meus <em>dados</em></h1>
-      <p class="legal-meta">Solicitação de exclusão · LGPD</p>
-    </header>
+  <main>
+    <PageHead
+      eyebrow="Seus dados"
+      title="Excluir meus dados"
+      facts={[
+        { big: "LGPD", small: "Solicitação de exclusão" },
+        { big: "Por email", small: "A gente confirma quem é você antes de apagar." },
+      ]}
+    />
 
     <article class="legal-body">
       <p class="lede">
@@ -64,19 +68,17 @@ import Base from "../layouts/base.astro";
 
         <div id="df-message" class="df-message" hidden></div>
 
-        <button type="submit" id="df-submit" class="df-submit">Enviar solicitação</button>
+        <button type="submit" id="df-submit" class="btn btn--ink df-submit">Enviar solicitação</button>
       </form>
 
       <p class="df-fineprint">
         Após receber, eu respondo no email informado pra confirmar quem é você. A exclusão
-        em si acontece depois dessa verificação. Em caso de dúvida, fala direto comigo em
+        em si acontece depois dessa verificação. Em caso de dúvida, fala direto comigo em{" "}
         <a href="mailto:me@forcetower.dev">me@forcetower.dev</a>.
       </p>
     </article>
   </main>
-  <div class="land-shell">
-    <Footer />
-  </div>
+  <Footer />
 </Base>
 
 <script>
