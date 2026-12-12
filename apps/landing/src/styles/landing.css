@@ -1604,3 +1604,327 @@ footer.land-foot {
     font-size: 26px;
   }
 }
+
+/* ── Assistants page ── */
+.hero--compact {
+  min-height: 0;
+}
+.hero--compact .hero-grid {
+  padding: 72px 64px 80px;
+  align-items: start;
+}
+.hero--compact .hero-h1 {
+  font-size: 76px;
+}
+/* Lets the address and the chat shrink with the column instead of widening the page. */
+.hero--compact .hero-grid > * {
+  min-width: 0;
+}
+
+.mcp-address {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  max-width: 480px;
+  padding: 8px 8px 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 247, 242, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.mcp-address code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 14px/1 var(--font-mono);
+  color: var(--cream);
+  user-select: all;
+}
+.mcp-copy {
+  flex: none;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink-fixed);
+  font: 500 14px/1 var(--font-sans);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.mcp-copy:active {
+  transform: scale(0.97);
+}
+.mcp-hint {
+  margin: 12px 0 0 18px;
+  font: 400 13px/1.4 var(--font-sans);
+  color: rgba(251, 247, 242, 0.65);
+}
+.mcp-hint a {
+  color: var(--cream);
+}
+/* The same address again, on the page's own surface. */
+.mcp-address--page {
+  margin-top: 28px;
+  border-color: var(--hair-2);
+  background: var(--card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.mcp-address--page code {
+  color: var(--ink);
+}
+.mcp-address--page .mcp-copy {
+  background: var(--ink);
+  color: var(--page);
+}
+
+.chat-mock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 24px 24px;
+  border-radius: 28px;
+  border: 1px solid rgba(251, 247, 242, 0.14);
+  background: rgba(26, 15, 40, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.chat-mock p {
+  margin: 0;
+}
+.chat-tag {
+  align-self: flex-start;
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(251, 247, 242, 0.6);
+}
+.chat-q {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 20px 20px 6px 20px;
+  background: var(--cream);
+  color: var(--ink-fixed);
+  font: 500 15px/1.4 var(--font-sans);
+}
+.chat-a {
+  align-self: flex-start;
+  max-width: 92%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 20px 20px 20px 6px;
+  background: rgba(251, 247, 242, 0.08);
+  border: 1px solid rgba(251, 247, 242, 0.1);
+  color: rgba(251, 247, 242, 0.86);
+  font: 400 15px/1.5 var(--font-sans);
+}
+.chat-a strong {
+  color: var(--cream);
+  font-weight: 600;
+}
+
+.pillar--asks {
+  min-height: 0;
+}
+.asks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.asks li {
+  align-self: flex-start;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--page-2);
+  font: 500 14px/1.4 var(--font-sans);
+  color: var(--ink);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid var(--hair);
+  background: var(--card);
+}
+.step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--ink-fixed);
+  font: 400 20px/1 var(--font-serif);
+}
+.step-title {
+  margin: 18px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.step-body {
+  font: 400 15px/1.55 var(--font-sans);
+  color: var(--ink-2);
+}
+
+.dev-note {
+  margin-top: 20px;
+  max-width: 480px;
+  font: 400 14px/1.5 var(--font-sans);
+  color: var(--ink-2);
+}
+.dev-note summary {
+  cursor: pointer;
+  color: var(--ink-3);
+}
+.dev-note p {
+  margin: 10px 0 8px;
+}
+.dev-note code {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--page-2);
+  font: 400 13px/1.5 var(--font-mono);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.perms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 56px;
+}
+.perm-card {
+  padding: 28px;
+  border-radius: 28px;
+  border: 1px solid var(--hair);
+  background: var(--card);
+}
+.perm-head {
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.perm-title {
+  margin: 14px 0 18px;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.perm-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.perm-list li {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hair-2);
+  font: 400 14px/1.2 var(--font-sans);
+  color: var(--ink-2);
+}
+.perm-options {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.perm-option {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+/* Drawn off, as the sign-in page shows it. */
+.perm-switch {
+  flex: none;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink) 24%, transparent);
+}
+.perm-switch span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--card);
+}
+.perm-option-title {
+  font: 600 15px/1.3 var(--font-sans);
+  color: var(--ink);
+}
+.perm-option-body {
+  margin-top: 2px;
+  font: 400 14px/1.5 var(--font-sans);
+  color: var(--ink-2);
+}
+
+@media (max-width: 960px) {
+  .hero--compact .hero-grid {
+    padding: 48px 24px 56px;
+  }
+  .hero--compact .hero-h1 {
+    font-size: 52px;
+  }
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .perms {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  /* The bar has no room for every link on a phone: the ones that only jump within the home
+     page give way, and the one that leads to another page stays. */
+  .land-nav-links .nav-anchor {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  /* The address is what the visitor came for: on a phone it wraps rather than being cut. */
+  .mcp-address {
+    border-radius: 24px;
+  }
+  .mcp-address code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+}
