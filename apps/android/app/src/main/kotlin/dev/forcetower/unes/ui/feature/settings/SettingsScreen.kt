@@ -49,6 +49,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -65,12 +66,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.forcetower.unes.R
+import dev.forcetower.unes.appicon.AppIcon
 import dev.forcetower.unes.designsystem.foundation.PinnedHeaderHairline
 import dev.forcetower.unes.designsystem.foundation.fadeUpOnAppear
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.mvi.collectAsEffect
 import dev.forcetower.unes.theme.ThemeMode
 import dev.forcetower.unes.ui.feature.me.components.rememberAppInfo
+import dev.forcetower.unes.ui.feature.settings.components.AppIconCard
 import dev.forcetower.unes.ui.feature.settings.components.NotificationGroupCard
 import dev.forcetower.unes.ui.feature.settings.components.NotificationPreview
 import dev.forcetower.unes.ui.feature.settings.components.NotificationToggleRow
@@ -81,6 +84,7 @@ import dev.forcetower.unes.ui.feature.settings.components.SettingsSectionLabel
 import dev.forcetower.unes.ui.feature.settings.components.SettingsSegmentedRow
 import dev.forcetower.unes.ui.feature.settings.components.VaultCard
 import java.util.Date
+import kotlinx.coroutines.launch
 
 // Sync cadence, wifi gates, and frequency stay server-side decisions, so the
 // screen only exposes what the client still controls.
@@ -119,9 +123,15 @@ internal fun SettingsScreen(
 
     val snackbar = remember { SnackbarHostState() }
     val resources = LocalResources.current
+    val scope = rememberCoroutineScope()
     vm.effects.collectAsEffect { effect ->
         when (effect) {
             SettingsEffect.SaveFailed -> snackbar.showSnackbar(resources.getString(R.string.settings_save_failed))
+            // Launched apart so repeated taps replace the hint instead of queueing one each.
+            is SettingsEffect.AppIconLocked -> scope.launch {
+                snackbar.currentSnackbarData?.dismiss()
+                snackbar.showSnackbar(resources.getString(effect.icon.lockedHintRes()))
+            }
         }
     }
 
@@ -173,6 +183,12 @@ internal fun SettingsScreen(
                         )
                         Spacer(Modifier.height(12.dp))
                         AppearanceCard(state = state, onIntent = vm::onIntent)
+                        Spacer(Modifier.height(14.dp))
+                        AppIconCard(
+                            selected = state.appIcon,
+                            unlocked = state.unlockedAppIcons,
+                            onTap = { vm.onIntent(SettingsIntent.AppIconTapped(it)) },
+                        )
                         if (state.commuteAvailable) {
                             Spacer(Modifier.height(14.dp))
                             CommuteOnHomeCard(state = state, onToggle = vm::onIntent)
@@ -538,6 +554,12 @@ private fun ThemeMode.labelRes(): Int =
         ThemeMode.Light -> R.string.settings_theme_light
         ThemeMode.System -> R.string.settings_theme_system
         ThemeMode.Dark -> R.string.settings_theme_dark
+    }
+
+// Nudges toward the icon's own discovery path without giving it away.
+private fun AppIcon.lockedHintRes(): Int =
+    when (this) {
+        AppIcon.Aurora, AppIcon.NowShip -> R.string.settings_app_icon_hint_now_ship
     }
 
 private fun SpoilerMode.labelRes(): Int =

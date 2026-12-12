@@ -96,6 +96,9 @@ import dev.forcetower.unes.ui.feature.paradoxo.ParadoxoScreen
 import dev.forcetower.unes.ui.feature.paradoxo.ParadoxoTeacherScreen
 import dev.forcetower.unes.ui.feature.schedule.ScheduleRoute
 import dev.forcetower.unes.ui.feature.settings.SettingsScreen
+import dev.forcetower.unes.ui.feature.settings.appicon.AppIconUnlockIntent
+import dev.forcetower.unes.ui.feature.settings.appicon.AppIconUnlockSheet
+import dev.forcetower.unes.ui.feature.settings.appicon.AppIconUnlockViewModel
 import dev.forcetower.unes.ui.feature.settings.passkeys.PasskeysScreen
 
 @Composable
@@ -142,6 +145,16 @@ internal fun ConnectedScreen(
     val commuteBoardVm: CommuteBoardViewModel = hiltViewModel()
     val commuteFollowVm: CommuteFollowViewModel = hiltViewModel()
     val commuteSetupVm: CommuteSetupViewModel = hiltViewModel()
+    // Hosted by the shell so a secret icon found on the watch is announced on any screen.
+    val appIconUnlockVm: AppIconUnlockViewModel = hiltViewModel()
+    val appIconUnlockState by appIconUnlockVm.state.collectAsStateWithLifecycle()
+    if (appIconUnlockState.celebrating.isNotEmpty()) {
+        AppIconUnlockSheet(
+            icons = appIconUnlockState.celebrating,
+            onUse = { appIconUnlockVm.onIntent(AppIconUnlockIntent.UseTapped(it)) },
+            onDismiss = { appIconUnlockVm.onIntent(AppIconUnlockIntent.Dismissed) },
+        )
+    }
 
     fun seedCommuteFollow(seed: CommuteFollowSeed) {
         commuteFollowVm.onIntent(CommuteFollowIntent.Seed(seed.arrival, seed.direction, seed.stopId, seed.receivedAt))

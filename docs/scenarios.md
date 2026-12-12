@@ -85,6 +85,8 @@ HTTP route fails the run. Missing evidence is recorded in `result.json`.
 text and dark/large text. It checks banner precedence and callbacks, runs Android
 accessibility checks, and captures the Compose root. This proves rendering;
 `ScenarioJourneyTest` proves that the installed app can reach the state.
+`AppIconTest` runs in the same pass: it draws the Settings app icon card, locked
+and unlocked, and moves the launcher entry to the secret icon's alias and back.
 
 ```sh
 bun run android:scenario home.populated --render --serial DEVICE_ID

@@ -30,7 +30,7 @@ import timber.log.Timber
 // the one prompt lives here.
 //
 // Signals arrive from ViewModels but the sheet needs an activity, so an
-// eligible trigger parks on a conflated channel until `MainActivity` is resumed. Every failure path is
+// eligible trigger parks on a conflated channel until `MelonActivity` is resumed. Every failure path is
 // silent — without Play (sideloads, emulators, `.debug`) this is a no-op.
 @Singleton
 internal class ReviewPrompter @Inject constructor(

@@ -34,8 +34,10 @@ import kotlinx.coroutines.launch
 // FragmentActivity (vs the leaner ComponentActivity) is required so the
 // settings credential card can host an `androidx.biometric.BiometricPrompt` —
 // the prompt is implemented as a fragment under the hood.
+//
+// The launcher entries are manifest aliases of this class; explicit intents name it, never an alias.
 @AndroidEntryPoint
-internal class MainActivity : FragmentActivity() {
+internal class MelonActivity : FragmentActivity() {
 
     @Inject
     internal lateinit var themePreferences: ThemePreferenceStore
@@ -72,7 +74,7 @@ internal class MainActivity : FragmentActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 reviewPrompter.requests.collect { trigger ->
-                    reviewPrompter.present(this@MainActivity, trigger)
+                    reviewPrompter.present(this@MelonActivity, trigger)
                 }
             }
         }

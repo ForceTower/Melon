@@ -4,6 +4,8 @@ import androidx.room3.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import co.touchlab.kermit.Logger
 import dev.forcetower.melon.core.database.MelonDatabase
+import dev.forcetower.melon.core.storage.AppIconUnlockState
+import dev.forcetower.melon.core.storage.AppIconUnlockStore
 import dev.forcetower.melon.core.sync.data.network.MirrorApi
 import dev.forcetower.melon.core.sync.data.repository.MirrorRepositoryImpl
 import io.ktor.client.HttpClient
@@ -20,6 +22,8 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -36,6 +40,7 @@ internal fun contractFixture(path: String): JsonObject =
 // the request it is answering.
 internal fun mirrorTest(
     respond: suspend MockRequestHandleScope.(HttpRequestData, MirrorRepositoryImpl) -> HttpResponseData,
+    appIconUnlocks: AppIconUnlockStore = RecordingAppIconUnlockStore(),
     test: suspend (MelonDatabase, MirrorRepositoryImpl) -> Unit,
 ) = runBlocking {
     val database = Room.inMemoryDatabaseBuilder<MelonDatabase>()
@@ -57,6 +62,7 @@ internal fun mirrorTest(
         messageDao = database.messageDao(),
         calendarEventDao = database.calendarEventDao(),
         userSettingsDao = database.userSettingsDao(),
+        appIconUnlocks = appIconUnlocks,
         logger = Logger,
     )
     try {
@@ -65,6 +71,20 @@ internal fun mirrorTest(
         client.close()
         database.close()
     }
+}
+
+internal class RecordingAppIconUnlockStore : AppIconUnlockStore {
+    val absorbed = mutableListOf<Set<String>>()
+
+    override val state: Flow<AppIconUnlockState> = emptyFlow()
+
+    override suspend fun unlock(icons: Set<String>): Set<String> = emptySet()
+
+    override suspend fun absorbServer(icons: Set<String>) {
+        absorbed += icons
+    }
+
+    override suspend fun markAnnounced(icons: Set<String>) = Unit
 }
 
 internal fun MockRequestHandleScope.respondEnvelope(data: String): HttpResponseData =

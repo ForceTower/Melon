@@ -907,6 +907,24 @@
     <string name="settings_commute_on_home_hint">Desligue se não vai de ônibus; continua em Eu</string>
     <!-- endregion -->
 
+    <!-- region Settings · Ícone do app -->
+    <string name="settings_app_icon_title">Ícone do app</string>
+    <string name="settings_app_icon_subtitle">como o UNES aparece na tela inicial</string>
+    <string name="settings_app_icon_aurora">Aurora</string>
+    <string name="settings_app_icon_now_ship">Nave</string>
+    <string name="settings_app_icon_locked">Bloqueado</string>
+    <plurals name="settings_app_icon_secret_count">
+        <item quantity="one">%d secreto</item>
+        <item quantity="other">%d secretos</item>
+    </plurals>
+    <string name="settings_app_icon_hint_now_ship">Bloqueado — bem óbvio se você olhar na hora 👀</string>
+    <string name="settings_app_icon_now_ship_description">A nave do UNES Impact, recém-chegada do seu pulso. Sobreviveu à primeira missão e ganhou lugar na tela inicial.</string>
+    <string name="settings_app_icon_unlocked_eyebrow">ícone desbloqueado</string>
+    <string name="settings_app_icon_unlocked_title">Você achou um secreto</string>
+    <string name="settings_app_icon_use">Usar</string>
+    <string name="settings_app_icon_done">Concluído</string>
+    <!-- endregion -->
+
     <!-- region Settings · Notas / privacidade -->
     <string name="settings_section_grades">Notas</string>
     <string name="settings_section_grades_meta">privacidade</string>

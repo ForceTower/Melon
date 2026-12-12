@@ -8,8 +8,12 @@ import dev.forcetower.melon.core.common.Outcome
 import dev.forcetower.melon.feature.auth.domain.usecase.ListPasskeysUseCase
 import dev.forcetower.melon.feature.me.domain.usecase.ObserveCurrentCredentialsUseCase
 import dev.forcetower.melon.feature.me.domain.usecase.ObserveMeProfileUseCase
+import dev.forcetower.melon.feature.settings.domain.usecase.ObserveAppIconUnlocksUseCase
 import dev.forcetower.melon.feature.settings.domain.usecase.ObserveSettingsUseCase
 import dev.forcetower.melon.feature.settings.domain.usecase.UpdateSettingsUseCase
+import dev.forcetower.unes.appicon.AppIcon
+import dev.forcetower.unes.appicon.LauncherIconSwitcher
+import dev.forcetower.unes.appicon.isLocked
 import dev.forcetower.unes.mvi.MviViewModel
 import dev.forcetower.unes.mvi.UiEffect
 import dev.forcetower.unes.mvi.UiIntent
@@ -50,10 +54,16 @@ internal sealed interface SettingsIntent : UiIntent {
     data class SetCommuteOnHome(
         val value: Boolean,
     ) : SettingsIntent
+    data class AppIconTapped(
+        val icon: AppIcon,
+    ) : SettingsIntent
 }
 
 internal sealed interface SettingsEffect : UiEffect {
     data object SaveFailed : SettingsEffect
+    data class AppIconLocked(
+        val icon: AppIcon,
+    ) : SettingsEffect
 }
 
 @HiltViewModel
@@ -61,8 +71,10 @@ internal class SettingsViewModel @Inject constructor(
     observeCredentials: ObserveCurrentCredentialsUseCase,
     observeMeProfile: ObserveMeProfileUseCase,
     observeSettings: ObserveSettingsUseCase,
+    observeAppIconUnlocks: ObserveAppIconUnlocksUseCase,
     private val updateSettings: UpdateSettingsUseCase,
     private val listPasskeys: ListPasskeysUseCase,
+    private val launcherIcons: LauncherIconSwitcher,
     private val themePreferences: ThemePreferenceStore,
     private val schedulePreferences: SchedulePreferenceStore,
     private val reminderPreferences: EvaluationReminderPreferenceStore,
@@ -121,6 +133,14 @@ internal class SettingsViewModel @Inject constructor(
                 if (snapshot != null) setState { applySnapshot(snapshot) }
             }
         }
+        viewModelScope.launch {
+            launcherIcons.current.collect { icon -> setState { copy(appIcon = icon) } }
+        }
+        viewModelScope.launch {
+            observeAppIconUnlocks().collect { unlocks ->
+                setState { copy(unlockedAppIcons = unlocks.unlocked.mapNotNull(AppIcon::fromWireName).toSet()) }
+            }
+        }
         refreshPasskeys()
         // Drives the lock-screen preview clock stamp.
         viewModelScope.launch {
@@ -139,6 +159,7 @@ internal class SettingsViewModel @Inject constructor(
             is SettingsIntent.SetToggle -> setToggle(intent.toggle, intent.value)
             is SettingsIntent.SetEvaluationReminders -> setEvaluationReminders(intent.value)
             is SettingsIntent.SetCommuteOnHome -> setCommuteOnHome(intent.value)
+            is SettingsIntent.AppIconTapped -> selectAppIcon(intent.icon)
         }
     }
 
@@ -200,6 +221,25 @@ internal class SettingsViewModel @Inject constructor(
         )
         setState { copy(commuteOnHome = value) }
         viewModelScope.launch { commutePreferences.setOnHome(value) }
+    }
+
+    // Device-local, no PATCH — the launcher redraws the app's entry once the alias swap lands.
+    private fun selectAppIcon(icon: AppIcon) {
+        if (icon.isLocked(currentState.unlockedAppIcons)) {
+            emitEffect(SettingsEffect.AppIconLocked(icon))
+            return
+        }
+        val previous = currentState.appIcon
+        if (icon == previous) return
+        analytics.selectContent(
+            ContentTypes.SETTING,
+            "app_icon",
+            mapOf("action" to "select", "value" to icon.wireName),
+        )
+        setState { copy(appIcon = icon) }
+        viewModelScope.launch {
+            if (!launcherIcons.switchTo(icon)) setState { copy(appIcon = previous) }
+        }
     }
 
     private fun setSpoiler(value: SpoilerMode) {

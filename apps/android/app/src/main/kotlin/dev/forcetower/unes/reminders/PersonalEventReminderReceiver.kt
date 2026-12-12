@@ -13,7 +13,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import dagger.hilt.android.AndroidEntryPoint
-import dev.forcetower.unes.MainActivity
+import dev.forcetower.unes.MelonActivity
 import dev.forcetower.unes.R
 import javax.inject.Inject
 import kotlinx.serialization.json.Json
@@ -73,12 +73,12 @@ internal class PersonalEventReminderReceiver : BroadcastReceiver() {
     }
 
     // Taps land on Calendário through the same unes:// path notification pushes
-    // use — MainActivity reads either the data URI or the "url" extra.
+    // use — MelonActivity reads either the data URI or the "url" extra.
     private fun contentIntent(
         context: Context,
         id: String,
     ): PendingIntent {
-        val intent = Intent(context, MainActivity::class.java).apply {
+        val intent = Intent(context, MelonActivity::class.java).apply {
             action = Intent.ACTION_VIEW
             data = CALENDAR_DEEPLINK.toUri()
             putExtra("url", CALENDAR_DEEPLINK)

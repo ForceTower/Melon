@@ -155,6 +155,48 @@ watch's own session, like on the phone. Android `CompanionSessionTest` covers th
 mint request, `WatchSessionHandoffTest` the watch's decisions, `WatchSyncTest`
 the account change, the cooldown and the fetch, and `WearNudgeTest` the revision.
 
+The watch reports the secret app icons it unlocks in a data item of its own,
+`/melon/unlocks`, carrying `{ "appIcons" }` with the names the API stores (below).
+The phone hears it change through `WearLinkService` and reads the stored item again
+at every app start, so a report made before the phone could listen still arrives.
+It unlocks the secret icons it has art for and ignores every other name; a repeated
+report changes nothing. Android `WatchUnlockReportsTest` covers what a report
+unlocks.
+
+## Unlocked app icons
+
+The account remembers which secret app icons it has found, so a find on one device
+unlocks the icon on the others.
+
+| Endpoint | Session | Body | `data` |
+| --- | --- | --- | --- |
+| `GET /api/sync/profile` | Bearer | — | `settings.unlockedAppIcons`: the icon names. Absent from a deploy that predates the field, which clients read as "unknown", not "none". |
+| `PATCH /api/me/settings` | Bearer | `{ "unlockedAppIcons": [...] }`: every name the client knows, sorted. Never a delta. | `{ "settings" }`, the stored row, with the same optional `unlockedAppIcons`. |
+
+Names are shared by both apps: `NowShip` (the watch's hidden game) on both, plus
+`BaseSans` and `Paper` on iOS only. `Aurora`, the default icon, is not a secret and
+is never sent.
+
+Android keeps the names in a device-level store (`AppIconUnlockStore`), not in the
+per-account mirror row: a find outlives a sign-out and can precede a sign-in. Names
+the server reports, in the profile or in any settings answer, are added to it and
+unlock without an announcement; names this build has no icon for are kept and sent
+back, never dropped. A list from the server never removes a name. When the device
+holds a name the server's last answer lacked, the phone sends the whole set. A send
+that fails leaves the set as it was and is repeated at the next app start, sign-in
+or unlock; an accepted send whose answer omits the field counts as stored. The
+client sends everything it knows each time, so the request reads the same whether
+the server replaces its list or merges into it. `AppIconUnlockStoreTest`,
+`AppIconUnlockRepositoryTest`, `ProfileAppIconUnlocksTest` and
+`AppIconUnlockSyncTest` cover the merge, the send and when it is repeated.
+
+A find made on this device is announced once, in a sheet over the signed-in shell
+that offers to use the icon; it counts as announced only when the sheet is
+answered. Choosing an icon enables its launcher alias and disables the others. The
+default alias is `dev.forcetower.unes.MainActivity`, the name the activity had
+before it became `MelonActivity`, so a home screen that pinned the app keeps its
+shortcut.
+
 ## Restore keys
 
 Android restore keys (Google Play's restore-credentials requirement) are WebAuthn

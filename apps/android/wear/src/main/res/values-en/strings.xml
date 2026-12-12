@@ -124,4 +124,16 @@
     <string name="complication_preview_class_title">Calculus III</string>
     <string name="ongoing_class_channel">Class in progress</string>
     <!-- endregion -->
+
+    <!-- region UNES Impact · Easter egg game -->
+    <string name="impact_stage">STAGE %1$d</string>
+    <string name="impact_boss">BOSS</string>
+    <string name="impact_weapon">WEAPON</string>
+    <string name="impact_bonus_hint">tap: special weapon</string>
+    <string name="impact_game_over">GAME OVER</string>
+    <string name="impact_points">POINTS</string>
+    <string name="impact_record">BEST %1$s</string>
+    <string name="impact_new_record">★ NEW RECORD %1$s</string>
+    <string name="impact_tap_to_play">↻ TAP TO PLAY</string>
+    <!-- endregion -->
 </resources>

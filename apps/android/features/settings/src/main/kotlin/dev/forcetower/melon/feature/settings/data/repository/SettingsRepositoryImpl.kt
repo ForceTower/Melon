@@ -5,6 +5,7 @@ import dev.forcetower.melon.core.common.Outcome
 import dev.forcetower.melon.core.database.dao.UserSettingsDao
 import dev.forcetower.melon.core.database.entity.UserSettingsEntity
 import dev.forcetower.melon.core.network.ApiEnvelope
+import dev.forcetower.melon.core.storage.AppIconUnlockStore
 import dev.forcetower.melon.feature.settings.data.dto.UpdateUserSettingsRequest
 import dev.forcetower.melon.feature.settings.data.dto.UpdateUserSettingsResponse
 import dev.forcetower.melon.feature.settings.data.dto.UserSettingsDto
@@ -28,6 +29,7 @@ import kotlinx.serialization.SerializationException
 internal class SettingsRepositoryImpl @Inject constructor(
     private val dao: UserSettingsDao,
     private val api: SettingsApi,
+    private val appIconUnlocks: AppIconUnlockStore,
     logger: Logger,
 ) : SettingsRepository {
 
@@ -115,6 +117,7 @@ internal class SettingsRepositoryImpl @Inject constructor(
                 if (payload != null) {
                     val entity = payload.settings.toEntity(userId)
                     dao.upsert(entity)
+                    payload.settings.unlockedAppIcons?.let { appIconUnlocks.absorbServer(it.toSet()) }
                     log.i { "update ok userId=$userId" }
                     Outcome.Ok(entity.toDomain())
                 } else {

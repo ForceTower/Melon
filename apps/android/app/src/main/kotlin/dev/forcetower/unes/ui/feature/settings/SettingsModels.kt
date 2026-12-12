@@ -1,5 +1,6 @@
 package dev.forcetower.unes.ui.feature.settings
 
+import dev.forcetower.unes.appicon.AppIcon
 import dev.forcetower.unes.mvi.UiState
 import dev.forcetower.unes.theme.ThemeMode
 
@@ -46,6 +47,8 @@ internal data class SettingsUiState(
     val evaluationRemindersEnabled: Boolean = true,
     val commuteAvailable: Boolean = false,
     val commuteOnHome: Boolean = true,
+    val appIcon: AppIcon = AppIcon.Aurora,
+    val unlockedAppIcons: Set<AppIcon> = emptySet(),
 ) : UiState {
     val messageActiveCount: Int get() = countOn(notifMsgBroadcast, notifMsgClass, notifMsgDirect)
     val gradeActiveCount: Int get() = countOn(notifGradePosted, notifGradeChanged, notifGradeDateChanged)

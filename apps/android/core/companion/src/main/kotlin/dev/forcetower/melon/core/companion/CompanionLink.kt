@@ -16,6 +16,9 @@ object CompanionLink {
     const val MIRROR_NUDGE_PATH = "$NUDGE_PATH_PREFIX/mirror"
     const val PUSH_NUDGE_PATH = "$NUDGE_PATH_PREFIX/push"
 
+    // Data item the watch keeps: a `CompanionUnlocks` with the secret app icons it has discovered.
+    const val UNLOCKS_PATH = "/melon/unlocks"
+
     // Request the watch sends to the phone, which answers with a `CompanionSessionReply`.
     const val SESSION_PATH = "/melon/companion-session"
 }

@@ -21,7 +21,7 @@ import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
 import androidx.glance.layout.Box
 import androidx.glance.layout.fillMaxSize
-import dev.forcetower.unes.MainActivity
+import dev.forcetower.unes.MelonActivity
 import dev.forcetower.unes.designsystem.theme.MelonWidgetTheme
 import dev.forcetower.unes.widgets.views.DayDoneMediumContent
 import dev.forcetower.unes.widgets.views.InClassMediumContent
@@ -78,7 +78,7 @@ private fun NextClassWidgetContent(json: Json) {
         modifier = GlanceModifier
             .fillMaxSize()
             // Reified overload because Glance 1.1.x doesn't expose an Intent-accepting variant.
-            .clickable(actionStartActivity<MainActivity>()),
+            .clickable(actionStartActivity<MelonActivity>()),
     ) {
         WidgetCardSurface(
             background = background,

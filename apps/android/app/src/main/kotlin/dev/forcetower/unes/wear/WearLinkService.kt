@@ -2,6 +2,8 @@ package dev.forcetower.unes.wear
 
 import co.touchlab.kermit.Logger
 import com.google.android.gms.tasks.Task
+import com.google.android.gms.wearable.DataEvent
+import com.google.android.gms.wearable.DataEventBuffer
 import com.google.android.gms.wearable.WearableListenerService
 import dagger.hilt.android.AndroidEntryPoint
 import dev.forcetower.melon.core.common.Outcome
@@ -16,6 +18,7 @@ import dev.forcetower.unes.di.ApplicationScope
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.asTask
 
 @AndroidEntryPoint
@@ -25,6 +28,9 @@ internal class WearLinkService : WearableListenerService() {
 
     @Inject
     lateinit var accountPublisher: WearAccountPublisher
+
+    @Inject
+    lateinit var unlockReports: WatchUnlockReports
 
     @Inject
     @ApplicationScope
@@ -40,6 +46,15 @@ internal class WearLinkService : WearableListenerService() {
     ): Task<ByteArray>? {
         if (path != CompanionLink.SESSION_PATH) return super.onRequest(nodeId, path, data)
         return applicationScope.async { CompanionCodec.encode(answerSessionRequest(data)) }.asTask()
+    }
+
+    override fun onDataChanged(events: DataEventBuffer) {
+        // The buffer is released once this returns, so the payloads leave it first.
+        val reports = events
+            .filter { it.type == DataEvent.TYPE_CHANGED && it.dataItem.uri.path == CompanionLink.UNLOCKS_PATH }
+            .map { it.dataItem.data }
+        if (reports.isEmpty()) return
+        applicationScope.launch { reports.forEach { unlockReports.received(it) } }
     }
 
     private suspend fun answerSessionRequest(data: ByteArray): CompanionSessionReply {

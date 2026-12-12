@@ -14,9 +14,11 @@ data class UserSettingsDto(
     val notifClassLocation: Boolean,
     val notifClassMaterial: Boolean,
     val notifClassSubject: Boolean,
+    // Null from an API that doesn't report them, which says nothing about what is unlocked.
+    val unlockedAppIcons: List<String>? = null,
 )
 
-// Optional fields so the client only ships what changed.
+// Optional fields so the client only ships what changed. `unlockedAppIcons` is always the full list.
 @Serializable
 internal data class UpdateUserSettingsRequest(
     val gradeSpoiler: Int? = null,
@@ -29,6 +31,7 @@ internal data class UpdateUserSettingsRequest(
     val notifClassLocation: Boolean? = null,
     val notifClassMaterial: Boolean? = null,
     val notifClassSubject: Boolean? = null,
+    val unlockedAppIcons: List<String>? = null,
 )
 
 @Serializable

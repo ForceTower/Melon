@@ -15,6 +15,7 @@ import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.navigation3.rememberSwipeDismissableSceneStrategy
 import dev.forcetower.unes.wear.ui.feature.day.DayScreen
 import dev.forcetower.unes.wear.ui.feature.discipline.DisciplineScreen
+import dev.forcetower.unes.wear.ui.feature.impact.ImpactScreen
 import dev.forcetower.unes.wear.ui.feature.message.MessageScreen
 import dev.forcetower.unes.wear.ui.feature.messages.MessagesScreen
 import dev.forcetower.unes.wear.ui.feature.today.TodayScreen
@@ -68,8 +69,10 @@ internal fun WearNavHost(
                         onOpenDiscipline = { offerId -> backStack.add(WearRoute.Discipline(offerId)) },
                         onOpenMessages = { backStack.add(WearRoute.Messages) },
                         onOpenWeek = { backStack.add(WearRoute.Week) },
+                        onOpenImpact = { backStack.add(WearRoute.Impact) },
                     )
                 }
+                entry<WearRoute.Impact> { ImpactScreen() }
                 entry<WearRoute.Week> {
                     WeekScreen(onOpenDay = { dateIso -> backStack.add(WearRoute.Day(dateIso)) })
                 }

@@ -58,6 +58,7 @@ import dev.forcetower.unes.wear.ui.components.ScreenHeader
 import dev.forcetower.unes.wear.ui.components.SectionHeader
 import dev.forcetower.unes.wear.ui.components.WearListScreen
 import dev.forcetower.unes.wear.ui.components.rememberBrandMeshPainter
+import dev.forcetower.unes.wear.ui.feature.impact.ImpactShipTrigger
 import dev.forcetower.unes.wear.ui.format.WearFormat
 import dev.forcetower.unes.wear.ui.format.classCount
 import dev.forcetower.unes.wear.ui.format.currentLocale
@@ -69,6 +70,7 @@ internal fun TodayScreen(
     onOpenDiscipline: (offerId: String) -> Unit,
     onOpenMessages: () -> Unit,
     onOpenWeek: () -> Unit,
+    onOpenImpact: () -> Unit,
 ) {
     val viewModel: TodayViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -77,6 +79,7 @@ internal fun TodayScreen(
         onOpenDiscipline = onOpenDiscipline,
         onOpenMessages = onOpenMessages,
         onOpenWeek = onOpenWeek,
+        onOpenImpact = onOpenImpact,
     )
 }
 
@@ -86,13 +89,14 @@ internal fun TodayContent(
     onOpenDiscipline: (offerId: String) -> Unit,
     onOpenMessages: () -> Unit,
     onOpenWeek: () -> Unit,
+    onOpenImpact: () -> Unit,
 ) {
     when {
         state.signedIn == false -> SignedOut()
         state.signedIn == null || !state.semesterLoaded -> LoadingScreen()
         // The first fetch after the phone hands over a session.
         state.semester == null -> if (state.refreshing) LoadingScreen() else EmptyMirror()
-        else -> TodayList(state, onOpenDiscipline, onOpenMessages, onOpenWeek)
+        else -> TodayList(state, onOpenDiscipline, onOpenMessages, onOpenWeek, onOpenImpact)
     }
 }
 
@@ -102,6 +106,7 @@ private fun TodayList(
     onOpenDiscipline: (offerId: String) -> Unit,
     onOpenMessages: () -> Unit,
     onOpenWeek: () -> Unit,
+    onOpenImpact: () -> Unit,
 ) {
     val locale = currentLocale()
     val hero = state.nowClass?.toHero()
@@ -176,6 +181,11 @@ private fun TodayList(
                     modifier = Modifier.fillMaxWidth().transformedHeight(this, spec),
                     transformation = SurfaceTransformation(spec),
                 )
+            }
+        }
+        item(key = "impact") {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                ImpactShipTrigger(onOpen = onOpenImpact)
             }
         }
     }
@@ -352,6 +362,7 @@ private fun TodayPreview() {
             onOpenDiscipline = {},
             onOpenMessages = {},
             onOpenWeek = {},
+            onOpenImpact = {},
         )
     }
 }
@@ -365,6 +376,7 @@ private fun TodaySignedOutPreview() {
             onOpenDiscipline = {},
             onOpenMessages = {},
             onOpenWeek = {},
+            onOpenImpact = {},
         )
     }
 }

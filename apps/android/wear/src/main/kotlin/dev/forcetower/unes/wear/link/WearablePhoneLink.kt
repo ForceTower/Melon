@@ -14,6 +14,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.forcetower.melon.core.companion.CompanionCodec
 import dev.forcetower.melon.core.companion.CompanionLink
 import dev.forcetower.melon.core.companion.CompanionSessionRequest
+import dev.forcetower.melon.core.companion.CompanionUnlocks
 import java.util.concurrent.ExecutionException
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -96,6 +97,19 @@ internal class WearablePhoneLink @Inject constructor(
                 Runnable::run,
             )
             continuation.invokeOnCancellation { future.cancel(false) }
+        }
+    }
+
+    override suspend fun publishUnlocks(unlocks: CompanionUnlocks): Boolean {
+        val request = PutDataRequest.create(CompanionLink.UNLOCKS_PATH)
+            .setData(CompanionCodec.encode(unlocks))
+            .setUrgent()
+        return try {
+            Wearable.getDataClient(context).putDataItem(request).await()
+            true
+        } catch (e: ApiException) {
+            log.w(e) { "unlocks publish failed status=${e.statusCode}" }
+            false
         }
     }
 

@@ -13,6 +13,7 @@ import dev.forcetower.melon.core.common.ForegroundSignal
 import dev.forcetower.melon.core.network.MachineIdSource
 import dev.forcetower.melon.core.session.domain.SessionStore
 import dev.forcetower.melon.core.session.domain.model.AuthState
+import dev.forcetower.unes.appicon.AppIconUnlockSync
 import dev.forcetower.unes.commute.CommuteLiveUpdates
 import dev.forcetower.unes.di.ApplicationScope
 import dev.forcetower.unes.firebase.PushRegistrar
@@ -23,6 +24,7 @@ import dev.forcetower.unes.restore.RestoreKeyManager
 import dev.forcetower.unes.review.ReviewPrompter
 import dev.forcetower.unes.wear.WearAccountPublisher
 import dev.forcetower.unes.wear.WearNudge
+import dev.forcetower.unes.wear.WearUnlockReader
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.collectLatest
@@ -71,6 +73,12 @@ internal class MelonApp : Application() {
 
     @Inject
     lateinit var wearNudge: WearNudge
+
+    @Inject
+    lateinit var wearUnlockReader: WearUnlockReader
+
+    @Inject
+    lateinit var appIconUnlockSync: AppIconUnlockSync
 
     @Inject
     @ApplicationScope
@@ -149,6 +157,8 @@ internal class MelonApp : Application() {
         if (!BuildConfig.SCENARIO) {
             wearAccountPublisher.start()
             wearNudge.start()
+            wearUnlockReader.start()
+            appIconUnlockSync.start()
         }
         featureFlags.start()
         if (!BuildConfig.SCENARIO) reviewPrompter.start()

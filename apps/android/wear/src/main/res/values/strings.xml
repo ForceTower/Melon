@@ -156,4 +156,18 @@
     <string name="complication_preview_class_room" translatable="false">PA 204</string>
     <string name="ongoing_class_channel">Aula em andamento</string>
     <!-- endregion -->
+
+    <!-- region UNES Impact · Easter egg game -->
+    <string name="impact_title" translatable="false">UNES Destroyer</string>
+    <string name="impact_stage">FASE %1$d</string>
+    <string name="impact_boss">CHEFE</string>
+    <string name="impact_weapon">ARMA</string>
+    <string name="impact_bonus_count" translatable="false">×%1$d</string>
+    <string name="impact_bonus_hint">toque: arma especial</string>
+    <string name="impact_game_over">FIM DE JOGO</string>
+    <string name="impact_points">PONTOS</string>
+    <string name="impact_record">RECORDE %1$s</string>
+    <string name="impact_new_record">★ NOVO RECORDE %1$s</string>
+    <string name="impact_tap_to_play">↻ TOQUE P/ JOGAR</string>
+    <!-- endregion -->
 </resources>

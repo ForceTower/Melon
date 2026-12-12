@@ -22,6 +22,16 @@ data class CompanionPushNudge(
     val receivedAt: Long,
 )
 
+// Icon names are the ones the API stores in `unlockedAppIcons`.
+@Serializable
+data class CompanionUnlocks(
+    val appIcons: List<String> = emptyList(),
+) {
+    companion object {
+        const val NOW_SHIP_ICON = "NowShip"
+    }
+}
+
 @Serializable
 data class CompanionSessionRequest(
     val machineId: String,
@@ -57,11 +67,15 @@ object CompanionCodec {
 
     fun encode(nudge: CompanionPushNudge): ByteArray = json.encodeToString(nudge).encodeToByteArray()
 
+    fun encode(unlocks: CompanionUnlocks): ByteArray = json.encodeToString(unlocks).encodeToByteArray()
+
     fun encode(request: CompanionSessionRequest): ByteArray = json.encodeToString(request).encodeToByteArray()
 
     fun encode(reply: CompanionSessionReply): ByteArray = json.encodeToString(reply).encodeToByteArray()
 
     fun decodeAccount(bytes: ByteArray): CompanionAccount? = decode(bytes)
+
+    fun decodeUnlocks(bytes: ByteArray): CompanionUnlocks? = decode(bytes)
 
     fun decodeSessionRequest(bytes: ByteArray): CompanionSessionRequest? = decode(bytes)
 

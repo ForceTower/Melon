@@ -21,4 +21,6 @@ internal sealed interface WearRoute : NavKey {
     @Serializable data class Message(
         val messageId: String,
     ) : WearRoute
+
+    @Serializable data object Impact : WearRoute
 }

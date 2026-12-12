@@ -54,4 +54,5 @@ data class MelonWearTheme(
 
 object MelonWearFonts {
     val sans: FontFamily = MelonSans
+    val mono: FontFamily = MelonMono
 }

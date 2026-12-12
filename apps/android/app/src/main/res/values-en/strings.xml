@@ -850,6 +850,24 @@
     <string name="settings_commute_on_home_hint">Turn off if you don\'t ride the bus; it stays in Me</string>
     <!-- endregion -->
 
+    <!-- region Settings · App icon -->
+    <string name="settings_app_icon_title">App icon</string>
+    <string name="settings_app_icon_subtitle">how UNES appears on your home screen</string>
+    <string name="settings_app_icon_aurora">Aurora</string>
+    <string name="settings_app_icon_now_ship">Ship</string>
+    <string name="settings_app_icon_locked">Locked</string>
+    <plurals name="settings_app_icon_secret_count">
+        <item quantity="one">%d secret</item>
+        <item quantity="other">%d secrets</item>
+    </plurals>
+    <string name="settings_app_icon_hint_now_ship">Locked — pretty obvious if you check the time 👀</string>
+    <string name="settings_app_icon_now_ship_description">The UNES Impact ship, fresh from your wrist. It survived its first mission and earned a spot on your home screen.</string>
+    <string name="settings_app_icon_unlocked_eyebrow">icon unlocked</string>
+    <string name="settings_app_icon_unlocked_title">You found a secret</string>
+    <string name="settings_app_icon_use">Use</string>
+    <string name="settings_app_icon_done">Done</string>
+    <!-- endregion -->
+
     <!-- region Settings · Notas / privacidade -->
     <string name="settings_section_grades">Grades</string>
     <string name="settings_section_grades_meta">privacy</string>

@@ -4,6 +4,7 @@ import co.touchlab.kermit.Logger
 import dev.forcetower.melon.core.common.AppClock
 import dev.forcetower.melon.core.common.Outcome
 import dev.forcetower.melon.core.companion.CompanionSession
+import dev.forcetower.melon.core.companion.CompanionUnlocks
 import dev.forcetower.melon.core.companion.CompanionUser
 import dev.forcetower.melon.core.network.MachineIdSource
 import dev.forcetower.melon.core.session.domain.SessionStore
@@ -275,6 +276,8 @@ private class FakePhoneLink : PhoneLink {
     }
 
     override suspend fun openOnPhone(deeplink: String): Boolean = false
+
+    override suspend fun publishUnlocks(unlocks: CompanionUnlocks): Boolean = false
 }
 
 private class FakeSessionStore : SessionStore {

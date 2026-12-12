@@ -29,6 +29,8 @@ internal data class ProfileSettingsDto(
     val notifClassLocation: Boolean = true,
     val notifClassMaterial: Boolean = true,
     val notifClassSubject: Boolean = false,
+    // Null from an API that doesn't report them, which says nothing about what is unlocked.
+    val unlockedAppIcons: List<String>? = null,
 )
 
 @Serializable

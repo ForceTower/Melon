@@ -19,7 +19,7 @@ import androidx.core.graphics.drawable.IconCompat
 import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.forcetower.unes.BuildConfig
-import dev.forcetower.unes.MainActivity
+import dev.forcetower.unes.MelonActivity
 import dev.forcetower.unes.R
 import dev.forcetower.unes.ui.feature.commute.CommuteEstimate
 import dev.forcetower.unes.ui.feature.commute.CommuteFormat
@@ -238,7 +238,7 @@ internal class CommuteLiveUpdateNotifier @Inject constructor(
     // Taps open "Seguindo o 087" through the same unes:// path pushes use,
     // or the board once the bus passed.
     private fun openApp(): PendingIntent {
-        val intent = Intent(context, MainActivity::class.java).apply {
+        val intent = Intent(context, MelonActivity::class.java).apply {
             action = Intent.ACTION_VIEW
             data = FOLLOW_DEEPLINK.toUri()
             putExtra("url", FOLLOW_DEEPLINK)

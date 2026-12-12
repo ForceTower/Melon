@@ -112,7 +112,7 @@ internal fun ConnectedNavigator.open(target: DeepLinkTarget) {
     }
 }
 
-// Buffers the tap between `MainActivity` (where the intent lands) and
+// Buffers the tap between `MelonActivity` (where the intent lands) and
 // `ConnectedScreen` (where the navigator lives). Conflated on purpose: the
 // shell may not exist yet — cold start, or the user is mid-onboarding — so
 // the target waits here until the authenticated shell composes and collects,

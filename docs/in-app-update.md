@@ -42,11 +42,11 @@ build anyway.
 
 - Info fetch: `AppUpdateManager.requestAppUpdateInfo()` — the ktx suspend
   wrapper — called from suspend functions on the coordinator, launched in
-  `MainActivity.lifecycleScope`. Tying the coroutine to the activity's
+  `MelonActivity.lifecycleScope`. Tying the coroutine to the activity's
   lifecycle means a destroyed activity cancels the check before it can touch a
   dead launcher; no defensive catch needed.
 - Launcher: `registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult())`
-  registered as a `MainActivity` field (must exist before `STARTED`; precedent
+  registered as a `MelonActivity` field (must exist before `STARTED`; precedent
   at `MaterialsUploadSheet.kt`). There is no dedicated `AppUpdateResultContract`
   in the library; `StartIntentSenderForResult` is the documented contract.
 - Start: `appUpdateManager.startUpdateFlowForResult(appUpdateInfo, launcher, AppUpdateOptions.newBuilder(type).build())`.
@@ -122,7 +122,7 @@ function can express "no update available" on its own rather than leaning on
 New `internal class InAppUpdater` in
 `apps/android/app/src/main/kotlin/dev/forcetower/unes/update/InAppUpdater.kt`,
 a Hilt `@Singleton` following the `DeepLinkHandler` precedent: the singleton is
-activity-agnostic, `MainActivity` feeds it what only an activity has.
+activity-agnostic, `MelonActivity` feeds it what only an activity has.
 
 - Constructor-injects `AppUpdateManager` (provided by a new
   `apps/android/app/src/main/kotlin/dev/forcetower/unes/di/PlayModule.kt`:
@@ -161,7 +161,7 @@ activity-agnostic, `MainActivity` feeds it what only an activity has.
   so the launcher is a parameter; the lifecycle-scoped coroutines (above)
   guarantee it is never touched after the activity is gone.
 
-`MainActivity` (`apps/android/app/src/main/kotlin/dev/forcetower/unes/MainActivity.kt`)
+`MelonActivity` (`apps/android/app/src/main/kotlin/dev/forcetower/unes/MelonActivity.kt`)
 changes:
 
 - `@Inject internal lateinit var appUpdater: InAppUpdater` (alongside
@@ -242,7 +242,7 @@ house style.
 
 `startUpdateFlowForResult(…, IMMEDIATE)` hands the screen to Play's fullscreen
 updater. If the user backgrounds the app mid-update, `resumeIfStalled` (called
-from `MainActivity.onResume`) re-fetches `appUpdateInfo` and, when
+from `MelonActivity.onResume`) re-fetches `appUpdateInfo` and, when
 `startedImmediate` is set and
 `updateAvailability() == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS`,
 restarts the flow with the same launcher so the update can't be wedged
@@ -344,7 +344,7 @@ Modified files:
 | --- | --- |
 | `gradle/libs.versions.toml` | version + library entries |
 | `apps/android/app/build.gradle.kts` | dependency + licensee `allowUrl` |
-| `apps/android/app/src/main/kotlin/dev/forcetower/unes/MainActivity.kt` | inject `InAppUpdater`, launcher field delegating results, unconditional lifecycleScope-launched `checkOnLaunch` in `onCreate`, new `onResume` |
+| `apps/android/app/src/main/kotlin/dev/forcetower/unes/MelonActivity.kt` | inject `InAppUpdater`, launcher field delegating results, unconditional lifecycleScope-launched `checkOnLaunch` in `onCreate`, new `onResume` |
 | `apps/android/app/src/main/kotlin/dev/forcetower/unes/ui/feature/connected/ConnectedViewModel.kt` | inject `InAppUpdater`, expose `updateDownloaded` + `completeUpdate()` + `dismissUpdateBanner()` |
 | `apps/android/app/src/main/kotlin/dev/forcetower/unes/ui/feature/connected/ConnectedScreen.kt` | collect state, render `UpdateReadyBanner` above the nav bar, gated on `!welcomeOwnsScreen` |
 | `apps/android/app/src/main/res/values/strings.xml` | four pt-BR strings |

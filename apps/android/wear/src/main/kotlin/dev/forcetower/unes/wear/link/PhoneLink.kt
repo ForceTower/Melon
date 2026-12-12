@@ -1,6 +1,7 @@
 package dev.forcetower.unes.wear.link
 
 import dev.forcetower.melon.core.companion.CompanionSession
+import dev.forcetower.melon.core.companion.CompanionUnlocks
 
 internal sealed interface PhoneAccount {
     // Until the phone app has run once with a watch paired.
@@ -31,4 +32,7 @@ internal interface PhoneLink {
     suspend fun requestSession(machineId: String): SessionReply
 
     suspend fun openOnPhone(deeplink: String): Boolean
+
+    // Kept as a data item, so it reaches a phone that is out of reach right now.
+    suspend fun publishUnlocks(unlocks: CompanionUnlocks): Boolean
 }

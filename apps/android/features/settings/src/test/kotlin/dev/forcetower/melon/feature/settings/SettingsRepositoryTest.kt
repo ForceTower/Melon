@@ -95,6 +95,20 @@ internal class SettingsRepositoryTest {
         }
     }
 
+    @Test
+    fun iconsAConfirmedChangeReportsReachTheDeviceStore() {
+        val unlocks = MemoryAppIconUnlockStore()
+        settingsTest(
+            respond = { respondUnlocked(listOf("NowShip")) },
+            appIconUnlocks = unlocks,
+        ) { _, repository ->
+            assertIs<Outcome.Ok<*>>(repository.update(UserSettingsPatch(notifGradePosted = true)))
+
+            assertEquals(setOf("NowShip"), unlocks.state.value.unlocked)
+            assertEquals(emptySet(), unlocks.state.value.unannounced)
+        }
+    }
+
     private val seeded = UserSettingsEntity(
         userId = "user-1",
         gradeSpoiler = 0,
@@ -111,6 +125,7 @@ internal class SettingsRepositoryTest {
 
     private fun settingsTest(
         respond: suspend MockRequestHandleScope.(HttpRequestData) -> HttpResponseData,
+        appIconUnlocks: MemoryAppIconUnlockStore = MemoryAppIconUnlockStore(),
         test: suspend CoroutineScope.(UserSettingsDao, SettingsRepositoryImpl) -> Unit,
     ) = runBlocking {
         val database = Room.inMemoryDatabaseBuilder<MelonDatabase>()
@@ -125,7 +140,7 @@ internal class SettingsRepositoryTest {
         try {
             val dao = database.userSettingsDao()
             dao.upsert(seeded)
-            test(dao, SettingsRepositoryImpl(dao, SettingsApi(client), Logger))
+            test(dao, SettingsRepositoryImpl(dao, SettingsApi(client), appIconUnlocks, Logger))
         } finally {
             client.close()
             database.close()

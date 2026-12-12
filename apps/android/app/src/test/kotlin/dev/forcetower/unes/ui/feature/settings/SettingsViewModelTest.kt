@@ -6,10 +6,15 @@ import dev.forcetower.melon.core.common.Outcome
 import dev.forcetower.melon.feature.auth.domain.usecase.ListPasskeysUseCase
 import dev.forcetower.melon.feature.me.domain.usecase.ObserveCurrentCredentialsUseCase
 import dev.forcetower.melon.feature.me.domain.usecase.ObserveMeProfileUseCase
+import dev.forcetower.melon.feature.settings.domain.model.AppIconUnlocks
 import dev.forcetower.melon.feature.settings.domain.model.UserSettings
 import dev.forcetower.melon.feature.settings.domain.repository.SettingsError
+import dev.forcetower.melon.feature.settings.domain.usecase.ObserveAppIconUnlocksUseCase
 import dev.forcetower.melon.feature.settings.domain.usecase.ObserveSettingsUseCase
 import dev.forcetower.melon.feature.settings.domain.usecase.UpdateSettingsUseCase
+import dev.forcetower.unes.appicon.AppIcon
+import dev.forcetower.unes.appicon.FakeLauncherIconSwitcher
+import dev.forcetower.unes.appicon.LauncherIconSwitcher
 import dev.forcetower.unes.reminders.EvaluationReminderPreferenceStore
 import dev.forcetower.unes.remote.FeatureFlags
 import dev.forcetower.unes.remote.FeatureGates
@@ -27,8 +32,10 @@ import kotlin.test.assertEquals
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -88,6 +95,59 @@ internal class SettingsViewModelTest {
             assertEquals(emptyList(), effects)
         }
 
+    @Test
+    fun aLockedIconAnswersWithItsHintAndLeavesTheLauncherAlone() =
+        runTest {
+            val launcherIcons = FakeLauncherIconSwitcher()
+            val model = model(launcherIcons = launcherIcons)
+
+            val effects = effectsOf(model, SettingsIntent.AppIconTapped(AppIcon.NowShip))
+
+            assertEquals(listOf<SettingsEffect>(SettingsEffect.AppIconLocked(AppIcon.NowShip)), effects)
+            assertEquals(emptyList(), launcherIcons.requests)
+            assertEquals(AppIcon.Aurora, model.state.value.appIcon)
+        }
+
+    @Test
+    fun anUnlockedIconBecomesTheLauncherIcon() =
+        runTest {
+            val launcherIcons = FakeLauncherIconSwitcher()
+            val model = model(launcherIcons = launcherIcons, unlocks = flowOf(unlockedShip))
+
+            val effects = effectsOf(model, SettingsIntent.AppIconTapped(AppIcon.NowShip))
+
+            assertEquals(emptyList(), effects)
+            assertEquals(listOf(AppIcon.NowShip), launcherIcons.requests)
+            assertEquals(AppIcon.NowShip, model.state.value.appIcon)
+            assertEquals(setOf(AppIcon.NowShip), model.state.value.unlockedAppIcons)
+        }
+
+    @Test
+    fun anIconTheSystemRefusedIsNotShownAsSelected() =
+        runTest {
+            val launcherIcons = FakeLauncherIconSwitcher().apply { accepts = false }
+            val model = model(launcherIcons = launcherIcons, unlocks = flowOf(unlockedShip))
+
+            effectsOf(model, SettingsIntent.AppIconTapped(AppIcon.NowShip))
+
+            assertEquals(listOf(AppIcon.NowShip), launcherIcons.requests)
+            assertEquals(AppIcon.Aurora, model.state.value.appIcon)
+        }
+
+    @Test
+    fun theIconAlreadyInUseIsNotSetAgain() =
+        runTest {
+            val launcherIcons = FakeLauncherIconSwitcher(initial = AppIcon.NowShip)
+            val model = model(launcherIcons = launcherIcons, unlocks = flowOf(unlockedShip))
+
+            effectsOf(model, SettingsIntent.AppIconTapped(AppIcon.NowShip))
+
+            assertEquals(emptyList(), launcherIcons.requests)
+        }
+
+    // The server may know icons this build has none for; only its own show up.
+    private val unlockedShip = AppIconUnlocks(unlocked = setOf("NowShip", "Paper"))
+
     // The preview clock ticks forever on the shared test scheduler, which
     // runTest drains on exit — so the model's scope is cancelled first.
     private fun TestScope.effectsOf(
@@ -119,7 +179,13 @@ internal class SettingsViewModelTest {
         notifClassSubject = true,
     )
 
-    private fun model(updateSettings: UpdateSettingsUseCase): SettingsViewModel {
+    private fun model(
+        updateSettings: UpdateSettingsUseCase = mockk(),
+        launcherIcons: LauncherIconSwitcher = FakeLauncherIconSwitcher(),
+        unlocks: Flow<AppIconUnlocks> = emptyFlow(),
+    ): SettingsViewModel {
+        val observeAppIconUnlocks = mockk<ObserveAppIconUnlocksUseCase>()
+        every { observeAppIconUnlocks() } returns unlocks
         val observeCredentials = mockk<ObserveCurrentCredentialsUseCase>()
         every { observeCredentials() } returns emptyFlow()
         val observeMeProfile = mockk<ObserveMeProfileUseCase>()
@@ -142,8 +208,10 @@ internal class SettingsViewModelTest {
             observeCredentials = observeCredentials,
             observeMeProfile = observeMeProfile,
             observeSettings = observeSettings,
+            observeAppIconUnlocks = observeAppIconUnlocks,
             updateSettings = updateSettings,
             listPasskeys = listPasskeys,
+            launcherIcons = launcherIcons,
             themePreferences = themePreferences,
             schedulePreferences = schedulePreferences,
             reminderPreferences = reminderPreferences,

@@ -49,7 +49,7 @@ import org.junit.Test
 
 internal class ScenarioJourneyTest {
     @get:Rule
-    val compose = createAndroidComposeRule<MainActivity>()
+    val compose = createAndroidComposeRule<MelonActivity>()
 
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val device = UiDevice.getInstance(instrumentation)
@@ -141,7 +141,7 @@ internal class ScenarioJourneyTest {
     // to the running app through onNewIntent.
     private fun tapMessageNotification(id: String) {
         compose.activity.startActivity(
-            Intent(compose.activity, MainActivity::class.java)
+            Intent(compose.activity, MelonActivity::class.java)
                 .putExtra("kind", "message")
                 .putExtra("messageId", id)
                 .putExtra("url", "unes://messages/$id"),
@@ -338,7 +338,7 @@ internal class ScenarioJourneyTest {
         refresh: Boolean = false,
     ) {
         compose.activity.startActivity(
-            Intent(Intent.ACTION_VIEW, Uri.parse(uri), compose.activity, MainActivity::class.java).apply {
+            Intent(Intent.ACTION_VIEW, Uri.parse(uri), compose.activity, MelonActivity::class.java).apply {
                 if (refresh) putExtra("kind", "scenario-refresh")
             },
         )

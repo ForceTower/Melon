@@ -13,6 +13,7 @@ dependencies {
     implementation(project(":apps:android:core:database"))
     implementation(project(":apps:android:core:network"))
     implementation(project(":apps:android:core:session"))
+    implementation(project(":apps:android:core:storage"))
     implementation(libs.kermit)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.json)

@@ -10,6 +10,7 @@ import dev.forcetower.melon.core.database.dao.StudentDao
 import dev.forcetower.melon.core.database.dao.UserDao
 import dev.forcetower.melon.core.database.dao.UserSettingsDao
 import dev.forcetower.melon.core.network.ApiEnvelope
+import dev.forcetower.melon.core.storage.AppIconUnlockStore
 import dev.forcetower.melon.core.sync.data.dto.CalendarEventsResponse
 import dev.forcetower.melon.core.sync.data.dto.MessagePageResponse
 import dev.forcetower.melon.core.sync.data.dto.OnboardingStatusResponse
@@ -42,6 +43,7 @@ internal class MirrorRepositoryImpl @Inject constructor(
     private val messageDao: MessageDao,
     private val calendarEventDao: CalendarEventDao,
     private val userSettingsDao: UserSettingsDao,
+    private val appIconUnlocks: AppIconUnlockStore,
     logger: Logger,
 ) : MirrorRepository {
 
@@ -60,6 +62,7 @@ internal class MirrorRepositoryImpl @Inject constructor(
                     payload.course?.let { studentDao.upsertCourse(it.toEntity()) }
                     studentDao.upsertStudent(payload.student.toEntity(payload.lastSyncCompletedAt))
                     userSettingsDao.upsert(payload.settings.toEntity(payload.user.id))
+                    payload.settings.unlockedAppIcons?.let { appIconUnlocks.absorbServer(it.toSet()) }
                     log.i { "syncProfile ok userId=${payload.user.id} studentId=${payload.student.id}" }
                     Outcome.Ok(Unit)
                 }

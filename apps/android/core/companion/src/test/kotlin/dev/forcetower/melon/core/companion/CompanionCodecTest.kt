@@ -25,6 +25,13 @@ class CompanionCodecTest {
     }
 
     @Test
+    fun `unlocks round trip and default to none`() {
+        val unlocks = CompanionUnlocks(appIcons = listOf(CompanionUnlocks.NOW_SHIP_ICON))
+        assertEquals(unlocks, CompanionCodec.decodeUnlocks(CompanionCodec.encode(unlocks)))
+        assertEquals(CompanionUnlocks(), CompanionCodec.decodeUnlocks("{}".encodeToByteArray()))
+    }
+
+    @Test
     fun `fields added by a newer app are ignored`() {
         val bytes = """{"userId":"user-1","plan":"pro"}""".encodeToByteArray()
         assertEquals(CompanionAccount(userId = "user-1"), CompanionCodec.decodeAccount(bytes))

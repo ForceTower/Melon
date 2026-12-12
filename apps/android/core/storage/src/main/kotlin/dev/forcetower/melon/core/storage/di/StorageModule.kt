@@ -6,6 +6,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import dev.forcetower.melon.core.storage.AppIconUnlockStore
+import dev.forcetower.melon.core.storage.DataStoreAppIconUnlockStore
 import dev.forcetower.melon.core.storage.DataStoreKeyValueStorage
 import dev.forcetower.melon.core.storage.KeyValueStorage
 import dev.forcetower.melon.core.storage.melonDataStore
@@ -18,4 +20,9 @@ internal object StorageModule {
     @Singleton
     fun keyValueStorage(@ApplicationContext context: Context): KeyValueStorage =
         DataStoreKeyValueStorage(context.melonDataStore)
+
+    @Provides
+    @Singleton
+    fun appIconUnlockStore(@ApplicationContext context: Context): AppIconUnlockStore =
+        DataStoreAppIconUnlockStore(context.melonDataStore)
 }

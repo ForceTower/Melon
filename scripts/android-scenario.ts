@@ -103,7 +103,7 @@ try {
     "-e",
     "class",
     values.render
-      ? "dev.forcetower.unes.OverviewContentTest"
+      ? "dev.forcetower.unes.OverviewContentTest,dev.forcetower.unes.AppIconTest"
       : "dev.forcetower.unes.ScenarioJourneyTest",
     "-e",
     "scenario",

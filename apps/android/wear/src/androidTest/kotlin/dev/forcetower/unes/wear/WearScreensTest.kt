@@ -4,15 +4,20 @@ import android.graphics.Bitmap
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performRotaryScrollInput
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
@@ -34,6 +39,11 @@ import dev.forcetower.unes.wear.ui.feature.discipline.DisciplineContent
 import dev.forcetower.unes.wear.ui.feature.discipline.DisciplineUi
 import dev.forcetower.unes.wear.ui.feature.discipline.GradeUi
 import dev.forcetower.unes.wear.ui.feature.discipline.NextClass
+import dev.forcetower.unes.wear.ui.feature.impact.IMPACT_LCD_TAG
+import dev.forcetower.unes.wear.ui.feature.impact.ImpactContent
+import dev.forcetower.unes.wear.ui.feature.impact.ImpactGame
+import dev.forcetower.unes.wear.ui.feature.impact.ImpactLevel
+import dev.forcetower.unes.wear.ui.feature.impact.ImpactSpawn
 import dev.forcetower.unes.wear.ui.feature.message.MessageContent
 import dev.forcetower.unes.wear.ui.feature.messages.MessagesContent
 import dev.forcetower.unes.wear.ui.feature.messages.MessagesUiState
@@ -45,6 +55,7 @@ import dev.forcetower.unes.wear.ui.format.NearDay
 import dev.forcetower.unes.wear.ui.format.WearFormat
 import java.io.File
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -65,12 +76,14 @@ internal class WearScreensTest {
     fun todayShowsTheNextClassTheDayAndTheWayToTheWeek() {
         var openedDiscipline: String? = null
         var openedWeek = false
+        var openedImpact = false
         show {
             TodayContent(
                 state = todayState(),
                 onOpenDiscipline = { openedDiscipline = it },
                 onOpenMessages = {},
                 onOpenWeek = { openedWeek = true },
+                onOpenImpact = { openedImpact = true },
             )
         }
 
@@ -86,6 +99,60 @@ internal class WearScreensTest {
         capture("today-end")
         compose.onNodeWithText(string(R.string.week_title)).performClick()
         assertEquals(true, openedWeek)
+
+        val rocket = compose.onNodeWithContentDescription(string(R.string.impact_title))
+        rocket.performClick()
+        assertEquals(false, openedImpact)
+        rocket.performTouchInput { longClick() }
+        assertEquals(true, openedImpact)
+    }
+
+    @Test
+    @OptIn(ExperimentalTestApi::class)
+    fun impactSteersWithTheCrownOrADragAndFiresOnATap() {
+        val game = ImpactGame(best = 120)
+        game.tap()
+        repeat(70) { game.tick() }
+        show { ImpactContent(game = game, onGameEnded = {}, running = false) }
+
+        compose.onNodeWithTag(IMPACT_LCD_TAG).assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.impact_stage, 1)).assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.impact_bonus_count, 3)).assertIsDisplayed()
+        capture("impact")
+
+        val start = game.player.y
+        compose.onNodeWithTag(IMPACT_LCD_TAG).performRotaryScrollInput { rotateToScrollVertically(60f) }
+        val afterCrown = game.player.y
+        assertTrue(afterCrown > start, "crown moved the ship from $start to $afterCrown")
+
+        compose.onRoot().performTouchInput { swipeUp(startY = centerY, endY = centerY - 40f) }
+        assertTrue(game.player.y < afterCrown, "drag moved the ship from $afterCrown to ${game.player.y}")
+
+        compose.onRoot().performClick()
+        compose.onNodeWithText(string(R.string.impact_bonus_count, 2)).assertIsDisplayed()
+    }
+
+    @Test
+    fun impactRunsFromItsIntroIntoTheFirstStage() {
+        show { ImpactContent(game = ImpactGame(best = 0), onGameEnded = {}) }
+
+        compose.mainClock.advanceTimeBy(1_000)
+        capture("impact-intro")
+        compose.mainClock.advanceTimeBy(4_000)
+        compose.onNodeWithText(string(R.string.impact_stage, 1)).assertIsDisplayed()
+    }
+
+    @Test
+    fun impactShowsTheScoreWhenTheGameEnds() {
+        val oneDrone = ImpactLevel(spawns = listOf(ImpactSpawn(x = 30, y = 20, enemy = 0)))
+        val game = ImpactGame(best = 0, levels = listOf(oneDrone))
+        game.tap()
+        repeat(120) { game.tick() }
+        show { ImpactContent(game = game, onGameEnded = {}, running = false) }
+
+        compose.onNodeWithText(string(R.string.impact_game_over)).assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.impact_new_record, "00010")).assertIsDisplayed()
+        capture("impact-game-over")
     }
 
     @Test
@@ -96,6 +163,7 @@ internal class WearScreensTest {
                 onOpenDiscipline = {},
                 onOpenMessages = {},
                 onOpenWeek = {},
+                onOpenImpact = {},
             )
         }
 

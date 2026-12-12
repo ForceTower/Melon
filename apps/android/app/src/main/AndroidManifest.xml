@@ -38,16 +38,12 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/Theme.Melon">
         <!-- singleTop so a notification tap while the app is open lands in
-             onNewIntent instead of stacking a second MainActivity. -->
+             onNewIntent instead of stacking a second MelonActivity. -->
         <activity
-            android:name=".MainActivity"
+            android:name=".MelonActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:theme="@style/Theme.Melon.Splash">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -55,6 +51,35 @@
                 <data android:scheme="unes" />
             </intent-filter>
         </activity>
+
+        <!-- One launcher entry per app icon; `LauncherIconSwitcher` keeps exactly
+             one enabled. The default keeps the name `.MainActivity`, which the
+             activity itself had before, so home screens that pinned the app
+             keep their shortcut across the update. Never rename it. -->
+        <activity-alias
+            android:name=".MainActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:targetActivity=".MelonActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".launcher.NowShip"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_now_ship"
+            android:roundIcon="@mipmap/ic_launcher_now_ship_round"
+            android:targetActivity=".MelonActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -74,7 +99,8 @@
             </intent-filter>
         </service>
 
-        <!-- The watch app asks for a session of its own through the Wearable Data Layer.
+        <!-- The watch app asks for a session of its own through the Wearable Data Layer,
+             and reports the secret app icons it unlocked in a data item.
              Play services binds to it, so it is exported without a permission:
              WearableListenerService itself rejects any other caller. -->
         <service
@@ -87,6 +113,12 @@
                     android:host="*"
                     android:pathPrefix="/melon/companion-session"
                     android:scheme="wear" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
+                <data android:scheme="wear" />
+                <data android:host="*" />
+                <data android:pathPrefix="/melon/unlocks" />
             </intent-filter>
         </service>
 
@@ -129,7 +161,7 @@
              extra and `requireNotNull`s it.
 
              This widget has no lazy collections and its only action is
-             `actionStartActivity<MainActivity>()`, which Glance wires as a
+             `actionStartActivity<MelonActivity>()`, which Glance wires as a
              direct PendingIntent and never routes through the trampoline. So
              nothing here can ever produce an intent carrying that extra, and
              any launch of the activity — a task relaunched from Recents (its
