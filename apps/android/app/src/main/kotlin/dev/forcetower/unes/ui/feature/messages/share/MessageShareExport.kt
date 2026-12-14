@@ -61,9 +61,10 @@ internal fun shareImage(
     context: Context,
     bitmap: Bitmap,
     chooserTitle: String,
+    fileName: String = ShareFileName,
 ) {
     val directory = File(context.cacheDir, ShareDirectory).apply { mkdirs() }
-    val file = File(directory, ShareFileName)
+    val file = File(directory, fileName)
     file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
 
     val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)

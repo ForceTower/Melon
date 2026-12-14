@@ -19,6 +19,7 @@ data class MelonColors(
     val fixed: MelonFixedColors,
     val verdict: MelonVerdictColors,
     val vault: MelonVaultColors,
+    val retro: MelonRetroColors,
     val status: MelonStatusColors,
     val transit: MelonTransitColors,
 )
@@ -126,6 +127,21 @@ data class MelonVaultColors(
     val blobs: List<Color> get() = listOf(blobA, blobB, blobC)
 }
 
+// The Retrospectiva story is always dark. `onPaper` is the ink on its white
+// pill buttons; `rise`/`dip` tint a Score that went up or down.
+@Immutable
+data class MelonRetroColors(
+    val night: Color,
+    val veil: Color,
+    val bannerNight: Color,
+    val onNight: Color,
+    val onPaper: Color,
+    val rise: Color,
+    val riseText: Color,
+    val dip: Color,
+    val star: Color,
+)
+
 // The first ten slots mirror iOS `ColorFor` — keep the two in sync. The rest
 // sit outside the discipline rotation.
 @Immutable
@@ -185,6 +201,18 @@ private val MelonVaultDefaults = MelonVaultColors(
     blobA = VaultBlobA,
     blobB = VaultBlobB,
     blobC = VaultBlobC,
+)
+
+private val MelonRetroDefaults = MelonRetroColors(
+    night = RetroNight,
+    veil = RetroVeil,
+    bannerNight = RetroBannerNight,
+    onNight = RetroOnNight,
+    onPaper = RetroOnPaper,
+    rise = RetroRise,
+    riseText = RetroRiseText,
+    dip = RetroDip,
+    star = RetroStar,
 )
 
 private val MelonVerdictDefaults = MelonVerdictColors(
@@ -254,6 +282,7 @@ internal fun melonColorsLight() =
         fixed = MelonFixedDefaults,
         verdict = MelonVerdictDefaults,
         vault = MelonVaultDefaults,
+        retro = MelonRetroDefaults,
         status = MelonStatusColors(
             ok = StatusOkLight,
             warn = StatusWarnLight,
@@ -300,6 +329,7 @@ internal fun melonColorsDark() =
         fixed = MelonFixedDefaults,
         verdict = MelonVerdictDefaults,
         vault = MelonVaultDefaults,
+        retro = MelonRetroDefaults,
         status = MelonStatusColors(
             ok = StatusOkDark,
             warn = StatusWarnDark,

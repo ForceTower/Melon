@@ -56,6 +56,7 @@ internal enum class ShortcutKind {
     Paradoxo,
     Library,
     Materials,
+    Retrospective,
 }
 
 internal data class Shortcut(

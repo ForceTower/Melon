@@ -62,6 +62,7 @@ import dev.forcetower.unes.ui.feature.overview.components.SessionExpiredSheet
 import dev.forcetower.unes.ui.feature.overview.components.TodayTimeline
 import dev.forcetower.unes.ui.feature.overview.components.WatchAppCard
 import dev.forcetower.unes.ui.feature.overview.components.WatchAppSheet
+import dev.forcetower.unes.ui.feature.retrospective.RetrospectiveBanner
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -76,6 +77,7 @@ internal fun OverviewScreen(
     onOpenSchedule: () -> Unit = {},
     onOpenProfile: () -> Unit = {},
     onOpenCampusEvent: () -> Unit = {},
+    onOpenRetrospective: (semesterCode: String) -> Unit = {},
     onOpenCommute: (TransitDirection) -> Unit = {},
     onOpenCommuteSetup: () -> Unit = {},
 ) {
@@ -216,6 +218,10 @@ internal fun OverviewScreen(
             vm.trackCampusEventTap()
             onOpenCampusEvent()
         },
+        onOpenRetrospective = { code ->
+            vm.trackRetrospectiveTap()
+            onOpenRetrospective(code)
+        },
         commute = commute,
         watchApp = watchApp,
     )
@@ -233,6 +239,7 @@ internal fun OverviewContent(
     onOpenSchedule: () -> Unit = {},
     onOpenProfile: () -> Unit = {},
     onOpenCampusEvent: () -> Unit = {},
+    onOpenRetrospective: (semesterCode: String) -> Unit = {},
     // `separated` draws the hairline that splits it from the class above.
     // Null hides it (gate off, switch off, or tests).
     commute: (@Composable (separated: Boolean) -> Unit)? = null,
@@ -336,6 +343,18 @@ internal fun OverviewContent(
                     onOpen = {
                         onOpenCampusEvent()
                     },
+                    modifier = Modifier.scaleInOnAppear(delayMs = 60, fromScale = 0.97f),
+                )
+                Spacer(Modifier.height(22.dp))
+            }
+
+            val retrospectiveSemester = state.retrospectiveSemester
+            if (state.showsRetrospectiveBanner && retrospectiveSemester != null) {
+                RetrospectiveBanner(
+                    semesterLabel = formatSemesterCode(retrospectiveSemester),
+                    seen = state.isRetrospectiveSeen,
+                    onOpen = { onOpenRetrospective(retrospectiveSemester) },
+                    onDismiss = { onIntent(OverviewIntent.RetrospectiveBannerDismissed) },
                     modifier = Modifier.scaleInOnAppear(delayMs = 60, fromScale = 0.97f),
                 )
                 Spacer(Modifier.height(22.dp))

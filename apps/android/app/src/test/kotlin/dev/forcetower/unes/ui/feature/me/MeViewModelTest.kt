@@ -179,6 +179,7 @@ internal class MeViewModelTest {
         return MeViewModel(
             observeMeProfile = observeProfile,
             overallScore = overallScore,
+            observeRetrospectiveWindow = mockk(),
             featureFlags = featureFlags,
             fetchDocument = mockk<FetchAcademicDocumentUseCase>(),
             updateProfile = updateProfile,

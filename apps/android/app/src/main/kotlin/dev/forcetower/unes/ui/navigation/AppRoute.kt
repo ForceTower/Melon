@@ -16,4 +16,9 @@ internal sealed interface AppRoute : NavKey {
     ) : AppRoute
     @Serializable data object Connected : AppRoute
     @Serializable data object FolioRunner : AppRoute
+
+    // Above the connected shell so the story owns the whole screen, tab bar included.
+    @Serializable data class Retrospective(
+        val semesterCode: String,
+    ) : AppRoute
 }

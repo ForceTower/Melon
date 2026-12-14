@@ -69,6 +69,7 @@ import dev.forcetower.unes.ui.feature.me.documents.MeDocumentSheet
 internal fun MeScreen(
     onLoggedOut: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenRetrospective: (semesterCode: String) -> Unit = {},
     bottomInset: Dp = 0.dp,
 ) {
     val vm: MeViewModel = hiltViewModel()
@@ -136,6 +137,10 @@ internal fun MeScreen(
             ShortcutKind.Library -> {
                 vm.trackShortcutOpen("library")
                 connectedNavigator.navigate(ConnectedRoute.Library)
+            }
+            ShortcutKind.Retrospective -> state.retrospectiveSemester?.let { code ->
+                vm.trackShortcutOpen("retrospective")
+                onOpenRetrospective(code)
             }
         }
     }

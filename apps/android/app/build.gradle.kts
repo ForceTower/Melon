@@ -200,6 +200,7 @@ dependencies {
     implementation(project(":apps:android:features:notifications"))
     implementation(project(":apps:android:features:overview"))
     implementation(project(":apps:android:features:paradoxo"))
+    implementation(project(":apps:android:features:retrospective"))
     implementation(project(":apps:android:features:schedule"))
     implementation(project(":apps:android:features:settings"))
     implementation(project(":apps:android:features:sync"))

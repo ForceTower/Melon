@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Assistant
+import androidx.compose.material.icons.filled.AutoAwesomeMotion
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Copyright
@@ -120,11 +121,23 @@ internal object MeFixtures {
             tone = ShortcutTone.Green,
             icon = Icons.AutoMirrored.Filled.MenuBook,
         ),
+        Shortcut(
+            id = ShortcutKind.Retrospective,
+            labelRes = R.string.me_shortcut_retrospective_label,
+            hintRes = R.string.me_shortcut_retrospective_hint,
+            tone = ShortcutTone.Magenta,
+            icon = Icons.Filled.AutoAwesomeMotion,
+        ),
     )
 
-    fun gridShortcuts(gates: FeatureGates): List<Shortcut> =
+    // The Retrospectiva also needs an open window, not just its gate.
+    fun gridShortcuts(
+        gates: FeatureGates,
+        retrospectiveOpen: Boolean = false,
+    ): List<Shortcut> =
         gridLibrary.filter {
             when (it.id) {
+                ShortcutKind.Retrospective -> gates.retrospective && retrospectiveOpen
                 ShortcutKind.Commute -> gates.commute
                 ShortcutKind.Enrollment -> gates.enrollment
                 ShortcutKind.CourseProgress -> gates.courseProgress

@@ -21,6 +21,9 @@ object MelonMotion {
     val EmphasizedEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
     val PopEasing = CubicBezierEasing(0.2f, 0.9f, 0.3f, 1.2f)
 
+    // iOS `UNESMotion.ease(_:)` without overshoot: a fast start that glides to rest.
+    val GlideEasing = CubicBezierEasing(0.2f, 0.9f, 0.3f, 1f)
+
     // iOS `UINavigationController` push/pop keyframes.
     val NavPushEasing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
     const val NavPushDurationMillis: Int = 350

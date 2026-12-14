@@ -19,6 +19,7 @@ import dev.forcetower.melon.feature.overview.domain.usecase.ObserveTomorrowPrevi
 import dev.forcetower.melon.feature.overview.domain.usecase.ObserveUnreadMessagesTileUseCase
 import dev.forcetower.unes.remote.FeatureFlags
 import dev.forcetower.unes.remote.FeatureGates
+import dev.forcetower.unes.ui.feature.retrospective.RetrospectivePreferenceStore
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.just
@@ -40,6 +41,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -115,6 +117,9 @@ internal class OverviewViewModelTest {
         every { observeNextTestTile() } returns emptyFlow()
         val observeCampusEvent = mockk<ObserveCampusEventUseCase>()
         every { observeCampusEvent() } returns emptyFlow()
+        val retrospectivePreferences = mockk<RetrospectivePreferenceStore>()
+        every { retrospectivePreferences.seenSemester } returns flowOf(null)
+        every { retrospectivePreferences.dismissedSemester } returns flowOf(null)
         val featureFlags = mockk<FeatureFlags>()
         every { featureFlags.gates } returns MutableStateFlow(FeatureGates())
         val foregroundSignal = mockk<ForegroundSignal>()
@@ -136,6 +141,8 @@ internal class OverviewViewModelTest {
             observeNextTestTile = observeNextTestTile,
             observeCampusEvent = observeCampusEvent,
             refreshCampusEvent = mockk(),
+            observeRetrospectiveWindow = mockk(),
+            retrospectivePreferences = retrospectivePreferences,
             featureFlags = featureFlags,
             foregroundSignal = foregroundSignal,
             sessionStore = sessionStore,

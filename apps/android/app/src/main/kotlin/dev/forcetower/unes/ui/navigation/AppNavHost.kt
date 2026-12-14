@@ -18,6 +18,7 @@ import dev.forcetower.unes.ui.feature.onboarding.login.LoginScreen
 import dev.forcetower.unes.ui.feature.onboarding.ready.ReadyScreen
 import dev.forcetower.unes.ui.feature.onboarding.sync.SyncScreen
 import dev.forcetower.unes.ui.feature.onboarding.welcome.WelcomeScreen
+import dev.forcetower.unes.ui.feature.retrospective.RetrospectiveScreen
 import dev.forcetower.unes.ui.feature.splash.SplashScreen
 
 @Composable
@@ -38,10 +39,13 @@ internal fun AppNavHost() {
         if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
     }
 
-    // Splash/Welcome/Sync are always-dark.
+    // Splash/Welcome/Sync and the Retrospectiva are always-dark.
     val top = backStack.lastOrNull()
     SystemBarIconsEffect(
-        darkChrome = top is AppRoute.Splash || top is AppRoute.Welcome || top is AppRoute.Sync,
+        darkChrome = top is AppRoute.Splash ||
+            top is AppRoute.Welcome ||
+            top is AppRoute.Sync ||
+            top is AppRoute.Retrospective,
     )
 
     NavDisplay(
@@ -103,10 +107,14 @@ internal fun AppNavHost() {
                 ConnectedScreen(
                     onLoggedOut = { replace(AppRoute.Welcome) },
                     onOpenFolioRunner = { backStack.add(AppRoute.FolioRunner) },
+                    onOpenRetrospective = { code -> backStack.add(AppRoute.Retrospective(code)) },
                 )
             }
             entry<AppRoute.FolioRunner> {
                 FolioRunnerScreen(onClose = { goBack() })
+            }
+            entry<AppRoute.Retrospective> { route ->
+                RetrospectiveScreen(semesterCode = route.semesterCode, onClose = { goBack() })
             }
         },
     )

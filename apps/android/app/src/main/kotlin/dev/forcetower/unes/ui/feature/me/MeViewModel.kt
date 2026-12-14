@@ -16,8 +16,10 @@ import dev.forcetower.melon.feature.me.domain.model.MeProfile
 import dev.forcetower.melon.feature.me.domain.usecase.FetchAcademicDocumentUseCase
 import dev.forcetower.melon.feature.me.domain.usecase.ObserveMeProfileUseCase
 import dev.forcetower.melon.feature.me.domain.usecase.UpdateProfileUseCase
+import dev.forcetower.melon.feature.retrospective.domain.usecase.ObserveRetrospectiveWindowUseCase
 import dev.forcetower.melon.feature.sync.domain.usecase.SyncProfileUseCase
 import dev.forcetower.melon.feature.transit.domain.usecase.ClearCommutePlanUseCase
+import dev.forcetower.unes.BuildConfig
 import dev.forcetower.unes.commute.CommuteLiveUpdates
 import dev.forcetower.unes.firebase.PushRegistrar
 import dev.forcetower.unes.mvi.MviViewModel
@@ -34,8 +36,13 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import javax.inject.Inject
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 internal sealed interface MeIntent : UiIntent {
@@ -140,6 +147,8 @@ internal data class MeUiState(
     // pins an index and cycles.
     val scoreProgramIndex: Int? = null,
     val gates: FeatureGates = FeatureGates(),
+    // Null outside the Retrospectiva window (or with its gate off).
+    val retrospectiveSemester: String? = null,
     val documentSheet: DocumentSheetState? = null,
     val editProfile: ProfileEditState? = null,
     val profileToast: MeProfileToast? = null,
@@ -152,13 +161,15 @@ internal data class MeUiState(
 
     val shownProgram: ProgramScore?
         get() = scoreProgramIndex?.let { scoreRaw.programs.getOrNull(it) } ?: scoreRaw.current
-    val shortcuts: List<Shortcut> = MeFixtures.gridShortcuts(gates)
+    val shortcuts: List<Shortcut> = MeFixtures.gridShortcuts(gates, retrospectiveOpen = retrospectiveSemester != null)
 }
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 internal class MeViewModel @Inject constructor(
     observeMeProfile: ObserveMeProfileUseCase,
     overallScore: CalculateOverallScoreUseCase,
+    observeRetrospectiveWindow: ObserveRetrospectiveWindowUseCase,
     featureFlags: FeatureFlags,
     private val fetchDocument: FetchAcademicDocumentUseCase,
     private val updateProfile: UpdateProfileUseCase,
@@ -182,6 +193,20 @@ internal class MeViewModel @Inject constructor(
         }
         viewModelScope.launch {
             featureFlags.gates.collect { value -> setState { copy(gates = value) } }
+        }
+        // Debug builds reach the newest ended semester outside its window, so
+        // the story stays testable year-round.
+        viewModelScope.launch {
+            featureFlags.gates
+                .map { it.retrospective }
+                .distinctUntilChanged()
+                .flatMapLatest { enabled ->
+                    if (enabled) {
+                        observeRetrospectiveWindow(ignoreWindow = BuildConfig.DEBUG && !BuildConfig.SCENARIO)
+                    } else {
+                        flowOf(null)
+                    }
+                }.collect { code -> setState { copy(retrospectiveSemester = code) } }
         }
     }
 

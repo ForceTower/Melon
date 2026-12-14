@@ -107,6 +107,7 @@ internal fun ConnectedScreen(
     onLoggedOut: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenFolioRunner: () -> Unit = {},
+    onOpenRetrospective: (semesterCode: String) -> Unit = {},
 ) {
     val vm: ConnectedViewModel = hiltViewModel()
     // Fires on initial mount AND on every background → foreground transition.
@@ -246,6 +247,7 @@ internal fun ConnectedScreen(
                         onOpenSchedule = { navigator.selectTab(ConnectedTab.Schedule) },
                         onOpenProfile = { navigator.selectTab(ConnectedTab.Me) },
                         onOpenCampusEvent = { navigator.navigate(ConnectedRoute.CampusEvent) },
+                        onOpenRetrospective = onOpenRetrospective,
                         onOpenCommute = { direction ->
                             navigator.navigate(ConnectedRoute.Commute(direction.wire))
                         },
@@ -331,7 +333,11 @@ internal fun ConnectedScreen(
                     )
                 }
                 entry<ConnectedRoute.Me>(metadata = TabRootMetadata) {
-                    MeScreen(onLoggedOut = onLoggedOut, bottomInset = bottomInset)
+                    MeScreen(
+                        onLoggedOut = onLoggedOut,
+                        onOpenRetrospective = onOpenRetrospective,
+                        bottomInset = bottomInset,
+                    )
                 }
                 entry<ConnectedRoute.Settings> {
                     SettingsScreen(

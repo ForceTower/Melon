@@ -148,6 +148,16 @@ internal val VaultBlobA = Color(0xFF1F7A5E)
 internal val VaultBlobB = Color(0xFF2F9E6E)
 internal val VaultBlobC = Color(0xFF1B5C6E)
 
+internal val RetroNight = Color(0xFF0B0712)
+internal val RetroVeil = Color(0xFF06040C)
+internal val RetroBannerNight = Color(0xFF120C1C)
+internal val RetroOnNight = Color(0xFFFFFFFF)
+internal val RetroOnPaper = Color(0xFF140F1C)
+internal val RetroRise = Color(0xFF5CE07A)
+internal val RetroRiseText = Color(0xFF7BEE99)
+internal val RetroDip = Color(0xFFFFB27A)
+internal val RetroStar = Color(0xFFFFDFA0)
+
 // The plate mocks a phone lock screen so it stays near-dark in both themes.
 internal val PreviewPlateLight = Color(0xFF2A2233)
 internal val PreviewPlateDark = Color(0xFF181020)

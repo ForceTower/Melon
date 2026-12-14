@@ -47,6 +47,7 @@ internal enum class RemoteBoolKey(
     EVALUATION_REMINDERS("enable_evaluation_reminders"),
     COURSE_PROGRESS("enable_course_progress"),
     COMMUTE("enable_commute"),
+    RETROSPECTIVE("enable_retrospective"),
 
     IN_APP_REVIEW("enable_in_app_review"),
 }

@@ -12,6 +12,7 @@ object Screens {
     const val SYNC = "sync"
     const val READY = "ready"
     const val FOLIO_RUNNER = "folio_runner"
+    const val RETROSPECTIVE = "retrospective"
 
     const val OVERVIEW = "overview"
     const val DISCIPLINES = "disciplines"

@@ -746,6 +746,8 @@
     <string name="me_shortcut_paradoxo_hint">médias da universidade</string>
     <string name="me_shortcut_materials_label">Materiais</string>
     <string name="me_shortcut_materials_hint">Provas e resumos das disciplinas</string>
+    <string name="me_shortcut_retrospective_label">Retrospectiva</string>
+    <string name="me_shortcut_retrospective_hint">Seu semestre em números</string>
     <string name="me_shortcut_commute_label">Meu trajeto</string>
     <string name="me_shortcut_commute_hint">quando o seu passa</string>
     <string name="me_shortcut_beta">Beta</string>
@@ -2741,6 +2743,120 @@
     <string name="assistants_disconnect_cancel">Cancelar</string>
     <string name="assistants_disconnect_error">Não deu pra desconectar. Tenta de novo.</string>
     <string name="assistants_site_link">Ver mais no site</string>
+    <!-- endregion -->
+
+    <!-- region Retrospectiva (iOS `Features/Retrospective`) -->
+    <string name="retro_wordmark" translatable="false">unes</string>
+    <string name="retro_percent_format" translatable="false">%1$s%%</string>
+    <string name="retro_percent_unit" formatted="false" translatable="false">%</string>
+    <string name="retro_close_a11y">Fechar retrospectiva</string>
+    <string name="retro_share_a11y">Compartilhar</string>
+    <string name="retro_paused">Pausado</string>
+    <string name="retro_empty_title">Nada por aqui ainda</string>
+    <string name="retro_empty_subtitle">Este semestre ainda não está espelhado neste aparelho.</string>
+    <string name="retro_empty_close">Fechar</string>
+    <string name="retro_announce_lead">Chegou a hora de olhar pra trás.</string>
+    <string name="retro_announce_kicker">Sua Retrospectiva</string>
+    <string name="retro_announce_sub">%1$s, %2$s e uma porção de conquistas. Vem ver.</string>
+    <plurals name="retro_count_disciplines">
+        <item quantity="one">%d disciplina</item>
+        <item quantity="other">%d disciplinas</item>
+    </plurals>
+    <plurals name="retro_count_hours">
+        <item quantity="one">%d hora</item>
+        <item quantity="other">%d horas</item>
+    </plurals>
+    <string name="retro_announce_enter">Começar</string>
+    <string name="retro_announce_hint">Toque pra avançar · segure pra pausar</string>
+    <string name="retro_announce_skip">Pular</string>
+    <string name="retro_abertura_eyebrow">Retrospectiva do Semestre</string>
+    <string name="retro_abertura_subtitle">O seu semestre, revisitado.</string>
+    <string name="retro_abertura_disciplines">disciplinas</string>
+    <string name="retro_abertura_hours">horas de aula</string>
+    <string name="retro_notas_eyebrow">Suas notas</string>
+    <string name="retro_notas_lead">Sua média no semestre foi</string>
+    <string name="retro_notas_best_label">Sua maior nota</string>
+    <string name="retro_notas_best_in">em %1$s</string>
+    <string name="retro_freq_eyebrow">Presença &amp; consistência</string>
+    <string name="retro_freq_ring_label">de presença</string>
+    <plurals name="retro_freq_headline">
+        <item quantity="one">Você faltou só %d hora o semestre todo.</item>
+        <item quantity="other">Você faltou só %d horas o semestre todo.</item>
+    </plurals>
+    <string name="retro_freq_headline_zero">Você não perdeu nenhuma hora de aula.</string>
+    <string name="retro_freq_note_high">Você quase não perdeu aula.</string>
+    <string name="retro_freq_note_steady">Presença firme do começo ao fim do semestre.</string>
+    <string name="retro_freq_note_tough">Mesmo nos dias difíceis, você continuou aparecendo.</string>
+    <string name="retro_conquista_eyebrow">Sua maior virada</string>
+    <string name="retro_conquista_chip">Aprovada</string>
+    <string name="retro_conquista_chip_final">Aprovada na Final</string>
+    <string name="retro_conquista_grade_label">Nota final</string>
+    <string name="retro_conquista_line">A disciplina que mais te fez suar — e você fechou.</string>
+    <string name="retro_conquista_line_final">A matéria que mais tirou seu sono. Você foi pra Final e passou. Isso conta muito.</string>
+    <string name="retro_score_eyebrow">Seu Score acumulado</string>
+    <string name="retro_score_eyebrow_first">Seu Score</string>
+    <string name="retro_score_first_chip">Seu ponto de partida</string>
+    <string name="retro_score_delta_chip">%1$s neste semestre</string>
+    <string name="retro_score_first_footer">Começa aqui. O resto é história.</string>
+    <string name="retro_score_caption_first">Ainda não dá pra comparar — este é o primeiro. A partir de agora, cada semestre conta uma história.</string>
+    <string name="retro_score_caption_up">Subiu. Cada disciplina fechada empurrou esse número pra cima.</string>
+    <string name="retro_score_caption_down">O Score oscila, como todo semestre. O que importa é que você segue no jogo.</string>
+    <string name="retro_turma_eyebrow">Você e a turma</string>
+    <string name="retro_turma_lead">Sua melhor marca ficou acima de</string>
+    <string name="retro_turma_headline">da turma em %1$s</string>
+    <plurals name="retro_turma_caption">
+        <item quantity="one">Entre %d aluno com nota publicada.</item>
+        <item quantity="other">Entre %d alunos com nota publicada.</item>
+    </plurals>
+    <string name="retro_fecho_headline_first">Primeiro semestre no bolso.</string>
+    <string name="retro_fecho_headline_tough">%1$s foi pesado. Você chegou até aqui.</string>
+    <string name="retro_fecho_headline_down">%1$s teve seus perrengues.</string>
+    <string name="retro_fecho_headline_up">%1$s, foi lindo.</string>
+    <string name="retro_fecho_sub_first">Ficou pra trás — e foi só o começo.</string>
+    <string name="retro_fecho_sub_tough">%1$s te espera — com tudo que você aprendeu no caminho.</string>
+    <string name="retro_fecho_sub_down">Nem todo semestre é de subida — e tá tudo bem. %1$s te espera.</string>
+    <string name="retro_fecho_sub_up">Mais um semestre no bolso. Bora pro próximo.</string>
+    <string name="retro_fecho_recap_media">Média</string>
+    <string name="retro_fecho_recap_score">Score</string>
+    <string name="retro_fecho_recap_disciplines">Disciplinas</string>
+    <string name="retro_fecho_recap_presence">Presença</string>
+    <string name="retro_fecho_recap_first">1º</string>
+    <plurals name="retro_fecho_retakes">
+        <item quantity="one">%1$d pra refazer. %2$s é sua.</item>
+        <item quantity="other">%1$d pra refazer. %2$s é sua.</item>
+    </plurals>
+    <string name="retro_fecho_share_button">Compartilhar retrospectiva</string>
+    <string name="retro_share_title">Compartilhar</string>
+    <string name="retro_share_format">Formato Story · 9:16</string>
+    <string name="retro_share_action">Compartilhar imagem</string>
+    <string name="retro_story_tag">Retrospectiva</string>
+    <string name="retro_story_glance_kicker">Meu semestre em números</string>
+    <string name="retro_story_glance_unit">disc.</string>
+    <plurals name="retro_story_glance_sub">
+        <item quantity="one">%d hora de aula</item>
+        <item quantity="other">%d horas de aula</item>
+    </plurals>
+    <string name="retro_story_notas_kicker">Minha média no semestre</string>
+    <string name="retro_story_notas_sub">Maior nota %1$s · %2$s</string>
+    <string name="retro_story_freq_kicker">Presença no semestre</string>
+    <plurals name="retro_story_freq_sub">
+        <item quantity="one">Faltei só %d hora o semestre todo</item>
+        <item quantity="other">Faltei só %d horas o semestre todo</item>
+    </plurals>
+    <string name="retro_story_freq_sub_zero">Não perdi nenhuma hora de aula</string>
+    <string name="retro_story_conquista_kicker">Minha maior virada</string>
+    <string name="retro_story_conquista_sub">Aprovada · nota %1$s</string>
+    <string name="retro_story_conquista_sub_final">Aprovada na Final · nota %1$s</string>
+    <string name="retro_story_score_kicker">Meu Score</string>
+    <string name="retro_story_score_sub_first">Meu primeiro Score</string>
+    <string name="retro_story_turma_sub">acima da turma em %1$s</string>
+    <string name="retro_banner_eyebrow">Novidade · semestre encerrado</string>
+    <string name="retro_banner_title">Sua Retrospectiva chegou</string>
+    <string name="retro_banner_sub">Um resumo do seu %1$s, feito pra guardar e compartilhar.</string>
+    <string name="retro_banner_cta">Ver retrospectiva</string>
+    <string name="retro_banner_dismiss_a11y">Dispensar retrospectiva</string>
+    <string name="retro_banner_seen_title">Retrospectiva %1$s</string>
+    <string name="retro_banner_seen_sub">Você já viu · toque pra rever</string>
     <!-- endregion -->
 
 </resources>

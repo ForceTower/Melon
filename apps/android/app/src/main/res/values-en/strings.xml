@@ -702,6 +702,8 @@
     <string name="me_shortcut_paradoxo_hint">university averages</string>
     <string name="me_shortcut_materials_label">Materials</string>
     <string name="me_shortcut_materials_hint">Exams and summaries for your courses</string>
+    <string name="me_shortcut_retrospective_label">Rewind</string>
+    <string name="me_shortcut_retrospective_hint">Your semester in numbers</string>
     <string name="me_shortcut_commute_label">My commute</string>
     <string name="me_shortcut_commute_hint">when yours comes</string>
     <string name="me_shortcut_beta">Beta</string>
@@ -2641,6 +2643,117 @@
     <string name="assistants_disconnect_cancel">Cancel</string>
     <string name="assistants_disconnect_error">Couldn\'t disconnect. Try again.</string>
     <string name="assistants_site_link">See more on the site</string>
+    <!-- endregion -->
+
+    <!-- region Retrospectiva -->
+    <string name="retro_close_a11y">Close rewind</string>
+    <string name="retro_share_a11y">Share</string>
+    <string name="retro_paused">Paused</string>
+    <string name="retro_empty_title">Nothing here yet</string>
+    <string name="retro_empty_subtitle">This semester isn\'t mirrored on this device yet.</string>
+    <string name="retro_empty_close">Close</string>
+    <string name="retro_announce_lead">Time to look back.</string>
+    <string name="retro_announce_kicker">Your Rewind</string>
+    <string name="retro_announce_sub">%1$s, %2$s and a pile of wins. Come see.</string>
+    <plurals name="retro_count_disciplines">
+        <item quantity="one">%d course</item>
+        <item quantity="other">%d courses</item>
+    </plurals>
+    <plurals name="retro_count_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <string name="retro_announce_enter">Start</string>
+    <string name="retro_announce_hint">Tap to advance · hold to pause</string>
+    <string name="retro_announce_skip">Skip</string>
+    <string name="retro_abertura_eyebrow">Semester Rewind</string>
+    <string name="retro_abertura_subtitle">Your semester, revisited.</string>
+    <string name="retro_abertura_disciplines">courses</string>
+    <string name="retro_abertura_hours">class hours</string>
+    <string name="retro_notas_eyebrow">Your grades</string>
+    <string name="retro_notas_lead">Your semester average was</string>
+    <string name="retro_notas_best_label">Your best grade</string>
+    <string name="retro_notas_best_in">in %1$s</string>
+    <string name="retro_freq_eyebrow">Presence &amp; consistency</string>
+    <string name="retro_freq_ring_label">attendance</string>
+    <plurals name="retro_freq_headline">
+        <item quantity="one">You missed just %d hour all semester.</item>
+        <item quantity="other">You missed just %d hours all semester.</item>
+    </plurals>
+    <string name="retro_freq_headline_zero">You didn\'t miss a single class hour.</string>
+    <string name="retro_freq_note_high">You barely missed a class.</string>
+    <string name="retro_freq_note_steady">Steady presence from the first week to the last.</string>
+    <string name="retro_freq_note_tough">Even on the hard days, you kept showing up.</string>
+    <string name="retro_conquista_eyebrow">Your biggest comeback</string>
+    <string name="retro_conquista_chip">Passed</string>
+    <string name="retro_conquista_chip_final">Passed in the Final</string>
+    <string name="retro_conquista_grade_label">Final grade</string>
+    <string name="retro_conquista_line">The course that made you sweat the most — and you closed it.</string>
+    <string name="retro_conquista_line_final">The course that cost you the most sleep. You went to the Final and passed. That counts for a lot.</string>
+    <string name="retro_score_eyebrow">Your cumulative Score</string>
+    <string name="retro_score_eyebrow_first">Your Score</string>
+    <string name="retro_score_first_chip">Your starting point</string>
+    <string name="retro_score_delta_chip">%1$s this semester</string>
+    <string name="retro_score_first_footer">It starts here. The rest is history.</string>
+    <string name="retro_score_caption_first">Nothing to compare yet — this is the first one. From now on, every semester tells a story.</string>
+    <string name="retro_score_caption_up">It went up. Every course you closed pushed this number higher.</string>
+    <string name="retro_score_caption_down">The Score swings, like every semester does. What matters is you\'re still in the game.</string>
+    <string name="retro_turma_eyebrow">You and the class</string>
+    <string name="retro_turma_lead">Your best mark landed above</string>
+    <string name="retro_turma_headline">of the class in %1$s</string>
+    <plurals name="retro_turma_caption">
+        <item quantity="one">Among %d student with a published grade.</item>
+        <item quantity="other">Among %d students with published grades.</item>
+    </plurals>
+    <string name="retro_fecho_headline_first">First semester in the bag.</string>
+    <string name="retro_fecho_headline_tough">%1$s was heavy. You made it here.</string>
+    <string name="retro_fecho_headline_down">%1$s had its rough patches.</string>
+    <string name="retro_fecho_headline_up">%1$s, what a ride.</string>
+    <string name="retro_fecho_sub_first">It\'s behind you — and it was only the beginning.</string>
+    <string name="retro_fecho_sub_tough">%1$s is waiting — with everything you learned along the way.</string>
+    <string name="retro_fecho_sub_down">Not every semester climbs — and that\'s okay. %1$s is waiting.</string>
+    <string name="retro_fecho_sub_up">Another semester in the bag. On to the next.</string>
+    <string name="retro_fecho_recap_media">Average</string>
+    <string name="retro_fecho_recap_score">Score</string>
+    <string name="retro_fecho_recap_disciplines">Courses</string>
+    <string name="retro_fecho_recap_presence">Presence</string>
+    <string name="retro_fecho_recap_first">1st</string>
+    <plurals name="retro_fecho_retakes">
+        <item quantity="one">%1$d to retake. %2$s is yours.</item>
+        <item quantity="other">%1$d to retake. %2$s is yours.</item>
+    </plurals>
+    <string name="retro_fecho_share_button">Share rewind</string>
+    <string name="retro_share_title">Share</string>
+    <string name="retro_share_format">Story format · 9:16</string>
+    <string name="retro_share_action">Share image</string>
+    <string name="retro_story_tag">Rewind</string>
+    <string name="retro_story_glance_kicker">My semester in numbers</string>
+    <string name="retro_story_glance_unit">courses</string>
+    <plurals name="retro_story_glance_sub">
+        <item quantity="one">%d class hour</item>
+        <item quantity="other">%d class hours</item>
+    </plurals>
+    <string name="retro_story_notas_kicker">My semester average</string>
+    <string name="retro_story_notas_sub">Best grade %1$s · %2$s</string>
+    <string name="retro_story_freq_kicker">Semester attendance</string>
+    <plurals name="retro_story_freq_sub">
+        <item quantity="one">Missed just %d hour all semester</item>
+        <item quantity="other">Missed just %d hours all semester</item>
+    </plurals>
+    <string name="retro_story_freq_sub_zero">Didn\'t miss a single class hour</string>
+    <string name="retro_story_conquista_kicker">My biggest comeback</string>
+    <string name="retro_story_conquista_sub">Passed · grade %1$s</string>
+    <string name="retro_story_conquista_sub_final">Passed in the Final · grade %1$s</string>
+    <string name="retro_story_score_kicker">My Score</string>
+    <string name="retro_story_score_sub_first">My first Score</string>
+    <string name="retro_story_turma_sub">above the class in %1$s</string>
+    <string name="retro_banner_eyebrow">New · semester closed</string>
+    <string name="retro_banner_title">Your Rewind is here</string>
+    <string name="retro_banner_sub">A recap of your %1$s, made to keep and share.</string>
+    <string name="retro_banner_cta">See your rewind</string>
+    <string name="retro_banner_dismiss_a11y">Dismiss rewind</string>
+    <string name="retro_banner_seen_title">Rewind %1$s</string>
+    <string name="retro_banner_seen_sub">Already seen · tap to rewatch</string>
     <!-- endregion -->
 
 </resources>

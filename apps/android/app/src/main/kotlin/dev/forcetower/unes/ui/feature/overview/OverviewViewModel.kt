@@ -30,6 +30,7 @@ import dev.forcetower.melon.feature.overview.domain.usecase.ObserveOverviewHeade
 import dev.forcetower.melon.feature.overview.domain.usecase.ObserveTodayTimelineUseCase
 import dev.forcetower.melon.feature.overview.domain.usecase.ObserveTomorrowPreviewUseCase
 import dev.forcetower.melon.feature.overview.domain.usecase.ObserveUnreadMessagesTileUseCase
+import dev.forcetower.melon.feature.retrospective.domain.usecase.ObserveRetrospectiveWindowUseCase
 import dev.forcetower.melon.feature.sync.domain.usecase.RefreshSessionUseCase
 import dev.forcetower.unes.R
 import dev.forcetower.unes.mvi.MviViewModel
@@ -37,6 +38,7 @@ import dev.forcetower.unes.mvi.UiEffect
 import dev.forcetower.unes.mvi.UiIntent
 import dev.forcetower.unes.mvi.UiState
 import dev.forcetower.unes.remote.FeatureFlags
+import dev.forcetower.unes.ui.feature.retrospective.RetrospectivePreferenceStore
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -46,9 +48,12 @@ import javax.inject.Inject
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Instant
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -70,6 +75,10 @@ internal data class OverviewUiState(
     val nextTestTileRaw: KmpOverviewNextTestTile? = null,
     val campusEventRaw: CampusEvent? = null,
     val campusEventEnabled: Boolean = false,
+    // Null with the gate off, outside the window, or while grades are still landing.
+    val retrospectiveSemester: String? = null,
+    val retrospectiveSeenSemester: String? = null,
+    val retrospectiveDismissedSemester: String? = null,
     /** Set once the refresh token is spent — nothing syncs until a new login. */
     val sessionInvalid: Boolean = false,
     /** Set when the server reports the stored portal password stopped working. */
@@ -87,6 +96,17 @@ internal data class OverviewUiState(
 ) : UiState {
     val campusEvent: CampusEvent?
         get() = campusEventRaw.takeIf { campusEventEnabled }
+
+    val isRetrospectiveSeen: Boolean
+        get() = retrospectiveSemester != null && retrospectiveSemester == retrospectiveSeenSemester
+
+    // The celebratory banner can be dismissed until the story is seen; the
+    // slim "rewatch" row stays for the whole window.
+    val showsRetrospectiveBanner: Boolean
+        get() {
+            val semester = retrospectiveSemester ?: return false
+            return isRetrospectiveSeen || retrospectiveDismissedSemester != semester
+        }
 
     val firstName: String?
         get() = userName?.trim()?.substringBefore(' ')?.takeIf { it.isNotBlank() }
@@ -138,6 +158,7 @@ internal sealed interface OverviewIntent : UiIntent {
     data object InterceptionTapped : OverviewIntent
     data object InterceptionRetryTapped : OverviewIntent
     data object InterceptionDismissed : OverviewIntent
+    data object RetrospectiveBannerDismissed : OverviewIntent
 }
 
 internal sealed interface OverviewEffect : UiEffect {
@@ -147,6 +168,7 @@ internal sealed interface OverviewEffect : UiEffect {
     data object ShowInterception : OverviewEffect
 }
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 internal class OverviewViewModel @Inject constructor(
     private val appClock: AppClock,
@@ -159,6 +181,8 @@ internal class OverviewViewModel @Inject constructor(
     observeNextTestTile: ObserveNextTestTileUseCase,
     observeCampusEvent: ObserveCampusEventUseCase,
     refreshCampusEvent: RefreshCampusEventUseCase,
+    observeRetrospectiveWindow: ObserveRetrospectiveWindowUseCase,
+    private val retrospectivePreferences: RetrospectivePreferenceStore,
     featureFlags: FeatureFlags,
     foregroundSignal: ForegroundSignal,
     sessionStore: SessionStore,
@@ -216,6 +240,23 @@ internal class OverviewViewModel @Inject constructor(
                     setState { copy(campusEventEnabled = enabled) }
                     if (enabled) refreshCampusEvent()
                 }
+        }
+        viewModelScope.launch {
+            featureFlags.gates
+                .map { it.retrospective }
+                .distinctUntilChanged()
+                .flatMapLatest { enabled -> if (enabled) observeRetrospectiveWindow() else flowOf(null) }
+                .collect { code -> setState { copy(retrospectiveSemester = code) } }
+        }
+        viewModelScope.launch {
+            retrospectivePreferences.seenSemester.collect { code ->
+                setState { copy(retrospectiveSeenSemester = code) }
+            }
+        }
+        viewModelScope.launch {
+            retrospectivePreferences.dismissedSemester.collect { code ->
+                setState { copy(retrospectiveDismissedSemester = code) }
+            }
         }
         // Re-fetch on background → foreground so mid-event edits land without
         // a pull; the result flows in through the observe stream above.
@@ -277,6 +318,10 @@ internal class OverviewViewModel @Inject constructor(
             }
             OverviewIntent.InterceptionRetryTapped -> retryAfterInterception()
             OverviewIntent.InterceptionDismissed -> setState { copy(interceptionStillBlocked = false) }
+            OverviewIntent.RetrospectiveBannerDismissed -> {
+                val code = currentState.retrospectiveSemester ?: return
+                viewModelScope.launch { retrospectivePreferences.markDismissed(code) }
+            }
         }
     }
 
@@ -334,6 +379,10 @@ internal class OverviewViewModel @Inject constructor(
 
     fun trackCampusEventTap() {
         analytics.selectContent(contentType = ContentTypes.HUB, itemId = "campus_event")
+    }
+
+    fun trackRetrospectiveTap() {
+        analytics.selectContent(contentType = ContentTypes.HUB, itemId = "retrospective")
     }
 
     private companion object {

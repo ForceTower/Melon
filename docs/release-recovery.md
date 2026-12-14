@@ -60,8 +60,8 @@ calling the mitigation successful.
 The current shared feature keys are `enable_enrollment`,
 `enable_enrollment_certificate`, `enable_academic_history`, `enable_paradoxo`,
 `enable_materials`, `enable_library`, `enable_campus_event`,
-`enable_evaluation_reminders` and `enable_course_progress`. Native iOS also has
-`enable_retrospective`; Android has `enable_in_app_review` and the string allowlist
+`enable_evaluation_reminders`, `enable_course_progress` and `enable_retrospective`.
+Android also has `enable_in_app_review` and the string allowlist
 `in_app_review_triggers`. These keys already exist; this runbook adds none.
 Document captcha keys configure the portal interaction and are not general
 feature kill switches.
