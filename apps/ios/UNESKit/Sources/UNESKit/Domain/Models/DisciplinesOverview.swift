@@ -116,9 +116,11 @@ extension DisciplineSummary {
     }
 
     var passed: Bool? {
-        if let approved { return approved }
-        guard let finalGrade else { return nil }
-        return wentToFinals ? finalGrade >= 5 : finalGrade >= 7
+        switch status {
+        case .approved: true
+        case .failed: false
+        case .finals, .lowGrade, .noGrades, .ongoing: nil
+        }
     }
 
     var needsAttention: Bool {

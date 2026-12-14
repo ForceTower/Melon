@@ -179,6 +179,21 @@ struct DisciplinesMappingTests {
     }
 
     @Test
+    func historyLeavesAFinalsPendingDisciplineUndecided() {
+        var summary = DisciplineSummary(id: "d", code: "X", name: "X", hours: 60, missedHours: 0)
+
+        // While the Prova Final is ungraded, upstream's finalGrade is still the
+        // pre-final mean — a 5.1 there is not a pass.
+        summary.finalGrade = 5.1
+        summary.wentToFinals = true
+        #expect(summary.passed == nil)
+        #expect(SemesterDisciplines(id: "s", code: "20262", disciplines: [summary]).approvedCount == 0)
+
+        summary.approved = true
+        #expect(summary.passed == true)
+    }
+
+    @Test
     func allowedAbsencesFloorTheQuarterRule() {
         // 25% of 30h is 7.5h — missing 8 already drops attendance below 75%,
         // so the allowance floors, never rounds up.
