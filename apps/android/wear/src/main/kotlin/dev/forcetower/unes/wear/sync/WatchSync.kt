@@ -40,7 +40,7 @@ internal class WatchSync @Inject constructor(
 
     // Account changes and fetches touch the same session and mirror, so they run one at a time.
     private val jobs = Mutex()
-    private var lastSessionRequest: Instant? = null
+    private var lastRefusal: Refusal? = null
 
     val refreshing: StateFlow<Boolean>
         field = MutableStateFlow(false)
@@ -112,37 +112,40 @@ internal class WatchSync @Inject constructor(
                 log.i { "session cleared: phone signed out" }
                 false
             }
-            Step.Request -> requestSession()
+            Step.Request -> requestSession(phone)
             Step.ClearAndRequest -> {
                 clear()
                 log.i { "session cleared: phone account changed" }
-                requestSession()
+                requestSession(phone)
             }
         }
     }
 
-    private suspend fun requestSession(): Boolean {
+    private suspend fun requestSession(phone: PhoneAccount): Boolean {
         val now = clock.now()
-        // Minting is a server round trip the backend rate limits, and account changes arrive in bursts.
-        if (lastSessionRequest?.let { now - it < sessionRequestCooldown } == true) return false
+        // Minting is a server round trip the backend rate limits, so an answer without a session waits
+        // out the cooldown. A phone whose account changed since is asked at once: it may have just signed in.
+        if (lastRefusal?.let { it.phone == phone && now - it.at < sessionRequestCooldown } == true) return false
         val session = when (val reply = phoneLink.requestSession(machineIdSource.getMachineId())) {
             SessionReply.Unreachable -> return false
             SessionReply.Refused -> {
-                lastSessionRequest = now
+                lastRefusal = Refusal(phone, now)
                 log.i { "session request refused by the phone" }
                 return false
             }
             is SessionReply.Minted -> reply.session
         }
-        lastSessionRequest = now
         // Minted for an account the phone has since signed out of.
-        val phone = phoneLink.account()
-        if (phone == PhoneAccount.SignedOut || (phone is PhoneAccount.SignedIn && phone.userId != session.user.id)) {
+        val current = phoneLink.account()
+        if (current == PhoneAccount.SignedOut ||
+            (current is PhoneAccount.SignedIn && current.userId != session.user.id)
+        ) {
+            lastRefusal = Refusal(phone, now)
             log.w { "session dropped: phone account changed" }
             return false
         }
         save(session)
-        lastSessionRequest = null
+        lastRefusal = null
         return true
     }
 
@@ -163,6 +166,11 @@ internal class WatchSync @Inject constructor(
     }
 
     private suspend fun storedUser(): User? = (sessionStore.currentAuthState() as? AuthState.Authenticated)?.user
+
+    private data class Refusal(
+        val phone: PhoneAccount,
+        val at: Instant,
+    )
 
     private companion object {
         val sessionRequestCooldown = 5.minutes

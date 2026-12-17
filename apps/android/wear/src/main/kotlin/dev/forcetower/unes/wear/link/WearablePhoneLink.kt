@@ -76,9 +76,23 @@ internal class WearablePhoneLink @Inject constructor(
 
     override suspend fun openOnPhone(deeplink: String): Boolean {
         val nodeId = phoneNodeId() ?: return false
+        return startOnPhone(deeplink, nodeId)
+    }
+
+    override suspend fun openAppOnPhone(): Boolean {
+        val nodeId = phoneNodeId() ?: return false
+        // A phone without UNES can't take the deeplink; its Play Store page can.
+        return startOnPhone(HOME_DEEPLINK, nodeId) ||
+            startOnPhone("market://details?id=${context.packageName}", nodeId)
+    }
+
+    private suspend fun startOnPhone(
+        uri: String,
+        nodeId: String,
+    ): Boolean {
         val intent = Intent(Intent.ACTION_VIEW)
             .addCategory(Intent.CATEGORY_BROWSABLE)
-            .setData(deeplink.toUri())
+            .setData(uri.toUri())
         val future = RemoteActivityHelper(context).startRemoteActivity(intent, nodeId)
         return suspendCancellableCoroutine { continuation ->
             future.addListener(
@@ -115,14 +129,20 @@ internal class WearablePhoneLink @Inject constructor(
 
     private suspend fun phoneNodeId(): String? =
         try {
-            Wearable.getCapabilityClient(context)
+            val withApp = Wearable.getCapabilityClient(context)
                 .getCapability(CompanionLink.PHONE_CAPABILITY, CapabilityClient.FILTER_REACHABLE)
                 .await()
                 .nodes
-                .let { nodes -> nodes.firstOrNull { it.isNearby } ?: nodes.firstOrNull() }
-                ?.id
+            // The paired phone stands in when none declares the capability: it may not have UNES
+            // yet, or run a build whose release shrinking dropped the capability.
+            val nodes = withApp.ifEmpty { Wearable.getNodeClient(context).connectedNodes.await() }
+            (nodes.firstOrNull { it.isNearby } ?: nodes.firstOrNull())?.id
         } catch (e: ApiException) {
             log.w(e) { "phone lookup failed status=${e.statusCode}" }
             null
         }
+
+    private companion object {
+        const val HOME_DEEPLINK = "unes://home"
+    }
 }

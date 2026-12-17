@@ -13,3 +13,5 @@ java scripts/CompareScreenshots.java --self-test
     :apps:android:benchmark:assembleBenchmark \
     :apps:android:benchmark:assembleProfile \
     testDebugUnitTest lintDebug --stacktrace --profile "$@"
+
+bun run scripts/check-wear-capabilities.ts

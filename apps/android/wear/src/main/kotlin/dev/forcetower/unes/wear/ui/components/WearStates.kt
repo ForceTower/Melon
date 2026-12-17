@@ -2,6 +2,7 @@ package dev.forcetower.unes.wear.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -33,36 +34,54 @@ internal fun NoticeScreen(
     body: String,
     title: String? = null,
     icon: ImageVector? = null,
+    edgeButton: (@Composable BoxScope.() -> Unit)? = null,
 ) {
-    ScreenScaffold {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            if (icon != null) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    modifier = Modifier.padding(bottom = 8.dp).size(26.dp),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-            }
-            if (title != null) {
-                Text(
-                    text = title,
-                    modifier = Modifier.padding(bottom = 4.dp),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    textAlign = TextAlign.Center,
-                )
-            }
+    if (edgeButton == null) {
+        ScreenScaffold {
+            Notice(body, title, icon, Modifier.fillMaxSize().padding(horizontal = 24.dp))
+        }
+    } else {
+        // A list, so a long body scrolls clear of the button on a small screen.
+        WearListScreen(edgeButton = edgeButton) {
+            item(key = "notice") { Notice(body, title, icon, Modifier.padding(horizontal = 12.dp)) }
+        }
+    }
+}
+
+@Composable
+private fun Notice(
+    body: String,
+    title: String?,
+    icon: ImageVector?,
+    modifier: Modifier,
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier.padding(bottom = 8.dp).size(26.dp),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+        if (title != null) {
             Text(
-                text = body,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.melon.muted,
+                text = title,
+                modifier = Modifier.padding(bottom = 4.dp),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
             )
         }
+        Text(
+            text = body,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.melon.muted,
+            textAlign = TextAlign.Center,
+        )
     }
 }

@@ -128,6 +128,24 @@ internal class WatchSyncTest {
         }
 
     @Test
+    fun `a phone that signs in right after refusing is asked again at once`() =
+        runTest {
+            val sync = watchSync()
+
+            // The watch app opened before anyone signed in on the phone.
+            phone.reply = SessionReply.Refused
+            sync.syncIfStale()
+
+            phone.account = PhoneAccount.SignedIn("user-1")
+            phone.reply = SessionReply.Minted(session("user-1"))
+            sync.syncIfStale()
+
+            assertEquals(2, phone.sessionRequests.size)
+            assertEquals("user-1", sessionStore.user?.id)
+            coVerify(exactly = 1) { refreshMirror() }
+        }
+
+    @Test
     fun `the mirror is fetched again only once it has gone stale`() =
         runTest {
             sessionStore.signIn("user-1")
@@ -276,6 +294,8 @@ private class FakePhoneLink : PhoneLink {
     }
 
     override suspend fun openOnPhone(deeplink: String): Boolean = false
+
+    override suspend fun openAppOnPhone(): Boolean = false
 
     override suspend fun publishUnlocks(unlocks: CompanionUnlocks): Boolean = false
 }

@@ -25,6 +25,7 @@
     <!-- region Signed out and first sync -->
     <string name="signed_out_title">Sign in on your phone</string>
     <string name="signed_out_body">Open UNES on your phone and sign in to see your classes here.</string>
+    <string name="signed_out_open_phone">Open on phone</string>
     <string name="empty_mirror_title">Nothing here yet</string>
     <string name="empty_mirror_body">Keep your phone nearby so the watch can fetch your classes.</string>
     <!-- endregion -->

@@ -84,6 +84,7 @@ internal class WearScreensTest {
                 onOpenMessages = {},
                 onOpenWeek = { openedWeek = true },
                 onOpenImpact = { openedImpact = true },
+                onOpenAppOnPhone = {},
             )
         }
 
@@ -157,6 +158,7 @@ internal class WearScreensTest {
 
     @Test
     fun todayAsksForThePhoneWhileSignedOut() {
+        var openedPhone = false
         show {
             TodayContent(
                 state = TodayUiState(signedIn = false),
@@ -164,11 +166,14 @@ internal class WearScreensTest {
                 onOpenMessages = {},
                 onOpenWeek = {},
                 onOpenImpact = {},
+                onOpenAppOnPhone = { openedPhone = true },
             )
         }
 
         compose.onNodeWithText(string(R.string.signed_out_title)).assertIsDisplayed()
         capture("today-signed-out")
+        compose.onNodeWithText(string(R.string.signed_out_open_phone)).performClick()
+        assertEquals(true, openedPhone)
     }
 
     @Test

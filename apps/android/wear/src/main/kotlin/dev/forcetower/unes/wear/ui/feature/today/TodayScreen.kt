@@ -17,6 +17,9 @@ import androidx.compose.material.icons.rounded.ChatBubble
 import androidx.compose.material.icons.rounded.Smartphone
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
@@ -44,6 +47,7 @@ import dev.forcetower.melon.feature.overview.domain.model.OverviewActiveSemester
 import dev.forcetower.melon.feature.overview.domain.model.OverviewClassState
 import dev.forcetower.melon.feature.overview.domain.model.OverviewNowClass
 import dev.forcetower.melon.feature.overview.domain.model.OverviewTodayItem
+import dev.forcetower.unes.mvi.collectAsEffect
 import dev.forcetower.unes.wear.R
 import dev.forcetower.unes.wear.theme.WearTheme
 import dev.forcetower.unes.wear.theme.melon
@@ -53,6 +57,8 @@ import dev.forcetower.unes.wear.ui.components.Eyebrow
 import dev.forcetower.unes.wear.ui.components.IconDisc
 import dev.forcetower.unes.wear.ui.components.LoadingScreen
 import dev.forcetower.unes.wear.ui.components.NoticeScreen
+import dev.forcetower.unes.wear.ui.components.PhoneHandoff
+import dev.forcetower.unes.wear.ui.components.PhoneHandoffDialog
 import dev.forcetower.unes.wear.ui.components.RowLabels
 import dev.forcetower.unes.wear.ui.components.ScreenHeader
 import dev.forcetower.unes.wear.ui.components.SectionHeader
@@ -74,13 +80,21 @@ internal fun TodayScreen(
 ) {
     val viewModel: TodayViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var handoff by remember { mutableStateOf<PhoneHandoff?>(null) }
+    viewModel.effects.collectAsEffect { effect ->
+        when (effect) {
+            is TodayEffect.PhoneHandoffDone -> handoff = effect.handoff
+        }
+    }
     TodayContent(
         state = state,
         onOpenDiscipline = onOpenDiscipline,
         onOpenMessages = onOpenMessages,
         onOpenWeek = onOpenWeek,
         onOpenImpact = onOpenImpact,
+        onOpenAppOnPhone = { viewModel.onIntent(TodayIntent.OpenAppOnPhone) },
     )
+    PhoneHandoffDialog(handoff = handoff, onDismiss = { handoff = null })
 }
 
 @Composable
@@ -90,9 +104,10 @@ internal fun TodayContent(
     onOpenMessages: () -> Unit,
     onOpenWeek: () -> Unit,
     onOpenImpact: () -> Unit,
+    onOpenAppOnPhone: () -> Unit,
 ) {
     when {
-        state.signedIn == false -> SignedOut()
+        state.signedIn == false -> SignedOut(onOpenAppOnPhone)
         state.signedIn == null || !state.semesterLoaded -> LoadingScreen()
         // The first fetch after the phone hands over a session.
         state.semester == null -> if (state.refreshing) LoadingScreen() else EmptyMirror()
@@ -305,11 +320,14 @@ private fun remainingLabel(minutes: Int): String =
     }
 
 @Composable
-private fun SignedOut() {
+private fun SignedOut(onOpenAppOnPhone: () -> Unit) {
     NoticeScreen(
         title = stringResource(R.string.signed_out_title),
         body = stringResource(R.string.signed_out_body),
         icon = Icons.Rounded.Smartphone,
+        edgeButton = {
+            EdgeButton(onClick = onOpenAppOnPhone) { Text(stringResource(R.string.signed_out_open_phone)) }
+        },
     )
 }
 
@@ -363,6 +381,7 @@ private fun TodayPreview() {
             onOpenMessages = {},
             onOpenWeek = {},
             onOpenImpact = {},
+            onOpenAppOnPhone = {},
         )
     }
 }
@@ -377,6 +396,7 @@ private fun TodaySignedOutPreview() {
             onOpenMessages = {},
             onOpenWeek = {},
             onOpenImpact = {},
+            onOpenAppOnPhone = {},
         )
     }
 }

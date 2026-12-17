@@ -54,10 +54,11 @@ projected onto the watch's smaller destination set:
 
 The Wear OS app consumes no deeplinks: notifications bridged from the phone open
 on the phone, and its tiles and complications open its own screens through
-`WearLaunch` intent extras. It composes two for "No celular", which opens the phone
+`WearLaunch` intent extras. It composes three for the buttons that open the phone
 app through `RemoteActivityHelper`:
 
 | Watch screen | URI sent to the phone |
 | --- | --- |
-| Mensagem | `unes://messages/{messageId}` |
-| Disciplina | `unes://classes` (there is no URI for one discipline) |
+| Mensagem ("No celular") | `unes://messages/{messageId}` |
+| Disciplina ("No celular") | `unes://classes` (there is no URI for one discipline) |
+| Hoje, signed out ("Abrir no celular") | `unes://home`; the app's Play Store page when the phone doesn't have UNES |

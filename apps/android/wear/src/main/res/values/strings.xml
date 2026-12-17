@@ -32,6 +32,7 @@
     <!-- region Signed out and first sync -->
     <string name="signed_out_title">Entre pelo celular</string>
     <string name="signed_out_body">Abra o UNES no celular e entre na sua conta para ver suas aulas aqui.</string>
+    <string name="signed_out_open_phone">Abrir no celular</string>
     <string name="empty_mirror_title">Ainda sem dados</string>
     <string name="empty_mirror_body">Mantenha o celular por perto para o relógio buscar suas aulas.</string>
     <!-- endregion -->

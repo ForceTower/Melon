@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Play services reads the array by name; nothing in the app references it. -->
-<resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@array/android_wear_capabilities">
+<!-- Kept through release shrinking by raw/wear_capabilities_keep.xml. -->
+<resources>
     <!-- The phone app tells a watch with UNES installed by this capability (`CompanionLink.WATCH_CAPABILITY`). -->
     <string-array name="android_wear_capabilities" translatable="false">
         <item>melon_watch</item>

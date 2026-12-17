@@ -141,10 +141,22 @@ the `melon_phone` capability. The watch asks with a request to
 same round trip with `{ "session" }`: the login response, or null when it is signed
 out or the mint failed. Nothing queues the token, so it only ever reaches the watch
 that asked. The watch asks when it has no session, when its session belongs to
-another user, or when its refresh has failed for good; it waits five minutes after
-an answer without a session. It drops a session minted for an account the phone has
-since left, and signs out, wiping its mirror, once the account item carries no
-`userId` or names another user.
+another user, or when its refresh has failed for good. After an answer without a
+session it waits five minutes, unless the phone's account changes in the meantime: a
+watch opened before the phone signs in is asked again as soon as it does. It drops a
+session minted for an account the phone has since left, and signs out, wiping its
+mirror, once the account item carries no `userId` or names another user. When no
+node declares `melon_phone`, the watch addresses its paired phone directly, so a
+phone build without the capability still answers.
+
+Each app's capability is the `android_wear_capabilities` string array, which Play
+services reads by name. Release resource shrinking would drop it, so each app keeps
+it with `res/raw/wear_capabilities_keep.xml` (the shrinker ignores `tools:keep` in
+`values/`), and `android:check` fails when a release APK lacks it.
+
+Signed out, the watch's Hoje offers "Abrir no celular", which opens `unes://home` on
+the phone through `RemoteActivityHelper`, or the app's Play Store page there when the
+phone doesn't have UNES.
 
 The watch app declares the `melon_watch` capability in turn. A phone with a
 connected watch that lacks it offers the watch app on Início: a sheet the first

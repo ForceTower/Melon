@@ -16,17 +16,25 @@ import dev.forcetower.unes.mvi.MviViewModel
 import dev.forcetower.unes.mvi.UiEffect
 import dev.forcetower.unes.mvi.UiIntent
 import dev.forcetower.unes.mvi.UiState
+import dev.forcetower.unes.wear.link.PhoneLink
 import dev.forcetower.unes.wear.sync.ObserveWatchSessionUseCase
 import dev.forcetower.unes.wear.sync.WatchSync
+import dev.forcetower.unes.wear.ui.components.PhoneHandoff
 import javax.inject.Inject
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 
-internal sealed interface TodayIntent : UiIntent
+internal sealed interface TodayIntent : UiIntent {
+    data object OpenAppOnPhone : TodayIntent
+}
 
-internal sealed interface TodayEffect : UiEffect
+internal sealed interface TodayEffect : UiEffect {
+    data class PhoneHandoffDone(
+        val handoff: PhoneHandoff,
+    ) : TodayEffect
+}
 
 internal data class TodayUiState(
     // Null until the stored session has been read.
@@ -48,6 +56,7 @@ internal class TodayViewModel @Inject constructor(
     observeTodayTimeline: ObserveTodayTimelineUseCase,
     observeUnreadMessages: ObserveUnreadMessagesTileUseCase,
     watchSync: WatchSync,
+    private val phoneLink: PhoneLink,
     clock: AppClock,
     foreground: ForegroundSignal,
 ) : MviViewModel<TodayUiState, TodayIntent, TodayEffect>(TodayUiState()) {
@@ -79,5 +88,16 @@ internal class TodayViewModel @Inject constructor(
         }
     }
 
-    override fun onIntent(intent: TodayIntent) = Unit
+    override fun onIntent(intent: TodayIntent) {
+        when (intent) {
+            TodayIntent.OpenAppOnPhone -> openAppOnPhone()
+        }
+    }
+
+    private fun openAppOnPhone() {
+        viewModelScope.launch {
+            val opened = phoneLink.openAppOnPhone()
+            emitEffect(TodayEffect.PhoneHandoffDone(if (opened) PhoneHandoff.Opened else PhoneHandoff.Failed))
+        }
+    }
 }

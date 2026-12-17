@@ -18,7 +18,7 @@ This keeps nested commands on Bun's runtime instead of the system executable.
 | --- | --- |
 | `bun run check` | Oxlint and Oxfmt checks for the TypeScript repository. |
 | `bun run verify:repository` | Verification-tool tests, Android conventions, fixture/credential checks and hermetic mock-server tests. |
-| `bun run android:check` | ktlint, release (phone and Wear OS) and benchmark test-APK assembly, Android debug unit tests (app, Wear OS app, core and feature modules), custom lint tests and Android lint. |
+| `bun run android:check` | ktlint, release (phone and Wear OS) and benchmark test-APK assembly, Android debug unit tests (app, Wear OS app, core and feature modules), custom lint tests, Android lint, and a check that both release APKs still carry their Wear OS Data Layer capability after resource shrinking. |
 | `bun run android:scenario home.populated --serial emulator-5554` | Installed scenario build, synthetic-account journey and captured device evidence. |
 | `bun run landing:check` | Astro type checking and production build. |
 

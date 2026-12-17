@@ -33,6 +33,9 @@ internal interface PhoneLink {
 
     suspend fun openOnPhone(deeplink: String): Boolean
 
+    // Opens UNES on the phone, or its Play Store page when the phone doesn't have it.
+    suspend fun openAppOnPhone(): Boolean
+
     // Kept as a data item, so it reaches a phone that is out of reach right now.
     suspend fun publishUnlocks(unlocks: CompanionUnlocks): Boolean
 }
