@@ -1,0 +1,57 @@
+---
+import Footer from "../components/footer.astro";
+import Nav from "../components/nav.astro";
+import PageHead from "../components/page-head.astro";
+import StoreButtons from "../components/store-buttons.astro";
+import Base from "../layouts/base.astro";
+
+// The first releases that open this link and read the QR code in the app.
+const iosVersion = "1.12";
+const androidVersion = "12.13";
+---
+
+<Base
+  title="Abra este QR code com o app — UNES"
+  description="O QR code da página de entrada dos assistentes de IA abre no app UNES, onde você aprova a conexão."
+  noindex
+>
+  <Nav current="assistentes" />
+  <main>
+    <PageHead
+      eyebrow="Assistentes de IA"
+      title="Abra este QR code com o app UNES"
+      facts={[
+        { big: "Com o app", small: "O celular mostra o pedido e você aprova por lá." },
+        { big: "Sem o app", small: "Volte ao computador e entre com passkey ou com a senha do SAGRES." },
+      ]}
+    />
+
+    <article class="legal-body">
+      <p class="lede">
+        Esse QR code vem da página de entrada que o seu assistente de IA abriu no computador. Ele
+        serve pra você aprovar a conexão pelo celular, sem digitar senha.
+      </p>
+
+      <h2>Já tem o UNES?</h2>
+      <p>
+        Atualize o app. Ler este QR code precisa da versão {iosVersion} ou mais nova no iPhone,
+        ou da {androidVersion} ou mais nova no Android. Depois escaneie de novo com a câmera, ou abra
+        o app e vá em Eu, Assistentes de IA, Ler QR code. Se o código expirou, atualize a página no
+        computador antes.
+      </p>
+
+      <h2>Ainda não tem?</h2>
+      <p>Baixe o app, entre com a sua conta e escaneie o código de novo.</p>
+      <StoreButtons />
+
+      <h2>A atualização ainda não chegou?</h2>
+      <p>
+        Ela pode levar alguns dias pra aparecer na loja. Enquanto isso, ou se preferir não usar o
+        celular, volte ao computador e entre com passkey, o jeito mais rápido e seguro. Se ainda não
+        criou uma, use o usuário e a senha do SAGRES.
+      </p>
+      <p>Veja mais sobre <a href="/assistentes/">assistentes de IA no UNES</a>.</p>
+    </article>
+  </main>
+  <Footer />
+</Base>

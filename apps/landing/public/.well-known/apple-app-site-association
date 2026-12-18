@@ -4,7 +4,7 @@
     "details": [
       {
         "appID": "5GH6Q6KS69.dev.forcetower.unes.ios",
-        "paths": ["*"]
+        "paths": ["/oauth/connect/*"]
       }
     ]
   },
