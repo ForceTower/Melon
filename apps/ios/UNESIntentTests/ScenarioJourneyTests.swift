@@ -55,7 +55,8 @@ final class ScenarioJourneyTests: XCTestCase {
         XCTAssertTrue(username.waitForExistence(timeout: 10))
         typeText("scenario\n", into: username, of: app)
         typeText("wrong\n", intoFocused: app.secureTextFields["auth.password"], of: app)
-        XCTAssertTrue(app.staticTexts["auth.error"].waitForExistence(timeout: 10))
+        // The first journey on a fresh CI simulator has taken over 10 s for this round trip.
+        XCTAssertTrue(app.staticTexts["auth.error"].waitForExistence(timeout: 30), "Login must answer with an error")
         XCTAssertEqual(app.staticTexts["auth.error"].label, "Usuário ou senha incorretos. Confira suas credenciais do SAGRES.")
         try await waitForRequest("POST /api/auth/login")
         XCTAssertFalse(app.buttons["sync.enter"].exists)
