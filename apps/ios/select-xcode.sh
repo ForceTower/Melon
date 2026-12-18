@@ -3,8 +3,8 @@ set -euo pipefail
 
 # Pinned by build, not version: a beta and its release report the same version, so
 # `latest-stable` once archived a TestFlight build with the 27.1 beta. App Store
-# Connect needs a release Xcode. 27B52 is the Xcode 27.2 release.
-release=27B52
+# Connect needs a release Xcode. 27C47 is the Xcode 27.3 release.
+release=27C47
 
 build_of() {
   /usr/libexec/PlistBuddy -c "Print :ProductBuildVersion" "$1/Contents/version.plist" 2>/dev/null || true
