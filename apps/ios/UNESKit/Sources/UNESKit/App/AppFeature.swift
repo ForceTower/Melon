@@ -124,6 +124,9 @@ struct AppFeature {
                                 await send(.me(.deeplinkOpened(.assistants)))
                             case .commuteFollow:
                                 await send(.intentOpenCommuteFollow)
+                            case let .connect(code):
+                                await send(.intentRoute(.me))
+                                await send(.me(.deeplinkOpened(.connect(code: code))))
                             }
                         }
                     }

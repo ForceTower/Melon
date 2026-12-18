@@ -16,6 +16,8 @@ enum IntentRoute: Equatable, Sendable {
     case calendar
     case assistants
     case commuteFollow
+    /// The sign-in page's QR code, approved on Assistentes de IA.
+    case connect(code: String)
 
     /// Log label — never carries ids or names (remote log).
     var kindLabel: String {
@@ -30,6 +32,7 @@ enum IntentRoute: Equatable, Sendable {
         case .calendar: "calendar"
         case .assistants: "assistants"
         case .commuteFollow: "commuteFollow"
+        case .connect: "connect"
         }
     }
 }

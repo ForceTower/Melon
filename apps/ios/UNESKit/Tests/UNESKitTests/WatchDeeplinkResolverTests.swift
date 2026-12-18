@@ -40,6 +40,13 @@ struct WatchDeeplinkResolverTests {
     }
 
     @Test
+    func aConnectLinkIsAPlainOpen() {
+        let route = IntentRoute.connect(code: "synthetic-connect-code-not-for-real-use-001")
+        #expect(WatchDeeplinkResolver.resolve(route, snapshot: nil) == .root)
+        #expect(!WatchDeeplinkResolver.needsSnapshot(route))
+    }
+
+    @Test
     func gradePushDataRefinesClassesToTheDiscipline() {
         let route = WatchDeeplinkResolver.route(for: [
             "url": "unes://classes", "kind": "grade_added", "disciplineCode": "CALC",

@@ -133,6 +133,63 @@ struct MeFeatureTests {
         }
     }
 
+    @Test
+    func aConnectLinkOpensTheApprovalOverAssistants() async {
+        var initialState = MeFeature.State()
+        initialState.path.append(.calendar(CalendarFeature.State()))
+
+        let store = TestStore(initialState: initialState) {
+            MeFeature()
+        }
+
+        await store.send(.deeplinkOpened(.connect(code: "synthetic-connect-code-not-for-real-use-001"))) {
+            $0.path = StackState([
+                .assistants(AssistantsFeature.State()),
+                .connectRequest(ConnectRequestFeature.State(code: "synthetic-connect-code-not-for-real-use-001")),
+            ])
+        }
+    }
+
+    @Test
+    func aScannedCodePushesTheApprovalAndFinishingPopsIt() async {
+        var initialState = MeFeature.State()
+        initialState.path.append(.assistants(AssistantsFeature.State()))
+
+        let store = TestStore(initialState: initialState) {
+            MeFeature()
+        }
+
+        await store.send(.path(.element(id: 0, action: .assistants(.delegate(.openConnect(code: "synthetic-connect-code-not-for-real-use-001")))))) {
+            $0.path.append(.connectRequest(ConnectRequestFeature.State(code: "synthetic-connect-code-not-for-real-use-001")))
+        }
+        await store.send(.path(.element(id: 1, action: .connectRequest(.delegate(.finished))))) {
+            $0.path.removeLast()
+        }
+    }
+
+    @Test
+    func anApprovalRereadsTheAssistantsListUnderneath() async {
+        let apps = ConnectedApp.previews(now: Self.referenceDate)
+        var initialState = MeFeature.State()
+        initialState.path.append(.assistants(AssistantsFeature.State()))
+        initialState.path.append(.connectRequest(ConnectRequestFeature.State(code: "synthetic-connect-code-not-for-real-use-001")))
+
+        let store = TestStore(initialState: initialState) {
+            MeFeature()
+        } withDependencies: {
+            $0.date = .constant(Self.referenceDate)
+            $0.connectedAppsRepository.list = { apps }
+        }
+
+        await store.send(.path(.element(id: 1, action: .connectRequest(.delegate(.approved)))))
+        await store.receive(.path(.element(id: 0, action: .assistants(.refreshRequested))))
+        await store.receive(.path(.element(id: 0, action: .assistants(.appsLoaded(apps))))) {
+            $0.path[id: 0, case: \.assistants]?.apps = IdentifiedArray(uniqueElements: apps)
+            $0.path[id: 0, case: \.assistants]?.phase = .loaded
+            $0.path[id: 0, case: \.assistants]?.loadedAt = Self.referenceDate
+        }
+    }
+
     /// Connecting happens in the assistant's own app, so coming back has to
     /// show the new connection without leaving the screen.
     @Test

@@ -15,6 +15,11 @@ struct AssistantsView: View {
         .task { await store.send(.task).finish() }
         .confirmationDialog($store.scope(state: \.confirmDisconnect, action: \.confirmDisconnect))
         .alert($store.scope(state: \.alert, action: \.alert))
+        #if os(iOS)
+        .sheet(isPresented: $store.isScannerPresented.sending(\.scannerPresentationChanged)) {
+            scannerSheet
+        }
+        #endif
     }
 
     private var content: some View {
@@ -24,6 +29,9 @@ struct AssistantsView: View {
                     lead(.assistantsIntro)
                     exampleCard
                     addressCard
+                    if canScan {
+                        scanCard
+                    }
                     stepsSection
                     controlSection
                     connectedSection
@@ -32,7 +40,12 @@ struct AssistantsView: View {
                     connectedSection
                     VStack(spacing: 0) {
                         MaterialsSectionHeader(.assistantsConnectAnotherSection)
-                        addressCard
+                        VStack(spacing: 12) {
+                            addressCard
+                            if canScan {
+                                scanCard
+                            }
+                        }
                     }
                     stepsSection
                     controlSection
@@ -117,6 +130,75 @@ struct AssistantsView: View {
         .padding(16)
         .materialsCard()
     }
+
+    // MARK: QR code
+
+    private var canScan: Bool {
+        #if os(iOS)
+        store.offersScanner && QRCodeScannerView.isAvailable
+        #else
+        false
+        #endif
+    }
+
+    private var scanCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            caption(.assistantsScanLabel)
+            Text(.assistantsScanBody)
+                .font(.system(size: 14.5, weight: .medium))
+                .lineSpacing(2)
+                .foregroundStyle(UNESColor.ink2)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button {
+                store.send(.scanTapped)
+            } label: {
+                Label {
+                    Text(.assistantsScanButton)
+                } icon: {
+                    Image(systemName: "qrcode.viewfinder")
+                }
+                .font(.system(size: 16, weight: .semibold))
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .tint(UNESColor.accent)
+        }
+        .padding(16)
+        .materialsCard()
+    }
+
+    #if os(iOS)
+    private var scannerSheet: some View {
+        NavigationStack {
+            QRCodeScannerView { payload in
+                store.send(.scanned(payload))
+            }
+            .ignoresSafeArea(edges: .bottom)
+            .overlay(alignment: .bottom) {
+                Text(store.isScanRejected ? .assistantsScanRejected : .assistantsScanHint)
+                    .font(.system(size: 15, weight: .semibold))
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.white)
+                    .padding(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
+                    .background(.black.opacity(0.6), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .padding(24)
+                    .animation(.default, value: store.isScanRejected)
+            }
+            .navigationTitle(Text(.assistantsScanTitle))
+            .inlineNavigationBar()
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button {
+                        store.send(.scannerPresentationChanged(false))
+                    } label: {
+                        Text(.commonCancel)
+                    }
+                }
+            }
+        }
+    }
+    #endif
 
     // MARK: Step by step
 

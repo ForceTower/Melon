@@ -12,8 +12,21 @@ struct AssistantsFeature {
         var isAddressCopied = false
         /// "Último uso" is told relative to when the list was read.
         var loadedAt = Date.distantPast
+        var isScannerPresented = false
+        /// The last code read wasn't a UNES sign-in page's.
+        var isScanRejected = false
+        @Shared(.appStorage(FeatureFlags.qrConnectEnabledKey)) var isQRConnectEnabled = false
         @Presents var confirmDisconnect: ConfirmationDialogState<Action.ConfirmDisconnect>?
         @Presents var alert: AlertState<Never>?
+
+        /// Debug builds skip the gate, as the Eu shortcuts do.
+        var offersScanner: Bool {
+            #if DEBUG
+            true
+            #else
+            isQRConnectEnabled
+            #endif
+        }
     }
 
     enum Phase: Equatable, Sendable {
@@ -33,10 +46,18 @@ struct AssistantsFeature {
         case confirmDisconnect(PresentationAction<ConfirmDisconnect>)
         case disconnected(ConnectedApp.ID)
         case disconnectFailed(ConnectedApp.ID)
+        case scanTapped
+        case scannerPresentationChanged(Bool)
+        case scanned(String)
         case alert(PresentationAction<Never>)
+        case delegate(Delegate)
 
         enum ConfirmDisconnect: Equatable, Sendable {
             case confirmed(ConnectedApp.ID)
+        }
+
+        enum Delegate: Equatable {
+            case openConnect(code: String)
         }
     }
 
@@ -129,7 +150,27 @@ struct AssistantsFeature {
                 }
                 return .none
 
-            case .confirmDisconnect, .alert:
+            case .scanTapped:
+                state.isScanRejected = false
+                state.isScannerPresented = true
+                return .none
+
+            case let .scannerPresentationChanged(isPresented):
+                state.isScannerPresented = isPresented
+                return .none
+
+            case let .scanned(payload):
+                // The camera keeps reporting codes until the sheet is gone.
+                guard state.isScannerPresented else { return .none }
+                guard case let .connect(code) = Deeplinks.parse(payload) else {
+                    state.isScanRejected = true
+                    return .none
+                }
+                state.isScannerPresented = false
+                state.isScanRejected = false
+                return .send(.delegate(.openConnect(code: code)))
+
+            case .confirmDisconnect, .alert, .delegate:
                 return .none
             }
         }

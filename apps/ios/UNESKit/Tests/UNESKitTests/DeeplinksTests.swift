@@ -92,6 +92,45 @@ struct DeeplinksTests {
     }
 
     @Test
+    func theSignInPageQRCodeCarriesItsCode() {
+        let code = "synthetic-connect-code-not-for-real-use-001"
+        #expect(Deeplinks.parse("https://unes.forcetower.dev/oauth/connect/\(code)") == .connect(code: code))
+        #expect(Deeplinks.parse("HTTPS://UNES.forcetower.dev/OAuth/Connect/\(code)") == .connect(code: code))
+        #expect(Deeplinks.parse("https://unes.forcetower.dev/oauth/connect/\(code)/") == .connect(code: code))
+        #expect(Deeplinks.parse("https://unes.forcetower.dev/oauth/connect/\(code)?src=qr#top") == .connect(code: code))
+        #expect(
+            Deeplinks.parse("https://unes.forcetower.dev/oauth/connect/AbC_def-0123456789")
+                == .connect(code: "AbC_def-0123456789")
+        )
+    }
+
+    @Test
+    func anyOtherWebLinkIsNotOurs() {
+        let code = "synthetic-connect-code-not-for-real-use-001"
+        #expect(Deeplinks.parse("https://unes.forcetower.dev/assistentes") == nil)
+        #expect(Deeplinks.parse("https://unes.forcetower.dev/connect/\(code)") == nil)
+        #expect(Deeplinks.parse("https://unes.forcetower.dev/oauth/connect") == nil)
+        #expect(Deeplinks.parse("https://unes.forcetower.dev/oauth/\(code)") == nil)
+        #expect(Deeplinks.parse("https://unes.forcetower.dev/oauth/authorize/\(code)") == nil)
+        #expect(Deeplinks.parse("https://unes.forcetower.dev/oauth/connect/\(code)/extra") == nil)
+        #expect(Deeplinks.parse("https://evil.example.invalid/oauth/connect/\(code)") == nil)
+        #expect(Deeplinks.parse("https://unes.forcetower.dev.example.invalid/oauth/connect/\(code)") == nil)
+        #expect(Deeplinks.parse("http://unes.forcetower.dev/oauth/connect/\(code)") == nil)
+        #expect(Deeplinks.parse("unes://oauth/connect/\(code)") == nil)
+    }
+
+    @Test
+    func aConnectCodeOutsideItsAlphabetOrLengthIsDropped() {
+        let base = "https://unes.forcetower.dev/oauth/connect/"
+        #expect(Deeplinks.parse(base + "tooShort123") == nil)
+        #expect(Deeplinks.parse(base + String(repeating: "a", count: 129)) == nil)
+        #expect(Deeplinks.parse(base + String(repeating: "a", count: 128)) != nil)
+        #expect(Deeplinks.parse(base + "has.a.dot.in.the.code.here") == nil)
+        #expect(Deeplinks.parse(base + "has%20a%20space%20in%20it") == nil)
+        #expect(Deeplinks.parse(base + "acentuação-não-vale-aqui") == nil)
+    }
+
+    @Test
     func otherSchemesAreNotOurs() {
         #expect(Deeplinks.parse("https://messages/abc") == nil)
         #expect(Deeplinks.parse("unes:messages") == nil)

@@ -37,7 +37,8 @@ enum WatchDeeplinkResolver {
     static func needsSnapshot(_ route: IntentRoute) -> Bool {
         switch route {
         case .message, .classesDiscipline: true
-        case .tab, .discipline, .material, .materialsDiscipline, .reauth, .calendar, .assistants, .commuteFollow: false
+        case .tab, .discipline, .material, .materialsDiscipline, .reauth, .calendar, .assistants, .commuteFollow, .connect:
+            false
         }
     }
 
@@ -61,7 +62,10 @@ enum WatchDeeplinkResolver {
         // from a URL and has no Spotlight/App Intents source here. Re-auth
         // needs a password field the watch doesn't have — open Hoje and let
         // the phone carry it.
-        case .discipline, .material, .materialsDiscipline, .reauth, .calendar, .assistants, .commuteFollow: .root
+        // A connect QR is approved on the phone, which has the camera and the
+        // permission toggles.
+        case .discipline, .material, .materialsDiscipline, .reauth, .calendar, .assistants, .commuteFollow, .connect:
+            .root
         }
     }
 

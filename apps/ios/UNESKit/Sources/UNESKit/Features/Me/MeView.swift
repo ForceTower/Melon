@@ -22,6 +22,8 @@ struct MeView: View {
                 PasskeysView(store: store)
             case let .assistants(store):
                 AssistantsView(store: store)
+            case let .connectRequest(store):
+                ConnectRequestView(store: store)
             case let .calendar(store):
                 CalendarView(store: store)
             case let .countdown(store):
