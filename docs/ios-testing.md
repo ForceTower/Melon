@@ -1,7 +1,7 @@
 # Native iOS verification
 
-Run from the repository root with Xcode 27.3 and an iOS 27.3 iPhone simulator; the
-lanes pick an iPhone on the runtime matching Xcode's SDK unless `IOS_DESTINATION` is
+Run from the repository root with a release Xcode and an iPhone simulator on its iOS
+version; the lanes pick an iPhone on the runtime matching Xcode's SDK unless `IOS_DESTINATION` is
 set. Install Bun through `mise install bun` for simulator selection and the hermetic
 HTTP server.
 

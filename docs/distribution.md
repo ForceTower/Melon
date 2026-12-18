@@ -107,7 +107,8 @@ its profiles with:
 MATCH_RENEW_EXPIRED_CERTS=true MATCH_FORCE=true bundle exec fastlane ios certificates
 ```
 
-The archive job, like every iOS job, selects the Xcode build pinned in
-`apps/ios/select-xcode.sh`, because App Store Connect rejects builds made with a beta
-Xcode and a version number can't tell a beta from a release. A runner without that build
-fails the job rather than archiving with another one.
+The archive job, like every iOS job, uses the newest release Xcode on the runner, picked
+by `apps/ios/select-xcode.sh` and printed in the job's log and summary. It skips betas by
+build number, because App Store Connect rejects builds made with a beta Xcode and a
+version number can't tell a beta from a release. A runner with no release Xcode fails
+the job rather than archiving with a beta.
