@@ -1,3 +1,4 @@
+import connectRequests from "../contracts/v1/connect-requests.json";
 import connectedApps from "../contracts/v1/connected-apps.json";
 import disciplines from "../contracts/v1/disciplines.json";
 import messages from "../contracts/v1/messages.json";
@@ -139,6 +140,13 @@ export const scenarioCatalog = [
     expected:
       "With nothing connected the guide leads, the selector swaps the steps and the list is empty",
   },
+  {
+    id: "assistants.connect",
+    route: `https://unes.forcetower.dev/oauth/connect/${connectRequests.claimBody.code}`,
+    stage: "assistants",
+    expected:
+      "The sign-in page's QR opens its request; approving one permission adds that assistant to the list",
+  },
 ] as const;
 
 export type ScenarioId = (typeof scenarioCatalog)[number]["id"];
@@ -151,4 +159,4 @@ export function isDisciplinesScenario(id: ScenarioId) {
   return id.startsWith("disciplines.") || id.startsWith("discipline.");
 }
 
-export { connectedApps, disciplines, messages, pilot };
+export { connectRequests, connectedApps, disciplines, messages, pilot };

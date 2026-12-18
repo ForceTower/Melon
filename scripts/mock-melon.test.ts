@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { createMockHandler } from "./mock-melon";
-import { connectedApps, disciplines, messages, pilot } from "./scenarios";
+import { connectRequests, connectedApps, disciplines, messages, pilot } from "./scenarios";
 import enrollment from "../contracts/v1/enrollment.json";
 
 function request(path: string, method: "GET" | "POST" | "DELETE" = "GET", body?: unknown) {
@@ -201,6 +201,67 @@ describe("hermetic scenario server", () => {
     expect((await handle(request(`/api/connected-apps/${claude.id}`, "DELETE"))).status).toBe(404);
     await handle(request("/debug/scenario/assistants.connected", "POST"));
     expect((await handle(request(`/api/connected-apps/${claude.id}`, "DELETE"))).status).toBe(200);
+  });
+
+  test("a claimed connect request approves once and adds that assistant to the list", async () => {
+    const handle = createMockHandler();
+    const { claimBody, claim, approveBody } = connectRequests;
+    await handle(request("/debug/scenario/assistants.connect", "POST"));
+    const listed = async () =>
+      (await (await handle(request("/api/connected-apps"))).json()).data.apps;
+    expect(await listed()).toEqual([]);
+
+    expect(
+      (await handle(request("/api/connect-requests/claim", "POST", { code: "wrong" }))).status,
+    ).toBe(404);
+    const claimed = await handle(request("/api/connect-requests/claim", "POST", claimBody));
+    expect(await claimed.json()).toEqual({ ok: true, message: null, data: claim });
+    const approve = (body: unknown, id = claim.id) =>
+      handle(request(`/api/connect-requests/${id}/approve`, "POST", body));
+    expect((await approve({ scopes: ["personal:write"] })).status).toBe(400);
+    expect((await approve({ scopes: ["student:read", "grades:write"] })).status).toBe(400);
+    expect((await approve(approveBody, "00000000-0000-4000-8000-000000000404")).status).toBe(404);
+    expect((await approve(approveBody)).status).toBe(200);
+
+    expect(await listed()).toMatchObject([
+      { name: claim.client.name, lastRefreshedAt: null, scopes: approveBody.scopes },
+    ]);
+    expect((await approve(approveBody)).status).toBe(404);
+    expect((await handle(request("/api/connect-requests/claim", "POST", claimBody))).status).toBe(
+      404,
+    );
+    expect(await (await handle(request("/debug/state"))).json()).toMatchObject({
+      data: {
+        connectRequest: { answer: "approved", scopes: approveBody.scopes },
+        unexpectedRequests: [],
+      },
+    });
+
+    await handle(request("/debug/scenario/assistants.connect", "POST"));
+    expect(await listed()).toEqual([]);
+    expect((await handle(request("/api/connect-requests/claim", "POST", claimBody))).status).toBe(
+      200,
+    );
+  });
+
+  test("a denied connect request adds nothing and can't be answered again", async () => {
+    const handle = createMockHandler();
+    const { claimBody, claim, approveBody } = connectRequests;
+    await handle(request("/debug/scenario/assistants.connect", "POST"));
+    await handle(request("/api/connect-requests/claim", "POST", claimBody));
+
+    expect((await handle(request(`/api/connect-requests/${claim.id}/deny`, "POST"))).status).toBe(
+      200,
+    );
+    expect(
+      (await handle(request(`/api/connect-requests/${claim.id}/approve`, "POST", approveBody)))
+        .status,
+    ).toBe(404);
+    expect((await (await handle(request("/api/connected-apps"))).json()).data.apps).toEqual([]);
+    expect(
+      (await handle(new Request("http://localhost/api/connect-requests/claim", { method: "POST" })))
+        .status,
+    ).toBe(401);
   });
 
   test("connected assistants need a session and follow the simulated outage", async () => {

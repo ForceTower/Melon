@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "origin": "Hand-authored synthetic connect request for approving an assistant sign-in from the app; the code, id, times and place are invented and the assistant name and site are only public names.",
+  "claimBody": {
+    "code": "synthetic-connect-code-not-for-real-use-001"
+  },
+  "claim": {
+    "id": "6d2f8a41-3c7e-4b9a-a1d5-0e8c7f2b4a96",
+    "client": {
+      "name": "Claude",
+      "redirectHost": "claude.ai"
+    },
+    "scopes": ["student:read", "materials:write", "profile:write", "personal:write"],
+    "device": {
+      "browser": "Chrome",
+      "os": "macOS"
+    },
+    "city": "Feira de Santana",
+    "expiresAt": "2026-10-02T13:05:00.000Z"
+  },
+  "approveBody": {
+    "scopes": ["student:read", "personal:write"]
+  }
+}
