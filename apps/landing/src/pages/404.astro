@@ -1,0 +1,144 @@
+---
+import Nav from "../components/nav.astro";
+import Split from "../components/split.astro";
+import Base from "../layouts/base.astro";
+---
+
+<Base
+  title="404 · Página não encontrada — UNES"
+  description="Não encontramos a página que você procurava. Volte ao início do UNES."
+  noindex
+>
+  <Nav />
+  <main>
+    <Split class="not-found">
+      <div slot="light" class="stack hero-copy">
+        <div class="eyebrow">Erro 404</div>
+        <h1 class="hero-title">Essa página se perdeu no campus.</h1>
+        <p class="lead">
+          Não encontramos esse endereço. O link pode estar incompleto ou desatualizado.
+        </p>
+        <a class="btn btn--ink" href="/">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M20 12H4m7-7-7 7 7 7"
+              stroke="currentColor"
+              stroke-width="2.25"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Voltar ao início
+        </a>
+      </div>
+
+      <div slot="dark" class="campus-route">
+        <noscript>
+          <img src="/lost-student.webp" alt="" width="880" height="880" />
+        </noscript>
+      </div>
+    </Split>
+  </main>
+
+  <script>
+    const students = ["/lost-student.webp", "/lost-dog.webp", "/lost-cat.webp"];
+    const student = new Image(880, 880);
+    student.alt = "";
+    student.src = students[Math.floor(Math.random() * students.length)];
+    document.querySelector(".campus-route")?.append(student);
+  </script>
+</Base>
+
+<style is:global>
+  .not-found {
+    min-height: 100svh;
+  }
+
+  .not-found .half--light {
+    padding-block: calc(var(--nav-h) + 36px) 60px;
+  }
+
+  .not-found .hero-title {
+    max-width: 12ch;
+    text-wrap: balance;
+  }
+
+  .not-found .lead {
+    max-width: 40ch;
+    text-wrap: balance;
+  }
+
+  .not-found .half--dark {
+    align-items: center;
+    padding: var(--nav-h) 5% 24px;
+  }
+
+  .campus-route {
+    display: grid;
+    align-items: center;
+    width: min(100%, 720px);
+    aspect-ratio: 640 / 510;
+    background: url("/campus-route.svg") center / contain no-repeat;
+    filter: drop-shadow(0 16px 14px rgba(18, 8, 30, 0.25));
+  }
+
+  .campus-route img {
+    width: 60%;
+    margin-inline: auto;
+    filter: drop-shadow(0 12px 14px rgba(18, 8, 30, 0.24));
+  }
+
+  @media (max-width: 959px) {
+    .not-found {
+      grid-template-rows: auto 1fr;
+    }
+
+    .not-found .half--light {
+      padding-block: calc(var(--nav-h) + 4svh) 5svh;
+    }
+
+    .not-found .half--dark {
+      padding-block: 24px;
+    }
+
+    .campus-route {
+      max-width: clamp(256px, 44svh, 500px);
+    }
+  }
+
+  @media (max-width: 959px) and (max-height: 780px) {
+    .not-found .half--light {
+      padding-block: calc(var(--nav-h) + 8px) 24px;
+    }
+
+    .not-found .hero-copy {
+      gap: 14px;
+    }
+
+    .not-found .hero-title {
+      font-size: max(36px, 6svh);
+    }
+
+    .not-found .half--dark {
+      padding-block: 16px;
+    }
+  }
+
+  @media (min-width: 720px) and (max-width: 959px) and (orientation: landscape) {
+    .nav-end {
+      color: var(--card);
+    }
+
+    .not-found {
+      grid-template: auto / repeat(2, minmax(0, 1fr));
+    }
+
+    .not-found .half--dark {
+      padding-top: var(--nav-h);
+    }
+
+    .campus-route {
+      max-width: 92svh;
+    }
+  }
+</style>

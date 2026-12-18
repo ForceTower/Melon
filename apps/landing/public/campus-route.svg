@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 510" fill="#fff2cd">
+  <defs>
+    <linearGradient id="paper" x2="80%" y2="100%">
+      <stop stop-color="#ffe6c8" />
+      <stop offset=".45" stop-color="#fff9ef" />
+      <stop offset="1" stop-color="#ffd1be" />
+    </linearGradient>
+    <path id="spark" d="M0-16C2-5 4-2 13 0 4 2 2 5 0 16-2 5-4 2-13 0-4-2-2-5 0-16Z" />
+    <path id="digit" d="M70 0H111L43 145H93V88H130V145H152V179H130V216H93V179H0V145Z" />
+    <g id="four" stroke-width="9" stroke-linejoin="round">
+      <use href="#digit" y="10" fill="#d9848c" stroke="#d9848c" />
+      <use href="#digit" y="5" fill="#f9b4ab" stroke="#f9b4ab" />
+      <use href="#digit" fill="url(#paper)" stroke="url(#paper)" />
+    </g>
+  </defs>
+  <use href="#spark" transform="translate(156 70) rotate(9)" />
+  <use href="#spark" transform="translate(465 458) rotate(-10) scale(1.1)" />
+  <use href="#spark" transform="translate(496 431) scale(.47)" />
+  <circle cx="64" cy="38" r="3" />
+  <circle cx="410" cy="27" r="2" />
+  <circle cx="280" cy="489" r="2" />
+  <circle cx="585" cy="432" r="3" />
+  <path d="M33 432 C98 582 229 420 146 410 S186 566 300 373 M384 169 C443 -20 563 98 509 115 S501 0 592 67"
+    fill="none" stroke="#fff" opacity=".4" stroke-dasharray="6 11" stroke-width="2.3" stroke-linecap="round" />
+  <circle cx="33" cy="432" r="7" />
+  <path fill-rule="evenodd" d="M0 0C-5-7-20-21-20-34a20 20 0 0 1 40 0C20-21 5-7 0 0 M-8-34a8 8 0 0 0 16 0 8 8 0 0 0-16 0" transform="translate(597 71) rotate(12)" />
+  <use href="#four" transform="translate(24 142) rotate(-8 76 108)" />
+  <use href="#four" transform="translate(464 142) rotate(8 76 108)" />
+</svg>

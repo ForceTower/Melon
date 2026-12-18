@@ -5,11 +5,13 @@ import "../styles/landing.css";
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = "UNES — Seu semestre, num só lugar",
   description = "Horários, notas, recados da coordenação e turmas, tudo conectado à sua matrícula UEFS.",
+  noindex = false,
 } = Astro.props;
 ---
 
@@ -20,6 +22,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
 
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
