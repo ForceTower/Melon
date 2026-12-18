@@ -261,6 +261,7 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
 
     implementation(libs.play.services.mlkit.document.scanner)
+    implementation(libs.play.services.code.scanner)
 
     implementation(libs.play.app.update.ktx)
 

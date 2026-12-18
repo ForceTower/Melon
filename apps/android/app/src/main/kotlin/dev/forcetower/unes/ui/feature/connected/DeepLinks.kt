@@ -26,6 +26,9 @@ internal sealed interface DeepLinkTarget {
     data object Reauth : DeepLinkTarget
     data object Calendar : DeepLinkTarget
     data object Assistants : DeepLinkTarget
+    data class Connect(
+        val code: String,
+    ) : DeepLinkTarget
 
     // `ConnectedViewModel` fills in `bus` from the notification's last update;
     // without one the board opens alone.
@@ -38,6 +41,7 @@ internal sealed interface DeepLinkTarget {
 // (plain-JUnit testable). Unknown or malformed URLs resolve to null and the
 // link is dropped.
 internal fun parseDeepLink(url: String): DeepLinkTarget? {
+    parseConnectCode(url)?.let { return DeepLinkTarget.Connect(it) }
     val schemeEnd = url.indexOf("://")
     if (schemeEnd < 0 || !url.take(schemeEnd).equals("unes", ignoreCase = true)) return null
     val afterScheme = url.substring(schemeEnd + 3).substringBefore('#').substringBefore('?')
@@ -58,6 +62,28 @@ internal fun parseDeepLink(url: String): DeepLinkTarget? {
         else -> null
     }
 }
+
+// The QR on the sign-in page AI assistants open. It is `https` rather than
+// `unes://` so a phone without the app lands on the website instead of nothing.
+internal fun parseConnectCode(url: String): String? {
+    val schemeEnd = url.indexOf("://")
+    if (schemeEnd < 0 || !url.take(schemeEnd).equals("https", ignoreCase = true)) return null
+    val segments = url
+        .substring(schemeEnd + 3)
+        .substringBefore('#')
+        .substringBefore('?')
+        .split('/')
+        .filter { it.isNotEmpty() }
+    if (segments.size != 4) return null
+    val (host, scope, path, code) = segments
+    val ours = host.equals(CONNECT_HOST, ignoreCase = true) &&
+        scope.equals("oauth", ignoreCase = true) &&
+        path.equals("connect", ignoreCase = true)
+    return code.takeIf { ours && ConnectCode.matches(it) }
+}
+
+private const val CONNECT_HOST = "unes.forcetower.dev"
+private val ConnectCode = Regex("[A-Za-z0-9_-]{16,128}")
 
 private fun tabFor(host: String): ConnectedTab? =
     when (host) {
@@ -86,6 +112,10 @@ internal fun ConnectedNavigator.open(target: DeepLinkTarget) {
         DeepLinkTarget.Assistants -> setStack(
             ConnectedTab.Me,
             listOf(ConnectedRoute.Me, ConnectedRoute.Assistants),
+        )
+        is DeepLinkTarget.Connect -> setStack(
+            ConnectedTab.Me,
+            listOf(ConnectedRoute.Me, ConnectedRoute.Assistants, ConnectedRoute.ConnectRequest(target.code)),
         )
         is DeepLinkTarget.Message -> setStack(
             ConnectedTab.Messages,

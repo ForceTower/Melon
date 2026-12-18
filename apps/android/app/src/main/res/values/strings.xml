@@ -2743,6 +2743,48 @@
     <string name="assistants_disconnect_cancel">Cancelar</string>
     <string name="assistants_disconnect_error">Não deu pra desconectar. Tenta de novo.</string>
     <string name="assistants_site_link">Ver mais no site</string>
+    <string name="assistants_scan_label">Já está na página de entrada?</string>
+    <string name="assistants_scan_body">Escaneie o QR code com o app e entre sem digitar senha.</string>
+    <string name="assistants_scan_action">Ler QR code</string>
+    <string name="assistants_scan_not_ours">Esse QR code não é de uma página de entrada do UNES.</string>
+    <string name="assistants_scan_unavailable">Não deu pra abrir o leitor de QR code.</string>
+    <!-- endregion -->
+
+    <!-- region Conectar assistente (approving a sign-in page's QR code) -->
+    <string name="connect_title">Conectar assistente</string>
+    <string name="connect_back">Voltar</string>
+    <!-- The assistant's own name, which it chose itself: the site above it is what to trust. -->
+    <string name="connect_identifies_as">Se apresenta como %1$s</string>
+    <string name="connect_device_label">Pedido feito de</string>
+    <string name="connect_device_separator" translatable="false">" · "</string>
+    <string name="connect_warning">Só continue se foi você que abriu a página de entrada do UNES agora, neste computador. Se alguém te mandou esse QR code, recuse.</string>
+    <string name="connect_permissions_section">O que ele vai poder fazer</string>
+    <string name="connect_scope_read_title">Consultar os seus dados</string>
+    <string name="connect_scope_read_body">Notas, horários, mensagens e o resto do que o app mostra. Sempre ligado.</string>
+    <string name="connect_scope_materials_title">Enviar materiais de estudo</string>
+    <string name="connect_scope_materials_body">Em seu nome. Todo envio passa pela moderação antes de aparecer pra alguém.</string>
+    <string name="connect_scope_profile_title">Alterar o nome de exibição</string>
+    <string name="connect_scope_profile_body">Só no UNES. O seu nome no cadastro da universidade não muda.</string>
+    <string name="connect_scope_personal_title">Organizar as suas coisas</string>
+    <string name="connect_scope_personal_body">Ponto de ônibus salvo, mensagens lidas ou favoritas, disciplinas marcadas como concluídas e atividades complementares.</string>
+    <string name="connect_approve">Aprovar</string>
+    <string name="connect_deny">Recusar</string>
+    <string name="connect_approve_error">Não deu pra aprovar. Tente de novo.</string>
+    <string name="connect_deny_error">Não deu pra recusar. Tente de novo.</string>
+    <string name="connect_approved_title">Assistente conectado</string>
+    <string name="connect_approved_body">Volte ao computador: a conexão termina sozinha por lá.</string>
+    <string name="connect_denied_title">Pedido recusado</string>
+    <string name="connect_denied_body">Nada foi compartilhado. Pode fechar a página no computador.</string>
+    <string name="connect_expired_title">Esse QR code não vale mais</string>
+    <string name="connect_expired_body">Ele dura poucos minutos e só funciona uma vez. Atualize a página no computador e escaneie de novo.</string>
+    <string name="connect_claimed_title">Outra conta já escaneou esse QR code</string>
+    <string name="connect_claimed_body">Se não foi você, toque em “Não é você?” no computador para gerar outro.</string>
+    <string name="connect_rate_limited_title">Muitas tentativas</string>
+    <string name="connect_rate_limited_body">Espere alguns minutos antes de escanear de novo.</string>
+    <string name="connect_failed_title">Não deu pra carregar o pedido</string>
+    <string name="connect_failed_body">Confira a sua conexão e tente de novo.</string>
+    <string name="connect_retry">Tentar de novo</string>
+    <string name="connect_done">Concluir</string>
     <!-- endregion -->
 
     <!-- region Retrospectiva (iOS `Features/Retrospective`) -->

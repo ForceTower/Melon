@@ -88,6 +88,37 @@ class DeepLinkParserTest {
     }
 
     @Test
+    fun `the sign-in page's QR resolves to its connect code`() {
+        val code = "synthetic-connect-code-not-for-real-use-001"
+        assertEquals(DeepLinkTarget.Connect(code), parseDeepLink("https://unes.forcetower.dev/oauth/connect/$code"))
+        assertEquals(DeepLinkTarget.Connect(code), parseDeepLink("HTTPS://UNES.forcetower.dev/OAuth/Connect/$code/"))
+        assertEquals(
+            DeepLinkTarget.Connect(code),
+            parseDeepLink("https://unes.forcetower.dev/oauth/connect/$code?src=qr#x"),
+        )
+        assertEquals(code, parseConnectCode("https://unes.forcetower.dev/oauth/connect/$code"))
+    }
+
+    @Test
+    fun `connect links from elsewhere or with a malformed code are not ours`() {
+        val code = "synthetic-connect-code-not-for-real-use-001"
+        val base = "https://unes.forcetower.dev/oauth/connect"
+        assertNull(parseDeepLink("http://unes.forcetower.dev/oauth/connect/$code"))
+        assertNull(parseDeepLink("unes://oauth/connect/$code"))
+        assertNull(parseDeepLink("https://unes.forcetower.dev/connect/$code"))
+        assertNull(parseDeepLink("https://unes.forcetower.dev/oauth/$code"))
+        assertNull(parseDeepLink("https://unes.forcetower.dev.example.invalid/oauth/connect/$code"))
+        assertNull(parseDeepLink("https://user@unes.forcetower.dev/oauth/connect/$code"))
+        assertNull(parseDeepLink("https://unes.forcetower.dev:8443/oauth/connect/$code"))
+        assertNull(parseDeepLink("https://unes.forcetower.dev/assistentes"))
+        assertNull(parseDeepLink(base))
+        assertNull(parseDeepLink("$base/$code/extra"))
+        assertNull(parseDeepLink("$base/too-short"))
+        assertNull(parseDeepLink("$base/${"a".repeat(129)}"))
+        assertNull(parseDeepLink("$base/synthetic%2Fconnect%2Fcode%2F0001"))
+    }
+
+    @Test
     fun `unknown shapes are dropped`() {
         assertNull(parseDeepLink("unes://materials"))
         assertNull(parseDeepLink("unes://settings"))

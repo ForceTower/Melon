@@ -48,6 +48,7 @@ internal enum class RemoteBoolKey(
     COURSE_PROGRESS("enable_course_progress"),
     COMMUTE("enable_commute"),
     RETROSPECTIVE("enable_retrospective"),
+    QR_CONNECT("enable_qr_connect"),
 
     IN_APP_REVIEW("enable_in_app_review"),
 }

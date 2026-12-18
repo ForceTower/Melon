@@ -57,7 +57,23 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="unes" />
             </intent-filter>
+            <!-- The sign-in page's QR code for AI assistants (docs/deeplinks.md).
+                 Only /oauth/connect/ is claimed; the rest of the site stays in the browser. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="unes.forcetower.dev" />
+                <data android:pathPrefix="/oauth/connect/" />
+            </intent-filter>
         </activity>
+
+        <!-- Has Play services fetch the QR scanner at install, so the first scan
+             doesn't fail while it downloads. -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode_ui" />
 
         <!-- One launcher entry per app icon; `LauncherIconSwitcher` keeps exactly
              one enabled. The default keeps the name `.MainActivity`, which the

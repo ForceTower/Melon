@@ -2643,6 +2643,46 @@
     <string name="assistants_disconnect_cancel">Cancel</string>
     <string name="assistants_disconnect_error">Couldn\'t disconnect. Try again.</string>
     <string name="assistants_site_link">See more on the site</string>
+    <string name="assistants_scan_label">On the sign-in page already?</string>
+    <string name="assistants_scan_body">Scan its QR code with the app and sign in without typing a password.</string>
+    <string name="assistants_scan_action">Scan QR code</string>
+    <string name="assistants_scan_not_ours">That QR code isn\'t from a UNES sign-in page.</string>
+    <string name="assistants_scan_unavailable">Couldn\'t open the QR code scanner.</string>
+    <!-- endregion -->
+
+    <!-- region Conectar assistente -->
+    <string name="connect_title">Connect assistant</string>
+    <string name="connect_back">Back</string>
+    <string name="connect_identifies_as">Calls itself %1$s</string>
+    <string name="connect_device_label">Requested from</string>
+    <string name="connect_warning">Only continue if you just opened the UNES sign-in page on this computer yourself. If someone sent you this QR code, deny it.</string>
+    <string name="connect_permissions_section">What it will be able to do</string>
+    <string name="connect_scope_read_title">Read your data</string>
+    <string name="connect_scope_read_body">Grades, schedule, messages and everything else the app shows. Always on.</string>
+    <string name="connect_scope_materials_title">Upload study materials</string>
+    <string name="connect_scope_materials_body">In your name. Every upload is moderated before anyone sees it.</string>
+    <string name="connect_scope_profile_title">Change your display name</string>
+    <string name="connect_scope_profile_body">Only in UNES. Your name in the university\'s records doesn\'t change.</string>
+    <string name="connect_scope_personal_title">Organize your things</string>
+    <string name="connect_scope_personal_body">Your saved bus stop, messages read or starred, disciplines marked completed and complementary activities.</string>
+    <string name="connect_approve">Approve</string>
+    <string name="connect_deny">Deny</string>
+    <string name="connect_approve_error">Couldn\'t approve. Try again.</string>
+    <string name="connect_deny_error">Couldn\'t deny. Try again.</string>
+    <string name="connect_approved_title">Assistant connected</string>
+    <string name="connect_approved_body">Go back to the computer: the sign-in finishes there by itself.</string>
+    <string name="connect_denied_title">Request denied</string>
+    <string name="connect_denied_body">Nothing was shared. You can close the page on the computer.</string>
+    <string name="connect_expired_title">This QR code no longer works</string>
+    <string name="connect_expired_body">It lasts a few minutes and works only once. Reload the page on the computer and scan again.</string>
+    <string name="connect_claimed_title">Another account already scanned this QR code</string>
+    <string name="connect_claimed_body">If that wasn\'t you, tap “Not you?” on the computer to get a new one.</string>
+    <string name="connect_rate_limited_title">Too many attempts</string>
+    <string name="connect_rate_limited_body">Wait a few minutes before scanning again.</string>
+    <string name="connect_failed_title">Couldn\'t load the request</string>
+    <string name="connect_failed_body">Check your connection and try again.</string>
+    <string name="connect_retry">Try again</string>
+    <string name="connect_done">Done</string>
     <!-- endregion -->
 
     <!-- region Retrospectiva -->

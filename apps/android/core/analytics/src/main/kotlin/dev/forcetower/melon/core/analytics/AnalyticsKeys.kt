@@ -40,6 +40,7 @@ object Screens {
     const val LIBRARY_WORK = "library_work"
 
     const val ASSISTANTS = "assistants"
+    const val CONNECT_REQUEST = "connect_request"
 
     const val PARADOXO = "paradoxo"
     const val PARADOXO_DISCIPLINE = "paradoxo_discipline"
