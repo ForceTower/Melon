@@ -218,7 +218,7 @@ struct ConnectRequestView: View {
             }
             .buttonStyle(.bordered)
             .controlSize(.large)
-            .tint(UNESColor.ink3)
+            .tint(UNESColor.accent)
         }
         .disabled(store.submission != nil)
     }
@@ -282,7 +282,7 @@ struct ConnectRequestView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
-                    .tint(canRetry ? UNESColor.ink3 : UNESColor.accent)
+                    .tint(UNESColor.accent)
                 }
                 .controlSize(.large)
                 .padding(.top, 10)
