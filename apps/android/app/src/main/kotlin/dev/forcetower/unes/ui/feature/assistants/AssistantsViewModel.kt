@@ -9,11 +9,15 @@ import dev.forcetower.melon.feature.assistants.domain.model.ConnectedAppsError
 import dev.forcetower.melon.feature.assistants.domain.usecase.DisconnectConnectedAppUseCase
 import dev.forcetower.melon.feature.assistants.domain.usecase.ListConnectedAppsUseCase
 import dev.forcetower.unes.mvi.MviViewModel
+import dev.forcetower.unes.remote.FeatureFlags
+import dev.forcetower.unes.ui.feature.connected.parseConnectCode
 import java.time.Instant as JavaInstant
 import java.time.LocalDate
 import javax.inject.Inject
 import kotlin.time.Instant
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.datetime.toJavaZoneId
 
@@ -22,6 +26,7 @@ internal class AssistantsViewModel @Inject constructor(
     private val listConnectedApps: ListConnectedAppsUseCase,
     private val disconnectConnectedApp: DisconnectConnectedAppUseCase,
     private val clock: AppClock,
+    featureFlags: FeatureFlags,
 ) : MviViewModel<AssistantsUiState, AssistantsIntent, AssistantsEffect>(AssistantsUiState()) {
 
     private var loadJob: Job? = null
@@ -33,6 +38,9 @@ internal class AssistantsViewModel @Inject constructor(
 
     init {
         load(initial = true)
+        viewModelScope.launch {
+            featureFlags.gates.map { it.qrConnect }.distinctUntilChanged().collect { setState { copy(canScan = it) } }
+        }
     }
 
     override fun onIntent(intent: AssistantsIntent) {
@@ -46,6 +54,9 @@ internal class AssistantsViewModel @Inject constructor(
             }
             AssistantsIntent.CancelDisconnect -> setState { copy(confirmDisconnectId = null) }
             AssistantsIntent.ConfirmDisconnect -> confirmDisconnect()
+            is AssistantsIntent.Scanned -> emitEffect(
+                parseConnectCode(intent.raw)?.let(AssistantsEffect::OpenConnectRequest) ?: AssistantsEffect.ScanNotOurs,
+            )
         }
     }
 

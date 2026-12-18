@@ -53,6 +53,7 @@ override guarded by the isolated build flag; ordinary builds cannot activate it.
 | `discipline.detail.attendance` | Absences near the allowance warn on the detail, which matches the list card's free absences. |
 | `assistants.connected` | From Eu, Assistentes de IA lists three connected assistants with their permissions and last use; disconnecting one asks first, sends a single DELETE and removes only that row. |
 | `assistants.empty` | `unes://assistants` opens the screen over Eu with nothing connected: the guide leads, choosing ChatGPT swaps the steps, the list is empty and back returns to Eu. |
+| `assistants.connect` | The sign-in page's QR link opens the request over Assistentes de IA with the site, the name and the computer; approving with one permission on sends only that scope, and done lands on the list with the new assistant. |
 
 The notification journeys deliver the tap as a backend message push does: an
 intent to the running app carrying `kind`, `messageId` and `url` extras. The
@@ -89,6 +90,16 @@ shortcut, checks that nothing is sent before the confirmation, and reads the
 remaining connections back from `/debug/state`. `assistants.empty` enters by the
 deeplink instead and checks the list was requested once. A failed disconnect and
 the load error are covered by `AssistantsViewModelTest`, not by a journey.
+
+`assistants.connect` uses `contracts/v1/connect-requests.json` and starts with
+nothing connected. The mock answers `claim` only for the example's code, and
+approve or deny only for its id, once; approval adds a connection with the
+approved scopes to `GET /api/connected-apps`, and `/debug/state` reports the
+answer and scopes as `connectRequest`. The journey opens the `https` link straight
+into `MelonActivity`, because the scenario build's App Links aren't verified. The
+in-app scanner stays behind its gate and Google's scanner UI, so expired, taken
+and throttled codes are covered by `ConnectRequestViewModelTest` and the contract
+test instead.
 
 `artifacts/android/<id>/index.html` links the latest immutable run directory with screenshots, hierarchy, Compose semantics,
 instrumentation assertions, available app logcat, mock request counts, device,

@@ -48,6 +48,23 @@ internal class DeepLinkNavigationTest {
     }
 
     @Test
+    fun aConnectCodeOpensOverAssistantsSoBackShowsTheNewConnection() {
+        navigator.open(DeepLinkTarget.Connect("synthetic-connect-code-not-for-real-use-001"))
+        assertEquals(ConnectedTab.Me, navigator.activeTab)
+        assertEquals(
+            listOf(
+                ConnectedRoute.Me,
+                ConnectedRoute.Assistants,
+                ConnectedRoute.ConnectRequest("synthetic-connect-code-not-for-real-use-001"),
+            ),
+            stack(),
+        )
+
+        navigator.goBack()
+        assertEquals(listOf<NavKey>(ConnectedRoute.Me, ConnectedRoute.Assistants), stack())
+    }
+
+    @Test
     fun materialLinksOpenThroughTheMaterialsHubOnMe() {
         navigator.open(DeepLinkTarget.MaterialDetail("mat-1"))
         assertEquals(ConnectedTab.Me, navigator.activeTab)

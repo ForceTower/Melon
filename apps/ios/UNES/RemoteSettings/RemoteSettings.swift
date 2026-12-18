@@ -109,6 +109,7 @@ nonisolated enum RemoteBoolKey: String {
     case retrospective = "enable_retrospective"
     case courseProgress = "enable_course_progress"
     case commute = "enable_commute"
+    case qrConnect = "enable_qr_connect"
 }
 
 nonisolated enum RemoteStringKey: String {

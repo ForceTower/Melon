@@ -104,6 +104,7 @@ struct MeFeature {
         case settings(SettingsFeature)
         case passkeys(PasskeysFeature)
         case assistants(AssistantsFeature)
+        case connectRequest(ConnectRequestFeature)
         case calendar(CalendarFeature)
         case countdown(FinalCountdownFeature)
         case licenses(LicensesFeature)
@@ -162,6 +163,7 @@ struct MeFeature {
         /// The hub is the fallback floor when the target can't be fetched.
         enum Deeplink: Equatable {
             case assistants
+            case connect(code: String)
             case calendar
             case materialsHub
             case material(Material)
@@ -306,6 +308,9 @@ struct MeFeature {
                 switch deeplink {
                 case .assistants:
                     path.append(.assistants(AssistantsFeature.State()))
+                case let .connect(code):
+                    path.append(.assistants(AssistantsFeature.State()))
+                    path.append(.connectRequest(ConnectRequestFeature.State(code: code)))
                 case .calendar:
                     path.append(.calendar(CalendarFeature.State()))
                 case .materialsHub:
@@ -422,6 +427,7 @@ struct MeFeature {
             case let .path(.element(id: _, action: pathAction)):
                 return .merge(
                     routeSettings(pathAction, state: &state),
+                    routeAssistants(pathAction, state: &state),
                     routeEnrollment(pathAction, state: &state),
                     routeParadoxo(pathAction, state: &state),
                     routeMaterials(pathAction, state: &state),
@@ -461,6 +467,29 @@ struct MeFeature {
                 accountName: state.displayName,
                 accountImageUrl: state.profile?.imageUrl
             )))
+        }
+        return .none
+    }
+
+    private func routeAssistants(_ action: Path.Action, state: inout State) -> Effect<Action> {
+        switch action {
+        case let .assistants(.delegate(.openConnect(code))):
+            state.path.append(.connectRequest(ConnectRequestFeature.State(code: code)))
+
+        case .connectRequest(.delegate(.approved)):
+            // The new connection waits on the list underneath.
+            return .merge(state.path.ids.compactMap { id in
+                guard case .assistants = state.path[id: id] else { return nil }
+                return .send(.path(.element(id: id, action: .assistants(.refreshRequested))))
+            })
+
+        case .connectRequest(.delegate(.finished)):
+            if case .connectRequest = state.path.last {
+                state.path.removeLast()
+            }
+
+        default:
+            break
         }
         return .none
     }

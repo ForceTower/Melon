@@ -23,7 +23,7 @@ fun gitOutput(vararg args: String): String? {
 }
 
 // Bumped by hand on every release.
-val marketingVersion = "12.12.0"
+val marketingVersion = "12.13.0"
 
 val gitVersionCode = gitOutput("rev-list", "--count", "HEAD")?.toIntOrNull() ?: 1
 
@@ -261,6 +261,7 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
 
     implementation(libs.play.services.mlkit.document.scanner)
+    implementation(libs.play.services.code.scanner)
 
     implementation(libs.play.app.update.ktx)
 

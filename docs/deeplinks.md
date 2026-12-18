@@ -36,6 +36,25 @@ otherwise they open the inbox, never an endless loading screen. Android covers
 this with `ConnectedViewModelDeepLinkTest` and the `notification.*` journeys in
 [scenarios](scenarios.md).
 
+## Connect links
+
+`https://unes.forcetower.dev/oauth/connect/{code}` is the one `https` link the
+apps open. It's the QR code on the sign-in page that AI assistants use, read either
+by the phone's camera, as a Universal Link (iOS) or verified App Link (Android), or
+by the in-app scanner on Assistentes de IA. It opens the approval screen, pushed
+over Assistentes de IA on the Eu tab (see
+[connect requests](api-contracts.md#connect-requests)). The code is the single
+path segment after `/oauth/connect/`; another host, another path or an extra
+segment is not ours. Opened while signed out, Android keeps the link until sign-in
+like any other, and by then its code has usually expired, which the screen
+reports; iOS drops it, as it does every link that arrives signed out.
+
+`apps/landing/public/.well-known/apple-app-site-association` claims only
+`/oauth/connect/*`, so the rest of the site keeps opening in the browser. Without
+the app, the same address serves a static page that says what to do instead. Debug
+and scenario builds aren't in `assetlinks.json`, so the camera can't open them:
+use the in-app scanner or `adb shell pm set-app-links`.
+
 ## watchOS
 
 The watch app consumes the same URIs via mirrored notification taps (parser

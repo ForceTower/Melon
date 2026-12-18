@@ -185,6 +185,8 @@ private fun ConnectedRoute.toScreenEvent(): Pair<String, Map<String, Any>> =
         is ConnectedRoute.LibraryResults -> Screens.LIBRARY_RESULTS to mapOf("scope" to (scope ?: "all"))
         is ConnectedRoute.LibraryWork -> Screens.LIBRARY_WORK to mapOf("work_id" to workId)
         ConnectedRoute.Assistants -> Screens.ASSISTANTS to emptyMap()
+        // Never the code: until it expires it can still be claimed.
+        is ConnectedRoute.ConnectRequest -> Screens.CONNECT_REQUEST to emptyMap()
         ConnectedRoute.CourseProgress -> Screens.COURSE_PROGRESS to emptyMap()
         ConnectedRoute.CurriculumFlow -> Screens.CURRICULUM_FLOW to emptyMap()
         ConnectedRoute.Materials -> Screens.MATERIALS to emptyMap()

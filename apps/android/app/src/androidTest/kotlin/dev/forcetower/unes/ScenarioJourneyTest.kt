@@ -117,6 +117,7 @@ internal class ScenarioJourneyTest {
         if (isDisciplines) runDisciplines()
         if (scenario == "assistants.connected") runAssistants()
         if (scenario == "assistants.empty") runAssistantsGuide()
+        if (scenario == "assistants.connect") runConnectRequest()
         assertEquals(
             "Unmocked requests must fail the journey",
             0,
@@ -352,6 +353,33 @@ internal class ScenarioJourneyTest {
         awaitWindowFocus()
         Espresso.pressBack()
         waitFor(R.string.me_shortcut_assistants_hint)
+    }
+
+    // The sign-in page's QR link, as the camera hands it over. One permission
+    // turned on is all the approval sends, and done lands on the list with it.
+    private fun runConnectRequest() {
+        selectScenario(scenario)
+        open("https://unes.forcetower.dev/oauth/connect/synthetic-connect-code-not-for-real-use-001")
+        waitForText("claude.ai")
+        waitForText(string(R.string.connect_identifies_as, "Claude"))
+        waitForText("Chrome · macOS · Feira de Santana")
+        capture("request")
+
+        scrollClick(string(R.string.connect_scope_personal_title))
+        scrollClick(string(R.string.connect_approve))
+        waitFor(R.string.connect_approved_title)
+        capture("approved")
+        val answer = serverState().getJSONObject("connectRequest")
+        assertEquals("approved", answer.getString("answer"))
+        assertEquals(
+            listOf("student:read", "personal:write"),
+            answer.getJSONArray("scopes").let { scopes -> List(scopes.length(), scopes::getString) },
+        )
+
+        scrollClick(string(R.string.connect_done))
+        waitForText(quantity(R.plurals.assistants_connected_count, 1))
+        assertAssistant("Claude", "Leitura e 1 permissão", lastUse = null)
+        capture("connected")
     }
 
     // A connected row merges its name and both lines into one node, so

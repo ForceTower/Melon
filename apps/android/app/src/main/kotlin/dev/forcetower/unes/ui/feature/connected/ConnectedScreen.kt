@@ -39,6 +39,7 @@ import dev.forcetower.unes.designsystem.theme.MelonMotion
 import dev.forcetower.unes.designsystem.theme.MelonTheme
 import dev.forcetower.unes.designsystem.theme.melon
 import dev.forcetower.unes.ui.feature.assistants.AssistantsScreen
+import dev.forcetower.unes.ui.feature.assistants.connect.ConnectRequestScreen
 import dev.forcetower.unes.ui.feature.calendar.CalendarScreen
 import dev.forcetower.unes.ui.feature.campusevent.CampusEventActivityScreen
 import dev.forcetower.unes.ui.feature.campusevent.CampusEventOrganizationsScreen
@@ -373,6 +374,14 @@ internal fun ConnectedScreen(
                 }
                 entry<ConnectedRoute.Assistants> {
                     AssistantsScreen(
+                        onBack = { navigator.goBack() },
+                        onOpenConnectRequest = { code -> navigator.navigate(ConnectedRoute.ConnectRequest(code)) },
+                        bottomInset = bottomInset,
+                    )
+                }
+                entry<ConnectedRoute.ConnectRequest> { route ->
+                    ConnectRequestScreen(
+                        code = route.code,
                         onBack = { navigator.goBack() },
                         bottomInset = bottomInset,
                     )

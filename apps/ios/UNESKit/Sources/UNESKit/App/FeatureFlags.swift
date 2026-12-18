@@ -19,6 +19,8 @@ public enum FeatureFlags {
     public static let retrospectiveEnabledKey = "flag_enable_retrospective"
     public static let courseProgressEnabledKey = "flag_enable_course_progress"
     public static let commuteEnabledKey = "flag_enable_commute"
+    /// Gates only the in-app scanner: a connect link opened by the camera always works.
+    public static let qrConnectEnabledKey = "flag_enable_qr_connect"
     /// Empty means the portal isn't demanding a captcha right now.
     public static let documentCaptchaSiteKeyKey = "flag_document_captcha_site_key"
     /// Page origin the captcha widget renders under. Must be the portal login
@@ -38,6 +40,7 @@ public enum FeatureFlags {
         retrospectiveEnabled: Bool,
         courseProgressEnabled: Bool,
         commuteEnabled: Bool,
+        qrConnectEnabled: Bool,
         documentCaptchaSiteKey: String,
         documentCaptchaBaseURL: String
     ) {
@@ -53,6 +56,7 @@ public enum FeatureFlags {
         defaults.set(retrospectiveEnabled, forKey: retrospectiveEnabledKey)
         defaults.set(courseProgressEnabled, forKey: courseProgressEnabledKey)
         defaults.set(commuteEnabled, forKey: commuteEnabledKey)
+        defaults.set(qrConnectEnabled, forKey: qrConnectEnabledKey)
         defaults.set(documentCaptchaSiteKey, forKey: documentCaptchaSiteKeyKey)
         defaults.set(documentCaptchaBaseURL, forKey: documentCaptchaBaseURLKey)
         log.info("""
@@ -65,6 +69,7 @@ public enum FeatureFlags {
         retrospective=\(retrospectiveEnabled) \
         courseProgress=\(courseProgressEnabled) \
         commute=\(commuteEnabled) \
+        qrConnect=\(qrConnectEnabled) \
         captcha=\(!documentCaptchaSiteKey.isEmpty)
         """)
     }

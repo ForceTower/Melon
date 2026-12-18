@@ -2,6 +2,7 @@
 // Run bun run mock. See docs/scenarios.md for controls and device launch commands.
 
 import {
+  connectRequests,
   connectedApps,
   disciplines as semesters,
   isDisciplinesScenario,
@@ -41,10 +42,29 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
   const submissionAttempts: EnrollmentSelection[][] = [];
 
   const disconnectedApps = new Set<string>();
-  const liveConnectedApps = () =>
-    scenario === "assistants.empty"
+  // The one synthetic connect request: answered once, then gone.
+  let connectRequest: { answer: "approved" | "denied" | null; scopes: string[] } = {
+    answer: null,
+    scopes: [],
+  };
+  const approvedConnection = (): (typeof connectedApps.list.apps)[number][] =>
+    connectRequest.answer === "approved"
+      ? [
+          {
+            id: "4a7c1e9b-2d3f-4b8a-9c6e-1f0a2b3c4d5e",
+            name: connectRequests.claim.client.name,
+            connectedAt: new Date(now()).toISOString(),
+            lastRefreshedAt: null,
+            scopes: connectRequest.scopes,
+          },
+        ]
+      : [];
+  const liveConnectedApps = () => [
+    ...(scenario === "assistants.empty" || scenario === "assistants.connect"
       ? []
-      : connectedApps.list.apps.filter((app) => !disconnectedApps.has(app.id));
+      : connectedApps.list.apps.filter((app) => !disconnectedApps.has(app.id))),
+    ...approvedConnection(),
+  ];
 
   const slot = (day: number, start: string, end: string) => ({ day, start, end });
   const meeting = (
@@ -962,6 +982,7 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
     submitted = null;
     submissionAttempts.length = 0;
     disconnectedApps.clear();
+    connectRequest = { answer: null, scopes: [] };
     campusPhase = "upcoming";
     campusRevision = Math.floor(now() / 60_000) % 1_000_000;
     sessionExpired = next === "auth.session-expired";
@@ -996,6 +1017,7 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
         submitted,
         submissionAttempts,
         connectedApps: liveConnectedApps().map((app) => app.id),
+        connectRequest,
         unexpectedRequests,
         requestCounts,
       });
@@ -1036,15 +1058,21 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
       "GET /api/enrollment/offers",
       "POST /api/enrollment/submit",
       "GET /api/connected-apps",
+      "POST /api/connect-requests/claim",
     ]);
     // Any id is a deliberate route: one that is not connected answers 404.
     const connectedAppId =
       req.method === "DELETE" ? url.pathname.match(/^\/api\/connected-apps\/([^/]+)$/)?.[1] : null;
+    const connectAnswer =
+      req.method === "POST"
+        ? url.pathname.match(/^\/api\/connect-requests\/([^/]+)\/(approve|deny)$/)
+        : null;
     if (
       !options.proxy &&
       url.pathname.startsWith("/api/") &&
       !knownApi.has(tag) &&
-      !connectedAppId
+      !connectedAppId &&
+      !connectAnswer
     ) {
       unexpectedRequests.push(tag);
       return Response.json(
@@ -1137,6 +1165,53 @@ export function createMockHandler(options: { proxy?: boolean; now?: string } = {
         }
         disconnectedApps.add(connectedAppId);
         return ok({});
+      }
+      if (url.pathname === "/api/connect-requests/claim" && req.method === "POST") {
+        const body: unknown = await req.json().catch(() => null);
+        if (
+          !isRecord(body) ||
+          body.code !== connectRequests.claimBody.code ||
+          connectRequest.answer !== null
+        ) {
+          return Response.json(
+            { ok: false, message: "Connect request not found", data: null },
+            { status: 404 },
+          );
+        }
+        return ok(connectRequests.claim);
+      }
+      if (connectAnswer) {
+        const [, id, answer] = connectAnswer;
+        if (id !== connectRequests.claim.id || connectRequest.answer !== null) {
+          return Response.json(
+            { ok: false, message: "Connect request not found", data: null },
+            { status: 404 },
+          );
+        }
+        if (answer === "deny") {
+          connectRequest = { answer: "denied", scopes: [] };
+          return ok(null);
+        }
+        const body: unknown = await req.json().catch(() => null);
+        const sent: unknown = isRecord(body) ? body.scopes : null;
+        const offered: string[] = connectRequests.claim.scopes;
+        const scopes = Array.isArray(sent)
+          ? sent.filter(
+              (scope): scope is string => typeof scope === "string" && offered.includes(scope),
+            )
+          : [];
+        if (
+          !Array.isArray(sent) ||
+          scopes.length !== sent.length ||
+          !scopes.includes("student:read")
+        ) {
+          return Response.json(
+            { ok: false, message: "Scope not offered", data: null },
+            { status: 400 },
+          );
+        }
+        connectRequest = { answer: "approved", scopes };
+        return ok(null);
       }
       if (url.pathname === "/api/auth/companion-session" && req.method === "POST") {
         const body: unknown = await req.json().catch(() => null);

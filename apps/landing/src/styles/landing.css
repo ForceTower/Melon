@@ -759,7 +759,7 @@ a {
   color: var(--ink);
 }
 
-.legal-body a {
+.legal-body a:not(.btn) {
   color: var(--accent);
   font-weight: 700;
   text-underline-offset: 3px;

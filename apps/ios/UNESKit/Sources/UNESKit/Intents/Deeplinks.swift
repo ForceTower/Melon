@@ -43,14 +43,39 @@ public enum Deeplinks {
     /// Android parser: scheme and host are case-insensitive, ids are not,
     /// query and fragment are ignored.
     static func parse(_ url: String) -> IntentRoute? {
-        guard let schemeEnd = url.range(of: "://"),
-              url[..<schemeEnd.lowerBound].lowercased() == "unes"
-        else { return nil }
+        guard let schemeEnd = url.range(of: "://") else { return nil }
+        let scheme = url[..<schemeEnd.lowerBound].lowercased()
         var path = url[schemeEnd.upperBound...]
         if let fragment = path.firstIndex(of: "#") { path = path[..<fragment] }
         if let query = path.firstIndex(of: "?") { path = path[..<query] }
         let segments = path.split(separator: "/").map(String.init)
 
+        switch scheme {
+        case "unes": return appRoute(segments)
+        case "https": return connectRoute(segments)
+        default: return nil
+        }
+    }
+
+    /// The sign-in page's QR code, `https://unes.forcetower.dev/oauth/connect/{code}`:
+    /// the one web link the app claims.
+    private static func connectRoute(_ segments: [String]) -> IntentRoute? {
+        guard segments.count == 4,
+              segments[0].lowercased() == "unes.forcetower.dev",
+              segments[1].lowercased() == "oauth",
+              segments[2].lowercased() == "connect",
+              isConnectCode(segments[3])
+        else { return nil }
+        return .connect(code: segments[3])
+    }
+
+    private static func isConnectCode(_ code: String) -> Bool {
+        (16...128).contains(code.count) && code.allSatisfy { character in
+            character.isASCII && (character.isLetter || character.isNumber || character == "-" || character == "_")
+        }
+    }
+
+    private static func appRoute(_ segments: [String]) -> IntentRoute? {
         guard let host = segments.first?.lowercased() else { return nil }
         let rest = Array(segments.dropFirst())
         switch (host, rest.count) {

@@ -33,6 +33,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Assistant
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -47,6 +48,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -81,6 +83,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.google.mlkit.vision.barcode.common.Barcode
+import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import dev.forcetower.unes.R
 import dev.forcetower.unes.designsystem.foundation.Mesh
 import dev.forcetower.unes.designsystem.foundation.MeshVariant
@@ -100,6 +105,7 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun AssistantsScreen(
     onBack: () -> Unit,
+    onOpenConnectRequest: (String) -> Unit,
     modifier: Modifier = Modifier,
     bottomInset: Dp = 0.dp,
 ) {
@@ -123,7 +129,25 @@ internal fun AssistantsScreen(
         when (effect) {
             AssistantsEffect.DisconnectFailed ->
                 snackbar.showSnackbar(resources.getString(R.string.assistants_disconnect_error))
+            is AssistantsEffect.OpenConnectRequest -> onOpenConnectRequest(effect.code)
+            AssistantsEffect.ScanNotOurs ->
+                snackbar.showSnackbar(resources.getString(R.string.assistants_scan_not_ours))
         }
+    }
+
+    // Google's code scanner draws its own camera screen and needs no camera permission.
+    val scanOptions = remember {
+        GmsBarcodeScannerOptions.Builder()
+            .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
+            .build()
+    }
+    val onScan: () -> Unit = {
+        GmsBarcodeScanning.getClient(context, scanOptions)
+            .startScan()
+            .addOnSuccessListener { barcode -> barcode.rawValue?.let { vm.onIntent(AssistantsIntent.Scanned(it)) } }
+            .addOnFailureListener {
+                scope.launch { snackbar.showSnackbar(resources.getString(R.string.assistants_scan_unavailable)) }
+            }
     }
 
     Box(modifier = modifier.fillMaxSize()) {
@@ -142,6 +166,7 @@ internal fun AssistantsScreen(
             onOpenSite = {
                 val _ = runCatching { uriHandler.openUri(siteUrl) }
             },
+            onScan = onScan,
             bottomInset = bottomInset,
         )
         SnackbarHost(
@@ -160,6 +185,7 @@ private fun AssistantsContent(
     onIntent: (AssistantsIntent) -> Unit,
     onCopyAddress: () -> Unit,
     onOpenSite: () -> Unit,
+    onScan: () -> Unit,
     bottomInset: Dp,
 ) {
     val listedAt = state.checkedAt.takeIf { state.hasConnections }
@@ -204,6 +230,10 @@ private fun AssistantsContent(
                     ExampleCard()
                     Spacer(Modifier.height(SectionGap))
                     AddressCard(onCopy = onCopyAddress)
+                }
+                if (state.canScan) {
+                    Spacer(Modifier.height(12.dp))
+                    ScanCard(onScan = onScan)
                 }
 
                 SectionLabel(R.string.assistants_steps_section)
@@ -429,6 +459,44 @@ private fun AddressCard(onCopy: () -> Unit) {
 }
 
 @Composable
+private fun ScanCard(onScan: () -> Unit) {
+    OutlinedCard(
+        shape = CardShape,
+        colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.melon.surface.card),
+        border = BorderStroke(1.dp, MaterialTheme.melon.surface.line),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.assistants_scan_label)
+                    .uppercase(LocalConfiguration.current.locales[0]),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.outline,
+            )
+            Text(
+                text = stringResource(R.string.assistants_scan_body),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            OutlinedButton(
+                onClick = onScan,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.QrCodeScanner,
+                    contentDescription = null,
+                    modifier = Modifier.size(ButtonDefaults.IconSize),
+                )
+                Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                Text(text = stringResource(R.string.assistants_scan_action))
+            }
+        }
+    }
+}
+
+@Composable
 private fun GuideSelector(
     selected: AssistantGuide,
     onSelect: (AssistantGuide) -> Unit,
@@ -592,7 +660,7 @@ private fun ConnectedRow(
 
 // A letter, never the assistant's logo: the name is whatever the client reported.
 @Composable
-private fun Monogram(name: String) {
+internal fun Monogram(name: String) {
     val initial = name.trim().take(1)
     TonalTile(
         tone = MaterialTheme.melon.palette.violet,
@@ -610,7 +678,7 @@ private fun Monogram(name: String) {
 }
 
 @Composable
-private fun TonalTile(
+internal fun TonalTile(
     tone: Color,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
@@ -730,7 +798,7 @@ private fun DisconnectDialog(
 }
 
 @Composable
-private fun SectionCard(content: @Composable () -> Unit) {
+internal fun SectionCard(content: @Composable () -> Unit) {
     Card(
         shape = CardShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.melon.surface.card),
@@ -741,7 +809,7 @@ private fun SectionCard(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun RowDivider() {
+internal fun RowDivider() {
     HorizontalDivider(
         color = MaterialTheme.melon.surface.line,
         modifier = Modifier.padding(horizontal = 16.dp),
@@ -749,7 +817,7 @@ private fun RowDivider() {
 }
 
 @Composable
-private fun RowTitle(
+internal fun RowTitle(
     text: String,
     maxLines: Int = Int.MAX_VALUE,
 ) {
@@ -761,11 +829,11 @@ private fun RowTitle(
     )
 }
 
-private val RowColors
+internal val RowColors
     @Composable get() = ListItemDefaults.colors(containerColor = Color.Transparent)
 
 private val CardShape = RoundedCornerShape(24.dp)
-private val SectionGap = 26.dp
+internal val SectionGap = 26.dp
 
 @Preview
 @Composable
@@ -777,6 +845,7 @@ private fun AssistantsScreenPreview() {
             onIntent = {},
             onCopyAddress = {},
             onOpenSite = {},
+            onScan = {},
             bottomInset = 0.dp,
         )
     }
@@ -796,11 +865,13 @@ private fun AssistantsScreenConnectedPreview() {
                 ),
                 checkedAt = PreviewNow,
                 disconnectingIds = setOf("c"),
+                canScan = true,
             ),
             onBack = {},
             onIntent = {},
             onCopyAddress = {},
             onOpenSite = {},
+            onScan = {},
             bottomInset = 0.dp,
         )
     }

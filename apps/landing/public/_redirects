@@ -1,0 +1,2 @@
+# The QR code on the assistants' sign-in page opens the app; without it, one static page explains.
+/oauth/connect/* /connect-help/ 200

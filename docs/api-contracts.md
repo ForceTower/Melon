@@ -98,6 +98,38 @@ protect the produced shape. Neither exercises a live deployment, authentication
 infrastructure, upstream data collection, or a real enrollment submission. Staging
 checks need a separate isolated account and cleanup policy.
 
+## Connect requests
+
+The UNES sign-in page that AI assistants open can show a QR code. A signed-in
+phone approves it, so the student doesn't type a passkey or password on the
+computer. OAuth doesn't change for the assistant: once the phone approves, the page
+finishes the authorization-code flow as the password flow does. The QR holds
+`https://unes.forcetower.dev/oauth/connect/{code}` ([deeplinks](deeplinks.md)), where
+`code` is 48 random bytes in unpadded base64url (64 characters): unguessable, single-use, and
+replaced every two minutes until scanned. `contracts/v1/connect-requests.json`
+holds both bodies and the `claim` response **data**.
+
+| Endpoint | Session | Body | `data` |
+| --- | --- | --- | --- |
+| `POST /api/connect-requests/claim` | Bearer | `{ "code" }`, as read from the link | The request: `id`, `client` (`name`, `redirectHost`), the `scopes` the student can grant, `device` (`browser` and `os`, each nullable), `city` (`null` when unknown) and `expiresAt`. 404 when the code is unknown, expired or used; 409 when another account claimed it; 429 past the per-account limit. The same account claiming again gets the same request. |
+| `POST /api/connect-requests/{id}/approve` | Bearer, the claiming account | `{ "scopes" }`: `student:read` plus the optional scopes the student turned on | `null`; 404 when the request expired or another account claimed it; 400 when a scope wasn't offered. |
+| `POST /api/connect-requests/{id}/deny` | Bearer, the claiming account | None | `null`; 404 as above. |
+
+The code travels in a body, never in an API path, which keeps it out of access
+logs; the server stores only its hash. A claim binds the request to one account,
+and the sign-in page then shows who scanned it, with a way to cancel and get a new
+code. Only the browser that showed the code can finish, so someone else who reads
+it gets nothing of the student's. The page's own create, status and cancel
+endpoints are internal to the backend.
+
+`client.name` is whatever the assistant registered with, so clients put
+`redirectHost` first. They offer only the optional scopes they can describe
+(`materials:write`, `profile:write`, `personal:write`), all off by default, and
+always send `student:read`. An approval creates a connection like any other: it
+appears in `GET /api/connected-apps`, and `DELETE` ends it. Android
+`ConnectRequestsContractTest` and Swift `ConnectRequestsContractTests` decode the
+example, and the mock server answers all three endpoints.
+
 ## Companion sessions
 
 The Apple Watch holds a session of its own: it can't reuse the phone's, because

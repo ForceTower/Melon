@@ -100,6 +100,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
             retrospectiveEnabled: settings.bool(.retrospective),
             courseProgressEnabled: settings.bool(.courseProgress),
             commuteEnabled: settings.bool(.commute),
+            qrConnectEnabled: settings.bool(.qrConnect),
             documentCaptchaSiteKey: settings.string(.documentCaptchaSiteKey),
             documentCaptchaBaseURL: settings.string(.documentCaptchaBaseURL)
         )

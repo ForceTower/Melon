@@ -6,8 +6,10 @@ import dev.forcetower.melon.feature.assistants.domain.model.ConnectedApp
 import dev.forcetower.melon.feature.assistants.domain.model.ConnectedAppsError
 import dev.forcetower.melon.feature.assistants.domain.usecase.DisconnectConnectedAppUseCase
 import dev.forcetower.melon.feature.assistants.domain.usecase.ListConnectedAppsUseCase
+import dev.forcetower.unes.remote.FeatureGates
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
 import io.mockk.unmockkAll
 import java.time.LocalDate
@@ -23,6 +25,7 @@ import kotlin.time.Instant
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -48,6 +51,7 @@ internal class AssistantsViewModelTest {
     )
     private val chatGpt = app(id = "chatgpt", name = "ChatGPT", scopes = listOf("student:read"))
     private var listed: Outcome<List<ConnectedApp>, ConnectedAppsError> = Outcome.Ok(listOf(claude, chatGpt))
+    private val gates = MutableStateFlow(FeatureGates())
 
     @BeforeTest
     fun setup() {
@@ -262,6 +266,43 @@ internal class AssistantsViewModelTest {
             assertEquals(AssistantGuide.Gemini, model.state.value.guide)
         }
 
+    @Test
+    fun theScannerShowsOnlyWhileItsGateIsOpen() =
+        runTest {
+            val model = model()
+            runCurrent()
+            assertFalse(model.state.value.canScan)
+
+            gates.value = FeatureGates(qrConnect = true)
+            runCurrent()
+            assertTrue(model.state.value.canScan)
+
+            gates.value = FeatureGates()
+            runCurrent()
+            assertFalse(model.state.value.canScan)
+        }
+
+    @Test
+    fun aScannedSignInCodeOpensItsRequestAndAnyOtherQrIsTurnedAway() =
+        runTest {
+            val model = model()
+            val effects = effectsOf(model)
+
+            model.onIntent(AssistantsIntent.Scanned("https://unes.forcetower.dev/oauth/connect/$CODE"))
+            model.onIntent(AssistantsIntent.Scanned("https://example.invalid/oauth/connect/$CODE"))
+            model.onIntent(AssistantsIntent.Scanned("WIFI:S:rede;T:WPA;P:senha;;"))
+            advanceUntilIdle()
+
+            assertEquals(
+                listOf(
+                    AssistantsEffect.OpenConnectRequest(CODE),
+                    AssistantsEffect.ScanNotOurs,
+                    AssistantsEffect.ScanNotOurs,
+                ),
+                effects,
+            )
+        }
+
     private fun TestScope.effectsOf(model: AssistantsViewModel): List<AssistantsEffect> {
         val effects = mutableListOf<AssistantsEffect>()
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { model.effects.toList(effects) }
@@ -278,6 +319,7 @@ internal class AssistantsViewModelTest {
                 },
                 fixedTimeZone = TimeZone.of("America/Bahia"),
             ),
+            featureFlags = mockk { every { gates } returns this@AssistantsViewModelTest.gates },
         )
 
     private fun app(
@@ -292,4 +334,8 @@ internal class AssistantsViewModelTest {
         lastRefreshedAt = lastRefreshedAt,
         scopes = scopes,
     )
+
+    private companion object {
+        const val CODE = "synthetic-connect-code-not-for-real-use-001"
+    }
 }
