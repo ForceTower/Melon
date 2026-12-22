@@ -107,13 +107,13 @@ internal class LibraryViewModel @Inject constructor(
             LibraryIntent.LoadOverview -> loadOverview(force = false)
             LibraryIntent.RetryOverview -> loadOverview(force = true)
             LibraryIntent.ClearRecents -> clearRecentsOptimistically()
-            is LibraryIntent.SetSort -> updateSession(intent.sessionId) {
-                copy(sort = intent.sort, total = null)
+            is LibraryIntent.SetSort -> updateQuery(intent.sessionId) {
+                copy(sort = intent.sort)
             }
             is LibraryIntent.ToggleFacet ->
                 toggleFacet(intent.sessionId, intent.group, intent.key)
-            is LibraryIntent.ClearFacets -> updateSession(intent.sessionId) {
-                copy(facets = emptyMap(), total = null)
+            is LibraryIntent.ClearFacets -> updateQuery(intent.sessionId) {
+                copy(facets = emptyMap())
             }
             is LibraryIntent.SetOnlyAvailable -> updateSession(intent.sessionId) {
                 copy(onlyAvailable = intent.enabled)
@@ -201,9 +201,9 @@ internal class LibraryViewModel @Inject constructor(
     }
 
     fun broadenScope(sessionId: Int) {
-        updateSession(sessionId) {
-            val first = terms.firstOrNull() ?: return@updateSession this
-            copy(terms = listOf(first.copy(scope = LibrarySearchScope.All)), total = null)
+        updateQuery(sessionId) {
+            val first = terms.firstOrNull() ?: return@updateQuery this
+            copy(terms = listOf(first.copy(scope = LibrarySearchScope.All)))
         }
     }
 
@@ -212,12 +212,21 @@ internal class LibraryViewModel @Inject constructor(
         group: LibraryFacetGroup,
         key: String,
     ) {
-        updateSession(sessionId) {
+        updateQuery(sessionId) {
             val current = facets[group].orEmpty()
             val next = if (key in current) current - key else current + key
             val facets = if (next.isEmpty()) facets - group else facets + (group to next)
-            copy(facets = facets, total = null)
+            copy(facets = facets)
         }
+    }
+
+    // Only a changed query loads a new page, and that page brings the next total.
+    private fun updateQuery(
+        sessionId: Int,
+        transform: LibrarySearchSession.() -> LibrarySearchSession,
+    ) = updateSession(sessionId) {
+        val changed = transform()
+        if (changed == this) this else changed.copy(total = null)
     }
 
     private fun updateSession(
