@@ -157,7 +157,12 @@ private fun LoginError.toMessageRes(): Int =
         LoginError.Kind.InvalidCredentials -> R.string.onboarding_login_error_invalid_credentials
         LoginError.Kind.Unexpected -> R.string.onboarding_login_error_unexpected
         LoginError.Kind.DifferentAccount -> R.string.onboarding_login_error_different_account
-        is LoginError.Server -> R.string.onboarding_login_error_server
+        is LoginError.Server ->
+            if (serverMessage() != null) {
+                R.string.onboarding_login_error_server
+            } else {
+                R.string.onboarding_login_error_unexpected
+            }
         is LoginError.TlsIntercepted ->
             if (issuerName != null) {
                 R.string.onboarding_login_error_tls_intercepted_named
@@ -170,7 +175,7 @@ private fun LoginError.toMessageRes(): Int =
 
 private fun LoginError.serverMessage(): String? =
     when (this) {
-        is LoginError.Server -> message
+        is LoginError.Server -> message?.takeIf { it.isNotBlank() }
         is LoginError.TlsIntercepted -> issuerName
         else -> null
     }
