@@ -15,6 +15,11 @@ struct UNESApp: App {
                     else { return }
                     IntentSupport.openEntity(identifier: identifier)
                 }
+                // The Camera hands over a scanned link as a user activity, which onOpenURL never sees.
+                .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+                    guard let url = activity.webpageURL else { return }
+                    Deeplinks.open(url)
+                }
                 .onOpenURL { url in
                     Deeplinks.open(url)
                 }
