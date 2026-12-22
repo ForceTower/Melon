@@ -15,7 +15,7 @@ import PageHead from "../components/page-head.astro";
       eyebrow="Documento legal"
       title="Política de Privacidade"
       facts={[
-        { big: "12 dez 2026", small: "Última atualização" },
+        { big: "22 dez 2026", small: "Última atualização" },
         { big: "LGPD", small: "A gente busca seguir a Lei nº 13.709/2018." },
       ]}
     />
@@ -70,6 +70,12 @@ import PageHead from "../components/page-head.astro";
           aparelho: <strong>não é enviada aos nossos servidores nem guardada</strong>.
         </li>
         <li>
+          <strong>Materiais de estudo, só se você enviar algum:</strong> o arquivo e o que
+          você informa sobre ele — disciplina, tipo, título, professor e semestre. Pros
+          outros estudantes aparecem só o seu curso e o ano em que você entrou, nunca o seu
+          nome, a não ser que ele esteja escrito no próprio arquivo.
+        </li>
+        <li>
           <strong>Conexões com assistentes de IA, só se você conectar um:</strong> o nome do
           assistente, quando você conectou e quais permissões deu. Servem pra manter a
           conexão funcionando e pra que ela possa ser encerrada.
@@ -121,14 +127,59 @@ import PageHead from "../components/page-head.astro";
           contrato, e recebem o mínimo necessário pra entregar o serviço.
         </li>
         <li>
+          <strong>Anthropic, pra conferir os materiais de estudo.</strong> Os arquivos
+          enviados pro acervo, inclusive os que já estavam lá, passam por uma análise
+          automática feita com o Claude, a inteligência artificial da Anthropic, empresa dos
+          Estados Unidos. A gente não informa a ela quem enviou. Está explicado <a
+            href="#materiais">logo abaixo</a
+          >.
+        </li>
+        <li>
           <strong>O assistente de IA que você conectar, se conectar algum.</strong> Quando
           você liga um assistente (como o Claude) à sua conta, ele passa a poder consultar os
           seus dados do UNES pra responder às suas perguntas. Isso só acontece por decisão
-          sua, e está explicado logo abaixo.
+          sua, e está explicado <a href="#assistentes">mais abaixo</a>.
         </li>
         <li>
           <strong>Mais ninguém.</strong> Não vendemos, alugamos nem cedemos seus dados pra
           terceiros pra fins comerciais.
+        </li>
+      </ul>
+
+      <h2 id="materiais">Como os materiais são conferidos</h2>
+      <p>
+        Todo material de estudo enviado é conferido antes de aparecer pra outros estudantes.
+        A primeira leitura é automática, feita com o Claude, da Anthropic.
+      </p>
+      <ul>
+        <li>
+          <strong>O que ela procura:</strong> se o arquivo é mesmo material de estudo e está na
+          disciplina certa, se dá pra ler, se repete algo que já está no acervo e se tem
+          conteúdo ofensivo, protegido por direitos autorais ou que exponha dados pessoais de
+          alguém.
+        </li>
+        <li>
+          <strong>O que ela decide:</strong> quando não encontra problema e tem bastante
+          certeza, o material pode ser publicado na hora. Em qualquer outro caso, quem decide é
+          uma pessoa da moderação. A análise nunca recusa um envio sozinha.
+        </li>
+        <li>
+          <strong>O que vai pra Anthropic:</strong> o arquivo inteiro e o que foi informado
+          sobre ele (disciplina, tipo, título, professor e semestre). Seu nome, sua matrícula
+          e sua conta não vão junto, mas o que estiver escrito no arquivo vai. Antes de
+          enviar, cubra CPF, telefone e outros dados pessoais.
+        </li>
+        <li>
+          <strong>O que ela faz com isso:</strong> trata o conteúdo em nosso nome e guarda por
+          tempo limitado. Pelos <a
+            href="https://www.anthropic.com/legal/commercial-terms"
+            rel="noopener">termos dela</a
+          >, não pode usar esse conteúdo pra treinar modelos.
+        </li>
+        <li>
+          <strong>Se você discordar:</strong> escreva pra <a
+            href="mailto:me@forcetower.dev">me@forcetower.dev</a
+          > pra uma pessoa rever a decisão ou pra tirar do acervo um material que você enviou.
         </li>
       </ul>
 
@@ -176,7 +227,8 @@ import PageHead from "../components/page-head.astro";
       <p>
         Os dados ficam armazenados em servidores que nem sempre estão hospedados no Brasil.
         Quando precisarem trafegar por infraestrutura fora do país (CDN, gateways de push),
-        circulam apenas dados operacionais estritamente necessários.
+        circulam apenas dados operacionais estritamente necessários. A exceção são os
+        materiais de estudo, que são analisados pela Anthropic nos Estados Unidos.
       </p>
 
       <h2>Por quanto tempo a gente guarda</h2>
