@@ -202,4 +202,15 @@ struct NextClassProviderTests {
 
         #expect(timeline.entries.first?.status == .dayDone(completed: 0, next: nil))
     }
+
+    // MARK: Short code
+
+    @Test(arguments: [("EXA704", "EXA704"), ("CALC II", "CALC"), ("", "")])
+    func shortCodeIsTheWholeFirstWord(code: String, expected: String) {
+        let start = date(day: 16, hour: 8)
+        let occurrence = ClassOccurrence(
+            classId: "c1", code: code, title: code, colorIndex: 0, start: start, startTime: "08:00"
+        )
+        #expect(occurrence.shortCode == expected)
+    }
 }

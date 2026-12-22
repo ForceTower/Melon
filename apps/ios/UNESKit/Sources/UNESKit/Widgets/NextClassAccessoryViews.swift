@@ -104,8 +104,10 @@ struct CircularAccessoryView: View {
             ZStack {
                 ring(for: occurrence.start.addingTimeInterval(-3600)...occurrence.start)
                 VStack(spacing: -1) {
-                    Text(shortCode(occurrence.code))
+                    Text(occurrence.shortCode)
                         .font(.system(size: 9, weight: .semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                         .opacity(0.85)
                     Text(centerLabel(for: occurrence))
                         .font(.system(size: 16, weight: .bold))
@@ -123,7 +125,7 @@ struct CircularAccessoryView: View {
                     Text(.widgetEnd)
                         .font(.system(size: 9, weight: .semibold))
                         .opacity(0.85)
-                    Text(occurrence.endTime ?? shortCode(occurrence.code))
+                    Text(occurrence.endTime ?? occurrence.shortCode)
                         .font(.system(size: 14, weight: .bold))
                         .monospacedDigit()
                         .lineLimit(1)
@@ -158,11 +160,6 @@ struct CircularAccessoryView: View {
         } currentValueLabel: {
         }
         .progressViewStyle(.circular)
-    }
-
-    /// "CALC II" → "CALC" — the ring center fits four characters well.
-    private func shortCode(_ code: String) -> String {
-        String(code.split(separator: " ").first.map(String.init)?.prefix(5) ?? code.prefix(5))
     }
 
     private func centerLabel(for occurrence: ClassOccurrence) -> String {

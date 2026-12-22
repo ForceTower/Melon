@@ -67,6 +67,11 @@ struct ClassOccurrence: Equatable, Sendable {
         start.addingTimeInterval(endOrEstimate.timeIntervalSince(start) / 2)
     }
 
+    /// "CALC II" → "CALC". A code such as "EXA704" stays whole: cut short it names another class.
+    var shortCode: String {
+        code.split(separator: " ").first.map(String.init) ?? code
+    }
+
     var timeRange: String {
         [startTime, endTime].compactMap { $0 }.joined(separator: " – ")
     }
