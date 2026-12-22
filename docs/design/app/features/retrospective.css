@@ -1,0 +1,986 @@
+/* Retrospectiva (iOS only). Every class here starts with "ret-". It is always dark, so the literal
+   colors below are the source's own, the same in both themes. */
+
+@property --ret-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.ret-screen {
+  background: #0b0712;
+  color: #fff;
+}
+.ret-gap {
+  flex: 1;
+}
+.ret-mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.16em;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+.ret-mark i {
+  width: 0.26em;
+  height: 0.26em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--amber), var(--coral), var(--magenta));
+}
+.ret-dim {
+  position: absolute;
+  inset: 0;
+}
+
+/* Counts from zero to --to. "tenths" shows the last digit after a comma. */
+.ret-count {
+  --ret-n: var(--to);
+  animation: ret-count var(--for) var(--delay) cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  counter-reset: ret-whole var(--ret-n);
+}
+.ret-count::before {
+  content: counter(ret-whole);
+}
+.ret-count.tenths {
+  counter-reset: ret-whole round(down, calc(var(--ret-n) / 10), 1) ret-tenth mod(var(--ret-n), 10);
+}
+.ret-count.tenths::before {
+  content: counter(ret-whole) "," counter(ret-tenth);
+}
+@keyframes ret-count {
+  from {
+    --ret-n: 0;
+  }
+}
+
+/* ---------- Cards ---------- */
+.ret-card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: ret-card-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes ret-card-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+.ret-shell {
+  position: absolute;
+  inset: 0;
+  background: #0b0712;
+}
+.ret-shell .ret-dim {
+  background: radial-gradient(
+    circle at 50% 4%,
+    transparent 60px,
+    color-mix(in srgb, #06040c var(--dim), transparent) 720px
+  );
+}
+.ret-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: calc(var(--safe-top) + 108px) 30px calc(var(--safe-bottom) + 120px);
+}
+.ret-eyebrow {
+  color: rgb(255 255 255 / 72%);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.ret-caption {
+  max-width: 300px;
+  color: rgb(255 255 255 / 86%);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.ret-lead {
+  margin-bottom: 8px !important;
+  color: rgb(255 255 255 / 82%);
+  font-size: 18px;
+  font-weight: 600;
+}
+.ret-big {
+  font-size: 112px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.19;
+  letter-spacing: -6px;
+  animation: ret-pop 0.6s 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.5) backwards;
+}
+@keyframes ret-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+.ret-content h3 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 38px;
+  letter-spacing: -0.9px;
+}
+.ret-content h3 + .ret-caption {
+  margin-top: 12px;
+}
+.ret-is-opening h1 {
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1.19;
+  letter-spacing: -5px;
+}
+.ret-is-opening h2 {
+  margin-top: 14px;
+  color: rgb(255 255 255 / 90%);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.ret-glance {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 16%);
+  color: rgb(255 255 255 / 66%);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ret-glance b {
+  display: block;
+  margin-bottom: 5px;
+  color: #fff;
+  font-size: 40px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.19;
+  letter-spacing: -1.6px;
+}
+.ret-best {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 10%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+}
+.ret-best i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: rgb(255 255 255 / 16%);
+  color: #ffdfa0;
+}
+.ret-best small {
+  color: rgb(255 255 255 / 60%);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.ret-best p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: rgb(255 255 255 / 90%);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.ret-best b {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+.ret-ring {
+  position: relative;
+  display: grid;
+  align-self: center;
+  place-items: center;
+  animation: ret-pop 0.6s 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.5) backwards;
+}
+.ret-ring circle {
+  fill: none;
+  stroke: rgb(255 255 255 / 16%);
+  stroke-width: 14;
+}
+.ret-ring .value {
+  stroke: #fff;
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--off);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: ret-draw 1.3s 0.2s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes ret-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.ret-ring > div {
+  position: absolute;
+  color: rgb(255 255 255 / 60%);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: center;
+  text-transform: uppercase;
+}
+.ret-ring b {
+  display: block;
+  margin-bottom: 4px;
+  color: #fff;
+  font-size: 52px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.19;
+  letter-spacing: -2px;
+}
+.ret-passed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: rgb(92 224 122 / 20%);
+  color: #7bee99;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.ret-is-victory h2 {
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 55px;
+  letter-spacing: -1.8px;
+}
+.ret-final {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 16px !important;
+  color: rgb(255 255 255 / 55%);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.ret-final b {
+  color: #fff;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.9px;
+}
+.ret-score {
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.ret-score .ret-big,
+.ret-is-turma .ret-big {
+  font-size: 108px;
+  letter-spacing: -5.5px;
+}
+.ret-is-turma h3 {
+  margin-top: 16px;
+}
+.ret-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: color-mix(in srgb, currentcolor 15%, transparent);
+  color: #5ce07a;
+  font-weight: 800;
+}
+.ret-chip.down {
+  color: #ffb27a;
+}
+.ret-chip.down .icon {
+  transform: scaleY(-1);
+}
+.ret-chip.first {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.ret-trend {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 104px;
+}
+.ret-trend small {
+  color: rgb(255 255 255 / 60%);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ret-start {
+  width: 16px;
+  height: 16px;
+  margin-top: 20px;
+  border-radius: 50%;
+  background: #5ce07a;
+  box-shadow: 0 0 16px rgb(92 224 122 / 40%);
+}
+.ret-chart {
+  --line: #5ce07a;
+  overflow: visible;
+}
+.ret-chart.down {
+  --line: #ffb27a;
+}
+.ret-chart polygon {
+  fill: color-mix(in srgb, var(--line) 13%, transparent);
+  animation: ret-show 0.5s 0.7s ease-in-out backwards;
+}
+@keyframes ret-show {
+  from {
+    opacity: 0;
+  }
+}
+.ret-chart polyline {
+  fill: none;
+  stroke: var(--line);
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3.2;
+  animation: ret-draw 1.15s 0.18s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+.ret-chart circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ret-chart .dot {
+  fill: var(--line);
+  animation: ret-dot 0.5s 1s cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards;
+}
+@keyframes ret-dot {
+  from {
+    transform: scale(0);
+  }
+}
+.ret-chart .ping {
+  fill: none;
+  opacity: 0.6;
+  stroke: color-mix(in srgb, var(--line) 50%, transparent);
+  stroke-width: 2;
+  animation: ret-ping 2s 1.2s ease-out infinite;
+}
+@keyframes ret-ping {
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+.ret-is-closing .ret-content > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: #fff;
+}
+.ret-is-closing header > span:last-child {
+  color: rgb(255 255 255 / 60%);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+.ret-is-closing h2 {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 46px;
+  letter-spacing: -1.3px;
+}
+.ret-is-closing h2 + .ret-caption {
+  margin-top: 10px;
+}
+.ret-recap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  margin-top: 24px;
+}
+.ret-recap > div {
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 9%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+}
+.ret-recap small {
+  color: rgb(255 255 255 / 58%);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.ret-recap p {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 6px;
+  color: rgb(255 255 255 / 70%);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ret-recap b {
+  color: #fff;
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 36px;
+  letter-spacing: -1.2px;
+}
+.ret-retakes {
+  margin-top: 12px !important;
+  color: rgb(255 255 255 / 70%);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.ret-share-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 54px;
+  margin-top: 8px;
+  border-radius: 27px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 34%);
+  color: #140f1c;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+/* ---------- Player ---------- */
+.ret-press {
+  position: absolute;
+  inset: calc(var(--safe-top) + 96px) 0 calc(var(--safe-bottom) + 116px);
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+}
+/* The closing card's button sits above the usual free band. */
+.ret-press.short {
+  bottom: calc(var(--safe-bottom) + 220px);
+}
+.ret-chrome {
+  position: absolute;
+  inset: calc(var(--safe-top) + 8px) 16px auto;
+}
+.ret-bars {
+  display: flex;
+  gap: 5px;
+}
+.ret-bars > i {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 28%);
+}
+.ret-bars b {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: #fff;
+}
+.ret-bars .run {
+  width: 100%;
+  animation: ret-run var(--left) linear backwards;
+}
+@keyframes ret-run {
+  from {
+    width: var(--from);
+  }
+}
+.ret-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ret-tools > span {
+  flex: 1;
+}
+.ret-tools button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 16%);
+}
+.ret-tools em {
+  padding: 6px 11px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 14%);
+  color: rgb(255 255 255 / 70%);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  animation: ret-show 0.3s backwards;
+}
+.ret-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 32px;
+  text-align: center;
+}
+.ret-empty h2 {
+  font-size: 26px;
+  font-weight: 700;
+}
+.ret-empty p {
+  color: rgb(255 255 255 / 60%);
+  font-size: 14px;
+  font-weight: 500;
+}
+.ret-empty button {
+  margin-top: 10px;
+  padding: 10px 22px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 14%);
+  font-weight: 700;
+}
+
+.ret-announce {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0a0612;
+}
+.ret-announce .ret-dim {
+  background: radial-gradient(circle at 50% 10%, transparent 80px, rgb(6 4 12 / 76%) 700px);
+}
+.ret-reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 32px 0;
+  text-align: center;
+}
+.ret-reveal .lead {
+  margin-top: 22px;
+  color: rgb(255 255 255 / 86%);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+.ret-reveal .kicker {
+  margin-top: 12px;
+  color: rgb(255 255 255 / 60%);
+  font-weight: 700;
+  letter-spacing: 4.8px;
+  text-transform: uppercase;
+}
+.ret-reveal h1 {
+  margin-top: 6px;
+  font-size: 76px;
+  font-weight: 800;
+  line-height: 1.19;
+  letter-spacing: -4px;
+  text-shadow: 0 12px 40px rgb(0 0 0 / 40%);
+}
+.ret-reveal .sub {
+  max-width: 290px;
+  margin-top: 20px;
+  color: rgb(255 255 255 / 80%);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.ret-reveal .hint {
+  margin-top: 16px;
+  color: rgb(255 255 255 / 50%);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.ret-enter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 52px;
+  margin-top: 34px;
+  padding: 0 32px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 36%);
+  color: #140f1c;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+.ret-skip {
+  position: absolute;
+  top: calc(var(--safe-top) + 14px);
+  right: 18px;
+  padding: 8px 14px;
+  border-radius: 17px;
+  background: rgb(255 255 255 / 14%);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+/* ---------- Share ---------- */
+/* The sheet has no visible grabber, but can still be pulled down. */
+.sheet-layer[data-sheet="retrospective.share"] .grabber i {
+  opacity: 0;
+}
+.ret-share {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.ret-share > header {
+  padding: 24px 20px 6px;
+}
+.ret-share > header :is(strong, small) {
+  display: block;
+}
+.ret-share > header strong {
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+.ret-share > header small {
+  margin-top: 1px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ret-share > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 52px;
+  margin: 0 18px calc(var(--safe-bottom) + 16px);
+  border-radius: 26px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+.ret-frame {
+  width: 198px;
+  height: 352px;
+  margin: auto;
+  border-radius: 15px;
+  box-shadow: 0 12px 50px rgb(0 0 0 / 40%);
+}
+/* The exported picture, 360 × 640, drawn at 55%. */
+.ret-frame article {
+  position: relative;
+  width: 360px;
+  height: 640px;
+  overflow: hidden;
+  border-radius: 27px;
+  background: #0b0712;
+  color: #fff;
+  transform: scale(0.55);
+  transform-origin: 0 0;
+}
+.ret-frame .mesh i {
+  animation: none;
+}
+.ret-frame .ret-dim {
+  background: radial-gradient(circle at 50% 0, transparent 100px, rgb(6 4 12 / 80%) 760px);
+}
+.ret-frame article > div:last-child {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 26px;
+}
+.ret-frame :is(header, footer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ret-frame header > span:last-child {
+  color: rgb(255 255 255 / 66%);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.ret-frame footer {
+  padding-top: 16px;
+  border-top: 1px solid rgb(255 255 255 / 16%);
+  color: rgb(255 255 255 / 62%);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.ret-frame footer b {
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: -0.1px;
+}
+.ret-frame section > small {
+  color: rgb(255 255 255 / 82%);
+  font-size: 15px;
+  font-weight: 600;
+}
+.ret-frame section > strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 48px;
+  letter-spacing: -1.6px;
+}
+.ret-frame section > p {
+  margin-top: 16px;
+  color: rgb(255 255 255 / 86%);
+  font-size: 15px;
+  font-weight: 600;
+}
+.ret-frame section > .big {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 10px;
+  color: rgb(255 255 255 / 82%);
+  font-size: 34px;
+  font-weight: 800;
+}
+.ret-frame .big b {
+  color: #fff;
+  font-size: 96px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.19;
+  letter-spacing: -5px;
+}
+.ret-frame h1 {
+  margin-bottom: 22px;
+  font-size: 58px;
+  font-weight: 800;
+  line-height: 69px;
+  letter-spacing: -2.4px;
+}
+.ret-frame section > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.ret-frame section > div > span {
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 10%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 15%);
+}
+.ret-frame section > div small {
+  color: rgb(255 255 255 / 60%);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.ret-frame section > div b {
+  display: block;
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 29px;
+  letter-spacing: -1px;
+}
+
+/* ---------- Banner on Hoje ---------- */
+.ret-slot {
+  margin-bottom: 22px;
+}
+.ret-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #120c1c;
+  box-shadow: 0 20px 48px rgb(20 16 32 / 36%);
+  color: #fff;
+}
+.ret-banner-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgb(10 8 16 / 8%), rgb(10 8 16 / 66%));
+}
+/* When motion is off a fleck rests where --rest says instead of vanishing. */
+.ret-fleck {
+  position: absolute;
+  top: var(--rest);
+  width: 7px;
+  height: 9px;
+  border-radius: 2px;
+  opacity: 0.7;
+  rotate: 24deg;
+  animation: ret-fall 3s linear infinite;
+}
+@keyframes ret-fall {
+  0% {
+    top: -10px;
+    opacity: 0;
+    rotate: 0deg;
+    translate: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% + 10px);
+    opacity: 0;
+    rotate: 400deg;
+    translate: var(--drift);
+  }
+}
+.ret-banner-body {
+  position: relative;
+  padding: 18px 19px 19px;
+}
+.ret-banner .eyebrow-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(255 255 255 / 90%);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.ret-banner .eyebrow-line i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5ce07a;
+}
+.ret-banner-title {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: 18px;
+}
+.ret-banner-title > div {
+  flex: 1;
+}
+.ret-banner-title h3 {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 30px;
+  letter-spacing: -0.9px;
+}
+.ret-banner-title p {
+  max-width: 230px;
+  margin-top: 8px;
+  color: rgb(255 255 255 / 82%);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+}
+.ret-banner-title > b {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 48px;
+  letter-spacing: -2px;
+}
+.ret-banner-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  margin-top: 18px;
+  border-radius: 24px;
+  background: #fff;
+  color: #140f1c;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+.ret-banner-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 18%);
+}
+.ret-seen {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px rgb(20 16 32 / 6%);
+}
+.ret-seen > i {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+.ret-seen > span {
+  flex: 1;
+}
+.ret-seen :is(strong, small) {
+  display: block;
+}
+.ret-seen strong {
+  letter-spacing: -0.3px;
+}
+.ret-seen small {
+  margin-top: 1px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ret-seen em {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--ink3);
+}

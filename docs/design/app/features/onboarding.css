@@ -1,0 +1,1767 @@
+/* Entry: splash, welcome, intro, login, sync and ready. Every class here starts with "ob-". */
+
+/* ---------- Shared pieces ---------- */
+.ob-night {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--night);
+}
+.ob-night > i {
+  position: absolute;
+  inset: 0;
+}
+.ob-line {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ob-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.78px;
+  text-transform: uppercase;
+}
+.android .ob-eyebrow {
+  gap: 8px;
+}
+.ob-fade {
+  animation: ob-fade 0.6s var(--delay, 0s) ease-out backwards;
+}
+@keyframes ob-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The dot with a ring that grows out of it and fades. */
+.ob-live {
+  position: relative;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.android .ob-live {
+  width: 8px;
+  height: 8px;
+}
+.ob-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--dot);
+  opacity: 0;
+  animation: ob-live 0.9s ease-in-out infinite alternate;
+}
+@keyframes ob-live {
+  from {
+    opacity: 0.35;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+.android .ob-live::after {
+  background: none;
+  box-shadow: 0 0 0 1.5px var(--dot);
+  animation: ob-live 1.8s ease-in-out infinite;
+}
+
+.ob-wash {
+  position: absolute;
+  pointer-events: none;
+}
+.ios .ob-wash {
+  right: -50px;
+  left: -50px;
+  height: 300px;
+}
+.ios .ob-wash.login {
+  top: -70px;
+  mask-image: linear-gradient(#000, transparent 88%);
+  opacity: 0.4;
+}
+.ios .ob-wash.ready {
+  top: -80px;
+  mask-image: linear-gradient(#000, transparent 92%);
+  opacity: 0.5;
+}
+.android .ob-wash {
+  inset: 0 0 auto;
+  height: 230px;
+  mask-image: linear-gradient(#000, transparent 88%);
+}
+.android .ob-wash.ready {
+  mask-image: linear-gradient(#000, transparent 92%);
+}
+
+.ob-check {
+  width: 100%;
+  height: 100%;
+}
+.ob-check path {
+  stroke-dasharray: 1;
+  animation: ob-draw 0.4s var(--delay, 0s) ease-out backwards;
+}
+@keyframes ob-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.ob-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 56px;
+  border-radius: 28px;
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.device .ob-pill {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.16px;
+}
+.ob-pill:active {
+  transform: scale(0.97);
+}
+.device .ob-pill.ink {
+  background: var(--on-background);
+  color: var(--background);
+}
+.device .ob-pill.cream {
+  background: var(--surface-light);
+  color: var(--on-surface-light);
+}
+.device .ob-pill.glass {
+  background: color-mix(in srgb, var(--on-hero) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-hero) 18%, transparent);
+  color: var(--surface-light);
+}
+.device .ob-pill.accent {
+  background: var(--primary);
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--primary) 26%, transparent);
+  color: var(--on-primary);
+}
+.device .ob-pill.accent:disabled {
+  background: color-mix(in srgb, var(--primary) 45%, transparent);
+  box-shadow: none;
+}
+.device .ob-pill.accent:disabled:not(.loading) {
+  color: color-mix(in srgb, var(--on-primary) 65%, transparent);
+}
+.device .ob-pill.outline {
+  background: var(--surface-variant);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--on-background);
+}
+
+/* ---------- Splash ---------- */
+.ob-bloom {
+  animation: ob-fade 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+.ob-launch-icon {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+}
+.ob-splash {
+  position: absolute;
+  inset: 50% 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ios .ob-splash {
+  gap: 20px;
+  margin-top: -38px;
+}
+/* The tile starts where the launch image has it and lifts to make room for the wordmark. */
+.ios .ob-splash.full {
+  translate: 0 -52px;
+  animation: ob-lift 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes ob-lift {
+  from {
+    translate: 0 0;
+  }
+}
+.ios .ob-tile {
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+}
+.ios .ob-splash:not(.launch) .ob-tile {
+  box-shadow: 0 12px 34px rgb(0 0 0 / 40%);
+}
+.ios .ob-splash.full .ob-tile {
+  animation: ob-pulse 0.8s ease-in-out;
+}
+@keyframes ob-pulse {
+  38% {
+    transform: scale(1.08);
+  }
+}
+.android .ob-splash {
+  gap: 22px;
+  translate: 0 -50%;
+}
+.android .ob-tile {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  padding-bottom: 6px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--amber), var(--coral) 52%, var(--magenta));
+  box-shadow: 0 10px 24px rgb(0 0 0 / 34%);
+  color: var(--on-hero);
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 42px;
+  letter-spacing: -2.1px;
+  animation: ob-tile 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.3) backwards;
+}
+@keyframes ob-tile {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+.ob-wordmark {
+  text-align: center;
+}
+.ob-wordmark strong {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  font-weight: 800;
+}
+.ios .ob-wordmark strong {
+  color: var(--paper);
+  font-size: 46px;
+  line-height: 55px;
+  letter-spacing: -2.3px;
+}
+.android .ob-wordmark strong {
+  color: var(--surface-light);
+  font-size: 48px;
+  line-height: 48px;
+  letter-spacing: -2.4px;
+}
+.ob-wordmark i {
+  width: 9px;
+  height: 9px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pop-in 0.5s 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.6) backwards;
+}
+.android .ob-wordmark i {
+  margin-bottom: 7px;
+}
+.ob-wordmark p {
+  margin-top: 14px;
+  font-weight: 600;
+}
+.ios .ob-wordmark p {
+  color: color-mix(in srgb, var(--paper) 60%, transparent);
+  font-size: 12.5px;
+  letter-spacing: 0.25px;
+}
+.android .ob-wordmark p {
+  color: color-mix(in srgb, var(--surface-light) 60%, transparent);
+  font-size: 13px;
+  line-height: 19px;
+  letter-spacing: 0.26px;
+}
+.ob-splash-foot {
+  position: absolute;
+  inset: auto 0 46px;
+  text-align: center;
+}
+.android .ob-splash-foot {
+  bottom: 54px;
+}
+.ob-splash-foot p {
+  margin-top: 12px;
+  color: color-mix(in srgb, var(--paper) 50%, transparent);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ob-splash-foot b {
+  color: color-mix(in srgb, var(--paper) 82%, transparent);
+  font-weight: 600;
+}
+.android .ob-splash-foot p {
+  color: color-mix(in srgb, var(--surface-light) 50%, transparent);
+  font-weight: 400;
+}
+.android .ob-splash-foot b {
+  color: color-mix(in srgb, var(--surface-light) 82%, transparent);
+  font-weight: 700;
+}
+
+/* ---------- Welcome ---------- */
+.ob-welcome {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.ob-welcome h1 {
+  margin-top: auto;
+  font-weight: 800;
+}
+.ob-welcome em {
+  color: var(--accent);
+}
+.ob-welcome > p:not(.ob-eyebrow) {
+  max-width: 320px;
+  margin-top: 20px;
+  font-size: 17px;
+  letter-spacing: -0.17px;
+}
+.ob-actions {
+  display: flex;
+  flex-direction: column;
+}
+.ios .ob-welcome {
+  padding: calc(var(--safe-top) + 44px) 28px calc(var(--safe-bottom) + 12px);
+}
+.ios .ob-welcome h1 {
+  color: var(--paper);
+  font-size: 52px;
+  line-height: 53px;
+  letter-spacing: -2.34px;
+}
+.ios .ob-welcome > p:not(.ob-eyebrow) {
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+  line-height: 23.8px;
+}
+.ios .ob-actions {
+  gap: 10px;
+  margin-top: 22px;
+}
+.android .ob-welcome {
+  padding: 108px 30px 46px;
+}
+.android .ob-welcome h1 {
+  color: var(--surface-light);
+  font-size: 54px;
+  line-height: 54px;
+  letter-spacing: -2.4px;
+}
+.android .ob-welcome > p:not(.ob-eyebrow) {
+  color: color-mix(in srgb, var(--surface-light) 78%, transparent);
+  font-weight: 500;
+  line-height: 25.5px;
+}
+.android .ob-actions {
+  gap: 11px;
+  margin-top: 24px;
+}
+
+/* ---------- Intro ---------- */
+.ob-pager {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.ob-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+  transform: translateX(calc(var(--slide) * -100%));
+}
+.ob-slide {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  min-width: 0;
+}
+/* Entrances play each time a slide arrives, and never on the ones waiting beside it. */
+.ob-slide:not(.active) :is(.fade-up, .scale-in, .ob-fade, .ob-grades i, .ob-messages > div) {
+  animation: none;
+}
+.ob-art {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.ob-plate {
+  position: absolute;
+  inset: 26px;
+  overflow: hidden;
+  border-radius: 34px;
+}
+.ob-plate > i {
+  position: absolute;
+  inset: 0;
+}
+.ios .ob-plate > i {
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+}
+.android .ob-plate > i {
+  background: color-mix(in srgb, var(--background) 83%, transparent);
+}
+.ob-copy {
+  margin-top: auto;
+}
+.ob-copy h1 {
+  margin-top: 12px;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 43px;
+}
+.ob-copy em {
+  color: var(--tint);
+}
+.ob-copy > p:not(.ob-eyebrow) {
+  margin-top: 14px;
+  font-size: 16px;
+  letter-spacing: -0.08px;
+}
+.ob-dots {
+  display: flex;
+  gap: 6px;
+}
+.ob-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink4, var(--outline-variant)) 40%, transparent);
+  transition:
+    width 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    background 0.4s;
+}
+.ob-dots .on {
+  width: 22px;
+  background: var(--accent);
+}
+.ios .ob-intro .nav-title {
+  overflow: visible;
+}
+.ios .ob-intro .nav-item.text {
+  font-size: 15px;
+  font-weight: 600;
+}
+.ios .ob-slide {
+  padding: 0 28px calc(var(--safe-bottom) + 12px);
+}
+.ios .ob-art {
+  height: 344px;
+}
+.ios .ob-copy h1 {
+  letter-spacing: -1.68px;
+}
+.ios .ob-copy > p:not(.ob-eyebrow) {
+  color: var(--ink3);
+  line-height: 22px;
+}
+.ios .ob-copy > div {
+  margin-top: 26px;
+}
+.ob-intro-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 58px 10px 0 18px;
+}
+.ob-intro-bar > button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-variant);
+}
+.device .ob-intro-bar > .skip {
+  width: auto;
+  height: auto;
+  padding: 8px;
+  border-radius: 8px;
+  background: none;
+  color: var(--on-surface-variant);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.ob-intro-foot {
+  flex: none;
+  padding: 0 28px 46px;
+}
+.android .ob-art {
+  height: 340px;
+  margin-top: 10px;
+}
+.android .ob-copy {
+  padding: 0 28px 26px;
+}
+.android .ob-copy h1 {
+  letter-spacing: -1.7px;
+}
+.android .ob-copy > p:not(.ob-eyebrow) {
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  line-height: 24px;
+}
+
+/* ---------- Intro: timetable ---------- */
+.ios .ob-schedule {
+  position: relative;
+  width: 260px;
+  height: 260px;
+}
+.ios .ob-schedule svg {
+  position: absolute;
+  inset: 0;
+}
+.ios .ob-schedule > span {
+  position: absolute;
+  color: var(--ink4);
+  font-size: 9px;
+  line-height: 11px;
+  translate: -50% -50%;
+}
+.ios .ob-schedule .day {
+  top: 17px;
+  color: var(--ink3);
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+.ios .ob-schedule .hour {
+  left: 4px;
+}
+.ios .ob-schedule > div {
+  position: absolute;
+  width: 71px;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 8%);
+  color: var(--paper);
+  font-size: 9px;
+  line-height: 11px;
+}
+.ios .ob-schedule > div b {
+  display: block;
+  font-weight: 600;
+  letter-spacing: 0.45px;
+}
+.ios .ob-schedule > div small {
+  display: block;
+  margin-top: 2px;
+  font-size: 7px;
+  line-height: 9px;
+  opacity: 0.8;
+}
+.ios .ob-schedule .now path {
+  animation: ob-march 1s linear infinite;
+}
+@keyframes ob-march {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+.ios .ob-schedule .now circle {
+  transform-origin: 20px 110px;
+  animation: ob-now 0.8s ease-in-out infinite alternate;
+}
+@keyframes ob-now {
+  from {
+    transform: none;
+  }
+  to {
+    transform: scale(1.667);
+  }
+}
+.android .ob-schedule {
+  position: relative;
+  width: 250px;
+}
+.android .ob-schedule :is(header, div) {
+  display: flex;
+  gap: 6px;
+}
+.android .ob-schedule header {
+  height: 18px;
+  color: var(--outline-variant);
+  font-size: 9px;
+  letter-spacing: 0.9px;
+}
+.android .ob-schedule header span {
+  width: 34px;
+}
+.android .ob-schedule header b {
+  flex: 1;
+  text-align: center;
+}
+.android .ob-schedule aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 34px;
+  height: 218px;
+  padding-right: 4px;
+  color: var(--outline-variant);
+  font-size: 9px;
+  text-align: right;
+}
+.android .ob-schedule aside b {
+  font-weight: 600;
+}
+.android .ob-schedule section {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+.android .ob-schedule section > i {
+  height: 50px;
+}
+.android .ob-schedule .block {
+  flex-direction: column;
+  gap: 3px;
+  height: 50px;
+  padding: 9px;
+  border-radius: 11px;
+  background: var(--tint);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--tint) 30%, transparent);
+  color: var(--on-hero);
+  font-size: 11px;
+  line-height: 16px;
+}
+.android .ob-schedule .block.tall {
+  height: 106px;
+}
+.android .ob-schedule .block b {
+  font-weight: 800;
+  letter-spacing: 1.68px;
+}
+.android .ob-schedule .block small {
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+/* ---------- Intro: grades ---------- */
+.ob-grades {
+  position: relative;
+  text-align: center;
+}
+.ob-grades strong {
+  display: block;
+  font-size: 92px;
+  font-weight: 700;
+  line-height: 110px;
+  letter-spacing: -3.68px;
+}
+.ob-grades strong em {
+  color: var(--accent);
+}
+.ob-grades strong small {
+  color: var(--ink3);
+  font-size: 28px;
+  line-height: 0;
+  font-style: italic;
+}
+.ob-grades p {
+  color: var(--ink3);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.ob-grades > div {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.ob-grades > div span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.ob-grades > div b {
+  color: var(--ink3);
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 11px;
+}
+.ob-grades > div i {
+  width: 28px;
+  border-radius: 6px 6px 2px 2px;
+  transform-origin: bottom;
+  animation: ob-grow 0.7s var(--delay) cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+@keyframes ob-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+.ios .ob-grades {
+  width: 260px;
+  height: 260px;
+  padding-top: 16px;
+}
+.ios .ob-grades p {
+  margin-top: 4px;
+}
+.ios .ob-grades > div {
+  gap: 10px;
+  height: 100px;
+  margin-top: 28px;
+}
+.android .ob-grades {
+  width: 250px;
+}
+.android .ob-grades strong {
+  font-size: 88px;
+  font-weight: 800;
+  line-height: 88px;
+  letter-spacing: -3.5px;
+}
+.android .ob-grades strong small {
+  color: var(--on-surface-variant);
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 700;
+}
+.android .ob-grades p {
+  margin-top: 6px;
+  color: var(--on-surface-variant);
+  font-weight: 700;
+  line-height: 15px;
+}
+.android .ob-grades > div {
+  gap: 12px;
+  height: 120px;
+  margin-top: 28px;
+}
+.android .ob-grades > div span {
+  gap: 7px;
+}
+.android .ob-grades > div b {
+  color: var(--on-surface-variant);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.android .ob-grades > div i {
+  width: 26px;
+  border-radius: 7px 7px 3px 3px;
+}
+
+/* ---------- Intro: messages ---------- */
+.ob-messages {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ob-messages > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  transform: rotate(var(--tilt));
+  animation: ob-tilt 0.6s var(--delay) cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+@keyframes ob-tilt {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.ob-messages > div > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--paper);
+  font-size: 18px;
+  font-weight: 600;
+}
+.ob-messages span {
+  flex: 1;
+  min-width: 0;
+}
+.ob-messages header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.ob-messages b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.ob-messages time {
+  font-size: 10px;
+}
+.ob-messages p {
+  margin-top: 2px;
+  font-size: 13px;
+}
+.ob-messages u {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.ios .ob-messages {
+  width: 260px;
+  height: 260px;
+  padding-top: 16px;
+}
+.ios .ob-messages > div {
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 4px 16px rgb(26 20 32 / 5%);
+}
+.ios .ob-messages :is(time, p) {
+  color: var(--ink3);
+}
+.ios .ob-messages u {
+  animation: ob-unread 1s ease-in-out infinite alternate;
+}
+@keyframes ob-unread {
+  to {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+}
+.android .ob-messages {
+  width: 258px;
+}
+.android .ob-messages > div {
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 3px 9px rgb(0 0 0 / 12%);
+}
+.android .ob-messages > div > i {
+  color: var(--on-hero);
+  font-size: 17px;
+  font-weight: 700;
+}
+.android .ob-messages b {
+  font-weight: 700;
+  line-height: 20px;
+}
+.android .ob-messages time {
+  color: var(--outline-variant);
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+.android .ob-messages p {
+  color: var(--on-surface-variant);
+  line-height: 19px;
+}
+
+/* ---------- Intro: notifications ---------- */
+.ob-pushes {
+  position: relative;
+}
+.ob-pushes > header {
+  text-align: center;
+}
+.ob-pushes > header strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.44px;
+}
+.ob-pushes > header em {
+  opacity: 0.5;
+}
+.ob-pushes > header small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink3);
+  font-size: 8px;
+  line-height: 10px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.ob-pushes > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+}
+.ob-pushes > div > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  color: var(--paper);
+}
+.ob-pushes > div > i em {
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 600;
+}
+.ob-pushes > div > span {
+  flex: 1;
+  min-width: 0;
+}
+.ob-pushes > div small {
+  display: flex;
+  justify-content: space-between;
+  text-transform: uppercase;
+}
+.ob-pushes > div time {
+  color: var(--ink4);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ob-pushes > div b {
+  margin-top: 1px;
+  font-size: 12.5px;
+}
+.ob-pushes > div p {
+  margin-top: 1px;
+  font-size: 11.5px;
+}
+.ios .ob-pushes {
+  width: 260px;
+  height: 260px;
+  padding-top: 4px;
+}
+.ios .ob-pushes > header {
+  margin-bottom: 14px;
+}
+.ios .ob-pushes > div {
+  margin-bottom: 7px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 6px 18px rgb(26 20 32 / 8%);
+}
+.ios .ob-pushes > div small {
+  color: var(--ink3);
+  font-size: 8.5px;
+  line-height: 10px;
+  letter-spacing: 1.19px;
+}
+.ios .ob-pushes > div b {
+  font-weight: 600;
+  line-height: 15px;
+}
+.ios .ob-pushes > div p {
+  color: var(--ink3);
+  line-height: 14px;
+}
+.android .ob-pushes {
+  width: 258px;
+}
+.android .ob-pushes > header {
+  margin-bottom: 16px;
+}
+.android .ob-pushes > header strong {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 34px;
+  letter-spacing: -1px;
+}
+.android .ob-pushes > header em {
+  opacity: 0.4;
+}
+.android .ob-pushes > header small {
+  margin-top: 5px;
+  color: var(--on-surface-variant);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.8px;
+}
+.android .ob-pushes > div {
+  margin-bottom: 8px;
+  border-radius: 15px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 4px 11px rgb(0 0 0 / 14%);
+}
+.android .ob-pushes > div > i {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--on-hero);
+}
+.android .ob-pushes > div small {
+  color: var(--on-surface-variant);
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1px;
+}
+.android .ob-pushes > div b {
+  font-weight: 700;
+  line-height: 20px;
+}
+.android .ob-pushes > div p {
+  color: var(--on-surface-variant);
+  line-height: 16px;
+}
+
+/* ---------- Login ---------- */
+.ob-form h1 {
+  margin-top: 10px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -1.6px;
+}
+.ob-form h1 em {
+  color: var(--accent);
+}
+.ob-lead {
+  margin-top: 8px;
+  font-size: 15.5px;
+}
+.ob-field {
+  display: flex;
+  align-items: center;
+  cursor: text;
+  transition:
+    background 0.18s,
+    box-shadow 0.18s;
+}
+.ob-field > span {
+  flex: 1;
+  min-width: 0;
+}
+.ob-field small {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.ob-field input {
+  display: block;
+  width: 100%;
+}
+.ios .ob-field ::placeholder {
+  color: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.ob-secret {
+  -webkit-text-security: disc;
+}
+.ob-forgot {
+  font-size: 15px;
+}
+.ob-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+  font-size: 11px;
+  line-height: 13px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.ob-or::before,
+.ob-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.ob-terms {
+  margin-top: 16px;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.ios .ob-form {
+  padding: 12px 24px 0;
+}
+.ios .ob-form h1 {
+  line-height: 42px;
+}
+.ios .ob-lead {
+  color: var(--ink3);
+  line-height: 18.5px;
+}
+.ios .ob-fields {
+  margin-top: 26px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px var(--card-line),
+    0 8px 24px rgb(20 16 32 / 6%);
+}
+.ios .ob-field {
+  position: relative;
+  min-height: 62px;
+  padding: 0 16px;
+}
+.ios .ob-field + .ob-field {
+  margin-top: 1px;
+}
+.ios .ob-field + .ob-field::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto 46px;
+  height: 1px;
+  background: var(--line);
+}
+.ios .ob-field > .icon {
+  width: 30px;
+  padding-right: 9px;
+  color: var(--ink4);
+}
+.ios .ob-field small {
+  color: var(--ink3);
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.44px;
+}
+.ios .ob-field input {
+  height: 21px;
+  margin-top: 2px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.ios .ob-field:focus-within,
+.ios[data-keyboard] .ob-fields:not(:focus-within) .focused {
+  background: var(--surface2);
+}
+.ios .ob-eye {
+  padding: 8px 0 8px 8px;
+  color: var(--ink4);
+}
+.ios .ob-error {
+  margin-top: 10px;
+  color: var(--coral);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  animation: ob-error 0.2s ease-in-out;
+}
+@keyframes ob-error {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.ios .ob-form .ob-forgot {
+  display: block;
+  margin-top: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  line-height: 18px;
+}
+.ios .ob-login > .navbar::before {
+  background: linear-gradient(var(--surface) 75%, transparent);
+}
+.ios .ob-login > .pg-footer {
+  padding: 20px 24px calc(var(--safe-bottom) + 12px);
+  background: var(--surface);
+}
+.ios[data-keyboard] .ob-login > .pg-footer {
+  padding-bottom: 12px;
+}
+/* Signing in counts as "cannot submit", so the button dims behind its spinner. */
+.ios .ob-login .btn.loading {
+  opacity: 0.4;
+}
+.ios .ob-login .btn.neutral {
+  gap: 9px;
+}
+.ios .ob-or {
+  color: var(--ink4);
+  font-weight: 600;
+}
+.ios .ob-terms {
+  color: var(--ink4);
+  line-height: 15px;
+}
+.ios .ob-terms b {
+  color: var(--ink2);
+  font-weight: 500;
+}
+
+.android .ob-login .scroll {
+  padding-bottom: 36px;
+}
+.android .ob-form {
+  position: relative;
+  padding: 116px 24px 0;
+}
+.android .ob-form h1 {
+  line-height: 41px;
+}
+.android .ob-lead {
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  line-height: 22.5px;
+}
+.android .ob-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 26px;
+}
+.android .ob-field {
+  gap: 13px;
+  padding: 11px 6px 11px 16px;
+  border-radius: 14px;
+  background: var(--surface-variant);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.android .ob-field > .icon {
+  color: var(--outline-variant);
+  transition: color 0.18s;
+}
+.android .ob-field small {
+  color: var(--on-surface-variant);
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.44px;
+  transition: color 0.18s;
+}
+.android .ob-field input {
+  height: 24px;
+  margin-top: 3px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.16px;
+}
+.android .ob-field:focus-within,
+.android[data-keyboard] .ob-fields:not(:focus-within) .focused {
+  box-shadow: inset 0 0 0 1.5px var(--primary);
+}
+.android .ob-field:focus-within :is(small, .icon),
+.android[data-keyboard] .ob-fields:not(:focus-within) .focused :is(small, .icon) {
+  color: var(--primary);
+}
+.android .ob-field .ob-eye {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+.android .ob-field .ob-eye .icon {
+  color: var(--outline-variant);
+}
+.android .ob-form .ob-forgot {
+  display: block;
+  margin-top: 6px;
+  padding: 6px 2px;
+  border-radius: 8px;
+  color: var(--primary);
+  font-weight: 700;
+  line-height: 20px;
+}
+.android .ob-error {
+  margin-top: 10px;
+  color: var(--error);
+  font-size: 13px;
+  line-height: 19px;
+}
+.android .ob-submit {
+  margin-top: 24px;
+}
+.android .ob-or {
+  color: var(--outline-variant);
+  font-weight: 700;
+  line-height: 15px;
+}
+.android .ob-terms {
+  color: var(--outline-variant);
+  font-weight: 500;
+  line-height: 17.5px;
+}
+.android .ob-terms a {
+  color: var(--on-surface);
+  font-weight: 700;
+}
+.ob-back {
+  position: absolute;
+  top: 54px;
+  left: 16px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.device .ob-back {
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 1px 4px rgb(0 0 0 / 14%);
+}
+
+.ob-forgot-sheet {
+  padding: 4px 24px calc(var(--safe-bottom) + 28px);
+}
+.device .sheet-layer[data-sheet="login.forgot"] .sheet-panel {
+  background: var(--surface);
+}
+.ob-forgot-sheet header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ob-forgot-sheet header > i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+.ob-forgot-sheet header > i::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.ob-forgot-sheet header small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--on-surface-variant);
+  font: 700 10px/15px var(--font-mono);
+  letter-spacing: 0.8px;
+}
+.ob-forgot-sheet header strong {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 27px;
+  letter-spacing: -0.33px;
+}
+.ob-forgot-sheet > p {
+  margin-top: 18px;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 19px;
+}
+.ob-forgot-sheet ol {
+  margin: 20px 0 24px;
+}
+.ob-forgot-sheet li {
+  display: flex;
+  padding: 6px 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+.ob-forgot-sheet li b {
+  width: 28px;
+  color: var(--amber);
+  font: 600 11px/20px var(--font-mono);
+}
+.ob-forgot-sheet .btn + .btn {
+  margin-top: 10px;
+}
+
+/* ---------- Sync ---------- */
+.ob-sync {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: #fff;
+}
+.ob-sync h1 {
+  margin-top: 12px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -1.6px;
+}
+.ob-sync h1 em {
+  color: var(--accent);
+}
+.ob-ring-slot {
+  display: grid;
+  flex: 1;
+  place-items: center;
+}
+.ob-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.ob-ring .halo {
+  position: absolute;
+  animation: spin 9s linear infinite;
+}
+.ob-ring .ring-value {
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ob-ring strong {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 46px;
+  letter-spacing: -1.76px;
+}
+.ios .ob-ring {
+  font-variant-numeric: tabular-nums;
+}
+.ob-ring small {
+  color: rgb(255 255 255 / 60%);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+.ob-ring em {
+  margin-top: 4px;
+  color: rgb(255 255 255 / 50%);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.8px;
+}
+.ob-sync ul {
+  padding: 8px 6px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 8%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+}
+.ios .ob-sync ul {
+  background: rgb(255 255 255 / 12%);
+  backdrop-filter: blur(20px);
+}
+.ob-sync li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.15px;
+  transition: opacity 0.3s;
+}
+.android .ob-sync li {
+  line-height: 24px;
+}
+.ob-sync li > span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+.ob-sync .pending {
+  opacity: 0.4;
+}
+.ob-sync .done {
+  color: rgb(255 255 255 / 50%);
+}
+.ob-sync .active {
+  font-weight: 600;
+}
+.android .ob-sync :is(.active, .failed) {
+  font-weight: 700;
+}
+.ob-pending {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 35%);
+}
+.ob-done {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--night);
+}
+.ios .ob-sync {
+  padding: calc(var(--safe-top) + 44px) 24px calc(var(--safe-bottom) + 12px);
+}
+.ios .ob-sync h1 {
+  color: var(--paper);
+  line-height: 42px;
+}
+.android .ob-sync {
+  padding: 108px 24px 46px;
+}
+.android .ob-sync h1 {
+  color: var(--surface-light);
+  line-height: 41px;
+}
+.ob-sync-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+}
+.ob-sync-failed button {
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 20px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- Ready ---------- */
+.ob-ready {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.ob-badge {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 32%, transparent);
+  color: #fff;
+  animation: ob-badge 0.6s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1.5) backwards;
+}
+@keyframes ob-badge {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+.ob-badge .ob-check {
+  --delay: 0.5s;
+  width: 34px;
+  height: 34px;
+}
+.ob-ready > .ob-eyebrow {
+  margin-top: 14px;
+}
+.ob-ready > h1 {
+  margin-top: 12px;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1.52px;
+}
+.ob-ready > h1 em {
+  color: var(--accent);
+}
+.ob-ready > p:not(.ob-eyebrow) {
+  margin-top: 6px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.ios .ob-ready {
+  padding: calc(var(--safe-top) + 24px) 20px 0;
+}
+.ios .ob-ready > h1 {
+  line-height: 45px;
+}
+.ios .ob-ready > p:not(.ob-eyebrow) {
+  color: var(--ink3);
+  font-weight: 500;
+}
+.ios .ob-ready-page > .pg-footer {
+  padding: 8px 20px calc(var(--safe-bottom) + 12px);
+  background: var(--surface);
+}
+.android .ob-ready {
+  padding: 92px 20px 10px;
+}
+.android .ob-ready > h1 {
+  line-height: 39px;
+}
+.android .ob-ready > p:not(.ob-eyebrow) {
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.08px;
+}
+.android .ob-ready > .ob-enter {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.ob-next {
+  position: relative;
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px 18px 17px;
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: 0 16px 36px rgb(20 16 32 / 28%);
+  color: #fff;
+  text-align: left;
+}
+.ob-next > header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ob-next > header b {
+  color: rgb(255 255 255 / 90%);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.23px;
+  text-transform: uppercase;
+}
+.ob-next time {
+  margin-left: auto;
+  color: rgb(255 255 255 / 60%);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.ob-next > div:not(.ob-night) {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: 13px;
+}
+.ob-next > div > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.ob-next strong {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 31px;
+  letter-spacing: -0.78px;
+}
+.ob-next p {
+  margin-top: 6px;
+  color: rgb(255 255 255 / 80%);
+  font-size: 13px;
+}
+.ob-next .ring b {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 24px;
+  letter-spacing: -0.63px;
+}
+.ob-next .ring small {
+  color: rgb(255 255 255 / 65%);
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 10px;
+  letter-spacing: 0.34px;
+}
+.android .ob-next time {
+  font-weight: 600;
+}
+.android .ob-next strong {
+  line-height: 27px;
+}
+
+.ob-widgets {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+  text-align: left;
+}
+.ob-widgets > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 118px;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--card);
+}
+.ob-widgets h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: auto;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ob-widgets strong {
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+.ob-widgets strong small {
+  font-size: 15px;
+  letter-spacing: -0.6px;
+}
+.ob-widgets footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.ob-spark {
+  margin: 1px 0 -3px -3px;
+}
+.ios .ob-widgets > div {
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px rgb(20 16 32 / 5%);
+}
+.ios .ob-widgets strong {
+  line-height: 36px;
+}
+.ios .ob-widgets strong small {
+  color: var(--ink3);
+}
+.ios .ob-widgets .score :is(h3, .ob-spark) {
+  color: var(--tangerine);
+}
+.ios .ob-widgets .attendance :is(h3, .ring) {
+  color: var(--teal);
+}
+.android .ob-widgets > div {
+  height: 118px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .ob-widgets h3 {
+  font-weight: 700;
+}
+.android .ob-widgets strong {
+  line-height: 30px;
+}
+.android .ob-widgets strong small {
+  color: var(--on-surface-variant);
+  font-weight: 700;
+}
+.android .ob-spark {
+  margin-top: 5px;
+}
+.android .ob-widgets .score :is(h3, .ob-spark) {
+  color: var(--status-warn);
+}
+.android .ob-widgets .attendance :is(h3, .ring) {
+  color: var(--p-jade);
+}

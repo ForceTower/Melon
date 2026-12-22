@@ -1,0 +1,2627 @@
+/* Configurações, Chaves de acesso and Licenças. Every class here starts with "set-". */
+
+/* Tints only these screens use: UNESColor.readable(0x2AA5B8) and readable(0x7A5AD0). */
+.device.ios {
+  --set-cyan: #2aa5b8;
+  --set-violet: #7a5ad0;
+}
+.device.ios[data-theme="dark"] {
+  --set-cyan: #61cbdb;
+}
+
+.set-line {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Page ---------- */
+.ios .set-page > .navbar::before {
+  background: linear-gradient(var(--surface) 88%, transparent);
+}
+.ios .set-wash {
+  position: absolute;
+  inset: -80px -50px auto;
+  height: 320px;
+  mask-image: linear-gradient(#000, transparent 92%);
+  opacity: 0.3;
+}
+.ios .set-wash.warm {
+  opacity: 0.28;
+}
+.ios .set-page > .navbar .nav-title {
+  font-size: 16px;
+  letter-spacing: -0.32px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.ios .set-page[data-rt-titled] > .navbar .nav-title {
+  opacity: 1;
+  transform: none;
+}
+.ios .set-header {
+  padding: 10px 20px 18px;
+}
+.ios .set-header h1 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: -1.6px;
+}
+.ios .set-header p {
+  margin-top: 4px;
+  color: var(--ink3);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: -0.14px;
+}
+.ios .set-header.small h1 {
+  font-size: 34px;
+  line-height: 41px;
+  letter-spacing: -1.36px;
+}
+.ios .set-header.small p {
+  margin-top: 5px;
+  line-height: 19px;
+}
+.ios .set-body {
+  padding: 0 16px;
+}
+.android .set-back {
+  margin: 4px 0 0 10px;
+  min-width: 44px;
+  height: 44px;
+}
+.android .set-page[data-rt-scrolled] > .custom-header {
+  box-shadow: 0 1px 0 var(--line);
+}
+.android .set-header {
+  padding: 6px 20px 20px;
+}
+.android .set-header > i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  color: var(--primary);
+}
+.android .set-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -0.64px;
+}
+.android .set-header p {
+  margin-top: 10px;
+  color: var(--outline);
+  font-size: 14px;
+  line-height: 20px;
+}
+.android .set-body {
+  padding: 0 20px;
+}
+
+/* ---------- Sections and cards ---------- */
+.set-section h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.set-section > div {
+  display: flex;
+  flex-direction: column;
+}
+.set-card {
+  overflow: hidden;
+  background: var(--card);
+}
+.set-card-head,
+.set-row,
+.set-link {
+  display: flex;
+  align-items: center;
+}
+.set-card-head > span,
+.set-row > span,
+.set-link > span {
+  flex: 1;
+  min-width: 0;
+}
+.set-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+:is(.set-card-head, .set-row, .set-link) strong {
+  display: block;
+  font-size: 15px;
+}
+:is(.set-card-head, .set-row, .set-link) small {
+  display: block;
+  font-size: 12px;
+}
+
+.ios .set-section {
+  margin-bottom: 12px;
+}
+.ios .set-section h2 {
+  padding: 0 4px 12px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.66px;
+}
+.ios .set-section h2 small {
+  color: var(--ink3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ios .set-section > div {
+  gap: 12px;
+}
+.ios .set-card {
+  padding: 16px;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.device .set-card.flush {
+  padding: 0;
+}
+.ios .set-card-head {
+  gap: 11px;
+}
+.ios .set-tile {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--tint);
+  color: #fff;
+}
+.ios :is(.set-card-head, .set-link) strong {
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.15px;
+}
+.ios :is(.set-card-head, .set-row, .set-link) small {
+  margin-top: 1px;
+  color: var(--ink4);
+  font-weight: 500;
+  line-height: 14px;
+}
+.ios .set-link {
+  gap: 13px;
+  width: 100%;
+  padding: 13px 15px;
+}
+.ios .set-link > .icon {
+  color: var(--ink4);
+}
+.ios .set-row {
+  gap: 13px;
+  padding: 11px 14px;
+}
+.ios .set-row .set-tile {
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--tint) 27%, transparent);
+}
+.ios .set-row strong {
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.15px;
+}
+
+.android .set-section {
+  margin-top: 28px;
+}
+.android .set-section h2 {
+  align-items: center;
+  padding: 0 4px 12px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.56px;
+  text-transform: uppercase;
+}
+.android .set-section h2 small {
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.android .set-section > div {
+  gap: 14px;
+}
+.android #set-grades > div {
+  gap: 12px;
+}
+.android .set-card {
+  padding: 16px 16px 18px;
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .set-card hr {
+  height: 1px;
+  margin: 18px -16px;
+  border: 0;
+  background: var(--line);
+}
+.android .set-card-head {
+  gap: 14px;
+}
+.android .set-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tint) 16%, transparent);
+  color: var(--tint);
+}
+.android :is(.set-card-head, .set-row) strong {
+  font-weight: 700;
+  line-height: 20px;
+}
+.android :is(.set-card-head, .set-row) small {
+  margin-top: 2px;
+  color: var(--outline);
+  line-height: 16px;
+}
+.android .set-row {
+  gap: 14px;
+  padding: 14px 16px;
+}
+.android .set-row strong {
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.set-group > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.set-group > header strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+.set-group > header small {
+  border-radius: 20px;
+}
+.ios .set-group > header {
+  padding: 13px 16px 11px;
+}
+.ios .set-group > header strong {
+  letter-spacing: -0.3px;
+}
+.ios .set-group > header small {
+  padding: 3px 9px;
+  background: var(--surface2);
+  color: var(--ink4);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 14px;
+}
+.ios .set-group .set-row {
+  box-shadow: 0 -0.5px 0 var(--line);
+}
+/* The card's outline is drawn over the tinted header. */
+.android .set-group {
+  position: relative;
+  box-shadow: none;
+}
+.android .set-group::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--line);
+  pointer-events: none;
+}
+.android .set-group > header {
+  padding: 14px 18px 12px;
+  background: var(--surface-variant);
+}
+.android .set-group > header strong {
+  line-height: 20px;
+}
+.android .set-group > header small {
+  padding: 3px 10px;
+  background: var(--surface-container-high);
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+.android .set-group > header .all {
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+  color: var(--primary);
+}
+.android .set-group .set-row + .set-row {
+  border-top: 1px solid var(--line);
+}
+.device .set-switch {
+  background: var(--surface-container-high) !important;
+  box-shadow: inset 0 0 0 2px var(--outline-variant);
+}
+.device .set-switch[aria-checked="true"] {
+  background: var(--primary) !important;
+  box-shadow: none;
+}
+.device .set-switch i {
+  display: grid;
+  place-items: center;
+  background: var(--outline-variant);
+}
+.device .set-switch[aria-checked="true"] i {
+  background: var(--on-hero);
+  color: var(--primary);
+}
+
+/* ---------- Picker ---------- */
+.set-picker {
+  display: flex;
+}
+.set-picker button {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.ios .set-picker {
+  gap: 3px;
+  margin-top: 14px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgb(120 120 128 / 16%);
+}
+.ios .set-picker button {
+  padding: 8px 0;
+  border-radius: 9px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.13px;
+  transition: background 0.15s;
+}
+.ios .set-picker [aria-selected="true"] {
+  background: var(--card);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 14%);
+  color: var(--ink);
+}
+.android .set-picker {
+  --edge: color-mix(in srgb, var(--on-background) 16%, transparent);
+  height: 44px;
+  margin-top: 16px;
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.android .set-picker button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .set-picker button + button {
+  border-left: 1px solid var(--edge);
+}
+.android .set-picker [aria-selected="true"] {
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* ---------- Credentials ---------- */
+.set-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+.set-hero > :not(.mesh, .veil) {
+  position: relative;
+}
+.set-hero > .veil {
+  position: absolute;
+  inset: 0;
+}
+.set-hero > header {
+  display: flex;
+  align-items: center;
+}
+.set-hero > header small {
+  margin-left: auto;
+}
+.set-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.set-identity > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 24px;
+}
+.set-identity > span {
+  flex: 1;
+  min-width: 0;
+}
+.set-identity > button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+.set-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.set-field small {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+.set-field b {
+  flex: 1;
+  word-break: break-all;
+}
+.set-field button {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.ios .set-hero {
+  margin-bottom: 22px;
+  padding: 18px 20px;
+  border-radius: 30px;
+  background: var(--night);
+  box-shadow: 0 18px 40px rgb(20 16 32 / 28%);
+}
+.ios .set-hero > .veil {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--night-veil) 15%, transparent),
+    color-mix(in srgb, var(--night-veil) 66%, transparent)
+  );
+}
+.ios .set-hero > header {
+  gap: 7px;
+  margin-bottom: 16px;
+}
+.ios .set-hero > header b {
+  color: rgb(255 255 255 / 90%);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+.ios .set-hero > header small {
+  color: rgb(255 255 255 / 55%);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ios .set-identity > i {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, var(--amber), var(--coral) 55%, var(--magenta));
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--coral) 40%, transparent);
+  font-weight: 700;
+}
+.ios .set-identity strong {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.6px;
+}
+.ios .set-identity span small {
+  margin-top: 3px;
+  color: rgb(255 255 255 / 60%);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.ios .set-identity > button {
+  padding: 9px 13px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 16%);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: -0.13px;
+}
+.ios .set-identity > .on {
+  background: #fff;
+  color: var(--night);
+}
+.ios .set-identity > button:disabled {
+  opacity: 0.4;
+}
+.ios .set-fields {
+  margin-top: 16px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 8%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%);
+}
+.ios .set-field {
+  padding: 11px 14px;
+}
+.ios .set-field + .set-field {
+  border-top: 1px solid rgb(255 255 255 / 10%);
+}
+.ios .set-field small {
+  width: 68px;
+  color: rgb(255 255 255 / 55%);
+}
+.ios .set-field b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: 0.14px;
+}
+.ios .set-field button {
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.ios .set-field button:disabled {
+  opacity: 0.3;
+}
+
+.android .set-hero {
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--vault-night);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--vault-night) 45%, transparent);
+  color: var(--on-hero);
+}
+.android .set-hero > .veil {
+  background: linear-gradient(
+    color-mix(in srgb, var(--vault-veil) 30%, transparent),
+    color-mix(in srgb, var(--vault-veil) 8%, transparent) 45%,
+    color-mix(in srgb, var(--vault-veil) 40%, transparent)
+  );
+}
+.android .set-hero > header {
+  margin-bottom: 18px;
+}
+.android .set-hero > header b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 12%);
+  font-size: 11px;
+  line-height: 15px;
+  letter-spacing: 1.54px;
+  text-transform: uppercase;
+}
+.android .set-hero > header b i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--live);
+}
+.android .set-hero > header small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.82;
+}
+.android .set-identity > i {
+  width: 54px;
+  height: 54px;
+  background: linear-gradient(135deg, var(--amber), var(--coral) 52%, var(--magenta));
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--vault-veil) 60%, transparent);
+  font-weight: 800;
+}
+.android .set-identity strong {
+  min-height: 22px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: -0.38px;
+}
+.android .set-identity span small {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0.7;
+}
+.android .set-identity > button {
+  padding: 9px 15px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 14%);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
+}
+.android .set-fields,
+.device .set-vault-keys {
+  border-radius: 18px;
+  background: rgb(255 255 255 / 7%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%);
+}
+.android .set-fields {
+  margin-top: 18px;
+}
+.android .set-field {
+  padding: 10px 15px;
+}
+.android .set-field + .set-field {
+  border-top: 1px solid rgb(255 255 255 / 10%);
+}
+.android .set-field small {
+  width: 62px;
+  opacity: 0.6;
+}
+.android .set-field b {
+  font-size: 15px;
+  line-height: 19px;
+  letter-spacing: 0.45px;
+}
+.android .set-field button {
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  opacity: 0.75;
+}
+.android .set-field button:disabled {
+  opacity: 0.35;
+}
+.device .set-field .copied {
+  opacity: 0.85;
+}
+.device.android .set-field .copied {
+  color: var(--live);
+  opacity: 1;
+}
+.set-vault-keys {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px !important;
+  padding: 12px 14px !important;
+}
+.device .set-vault-keys {
+  border-radius: 16px;
+}
+.set-vault-keys > i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgb(255 255 255 / 12%);
+}
+.set-vault-keys > span {
+  flex: 1;
+}
+.set-vault-keys strong {
+  display: block;
+  font-size: 15px;
+  line-height: 20px;
+}
+.set-vault-keys small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0.7;
+}
+.set-vault-keys > b {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--live) 18%, transparent);
+  color: var(--live);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1.68px;
+}
+.set-vault-keys > .icon {
+  opacity: 0.6;
+}
+
+/* ---------- App icon and schedule ---------- */
+.set-icon {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.set-icon.small {
+  width: 30px;
+  height: 30px;
+  border-radius: 7.5px;
+}
+.set-icon.large {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgb(20 16 32 / 18%);
+}
+.set-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 6%);
+}
+.set-icon :is(img, span, svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The grounds of the Ocean and Stripped artwork. */
+.set-icon .ocean {
+  background: linear-gradient(150deg, #3385f4, #35c6d8);
+}
+.set-icon .stripped {
+  background: radial-gradient(circle at 50% 40%, #25143a, #170b26);
+}
+.ios .set-icons {
+  padding: 16px 0;
+}
+.set-icons .set-card-head {
+  padding: 0 16px;
+}
+.set-icons .hscroll {
+  gap: 6px;
+  margin-top: 14px;
+  padding: 2px 13px 4px;
+}
+.set-icons button {
+  width: 72px;
+  color: var(--ink3);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: -0.12px;
+  text-align: center;
+}
+.set-icons button > span {
+  position: relative;
+  display: block;
+  width: 66px;
+  margin: 0 auto 8px;
+  padding: 3px;
+  border-radius: 19px;
+}
+.set-icons button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.set-icons button[aria-pressed="true"] > span {
+  background: var(--accent);
+}
+.set-icons button b {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+.set-schedule > strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: -0.3px;
+}
+.set-schedule > small {
+  display: block;
+  margin-top: 1px;
+  color: var(--ink4);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.ios .set-schedule .set-picker {
+  margin-top: 12px;
+}
+.set-thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.set-thumbs button {
+  flex: 1;
+  height: 74px;
+  padding: 9px;
+  border-radius: 14px;
+  background: var(--surface2);
+}
+.set-thumbs button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.set-thumbs i {
+  border-radius: 2px;
+  background: var(--line);
+}
+.set-thumbs .grid {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(5, 1fr);
+  gap: 3px;
+  height: 100%;
+}
+.set-thumbs .list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+  height: 100%;
+}
+.set-thumbs .list b {
+  display: flex;
+  gap: 5px;
+}
+.set-thumbs .list i {
+  width: 12px;
+  height: 6px;
+}
+.set-thumbs .list i + i {
+  flex: 1;
+}
+
+/* ---------- Grade privacy ---------- */
+.set-lock {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+.set-lock > div:not(.mesh) {
+  position: relative;
+  display: flex;
+}
+.set-lock span {
+  flex: 1;
+  min-width: 0;
+}
+.set-lock > div:not(.mesh) > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.ios .set-lock {
+  padding: 16px 16px 15px;
+  border-radius: 20px;
+  background: #0e0b14;
+  box-shadow: 0 10px 26px rgb(20 16 32 / 22%);
+}
+.ios .set-lock .veil {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(160deg, rgb(8 5 14 / 35%), rgb(8 5 14 / 72%));
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.ios .set-lock time {
+  position: relative;
+  display: block;
+  color: rgb(255 255 255 / 90%);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  text-align: center;
+}
+.ios .set-lock time b {
+  display: block;
+  margin-top: 2px;
+  font-size: 46px;
+  line-height: 55px;
+  letter-spacing: -1.38px;
+}
+.ios .set-lock > div:not(.mesh) {
+  align-items: center;
+  gap: 11px;
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: 15px;
+  background: rgb(255 255 255 / 14%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+}
+.ios .set-lock > div:not(.mesh) > i {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--amber), var(--coral));
+  font-size: 16px;
+  font-weight: 700;
+}
+.ios .set-lock header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.ios .set-lock header b {
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: -0.12px;
+}
+.ios .set-lock header small {
+  color: rgb(255 255 255 / 60%);
+  font-size: 11px;
+  font-weight: 500;
+}
+.ios .set-lock p {
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.android .set-lock {
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--preview-plate);
+}
+.android .set-lock > header {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+  color: rgb(255 255 255 / 72%);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.android .set-lock > header b {
+  font-weight: 700;
+}
+.android .set-lock > div {
+  gap: 12px;
+  margin-top: 12px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: var(--preview-card);
+}
+.android .set-lock > div:not(.mesh) > i {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--amber), var(--coral) 55%, var(--magenta));
+  font-size: 20px;
+  font-weight: 800;
+}
+.android .set-lock span header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 15px;
+}
+.android .set-lock span header b {
+  letter-spacing: 0.44px;
+}
+.android .set-lock span header i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 60%);
+}
+.android .set-lock span header small {
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  opacity: 0.7;
+}
+.android .set-lock strong {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 17px;
+}
+.android .set-lock p {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 17px;
+  opacity: 0.82;
+}
+
+.set-footer {
+  text-align: center;
+}
+.ios .set-footer {
+  padding: 10px 16px 4px;
+  color: var(--ink4);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 14px;
+}
+.ios .set-footer p + p {
+  margin-top: 5px;
+}
+.android .set-footer {
+  padding: 24px 0 8px;
+  color: var(--outline-variant);
+  font-size: 12px;
+  line-height: 19px;
+}
+.android .set-footer p + p {
+  margin-top: 2px;
+}
+
+/* ---------- Passkeys: list ---------- */
+.set-keys {
+  overflow: hidden;
+  background: var(--card);
+}
+.ios .set-keys {
+  min-height: 2px;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.android .set-keys {
+  border-radius: 24px;
+}
+.set-key {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  transition: background 0.3s;
+}
+.set-key > span {
+  flex: 1;
+  min-width: 0;
+}
+.set-key-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  background: var(--tint);
+  color: #fff;
+}
+.ios .set-key-tile {
+  box-shadow: 0 calc(var(--size) * 0.1) calc(var(--size) * 0.5)
+    color-mix(in srgb, var(--tint) 35%, transparent);
+}
+.set-sync {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.set-sync span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ios .set-key {
+  padding: 12px 15px;
+}
+.ios .set-key + .set-key::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 66px;
+  height: 0.5px;
+  background: var(--line);
+}
+.ios .set-key strong {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.15px;
+}
+.ios .set-key .set-sync {
+  gap: 6px;
+  margin-top: 3px;
+  color: var(--ink4);
+  line-height: 15px;
+}
+.ios .set-key .set-sync em {
+  opacity: 0.5;
+}
+.ios .set-key > .icon {
+  color: var(--ink4);
+}
+.android .set-key {
+  padding: 13px 16px;
+}
+.android .set-key + .set-key {
+  border-top: 1px solid var(--line);
+}
+.android .set-key.new {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+.android .set-key strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.android .set-sync {
+  gap: 6px;
+  color: var(--outline);
+  line-height: 16px;
+}
+.android .set-key .set-sync {
+  margin-top: 3px;
+}
+.android .set-sync.synced .icon {
+  color: var(--success);
+}
+.android .set-sync em,
+.android .set-key > .icon {
+  color: var(--outline-variant);
+}
+.set-keys-empty,
+.set-keys-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.set-keys-empty > i {
+  display: grid;
+  place-items: center;
+}
+.ios .set-keys-empty {
+  padding: 30px 24px 26px;
+}
+.ios .set-keys-empty > i {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  background: var(--surface2);
+  color: var(--ink4);
+}
+.ios .set-keys-empty strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.32px;
+}
+.ios .set-keys-empty p {
+  max-width: 260px;
+  margin-top: 5px;
+  color: var(--ink4);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.android :is(.set-keys-empty, .set-keys-status) {
+  padding: 34px 24px;
+}
+.android .set-keys-empty > i {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  background: var(--surface-variant);
+  color: var(--outline);
+}
+.android .set-keys-empty strong {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+}
+.android .set-keys-empty p {
+  margin-top: 6px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 19px;
+}
+.set-keys-status p {
+  color: var(--outline);
+  font-size: 14px;
+  line-height: 19px;
+}
+.device .set-keys-status button {
+  margin-top: 12px;
+  padding: 6px 12px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+.set-add-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+}
+.device .set-add-key {
+  margin-top: 14px;
+  padding: 15px 0;
+  font-size: 16px;
+}
+.ios .set-add-key {
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: -0.16px;
+}
+.android .set-add-key {
+  border-radius: 28px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+}
+.set-footnote {
+  display: flex;
+  font-size: 12px;
+  font-weight: 500;
+}
+.ios .set-footnote {
+  gap: 10px;
+  padding: 16px 14px 4px;
+  color: var(--ink4);
+  line-height: 17px;
+}
+.android .set-footnote {
+  gap: 11px;
+  padding: 20px 6px;
+  color: var(--outline-variant);
+  line-height: 18px;
+}
+
+/* ---------- Passkeys: sheets ---------- */
+.device .sheet-layer:is([data-sheet="settings.addKey"], [data-sheet="settings.keyDetail"]) {
+  --sheet: var(--card);
+}
+.android
+  .sheet-layer:is([data-sheet="settings.addKey"], [data-sheet="settings.keyDetail"])
+  .sheet-panel {
+  border-radius: 30px 30px 0 0;
+}
+.ios .set-sheet {
+  padding: 26px 20px 20px;
+}
+.android .set-sheet {
+  padding: 4px 20px calc(var(--safe-bottom) + 28px);
+}
+.set-sheet h2 {
+  font-size: 21px;
+  font-weight: 700;
+}
+.ios .set-sheet h2 {
+  line-height: 25px;
+  letter-spacing: -0.63px;
+}
+.android .set-sheet h2 {
+  line-height: 28px;
+  letter-spacing: -0.44px;
+}
+.set-sheet h2 + p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.ios .set-sheet h2 + p {
+  color: var(--ink4);
+  font-weight: 500;
+  line-height: 17.5px;
+}
+.android .set-sheet h2 + p {
+  color: var(--outline);
+  line-height: 19px;
+}
+.set-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 11px 14px 11px 13px;
+  border-radius: 16px;
+  background: var(--surface2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.set-account > i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--amber), var(--coral) 55%, var(--magenta));
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+.set-account strong {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+.set-targets {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 16px 0 18px;
+}
+.set-targets button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  transition: background 0.15s;
+}
+.ios .set-targets button {
+  background: var(--surface2);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.android .set-targets button {
+  background: color-mix(in srgb, var(--surface-variant) 60%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.device .set-targets [aria-checked="true"] {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.set-targets span {
+  flex: 1;
+  min-width: 0;
+}
+.set-targets strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+.set-targets small {
+  margin-top: 1px;
+  color: var(--ink4, var(--outline));
+  font-size: 12px;
+  font-weight: 500;
+}
+.android .set-targets strong {
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.android .set-targets small {
+  color: var(--outline);
+  font-weight: 400;
+  line-height: 16px;
+}
+.set-targets u {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--surface3, var(--outline));
+  text-decoration: none;
+}
+.android .set-targets u {
+  width: 22px;
+  height: 22px;
+}
+.set-targets [aria-checked="true"] u {
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--on-primary, #fff);
+}
+.set-error {
+  color: var(--alert-red);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.set-targets + .set-error {
+  margin: -6px 0 18px;
+}
+.set-continue,
+.set-cancel {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.device .set-continue {
+  height: 48px;
+  border-radius: 15px;
+  background: var(--accent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 35%, transparent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.16px;
+}
+.device.android .set-continue {
+  height: 50px;
+  border-radius: 25px;
+  box-shadow: none;
+  color: var(--on-primary);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.device .set-cancel {
+  margin-top: 4px;
+  height: 40px;
+  color: var(--ink3, var(--outline));
+  font-size: 15px;
+  font-weight: 500;
+}
+.device.android .set-cancel {
+  height: 44px;
+  color: var(--outline);
+  font-weight: 600;
+}
+.set-added,
+.set-confirming {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  text-align: center;
+}
+.set-added > i {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 22px;
+  background: var(--success);
+  color: #fff;
+}
+.ios .set-added > i {
+  box-shadow: 0 10px 40px color-mix(in srgb, var(--success) 40%, transparent);
+  animation: pop-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards;
+}
+.android .set-added > i {
+  width: 76px;
+  height: 76px;
+  border-radius: 24px;
+}
+.set-added strong {
+  margin-top: 16px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.57px;
+}
+.android .set-added strong {
+  line-height: 22px;
+  letter-spacing: 0;
+}
+:is(.set-added, .set-confirming) p {
+  margin-top: 4px;
+  color: var(--ink4);
+  font-size: 13px;
+  font-weight: 500;
+}
+.android :is(.set-added, .set-confirming) p {
+  color: var(--outline);
+  font-weight: 400;
+}
+.set-confirming {
+  padding: 24px 0 18px;
+}
+.set-confirming > i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+.set-confirming > i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  border-radius: 28px;
+  transform: scale(1.12);
+  animation: set-waiting 0.9s ease-in-out infinite alternate;
+}
+@keyframes set-waiting {
+  from {
+    transform: none;
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+.set-confirming strong {
+  margin-top: 28px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.set-confirming p {
+  font-size: 12.5px;
+}
+
+.set-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.device .set-detail h2 {
+  margin-top: 14px;
+  font-size: 22px;
+}
+.device .set-detail h2 + p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  color: var(--ink4);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.device .set-key-sync.synced {
+  color: var(--teal);
+}
+.android .set-detail > .set-sync {
+  margin-top: 6px;
+}
+.set-detail dl {
+  width: 100%;
+  margin: 18px 0 14px;
+  border-radius: 16px;
+}
+.set-detail dl > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.set-detail dd {
+  margin-left: auto;
+}
+.ios .set-detail dl {
+  background: var(--surface3);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.ios .set-detail dl > div {
+  padding: 12px 14px;
+}
+.ios .set-detail dl > div + div {
+  border-top: 0.5px solid var(--line);
+}
+.ios .set-detail dt {
+  color: var(--ink3);
+  font-weight: 500;
+}
+.ios .set-detail dd {
+  font-weight: 600;
+  letter-spacing: -0.14px;
+}
+.android .set-detail dl {
+  padding: 0 16px;
+  background: color-mix(in srgb, var(--surface-variant) 60%, transparent);
+}
+.android .set-detail dl > div {
+  padding: 13px 0;
+  line-height: 19px;
+}
+.android .set-detail dl > div + div {
+  border-top: 1px solid var(--line);
+}
+.android .set-detail dl .icon {
+  color: var(--outline-variant);
+}
+.android .set-detail dt {
+  color: var(--outline);
+  font-weight: 600;
+}
+.android .set-detail dd {
+  font-weight: 700;
+}
+.set-detail dl + .set-error {
+  margin: -2px 0 14px;
+}
+.set-detail > footer {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.set-detail > .busy {
+  opacity: 0.5;
+}
+.set-detail > footer button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 46px;
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  font-size: 15px;
+  font-weight: 700;
+}
+.ios .set-detail > footer button {
+  height: 44px;
+  border-radius: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+.ios .set-detail > footer .danger {
+  background: color-mix(in srgb, var(--alert-red) 12%, transparent);
+  box-shadow: none;
+  color: var(--alert-red);
+}
+.android .set-detail > footer .danger {
+  background: color-mix(in srgb, var(--status-bad) 12%, transparent);
+  box-shadow: none;
+  color: var(--status-bad);
+}
+.ios .set-detail > .rename {
+  margin-top: 12px;
+}
+.ios .set-detail > .rename button {
+  height: 42px;
+  border-radius: 14px;
+}
+.ios .set-detail .save {
+  background: var(--accent);
+  box-shadow: none;
+  color: #fff;
+}
+.set-detail input {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  font-size: 16px;
+  text-align: center;
+}
+.ios .set-detail input {
+  margin-top: 14px;
+  padding: 11px 14px;
+  background: var(--surface2);
+  font-weight: 600;
+  letter-spacing: -0.16px;
+}
+.set-rename {
+  display: flex;
+  gap: 8px;
+  width: 90%;
+  margin-top: 14px;
+}
+.android .set-detail input {
+  flex: 1;
+  height: 42px;
+  padding: 0 13px;
+  background: color-mix(in srgb, var(--surface-variant) 60%, transparent);
+  font-weight: 700;
+}
+.device .set-rename button {
+  display: grid;
+  place-items: center;
+  min-width: 50px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+/* ---------- Passkeys: delete and confirmations ---------- */
+.device .set-dialog {
+  width: 332px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.device .dialog-scrim:has(+ .set-dialog.deleting) {
+  pointer-events: none;
+}
+.set-dialog > footer {
+  display: none !important;
+}
+.set-dialog > i {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--status-bad) 12%, transparent);
+  color: var(--status-bad);
+}
+.device .set-dialog > strong {
+  font-size: 20px;
+  line-height: 24px;
+}
+.device .set-dialog > p {
+  margin-top: 9px;
+  color: var(--outline);
+  font-size: 13.5px;
+  line-height: 20px;
+}
+.set-dialog > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 22px;
+}
+.device .set-dialog button {
+  display: grid;
+  place-items: center;
+  min-width: 54px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 21px;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+.device .set-dialog button:disabled {
+  opacity: 0.38;
+}
+.device .set-dialog .danger {
+  background: color-mix(in srgb, var(--status-bad) 12%, transparent);
+  color: var(--status-bad);
+  font-weight: 700;
+}
+.device .set-dialog .danger:disabled {
+  opacity: 1;
+}
+
+.ios .toast.set-toast {
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: rgb(20 16 26 / 92%);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 14%),
+    0 12px 34px rgb(0 0 0 / 35%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.13px;
+}
+/* Material's default inverse surface, which the theme leaves as it is. */
+.android .toast.set-toast {
+  gap: 11px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: #322f35;
+  box-shadow: none;
+  color: #f5eff7;
+  font-weight: 600;
+}
+.android[data-theme="dark"] .toast.set-toast {
+  background: #e6e0e9;
+  color: #322f35;
+}
+.android .toast.set-toast .icon {
+  color: var(--success);
+}
+.android .toast.set-toast.error .icon {
+  color: var(--status-bad);
+}
+.device:has(.set-toast.behind) .toast-slot {
+  z-index: 4;
+}
+
+/* ---------- Licences: hero ---------- */
+.set-thanks h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.set-share-bar {
+  display: flex;
+  height: 12px;
+}
+.set-share-bar i {
+  transform-origin: left;
+}
+.set-share-legend {
+  display: flex;
+  flex-wrap: wrap;
+}
+.set-share-legend span {
+  display: flex;
+  align-items: center;
+}
+.set-share-legend code {
+  font-family: var(--font-mono);
+}
+.ios .set-thanks {
+  padding-bottom: 20px;
+}
+.ios .set-thanks > .veil {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--night-veil) 15%, transparent),
+    color-mix(in srgb, var(--night-veil) 68%, transparent)
+  );
+}
+.ios .set-thanks h2 {
+  font-size: 52px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 62px;
+  letter-spacing: -2.08px;
+}
+.ios .set-thanks h2 small {
+  color: rgb(255 255 255 / 62%);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ios .set-thanks > p {
+  max-width: 250px;
+  margin-top: 8px;
+  color: rgb(255 255 255 / 82%);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.ios .set-share-bar {
+  gap: 1.5px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 10%);
+}
+.ios .set-share-legend {
+  gap: 8px 14px;
+  margin-top: 13px;
+}
+.ios .set-share-legend span {
+  gap: 6px;
+  font-size: 11.5px;
+}
+.ios .set-share-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+}
+.ios .set-share-legend code {
+  color: rgb(255 255 255 / 72%);
+  font-weight: 600;
+}
+.android .set-thanks {
+  position: relative;
+  margin: 18px 16px 0;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      110px at calc(100% - 80px) 40px,
+      color-mix(in srgb, var(--primary) 18%, transparent),
+      transparent
+    ),
+    var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .set-thanks > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--on-surface-variant);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.android .set-thanks > header i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-ok);
+}
+.android .set-thanks h2 {
+  align-items: flex-end;
+  margin-top: 14px;
+  font-size: 58px;
+  font-weight: 800;
+  line-height: 50px;
+  letter-spacing: -2.3px;
+}
+.android .set-thanks h2 small {
+  padding-bottom: 6px;
+  color: var(--on-surface-variant);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: 0;
+}
+.android .set-thanks h2 .icon {
+  margin: 0 0 4px auto;
+  color: color-mix(in srgb, var(--primary) 70%, var(--on-surface-variant));
+}
+.android .set-thanks > p {
+  margin-top: 14px;
+  color: var(--on-surface);
+  font-size: 13px;
+  line-height: 18px;
+}
+.android .set-share-bar {
+  gap: 4px;
+  margin-top: 18px;
+}
+.android .set-share-bar i {
+  border-radius: 6px;
+  animation: set-grow 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes set-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.android .set-share-legend {
+  gap: 8px 18px;
+  margin-top: 14px;
+}
+.android .set-share-legend span {
+  gap: 7px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.android .set-share-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+/* ---------- Licences: search and filters ---------- */
+.ios .set-deps h2 {
+  padding: 0 4px 12px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.66px;
+}
+.android .set-licenses .topbar-title {
+  color: var(--on-surface-variant);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.android .set-licenses .set-header {
+  padding: 4px 20px 2px;
+}
+.android .set-licenses .set-header h1 {
+  font-size: 34px;
+  line-height: 36px;
+  letter-spacing: -0.85px;
+}
+.android .set-licenses .set-header p {
+  color: var(--on-surface-variant);
+}
+.android .set-deps {
+  padding: 26px 20px 0;
+}
+.android .set-deps h2 {
+  margin-bottom: 14px;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.android .set-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 8px 0 18px;
+  border-radius: 28px;
+  background: var(--surface-variant);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--on-surface-variant);
+  transition: box-shadow 0.2s;
+  cursor: text;
+}
+.android .set-search:focus-within {
+  box-shadow: inset 0 0 0 1px var(--on-surface-variant);
+}
+.android .set-search input {
+  flex: 1;
+  color: var(--on-background);
+  font-size: 15px;
+  font-weight: 500;
+}
+.android .set-search ::placeholder {
+  color: var(--on-surface-variant);
+}
+.android .set-search button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+}
+.set-chips button {
+  white-space: nowrap;
+}
+.ios .set-chips {
+  gap: 7px;
+  margin: 11px -16px 16px;
+  padding: 0 16px 2px;
+}
+.ios .set-chips button {
+  padding: 7px 13px;
+  border-radius: 15px;
+  background: var(--surface2);
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.13px;
+  transition: background 0.15s;
+}
+.ios .set-chips [aria-pressed="true"] {
+  background: var(--tint);
+  color: #fff;
+}
+/* A family's tint is lifted in dark mode, so its label turns dark there. */
+.ios[data-theme="dark"] .set-chips button:not(:first-child)[aria-pressed="true"],
+.ios[data-theme="dark"] .set-license-group > header > i {
+  color: var(--night);
+}
+.android .set-chips {
+  gap: 8px;
+  margin-top: 14px;
+  padding: 2px 20px;
+}
+.android .set-chips button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .set-chips [aria-pressed="true"] {
+  padding-left: 8px;
+  background: color-mix(in srgb, var(--primary) 20%, transparent);
+  box-shadow: none;
+  color: var(--primary);
+}
+
+/* ---------- Licences: groups ---------- */
+.set-license-group > header {
+  display: flex;
+  align-items: center;
+}
+.set-license-group > header > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.set-license-group > header > span {
+  flex: 1;
+  min-width: 0;
+}
+.set-license-group > header :is(strong, b) {
+  font-variant-numeric: tabular-nums;
+}
+.set-license-group > header strong {
+  display: block;
+  font-family: var(--font-mono);
+}
+.set-license-group > header b {
+  flex: none;
+  border-radius: 20px;
+}
+.set-license > button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.set-license > button > i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--tint);
+}
+.set-license > button > span {
+  flex: 1;
+  min-width: 0;
+}
+.set-license > button header {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-mono);
+}
+.set-license > button header strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.set-license > button > .icon {
+  transition: rotate 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.set-license > [aria-expanded="true"] > .icon {
+  rotate: 180deg;
+}
+.set-license-more {
+  animation: set-open 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes set-open {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.set-license-more > div {
+  display: flex;
+  flex-wrap: wrap;
+}
+.set-license-more button {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  border-radius: 20px;
+}
+.set-license-more button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ios .set-license-group {
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.ios .set-license-group > header {
+  gap: 12px;
+  padding: 13px 14px 11px;
+}
+.ios .set-license-group > header > i {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--tint);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--tint) 33%, transparent);
+  color: #fff;
+}
+.ios .set-license-group > header strong {
+  font-size: 15.5px;
+  line-height: 19px;
+  letter-spacing: -0.31px;
+}
+.ios .set-license-group > header small {
+  margin-top: 1px;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ios .set-license-group > header b {
+  padding: 3px 10px;
+  background: var(--surface2);
+  color: var(--ink3);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 14px;
+}
+.ios .set-license {
+  border-top: 0.5px solid var(--line);
+}
+.ios .set-license > button {
+  gap: 12px;
+  padding: 12px 14px;
+}
+.ios .set-license > button > i {
+  border-radius: 3px;
+}
+.ios .set-license > button header {
+  gap: 6px;
+}
+.ios .set-license > button header strong {
+  font-size: 13.5px;
+  letter-spacing: -0.14px;
+}
+.ios .set-license > button header em {
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 500;
+}
+.ios .set-license > button small {
+  margin-top: 2px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ios .set-license > button > .icon {
+  color: var(--ink4);
+}
+.ios .set-license-more {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 0 14px 14px 34px;
+}
+.ios .set-license-more > p {
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: var(--surface2);
+  color: var(--ink2);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 19px;
+  letter-spacing: -0.14px;
+}
+.ios .set-license-more > p b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ios .set-license-more > div {
+  gap: 7px;
+}
+.ios .set-license-more button {
+  gap: 5px;
+  padding: 6px 11px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink2);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: -0.13px;
+}
+.ios .set-license-more .repo {
+  padding: 7px 12px;
+  background: var(--accent);
+  box-shadow: none;
+  color: #fff;
+}
+.ios .set-license-more > small {
+  margin-top: 1px;
+  color: var(--ink4);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.android .set-license-group {
+  padding: 18px 16px 0;
+}
+.android .set-license-group > header {
+  gap: 14px;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+.android .set-license-group > header > i {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tint) 18%, transparent);
+  color: var(--tint);
+}
+.android .set-license-group > header strong {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: -0.19px;
+}
+.android .set-license-group > header small {
+  margin-top: 2px;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .set-license-group > header b {
+  padding: 5px 11px;
+  background: var(--surface-variant);
+  color: var(--on-surface-variant);
+  font: 700 12px/15px var(--font-mono);
+}
+.android .set-license-group > div {
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .set-license + .set-license {
+  border-top: 1px solid var(--line);
+}
+.android .set-license > button {
+  padding: 15px 16px;
+}
+.android .set-license > button > i {
+  margin-right: 12px;
+  border-radius: 50%;
+}
+.android .set-license > button header {
+  gap: 8px;
+}
+.android .set-license > button header strong {
+  font-size: 14px;
+  line-height: 19px;
+}
+.android .set-license > button header em {
+  color: var(--outline-variant);
+  font-size: 12px;
+}
+.android .set-license > button small {
+  margin-top: 3px;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .set-license > button > .icon {
+  margin-left: 8px;
+  color: var(--outline-variant);
+}
+.android .set-license-more {
+  padding: 0 16px 18px 40px;
+}
+.android .set-license-more > p {
+  padding: 14px 15px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tint) 9%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 22%, transparent);
+  font-size: 13px;
+  line-height: 20px;
+}
+.android .set-license-more > div {
+  gap: 8px;
+  margin-top: 10px;
+}
+.android .set-license-more button {
+  gap: 6px;
+  padding: 8px 13px;
+  background: var(--surface-variant);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.android .set-license-more .repo {
+  gap: 7px;
+  max-width: 300px;
+  margin-top: 12px;
+  padding: 10px 16px 10px 14px;
+  background: var(--tint);
+  box-shadow: none;
+  color: var(--on-hero);
+  font: 700 13px/20px var(--font-mono);
+}
+
+/* ---------- Licences: empty, export and footer ---------- */
+.set-none {
+  text-align: center;
+}
+.ios .set-none {
+  margin-bottom: 14px;
+  padding: 40px 16px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.ios .set-none strong {
+  font-size: 17px;
+  letter-spacing: -0.34px;
+}
+.ios .set-none p {
+  margin-top: 4px;
+  color: var(--ink4);
+  font-size: 13px;
+  font-weight: 500;
+}
+.android .set-none {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 64px 20px 44px;
+}
+.android .set-none .icon {
+  color: var(--outline-variant);
+}
+.android .set-none strong {
+  font-size: 16px;
+  line-height: 22px;
+}
+.android .set-none p {
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 19px;
+}
+.set-export {
+  display: flex;
+  align-items: center;
+}
+.set-export > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.set-export > span {
+  flex: 1;
+}
+.set-export :is(strong, small) {
+  display: block;
+}
+.set-export strong {
+  font-size: 15px;
+}
+.set-export small {
+  font-size: 12px;
+}
+.set-colophon {
+  text-align: center;
+}
+.ios .set-export {
+  gap: 13px;
+  width: 100%;
+  margin-top: 2px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.ios .set-export > i {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+}
+.ios .set-export strong {
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.15px;
+}
+.ios .set-export small {
+  margin-top: 1px;
+  color: var(--ink4);
+  font-weight: 500;
+}
+.ios .set-export > .icon {
+  color: var(--ink4);
+}
+.ios .set-colophon {
+  padding: 16px 0 12px;
+}
+.ios .set-colophon strong {
+  color: var(--ink3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.12px;
+}
+.ios .set-colophon p {
+  margin-top: 3px;
+  color: var(--ink4);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.android .set-export {
+  width: calc(100% - 32px);
+  margin: 20px 16px 0;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .set-export > i {
+  width: 46px;
+  height: 46px;
+  margin-right: 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--primary) 20%, transparent);
+  color: var(--primary);
+}
+.android .set-export strong {
+  font-weight: 700;
+  line-height: 20px;
+}
+.android .set-export small {
+  margin-top: 2px;
+  color: var(--on-surface-variant);
+  font: 400 12px/16px var(--font-mono);
+}
+.android .set-export > .icon {
+  color: var(--outline-variant);
+}
+.android .set-colophon {
+  padding: 24px 20px 4px;
+  color: var(--outline-variant);
+  font-size: 12px;
+  line-height: 18px;
+}
+.android .set-colophon strong {
+  font-weight: 400;
+}
+.set-loading {
+  display: grid;
+  place-items: center;
+  height: 220px;
+}
+.set-missing {
+  margin: 22px 16px 0;
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.set-missing strong {
+  font-size: 18px;
+  line-height: 22px;
+}
+.set-missing p {
+  margin-top: 8px;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* Android's own "save to" screen. */
+.sheet-layer[data-sheet="settings.saveManifest"] .sheet-bar {
+  height: calc(var(--safe-top) + 64px);
+  padding-top: var(--safe-top);
+}
+.set-save-list p {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  font-size: 16px;
+}
+.set-save-list .icon {
+  color: var(--outline);
+}
+.set-save-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px calc(var(--safe-bottom) + 12px);
+  border-top: 1px solid var(--line);
+}
+.set-save-bar span {
+  flex: 1;
+  overflow: hidden;
+  padding: 12px 14px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--outline);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.device .set-save-bar button {
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 20px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 14px;
+  font-weight: 600;
+}

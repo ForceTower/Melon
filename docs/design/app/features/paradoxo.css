@@ -1,0 +1,1480 @@
+/* Paradoxo. Every class here starts with "px-". */
+
+/* The severity bands and the accents each platform gives them. */
+.device.ios {
+  --px-generous: var(--success);
+  --px-fair: var(--teal);
+  --px-balanced: var(--tangerine);
+  --px-demanding: var(--caution);
+  --px-strict: var(--coral);
+  --px-contrast: var(--magenta);
+  --px-quit: var(--ink4);
+}
+.device.android {
+  --px-generous: var(--status-ok);
+  --px-fair: var(--p-teal);
+  --px-balanced: var(--p-orange);
+  --px-demanding: var(--status-warn);
+  --px-strict: var(--status-bad);
+  --px-contrast: var(--p-magenta);
+  --px-quit: var(--outline-variant);
+}
+
+/* ---------- Shared pieces ---------- */
+.px-card {
+  overflow: hidden;
+  background: var(--card);
+}
+.ios .px-card {
+  border-radius: 20px;
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.android .px-card {
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.px-pad {
+  padding: 16px;
+}
+.px-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  background: var(--tone);
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ios .px-tile {
+  box-shadow: 0 4px 6px color-mix(in srgb, var(--tone) 27%, transparent);
+}
+.android .px-tile {
+  letter-spacing: -0.03em;
+}
+.px-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: var(--tone);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: -0.12px;
+}
+.android .px-chip {
+  background: color-mix(in srgb, var(--tone) 18%, transparent);
+  line-height: 16px;
+  letter-spacing: 1.68px;
+}
+.px-chip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+.px-shape {
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  color: var(--tone);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0;
+}
+.android .px-shape {
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  line-height: 16px;
+  letter-spacing: 1.68px;
+}
+.px-spark {
+  flex: none;
+  overflow: visible;
+}
+.px-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+  color: var(--tone);
+}
+.android .px-badge {
+  background: color-mix(in srgb, var(--tone) 18%, transparent);
+}
+
+/* Outcomes: approved, failed and gave up. */
+.px-outcomes > div {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.ios .px-outcomes > div {
+  background: var(--surface3);
+}
+.px-outcomes dl {
+  display: flex;
+  margin: 12px 0 0;
+}
+.px-outcomes dl > div {
+  flex: 1;
+  text-align: center;
+}
+.px-outcomes dt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.34px;
+}
+.px-outcomes dt i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.px-outcomes dd {
+  margin-top: 2px;
+  color: var(--ink3, var(--outline));
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* ---------- Pulse hero ---------- */
+.px-pulse {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 16px 20px 18px;
+  border-radius: 24px;
+  background: var(--night);
+  box-shadow: 0 12px 40px rgb(20 16 32 / 30%);
+  color: #fff;
+  cursor: pointer;
+}
+.android .px-pulse {
+  margin-top: 18px;
+  border-radius: 28px;
+  box-shadow: 0 14px 26px -8px color-mix(in srgb, var(--night) 55%, transparent);
+}
+.px-pulse > :not(.mesh, .px-veil) {
+  position: relative;
+}
+.px-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--night-veil) 12%, transparent),
+    color-mix(in srgb, var(--night-veil) 66%, transparent)
+  );
+}
+.px-pulse header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: rgb(255 255 255 / 90%);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.69px;
+  text-transform: uppercase;
+}
+.px-pulse header > span {
+  flex: 1;
+}
+.px-pulse header > i {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.ios .px-pulse header > i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.35;
+  animation: px-live 0.9s ease-in-out infinite alternate;
+}
+@keyframes px-live {
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+.android .px-pulse header > i {
+  margin: 0 3px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 25%, transparent);
+}
+.px-pulse nav {
+  display: flex;
+  gap: 4px;
+}
+.px-pulse nav i {
+  position: relative;
+  width: 5px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 35%);
+  transition: width 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.px-pulse nav i::before {
+  content: "";
+  position: absolute;
+  inset: -14px -2px;
+}
+.px-pulse nav .on {
+  width: 15px;
+  background: #fff;
+}
+.px-fact {
+  animation: px-fact 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes px-fact {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.px-fact p {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding-top: 16px;
+}
+.px-fact p b {
+  font-size: 66px;
+  font-weight: 700;
+  line-height: 79px;
+  letter-spacing: -3.3px;
+  font-variant-numeric: tabular-nums;
+}
+.px-fact p strong {
+  margin-bottom: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 21.5px;
+  letter-spacing: -0.36px;
+}
+.px-fact footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid rgb(255 255 255 / 16%);
+}
+.px-fact footer span {
+  flex: 1;
+  overflow: hidden;
+  color: rgb(255 255 255 / 82%);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.px-fact footer em {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.android .px-pulse header {
+  letter-spacing: 0.58px;
+}
+.android .px-fact p b {
+  font-size: 62px;
+  line-height: 56px;
+  letter-spacing: -3.1px;
+}
+.android .px-fact p strong {
+  margin-bottom: 4px;
+  line-height: 20px;
+}
+.android .px-fact footer em {
+  gap: 0;
+}
+
+/* ---------- Explore tiles ---------- */
+.px-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.px-grid button {
+  position: relative;
+  overflow: hidden;
+  padding: 15px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow, transparent);
+}
+.android .px-grid button {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.px-grid button::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  right: -24px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+}
+.px-grid strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: -0.3px;
+}
+.px-grid small {
+  display: block;
+  margin-top: 1px;
+  color: var(--ink3, var(--outline));
+  font-size: 12px;
+  font-weight: 500;
+}
+.android .px-grid strong {
+  line-height: 20px;
+}
+.android .px-grid small {
+  line-height: 16px;
+}
+
+/* ---------- Rows ---------- */
+.px-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+}
+.ios .px-row {
+  gap: 13px;
+  min-height: 64px;
+  padding: 10px 14px;
+}
+.px-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.px-row strong,
+.px-row p,
+.px-bar strong,
+.px-hero header span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.px-row strong {
+  display: block;
+}
+.ios .px-row strong {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 18.5px;
+  letter-spacing: -0.31px;
+}
+.ios .px-row p {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+  color: var(--ink3);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.ios .px-row p span,
+.ios .px-go {
+  color: var(--ink4);
+}
+.ios .px-spark + .px-go {
+  margin-left: -3px;
+}
+.ios .px-row u {
+  color: color-mix(in srgb, var(--ink4) 60%, transparent);
+  text-decoration: none;
+}
+.px-row .good {
+  color: var(--px-generous);
+}
+.ios .px-row + .px-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 73px;
+  height: 0.5px;
+  background: var(--line);
+}
+.android .px-row {
+  gap: 12px;
+  padding: 13px 14px;
+}
+.android .px-row:active {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+.android .px-row + .px-row {
+  border-top: 1px solid var(--line);
+}
+.android .px-row strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.15px;
+}
+.android .px-row p {
+  margin-top: 3px;
+  color: var(--outline-variant);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.android .px-go {
+  color: var(--outline-variant);
+}
+
+/* ---------- Home and search ---------- */
+.ios .px-page {
+  --page: var(--surface);
+  background: var(--surface);
+}
+.ios .px-ambient {
+  position: absolute;
+  inset: -80px -50px auto;
+  height: 300px;
+  mask-image: linear-gradient(#000, transparent 92%);
+  opacity: 0.26;
+}
+.ios .px-home {
+  padding: 8px 16px 0;
+}
+.ios .px-intro {
+  padding: 0 4px 18px;
+}
+.ios .px-intro b {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.78px;
+  text-transform: uppercase;
+}
+.ios .px-intro p {
+  margin-top: 6px;
+  color: var(--ink3);
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.15px;
+}
+.ios .px-home > section {
+  margin-top: 24px;
+}
+.ios .px-home > section + section {
+  margin-top: 26px;
+}
+.ios .px-section {
+  padding: 0 4px 12px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: -0.63px;
+}
+.px-section small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink3, var(--outline));
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: 0;
+}
+.px-footer {
+  color: var(--ink4, var(--outline-variant));
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+.ios .px-home > .px-footer {
+  margin-top: 22px;
+}
+
+/* The search field stays under the title. While it is in use the title makes room for it. */
+.ios .px-find {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  padding: 2px 16px 10px;
+}
+.ios .px-find .search {
+  flex: 1;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--system-fill);
+  backdrop-filter: blur(16px);
+}
+.ios .px-find .search:focus-within {
+  box-shadow: none;
+}
+.ios .px-find .search input {
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+}
+.ios .px-find > button {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.ios .px-find.active > button,
+.ios .px-find:has(input:focus) > button {
+  display: grid;
+}
+.ios .px-page > .scroll,
+.ios .px-page .large-title {
+  transition:
+    padding 0.25s,
+    margin 0.25s,
+    height 0.25s,
+    opacity 0.2s;
+}
+.ios .px-page .large-title {
+  height: 41px;
+  overflow: hidden;
+}
+.ios .px-page:has(.px-find.active) > .scroll,
+.ios .px-page:has(.px-find input:focus) > .scroll {
+  padding-top: calc(var(--safe-top) + 4px) !important;
+}
+.ios .px-page:has(.px-find.active) .large-title,
+.ios .px-page:has(.px-find input:focus) .large-title {
+  height: 0;
+  margin: 0 16px !important;
+  opacity: 0;
+}
+.ios .px-page:has(.px-find.active) > .navbar,
+.ios .px-page:has(.px-find input:focus) > .navbar {
+  visibility: hidden;
+}
+.ios .px-results {
+  display: grid;
+  gap: 16px;
+  padding: 6px 0 28px;
+}
+.ios .px-results h3 {
+  padding: 0 4px 8px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.13px;
+}
+.px-nothing,
+.px-failure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 56px 20px;
+  color: var(--ink3, var(--outline));
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+}
+:is(.px-nothing, .px-failure) > i {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--surface2, var(--surface-container));
+  color: var(--ink4, var(--outline-variant));
+}
+.ios .px-failure {
+  padding: 64px 20px;
+}
+.ios .px-failure button {
+  color: var(--accent);
+  font-weight: 600;
+}
+.px-loading {
+  display: grid;
+  place-items: center;
+  padding: 80px 0;
+}
+
+/* ---------- Explore list ---------- */
+.ios .px-lead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 14px;
+  color: var(--ink3);
+  font-size: 14px;
+  font-weight: 500;
+}
+.ios .px-lead .px-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+/* ---------- Discipline and teacher ---------- */
+.px-wash {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 280px;
+}
+.ios .px-wash {
+  inset: -60px -50px auto;
+  background: radial-gradient(
+    circle 300px at 50% 0,
+    color-mix(in srgb, var(--tone) 22%, transparent),
+    transparent
+  );
+}
+.android .px-wash {
+  background: radial-gradient(
+    circle 297px at 50% 0,
+    color-mix(in srgb, var(--tone) 9%, transparent),
+    transparent
+  );
+}
+.px-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 8px 16px 0;
+}
+.px-hero {
+  padding: 18px 20px 20px;
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--tone) 12%, transparent), transparent 62%),
+    var(--card);
+}
+.ios .px-hero {
+  border-radius: 24px;
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 8px 32px rgb(20 16 32 / 8%);
+}
+.android .px-hero {
+  border-radius: 28px;
+  background:
+    linear-gradient(to bottom right, color-mix(in srgb, var(--tone) 12%, transparent), transparent),
+    var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.px-hero header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink3, var(--outline));
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.px-hero header b {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+  color: var(--tone);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 13px;
+  letter-spacing: 0.44px;
+}
+.px-hero h1 {
+  margin-top: 12px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 31px;
+  letter-spacing: -0.75px;
+}
+.px-mean {
+  display: flex;
+  align-items: flex-end;
+  margin-top: 10px;
+}
+.px-mean > b {
+  color: var(--tone);
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 72px;
+  letter-spacing: -3px;
+  font-variant-numeric: tabular-nums;
+}
+.px-mean > span:nth-child(2) {
+  margin: 0 14px 11px 3px;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 17px;
+  font-weight: 600;
+}
+.px-mean .px-chip {
+  margin-bottom: 10px;
+}
+.px-hero > small {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink3, var(--outline));
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.px-hero .px-outcomes {
+  margin-top: 16px;
+}
+.android .px-hero header b {
+  background: color-mix(in srgb, var(--tone) 20%, transparent);
+  line-height: 16px;
+}
+.android .px-hero h1 {
+  max-width: 300px;
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: -0.48px;
+}
+.android .px-mean {
+  margin-top: 16px;
+}
+.android .px-mean > b {
+  font-size: 58px;
+  line-height: 52px;
+  letter-spacing: -2.9px;
+}
+.android .px-mean > span:nth-child(2) {
+  margin-bottom: 6px;
+  line-height: 22px;
+}
+.android .px-mean .px-chip {
+  margin-bottom: 6px;
+}
+.android .px-hero > small {
+  margin-top: 8px;
+}
+.px-pad h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19px;
+  letter-spacing: -0.32px;
+}
+.android .px-pad h3 {
+  line-height: 22px;
+}
+.px-pad h3 + .px-outcomes {
+  margin-top: 14px;
+}
+
+/* Semester chart */
+.px-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.px-line {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.px-chart circle {
+  fill: var(--tone);
+}
+.px-gridline {
+  stroke: var(--line);
+  stroke-dasharray: 1 4;
+}
+.px-chart text {
+  fill: var(--ink4, var(--outline-variant));
+  font-size: 9.5px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+.px-chart .px-tick {
+  font-size: 10px;
+  font-weight: 600;
+  text-anchor: start;
+}
+.px-chart .px-value {
+  fill: var(--ink3, var(--outline));
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.px-chart .extreme {
+  fill: var(--tone);
+}
+.android .px-chart text {
+  font-family: Roboto, system-ui, sans-serif;
+}
+.android .px-chart .px-tick {
+  font-size: 9.5px;
+  text-anchor: end;
+}
+.android .px-chart .px-value {
+  font-size: 9px;
+}
+.android .px-chart .px-semester {
+  fill: var(--outline);
+  font-size: 10px;
+  font-weight: 600;
+}
+.android .px-chart .px-axis {
+  font-weight: 700;
+  letter-spacing: 0.95px;
+}
+.px-minis {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.px-minis > div {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 9px 11px;
+  border-radius: 13px;
+  background: var(--surface2, var(--surface-container));
+}
+.px-minis i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+  color: var(--tone);
+}
+.px-minis small {
+  display: block;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.42px;
+  text-transform: uppercase;
+}
+.px-minis b {
+  display: block;
+  margin-top: 1px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.13px;
+  white-space: nowrap;
+}
+.android .px-minis {
+  margin-top: 6px;
+}
+.android .px-minis i {
+  background: color-mix(in srgb, var(--tone) 20%, transparent);
+}
+.android .px-minis b {
+  line-height: 20px;
+  letter-spacing: 0;
+}
+
+/* Grade histogram */
+.px-dist {
+  --slot: calc((100% - 30px) / 11);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.px-bars {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.px-bars > div {
+  position: absolute;
+  inset: 4px 0 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+.ios .px-bars.ruled > div {
+  top: 26px;
+}
+.px-bars div i {
+  flex: 1;
+  min-height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: color-mix(in srgb, var(--tone) 25%, transparent);
+}
+.px-bars div .mine {
+  background: var(--tone);
+}
+.ios .px-bars > div {
+  transform-origin: bottom;
+  animation: px-grow 0.6s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes px-grow {
+  from {
+    transform: scaleY(0.02);
+  }
+}
+.px-bars s {
+  position: absolute;
+  inset: 20px auto 0;
+  border-left: 1.5px dashed var(--tone);
+  translate: -50% 0;
+}
+.px-bars > b {
+  position: absolute;
+  top: 0;
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: var(--tone);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 13px;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+.px-dist ol {
+  display: flex;
+  gap: 3px;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 11px;
+}
+.px-dist li {
+  flex: 1;
+  text-align: center;
+}
+.android .px-dist {
+  gap: 6px;
+  margin-top: 8px;
+}
+.android .px-bars {
+  flex: none;
+}
+.android .px-bars > div {
+  inset: 6px 1.5px 0;
+}
+.android .px-bars.ruled > div {
+  top: 18px;
+}
+.android .px-bars div i {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--tone) 23%, transparent);
+}
+.android .px-bars div .mine {
+  background: var(--tone);
+}
+.android .px-bars s {
+  top: 2px;
+}
+.android .px-dist ol {
+  gap: 0;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.px-caption {
+  margin-top: 10px !important;
+  color: var(--ink3, var(--outline));
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+.px-caption.small {
+  font-size: 12.5px;
+}
+.android .px-caption {
+  margin-top: 8px !important;
+}
+
+/* Curiosities */
+.px-insight {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+.px-insight i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+  color: var(--tone);
+}
+.px-insight p {
+  color: var(--ink2, var(--on-surface-variant));
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.ios .px-insight + .px-insight::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 56px;
+  height: 0.5px;
+  background: var(--line);
+}
+.android .px-insight i {
+  background: color-mix(in srgb, var(--tone) 18%, transparent);
+}
+.android .px-insight + .px-insight {
+  border-top: 1px solid var(--line);
+}
+
+/* Teachers of a discipline */
+.px-stack {
+  display: grid;
+  gap: 8px;
+}
+.px-teacher .px-row {
+  min-height: 0;
+  padding: 10px 12px 10px 14px;
+}
+.px-teacher .px-row button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--surface2, var(--surface-container));
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  color: var(--ink2, var(--on-surface-variant));
+}
+.px-expand {
+  color: var(--ink4, var(--outline-variant));
+  transition: rotate 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.expanded .px-expand {
+  rotate: 180deg;
+}
+.px-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.35s cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 0.35s;
+}
+.expanded .px-drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.px-drawer > div {
+  min-height: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+.px-drawer svg {
+  box-sizing: content-box;
+  width: calc(100% - 24px);
+  padding: 10px 12px 12px;
+}
+.android .px-teacher .px-row {
+  gap: 13px;
+}
+.android .px-teacher .px-row strong {
+  font-size: 15.5px;
+  letter-spacing: -0.31px;
+}
+.android .px-teacher .px-row p {
+  margin-top: 2px;
+  color: var(--outline);
+  font-size: 12.5px;
+}
+.android .px-teacher .px-row button {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .px-drawer svg {
+  width: calc(100% - 28px);
+  padding: 10px 14px 14px;
+}
+
+/* Teacher */
+.px-person {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 20px 20px;
+  text-align: center;
+}
+.px-person::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.ios .px-person::before {
+  filter: blur(8px);
+}
+.px-person > * {
+  position: relative;
+}
+.px-person h1 {
+  margin: 16px 0 10px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: -0.63px;
+}
+.android .px-person h1 {
+  letter-spacing: -0.42px;
+}
+.px-donut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 185px;
+  height: 185px;
+}
+.android .px-donut {
+  width: 172px;
+  height: 172px;
+}
+.px-donut svg {
+  position: absolute;
+  inset: 0;
+}
+.android .px-donut svg {
+  stroke-width: 14;
+}
+.px-donut circle {
+  stroke: var(--surface3, var(--surface-container-high));
+}
+.px-donut circle + circle {
+  stroke: var(--tone);
+  stroke-dasharray: var(--share) 100;
+  stroke-linecap: round;
+}
+.ios .px-donut circle + circle {
+  animation: px-sweep 1.1s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes px-sweep {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+.px-donut b {
+  font-size: 51.6px;
+  font-weight: 700;
+  line-height: 61px;
+  letter-spacing: -2.06px;
+  font-variant-numeric: tabular-nums;
+}
+.android .px-donut b {
+  font-size: 52px;
+  line-height: 52px;
+}
+.px-donut small {
+  color: var(--ink3, var(--outline));
+  font-size: 12px;
+  font-weight: 500;
+}
+.px-stats {
+  display: flex;
+  gap: 10px;
+}
+.px-stats > div {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 13px;
+}
+.px-stats small {
+  display: block;
+  overflow: hidden;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.px-stats b {
+  display: block;
+  margin: 6px 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 29px;
+  letter-spacing: -0.72px;
+  font-variant-numeric: tabular-nums;
+}
+.android .px-stats > div {
+  border-radius: 18px;
+}
+.android .px-stats b {
+  line-height: 24px;
+}
+
+/* ---------- Android chrome ---------- */
+.android .px-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+  padding: 6px 12px 0;
+}
+.android .px-bar .nav-item {
+  min-width: 44px;
+  height: 44px;
+}
+.android .px-bar strong {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.17px;
+  text-align: center;
+}
+.android .px-bar span {
+  width: 44px;
+}
+.android .pg:has(.px-bar)[data-rt-scrolled] > .custom-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--line);
+}
+.px-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--p-teal), var(--p-violet));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.android .px-intro {
+  padding: 0 20px;
+}
+.android .px-intro b {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.android .px-intro h1 {
+  margin-top: 4px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -0.64px;
+}
+.android .px-intro p {
+  max-width: 280px;
+  margin-top: 7px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 18px;
+}
+.android .px-home {
+  padding: 0 20px;
+}
+.android .px-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 44px;
+  margin-top: 14px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: var(--surface-container);
+  color: var(--outline-variant);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.android .px-home > section {
+  margin-top: 24px;
+}
+.android .px-home > section + section {
+  margin-top: 26px;
+}
+.android .px-label {
+  margin-bottom: 14px;
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.44px;
+  text-transform: uppercase;
+}
+.android .px-label small {
+  display: block;
+  margin-top: 3px;
+  color: var(--outline-variant);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.android .px-home > .px-footer {
+  margin-top: 20px;
+}
+.android .px-loading {
+  padding: 64px 0;
+}
+.android .px-failure {
+  padding: 48px 24px;
+}
+.android .px-failure p {
+  color: var(--on-background);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+}
+.android .px-failure button {
+  padding: 9px 18px;
+  border-radius: 20px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.android .px-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+}
+.android .px-search label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  height: 41px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--surface-container);
+  color: var(--outline-variant);
+}
+.android .px-search input {
+  flex: 1;
+  color: var(--on-background);
+  font-size: 15px;
+  font-weight: 500;
+  caret-color: var(--primary);
+}
+.android .px-search button {
+  padding: 8px 6px;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 500;
+}
+.android .px-results {
+  display: grid;
+  gap: 16px;
+  padding: 14px 16px 4px;
+}
+.android .px-results h3 {
+  padding: 0 0 8px 4px;
+  color: var(--outline);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.android .px-results .px-card {
+  border-radius: 20px;
+}
+.android .px-lead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+}
+.android .px-lead .px-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+}
+.android .px-lead p {
+  color: var(--outline);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.android .px-lead strong {
+  display: block;
+  color: var(--on-background);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 27px;
+  letter-spacing: -0.44px;
+}
+.android .px-ranking > .px-card {
+  margin: 10px 16px;
+}
+.android .px-ranking .px-row {
+  padding: 12px 14px;
+}
+.android .px-ranking .px-row p {
+  margin-top: 2px;
+}
+.android .px-row > em {
+  width: 18px;
+  color: var(--outline-variant);
+  font-size: 13px;
+  font-weight: 700;
+}
+.android .px-delta {
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--px-generous) 14%, transparent);
+  color: var(--px-generous);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.68px;
+}
+.android .px-section {
+  padding: 4px 4px 12px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 27px;
+  letter-spacing: -0.42px;
+}
+.android .px-detail > section:has(.px-stack, .px-row) {
+  margin-top: 2px;
+}

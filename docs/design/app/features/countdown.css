@@ -1,0 +1,936 @@
+/* Final Countdown. Every class here starts with "fc-". */
+
+/* The verdict hues, bright on the always-dark hero in both themes. */
+.device {
+  --fc-passed: #4fd69c;
+  --fc-track: #5ad1e0;
+  --fc-warn: #f4b54c;
+  --fc-ember: #f0805e;
+  --fc-lost: #c97bd6;
+  --fc-cyan: #2aa5b8;
+  --fc-gold: #f6b03c;
+  --fc-purple: #9b5ad0;
+}
+
+/* ---------- Page ---------- */
+.ios .fc-page {
+  --page: var(--surface);
+  background: var(--page);
+}
+/* The bar's title stays readable over whatever scrolls behind it. */
+.ios .fc-page > .navbar::before {
+  background: linear-gradient(var(--page) 78%, transparent);
+}
+.ios .fc-wash {
+  position: absolute;
+  inset: -80px -50px auto;
+  height: 320px;
+  mask-image: linear-gradient(#000, transparent 92%);
+  opacity: 0.3;
+}
+.fc-nav-title {
+  display: block;
+  font-size: 16px;
+  letter-spacing: -0.32px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.pg[data-rt-titled] .fc-nav-title {
+  opacity: 1;
+  transform: none;
+}
+.fc-topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 54px;
+  padding: 6px 12px 0;
+  background: var(--background);
+}
+.fc-topbar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.fc-topbar strong {
+  flex: 1;
+  padding-right: 44px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.17px;
+  text-align: center;
+}
+.fc-topbar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--line);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pg[data-rt-scrolled] .fc-topbar::after {
+  opacity: 1;
+}
+.ios .fc-screen {
+  padding: 16px 16px 0;
+}
+.android .fc-screen {
+  padding: 12px 20px 4px;
+}
+.ios .fc-title {
+  padding: 2px 4px 16px;
+}
+.ios .fc-title h1 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: -1.6px;
+}
+.ios .fc-title p {
+  max-width: 300px;
+  margin-top: 5px;
+  color: var(--ink3);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: -0.14px;
+}
+.android .fc-title {
+  padding: 3px 20px 8px;
+}
+.android .fc-title h1 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.6px;
+}
+.android .fc-title p {
+  max-width: 300px;
+  margin-top: 7px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 18px;
+}
+.fc-card {
+  width: 100%;
+  border-radius: 20px;
+  background: var(--card);
+}
+.ios .fc-card {
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.android .fc-card {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* ---------- What is being simulated ---------- */
+.fc-discipline {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+}
+:is(.fc-discipline, .fc-picker) i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  background: var(--tint);
+  color: #fff;
+}
+.ios .fc-discipline i {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--tint) 27%, transparent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.13px;
+}
+.android .fc-discipline i {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+.android :is(.fc-discipline, .fc-picker) i {
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--tint) 35%, transparent);
+  font-size: 8.5px;
+  font-weight: 800;
+}
+.fc-discipline p {
+  flex: 1;
+  min-width: 0;
+}
+.fc-discipline strong {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.32px;
+}
+.fc-discipline small {
+  margin-top: 1px;
+  color: var(--ink3, var(--outline));
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.android .fc-discipline strong {
+  font-weight: 700;
+  line-height: 22px;
+}
+.fc-discipline button {
+  flex: none;
+  padding: 7px 13px;
+  border-radius: 16px;
+  background: var(--surface2, var(--surface-container));
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.13px;
+}
+.android .fc-discipline button {
+  padding: 8px 14px;
+  border-radius: 18px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+
+/* ---------- Verdict ---------- */
+.fc-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  color: #fff;
+}
+.ios .fc-hero {
+  margin: 12px 0 22px;
+  border-radius: 30px;
+}
+.android .fc-hero {
+  margin: 14px 0;
+  border-radius: 28px;
+}
+.fc-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--night-veil) 12%, transparent),
+    color-mix(in srgb, var(--night-veil) 64%, transparent)
+  );
+}
+.fc-hero > div:last-child {
+  position: relative;
+  z-index: 1;
+  padding: 18px 20px;
+}
+.fc-hero header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fc-hero header i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--hue);
+  color: var(--night);
+  transition: background 0.3s;
+}
+.fc-hero header strong {
+  flex: 1;
+  color: rgb(255 255 255 / 92%);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.android .fc-hero header strong {
+  color: #fff;
+  font-weight: 700;
+}
+.fc-hero header small {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 10%);
+  color: rgb(255 255 255 / 55%);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 14px;
+}
+.android .fc-hero header small {
+  line-height: 16px;
+  letter-spacing: 1.68px;
+}
+.fc-headline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+.fc-headline > p {
+  flex: 1;
+}
+.fc-headline > p b {
+  display: block;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -1.05px;
+}
+.android .fc-headline > p b {
+  font-size: 29px;
+  line-height: 30px;
+  letter-spacing: -1px;
+}
+.fc-headline > p span {
+  display: block;
+  margin-top: 6px;
+  color: rgb(255 255 255 / 72%);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: -0.14px;
+}
+.android .fc-headline > p span {
+  line-height: 19px;
+}
+.fc-ring {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 98px;
+  height: 98px;
+}
+.fc-ring > * {
+  grid-area: 1 / 1;
+}
+.fc-ring svg {
+  overflow: visible;
+}
+.fc-ring circle {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.fc-ring .track {
+  stroke: rgb(255 255 255 / 14%);
+}
+.fc-ring .value {
+  stroke: var(--hue);
+  transition:
+    stroke-dasharray 0.7s cubic-bezier(0.2, 0.9, 0.3, 1),
+    stroke 0.3s;
+}
+.fc-ring rect {
+  fill: rgb(255 255 255 / 70%);
+}
+.fc-ring p {
+  text-align: center;
+}
+.fc-ring b {
+  display: block;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -1.2px;
+  font-variant-numeric: tabular-nums;
+}
+.android .fc-ring b {
+  line-height: 30px;
+}
+.fc-ring small {
+  display: block;
+  margin-top: 3px;
+  color: rgb(255 255 255 / 62%);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 11px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.android .fc-ring small {
+  line-height: 15px;
+}
+.fc-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
+.fc-stat p {
+  flex: none;
+}
+.fc-stat small {
+  display: block;
+  color: rgb(255 255 255 / 52%);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.android .fc-stat small {
+  line-height: 15px;
+}
+.fc-stat b {
+  display: block;
+  margin-top: 3px;
+  color: var(--hue);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 31px;
+  letter-spacing: -0.78px;
+  font-variant-numeric: tabular-nums;
+}
+.android .fc-stat b {
+  line-height: 26px;
+}
+.fc-stat > span {
+  flex: 1;
+  color: rgb(255 255 255 / 80%);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.fc-scale {
+  margin-top: 18px;
+}
+.fc-scale i {
+  position: relative;
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--fc-passed) 55%, transparent),
+    color-mix(in srgb, var(--fc-warn) 75%, transparent),
+    color-mix(in srgb, var(--fc-ember) 90%, transparent)
+  );
+}
+.fc-scale i::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: calc(var(--at) * 100% - 1.5px);
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: #fff;
+  transition: left 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.ios .fc-scale i::after {
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 25%);
+}
+.fc-scale p {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: rgb(255 255 255 / 50%);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+/* ---------- Composição ---------- */
+.fc-composition {
+  padding: 15px 16px 14px;
+}
+.fc-composition header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fc-composition header strong {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.3px;
+}
+.fc-composition header small {
+  color: var(--ink4, var(--outline-variant));
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.fc-composition > div {
+  display: grid;
+  gap: 11px;
+  margin: 14px 0;
+}
+.fc-composition > div p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fc-composition span {
+  flex: none;
+  width: 40px;
+  overflow: hidden;
+  color: var(--ink2, var(--on-surface-variant));
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fc-composition i {
+  flex: 1;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface3, var(--surface-container-high));
+}
+.fc-composition i b {
+  display: block;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--tone);
+  transition:
+    width 0.4s cubic-bezier(0.2, 0.9, 0.3, 1),
+    background 0.3s;
+}
+.ios .fc-composition {
+  --pass: var(--success);
+  --final: var(--tangerine);
+  --fail: var(--coral);
+  --formula: var(--fc-cyan);
+}
+.android .fc-composition {
+  --pass: var(--status-ok);
+  --final: var(--status-warn);
+  --fail: var(--status-bad);
+  --formula: var(--p-jade);
+}
+.fc-composition .pass {
+  --tone: var(--pass);
+}
+.fc-composition .final {
+  --tone: var(--final);
+}
+.fc-composition :is(.fail, .floor) {
+  --tone: var(--fail);
+}
+.fc-composition .formula {
+  --tone: var(--formula);
+}
+.fc-composition em {
+  min-width: 52px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 19px;
+  letter-spacing: -0.15px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.android .fc-composition em {
+  min-width: 60px;
+}
+.fc-composition .blank em {
+  color: var(--ink4, var(--outline-variant));
+}
+.fc-composition em small {
+  margin-left: 4px;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 11px;
+}
+.fc-composition footer {
+  display: flex;
+  gap: 8px;
+  padding-top: 13px;
+  border-top: 0.5px solid var(--line);
+}
+.android .fc-composition footer {
+  border-top-width: 1px;
+}
+.fc-composition footer p {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface2, var(--surface-container));
+  white-space: nowrap;
+}
+.fc-composition footer small {
+  display: block;
+  overflow: hidden;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+  letter-spacing: 0.3px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+}
+/* SwiftUI scales the longest label down to fit. */
+.ios .fc-composition .formula small {
+  font-size: 8.7px;
+}
+.fc-composition footer b {
+  display: block;
+  margin-top: 3px;
+  color: var(--tone);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: -0.3px;
+}
+
+/* ---------- Suas avaliações ---------- */
+.fc-section {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.ios .fc-section {
+  padding: 22px 4px 12px;
+}
+.android .fc-section {
+  padding: 20px 4px 12px;
+}
+.fc-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.66px;
+}
+.android .fc-section h2 {
+  font-size: 20px;
+  line-height: 22px;
+  letter-spacing: -0.4px;
+}
+.fc-section span {
+  color: var(--ink3, var(--outline));
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.fc-weighted {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+}
+.fc-weighted > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--fc-cyan);
+  color: #fff;
+}
+.android .fc-weighted {
+  cursor: pointer;
+}
+.android .fc-weighted > i {
+  background: var(--p-jade);
+}
+.fc-weighted p {
+  flex: 1;
+}
+.fc-weighted strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.15px;
+}
+.android .fc-weighted strong {
+  line-height: 20px;
+}
+.fc-weighted small {
+  display: block;
+  margin-top: 1px;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.fc-list {
+  margin: 12px 0;
+  overflow: hidden;
+}
+.fc-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 14px;
+  border-bottom: 0.5px solid var(--line);
+}
+.android .fc-row {
+  border-bottom-width: 1px;
+}
+.device .fc-label {
+  flex: none;
+  width: 46px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+.device .fc-score {
+  flex: 1;
+  width: 0;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--surface2, var(--surface-container));
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.44px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  transition: box-shadow 0.15s ease-out;
+}
+.fc-score:focus,
+.fc-list:not(:focus-within) .fc-score.focused {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.fc-weight {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  border-radius: 12px;
+  background: var(--surface2, var(--surface-container));
+}
+.fc-weight button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--ink2, var(--on-surface-variant));
+}
+.android .fc-weight {
+  padding: 3px;
+}
+.android .fc-weight button {
+  width: 30px;
+  height: 30px;
+}
+.fc-weight b {
+  min-width: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.fc-remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--ink4, var(--outline-variant));
+}
+.fc-add {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 13px 16px !important;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+.fc-add i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--surface2, var(--surface-container));
+}
+.device .fc-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 0;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink2, var(--on-surface-variant));
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.15px;
+  transition: transform 0.15s ease-out;
+}
+.ios .fc-clear:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Footnotes ---------- */
+.fc-info {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 13px 15px;
+}
+.android .fc-info {
+  margin-top: 14px;
+}
+.fc-info i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tangerine) 15%, transparent);
+  color: var(--tangerine);
+}
+.android .fc-info i {
+  background: color-mix(in srgb, var(--status-warn) 18%, transparent);
+  color: var(--status-warn);
+}
+.fc-info p {
+  color: var(--ink3, var(--outline));
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 19px;
+}
+.fc-info b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.fc-quip {
+  padding: 16px 16px 4px;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 11.5px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ---------- Trocar disciplina ---------- */
+.fc-picker button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 11px 0;
+}
+.fc-picker button > span {
+  flex: 1;
+  min-width: 0;
+}
+.fc-picker strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.23px;
+}
+.fc-picker small {
+  display: block;
+  margin-top: 1px;
+  color: var(--ink4, var(--outline));
+  font-size: 12px;
+  font-weight: 500;
+}
+.ios .fc-picker {
+  padding: 24px 18px;
+}
+.ios .fc-picker header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ios .fc-picker header div {
+  flex: 1;
+}
+.ios .fc-picker h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.66px;
+}
+.ios .fc-picker header p {
+  margin-top: 2px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ios .fc-picker header button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--ink3);
+}
+.ios .fc-picker > button:not(:last-child) {
+  border-bottom: 0.5px solid var(--line);
+}
+.ios .fc-picker i {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.android .sheet-layer[data-sheet="countdown.picker"] .sheet-panel {
+  background: var(--card);
+}
+.fc-picker-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 12px;
+}
+.fc-picker-head h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.38px;
+}
+.fc-picker-head button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+}
+.android .fc-picker {
+  padding-bottom: 24px;
+}
+.android .fc-picker button {
+  padding: 11px 20px;
+}
+.android .fc-picker i {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+.android .fc-picker strong {
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.15px;
+}
+.android .fc-picker small {
+  font-size: 12.5px;
+  line-height: 16px;
+}

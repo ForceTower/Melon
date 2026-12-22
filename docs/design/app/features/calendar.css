@@ -1,0 +1,1967 @@
+/* Calendário. Every class here starts with "cal-". */
+
+/* CalendarCategory.color on each platform. */
+.device.ios {
+  --cal-deadline: #e85d4e;
+  --cal-exam: #7a5ad0;
+  --cal-holiday: var(--tangerine);
+  --cal-task: var(--dr2);
+  --cal-study: var(--teal-readable);
+  --cal-life: #5c8c3e;
+}
+.device.ios[data-theme="dark"],
+.ios .cal-hero-box {
+  --cal-task: #cf6da1;
+  --cal-study: #6ec1cf;
+  --cal-life: #93cf6e;
+}
+.device.android {
+  --cal-deadline: var(--status-bad);
+  --cal-exam: var(--p-violet);
+  --cal-holiday: var(--status-warn);
+  --cal-task: var(--p-magenta);
+  --cal-study: var(--p-teal);
+  --cal-life: var(--p-green);
+}
+
+/* ---------- Shared ---------- */
+/* Keeps the pinned month headers below the tab bar. */
+.cal-page {
+  isolation: isolate;
+}
+@keyframes cal-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes cal-fill {
+  from {
+    width: 0;
+  }
+}
+@keyframes cal-swap {
+  from {
+    opacity: 0;
+  }
+}
+.cal-swap {
+  animation: cal-swap 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.cal-hero {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  color: #fff !important;
+}
+.cal-hero > :not(.mesh, .cal-veil) {
+  position: relative;
+}
+.cal-veil {
+  position: absolute;
+  inset: 0;
+}
+.cal-hero-top {
+  display: flex;
+  align-items: center;
+}
+.cal-hero-top time {
+  margin-left: auto;
+}
+.cal-halo {
+  flex: none;
+  border-radius: 50%;
+  background: var(--tint);
+}
+.cal-halo.live {
+  animation: cal-pulse 1.8s ease-in-out infinite;
+}
+.cal-hero-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+}
+.cal-hero-chip i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--tint);
+}
+.cal-hero > strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+}
+.cal-hero-count {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.cal-hero-count b {
+  font-size: 52px;
+  font-variant-numeric: tabular-nums;
+}
+.cal-hero-count.word b {
+  font-size: 34px;
+}
+.cal-hero-count span {
+  color: rgb(255 255 255 / 82%);
+  font-size: 15px;
+  font-weight: 600;
+}
+.cal-progress {
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 16%);
+}
+.cal-progress i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--tint);
+  animation: cal-fill 0.8s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.cal-hero > p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.cal-segments button,
+.cal-segments .hscroll {
+  display: flex;
+  align-items: center;
+}
+.cal-segments button {
+  gap: 6px;
+  padding: 7px 13px;
+  white-space: nowrap;
+}
+.cal-segments button i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.cal-scopes button {
+  white-space: nowrap;
+}
+.cal-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.cal-row.faded {
+  opacity: 0.5;
+}
+.cal-date {
+  flex: none;
+  text-align: center;
+}
+.cal-date b {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.cal-date small {
+  display: block;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cal-row.active .cal-date b {
+  color: var(--tint);
+}
+.cal-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--tint);
+  color: #fff;
+}
+.cal-tile.mine {
+  background: color-mix(in srgb, var(--tint) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 35%, transparent);
+  color: var(--tint);
+}
+.cal-text {
+  flex: 1;
+  min-width: 0;
+}
+.cal-text header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.cal-text header > span {
+  color: var(--tint);
+}
+.cal-text em {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tint) 14%, transparent);
+  color: var(--tint);
+}
+.cal-row.done strong {
+  text-decoration: line-through;
+}
+.cal-marks {
+  display: flex;
+  justify-content: center;
+  gap: 2.5px;
+  height: 5px;
+}
+.cal-marks i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tint);
+}
+.cal-marks .mine {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--tint);
+}
+.cal-weekdays,
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.cal-weekdays {
+  text-align: center;
+}
+.cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cal-day b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.cal-picked {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.cal-add-day,
+.cal-add-day .icon {
+  color: var(--ink4, var(--outline-variant));
+}
+.cal-add-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 18px !important;
+  border-radius: 18px;
+  background: var(--card);
+}
+
+/* Detail sheet */
+.cal-sheet header {
+  display: flex;
+}
+.cal-sheet header > div {
+  flex: 1;
+  min-width: 0;
+}
+.cal-sheet header small {
+  display: block;
+  color: var(--tint);
+}
+.cal-sheet header strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+}
+.cal-sheet header button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+}
+.cal-strip {
+  display: flex;
+  align-items: baseline;
+  background: var(--card);
+}
+.cal-strip b {
+  font-variant-numeric: tabular-nums;
+}
+.cal-strip time {
+  margin-left: auto;
+  text-align: right;
+}
+.cal-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.cal-class,
+.cal-fixed,
+.cal-fill,
+.cal-edit,
+.cal-done {
+  display: flex;
+  align-items: center;
+}
+.cal-class i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tint);
+}
+.cal-fixed {
+  gap: 6px;
+  width: fit-content;
+}
+.cal-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.cal-pair {
+  display: flex;
+  gap: 8px;
+}
+.cal-pair > :first-child {
+  flex: 1;
+}
+.cal-actions button {
+  justify-content: center;
+  gap: 7px;
+}
+.cal-trash {
+  display: grid;
+  place-items: center;
+}
+
+/* Composer */
+.cal-title-card,
+.cal-notes {
+  display: flex;
+  align-items: flex-start;
+}
+.cal-title-card > i,
+.cal-notes > i,
+.cal-form-row > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: #fff;
+}
+.cal-title-card > i {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--tint);
+}
+.cal-notes > i,
+.cal-form-row > i {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+.cal-input {
+  flex: 1;
+  field-sizing: content;
+  overflow: hidden;
+  resize: none;
+}
+.cal-kinds {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-top: 10px;
+}
+.cal-kinds button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 0;
+  border-radius: 15px;
+  background: var(--card);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+.cal-kinds [aria-pressed="true"] {
+  background: color-mix(in srgb, var(--tint) 12%, transparent);
+  box-shadow: inset 0 0 0 1px var(--tint) !important;
+  color: var(--tint) !important;
+}
+.cal-group {
+  margin-top: 16px;
+}
+.cal-group h4 {
+  padding: 0 14px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.cal-group > div {
+  overflow: hidden;
+  border-radius: 18px;
+}
+.cal-form-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 14px;
+}
+.cal-form-row > span {
+  flex: 1;
+}
+.cal-classes {
+  padding: 11px 12px 12px;
+}
+.cal-classes > div {
+  display: flex;
+  gap: 6px;
+}
+.cal-classes button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.cal-classes button i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tint);
+}
+.cal-hint {
+  margin-top: 10px !important;
+  font-size: 11.5px;
+}
+.cal-hint.alone {
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  font-size: 12.5px;
+}
+.cal-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 18px !important;
+  padding: 14px 0 !important;
+  border-radius: 18px;
+  background: var(--card);
+  font-size: 15px;
+  font-weight: 600;
+}
+.cal-privacy {
+  padding: 18px 20px 0 !important;
+  font-size: 11.5px;
+  text-align: center;
+}
+.dialog-scrim:has(+ .cal-popover) {
+  background: none;
+}
+
+/* ---------- iOS ---------- */
+.ios .cal-page {
+  --page: var(--surface);
+  background: var(--surface);
+}
+.ios .cal-page .nav-title {
+  opacity: 0;
+}
+.ios .cal-page[data-rt-titled] .nav-title {
+  opacity: 1;
+}
+.ios .cal-page .nav-title {
+  font-size: 16px;
+  letter-spacing: -0.32px;
+}
+.ios .cal-add i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+.ios .cal-wash {
+  position: absolute;
+  inset: -80px -50px auto;
+  height: 320px;
+  mask-image: linear-gradient(#000, transparent 92%);
+  opacity: 0.32;
+}
+.ios .cal-body {
+  padding: 16px 0 12px;
+}
+.ios .cal-title {
+  padding: 2px 20px 16px;
+}
+.ios .cal-title h1 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: -1.6px;
+}
+.ios .cal-title p {
+  margin-top: 6px;
+  color: var(--ink3);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.14px;
+}
+.ios .cal-hero-box {
+  padding: 0 16px 20px;
+}
+.ios .cal-hero {
+  padding: 17px 19px 19px;
+  border-radius: 30px;
+  background: #160e1f;
+  box-shadow: 0 18px 40px rgb(20 16 32 / 28%);
+}
+.ios .cal-veil {
+  background: linear-gradient(160deg, rgb(10 8 16 / 12%), rgb(10 8 16 / 66%));
+}
+.ios .cal-hero-top {
+  gap: 7px;
+  color: rgb(255 255 255 / 90%);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: -0.06px;
+}
+.ios .cal-hero-top time {
+  color: rgb(255 255 255 / 62%);
+}
+.ios .cal-halo {
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tint) 25%, transparent);
+}
+.ios .cal-hero-chip {
+  margin-top: 15px;
+  padding: 5px 9px 5px 6px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 12%);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: -0.06px;
+}
+.ios .cal-hero > strong {
+  margin-top: 11px;
+  line-height: 28px;
+  letter-spacing: -0.66px;
+}
+.ios .cal-hero-count {
+  margin-top: 16px;
+}
+.ios .cal-hero-count b {
+  line-height: 62px;
+  letter-spacing: -2.08px;
+}
+.ios .cal-hero-count.word b {
+  line-height: 41px;
+  letter-spacing: -1.36px;
+}
+.ios .cal-progress {
+  height: 4px;
+  margin-top: 15px;
+}
+.ios .cal-hero > p {
+  margin-top: 7px;
+  color: rgb(255 255 255 / 60%);
+  font-weight: 500;
+}
+.ios .cal-segments {
+  overflow: hidden;
+  margin: 0 16px 10px;
+  border-radius: 13px;
+  background: rgb(120 120 128 / 16%);
+}
+.ios .cal-segments .hscroll {
+  gap: 3px;
+  padding: 3px;
+}
+.ios .cal-segments button {
+  border-radius: 10px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.13px;
+}
+.ios .cal-segments [aria-pressed="true"] {
+  background: var(--card);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 14%);
+  color: var(--ink);
+}
+.ios .cal-scopes {
+  gap: 7px;
+  margin-bottom: 10px;
+  padding: 0 16px 4px;
+}
+.ios .cal-scopes button {
+  padding: 6px 13px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 2px 6px rgb(20 16 32 / 4%);
+  color: var(--ink3);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: -0.13px;
+  transition: background 0.15s;
+}
+.ios .cal-scopes [aria-pressed="true"] {
+  background: var(--ink);
+  box-shadow: none;
+  color: var(--surface);
+}
+.ios .cal-loading {
+  display: grid;
+  place-items: center;
+  padding: 64px 0;
+}
+.ios .cal-banner {
+  padding: 4px 16px 6px;
+}
+.ios .cal-month {
+  padding: 0 16px;
+}
+.ios .cal-month h2 {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 0 -16px;
+  padding: 18px 22px 12px;
+  background: linear-gradient(var(--surface) 78%, transparent);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 29px;
+  letter-spacing: -0.72px;
+}
+.ios .cal-month h2.current {
+  color: var(--accent);
+}
+.ios .cal-month h2 small {
+  color: var(--ink4);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ios .cal-row {
+  gap: 13px;
+  margin-bottom: 9px;
+  padding: 12px 13px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 5px 14px var(--shadow);
+}
+.ios .cal-date {
+  width: 46px;
+}
+.ios .cal-date b {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.66px;
+}
+.ios .cal-date small {
+  margin-top: 3px;
+  color: var(--ink4);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.3px;
+}
+.ios .cal-tile:not(.mine) {
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--tint) 31%, transparent);
+}
+.ios .cal-text {
+  display: grid;
+  gap: 3px;
+}
+.ios .cal-text header {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+}
+.ios .cal-text header small {
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 500;
+}
+.ios .cal-text em {
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.ios .cal-text u {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 10.5px;
+  text-decoration: none;
+}
+.ios .cal-pulse {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: cal-pulse 1.6s ease-in-out infinite;
+}
+.ios .cal-text strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 19px;
+  letter-spacing: -0.15px;
+}
+.ios .cal-text p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink3);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 14px;
+}
+.ios .cal-row.faded .cal-text p {
+  color: var(--ink4);
+}
+.ios .cal-row.done .cal-text p {
+  color: var(--tint);
+  font-weight: 600;
+}
+.ios .cal-go {
+  color: var(--ink4);
+}
+.ios .cal-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+.ios .cal-empty i {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  background: var(--surface2);
+  color: var(--ink4);
+}
+.ios .cal-empty strong {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.32px;
+}
+.ios .cal-empty p {
+  margin-top: 4px;
+  color: var(--ink4);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ios .cal-empty button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.ios .cal-grid {
+  padding: 0 16px;
+}
+.ios .cal-month-card {
+  margin-bottom: 16px;
+  padding: 6px 12px 8px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.ios .cal-system header {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 4px 0 12px;
+}
+.ios .cal-system header button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  color: var(--accent);
+}
+.ios .cal-system header button:first-child {
+  display: flex;
+  justify-content: flex-start;
+  gap: 5px;
+  width: auto;
+  margin-right: auto;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+}
+.ios .cal-system header button:first-child .icon {
+  color: var(--accent);
+  transition: rotate 0.25s;
+}
+.ios .cal-system .open {
+  color: var(--accent) !important;
+}
+.ios .cal-system .open .icon {
+  rotate: 90deg;
+}
+.ios .cal-weekdays {
+  padding: 4px 0 2px;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.ios .cal-day {
+  height: 50px;
+}
+.ios .cal-day b {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  font-weight: 400;
+}
+.ios .cal-day:disabled {
+  opacity: 0.3;
+}
+.ios .cal-day.today b {
+  color: var(--accent);
+}
+.ios .cal-day.selected b {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.ios .cal-day.selected.today b {
+  background: var(--accent);
+  color: #fff;
+}
+.ios .cal-wheel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 260px;
+  align-content: center;
+}
+.ios .cal-wheel::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 17px) 8px auto;
+  height: 34px;
+  border-radius: 17px;
+  background: var(--system-fill);
+}
+.ios .cal-wheel button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 34px;
+  font-size: 21px;
+  text-align: center;
+}
+.ios .cal-wheel [data-far="1"] {
+  opacity: 0.45;
+  scale: 0.95;
+}
+.ios .cal-wheel [data-far="2"] {
+  opacity: 0.2;
+  scale: 0.86;
+}
+.ios .cal-picked {
+  padding: 2px 6px 12px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.38px;
+}
+.ios .cal-picked small {
+  color: var(--ink4);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ios .cal-add-day {
+  border: 1px dashed var(--card-line);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.ios .cal-synced {
+  padding: 10px 24px 4px;
+  color: var(--ink4);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Detail sheet */
+.ios .sheet-layer[data-sheet="calendar.event"] .sheet-panel {
+  transition: height 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.ios .cal-sheet {
+  padding: 24px 18px;
+}
+.ios .cal-sheet header {
+  align-items: center;
+  gap: 12px;
+}
+.ios .cal-sheet .cal-tile {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--tint) 33%, transparent);
+}
+.ios .cal-sheet header small {
+  font-size: 12px;
+  font-weight: 600;
+}
+.ios .cal-sheet header strong {
+  margin-top: 2px;
+  line-height: 25px;
+  letter-spacing: -0.6px;
+}
+.ios .cal-sheet header button {
+  width: 30px;
+  height: 30px;
+  background: var(--surface2);
+  color: var(--ink3);
+}
+.ios .cal-strip {
+  gap: 9px;
+  margin-top: 16px;
+  padding: 15px 16px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.ios .cal-strip b {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: -1.6px;
+}
+.ios .cal-strip span {
+  color: var(--tint);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ios .cal-strip time {
+  max-width: 130px;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ios .cal-meta {
+  gap: 8px;
+  margin-top: 10px;
+}
+.ios .cal-meta > div {
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--surface2);
+}
+.ios .cal-meta dt {
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 500;
+}
+.ios .cal-meta dd {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.ios :is(.cal-note, .cal-class) {
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface2);
+  color: var(--ink2);
+  font-size: 13.5px;
+}
+.ios .cal-note {
+  display: flex;
+  font-weight: 500;
+  line-height: 18px;
+}
+.ios .cal-note .icon {
+  margin-top: 2px;
+  color: var(--ink4);
+}
+.ios .cal-class {
+  font-weight: 600;
+  letter-spacing: -0.14px;
+}
+.ios .cal-fixed {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: var(--surface2);
+  color: var(--ink3);
+  font-size: 12px;
+  font-weight: 600;
+}
+.ios .cal-actions button {
+  min-height: 43px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.14px;
+}
+.ios .cal-fill {
+  background: var(--tint);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--tint) 27%, transparent);
+  color: #fff;
+}
+.ios .cal-done {
+  background: color-mix(in srgb, var(--tint) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 30%, transparent);
+  color: var(--tint);
+}
+.ios .cal-trash {
+  width: 52px;
+  background: var(--surface2);
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  color: var(--alert-red);
+}
+
+/* Composer */
+.ios .sheet-layer[data-sheet="calendar.composer"] .nav-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.32px;
+}
+.ios .sheet-layer[data-sheet="calendar.composer"] .nav-item {
+  font-size: 15px;
+}
+.ios .sheet-layer[data-sheet="calendar.composer"] .end .nav-item {
+  font-weight: 700;
+}
+.ios .cal-form {
+  padding: 14px 16px 28px;
+}
+.ios .cal-failed {
+  margin-bottom: 12px;
+}
+.ios :is(.cal-title-card, .cal-group > div, .cal-delete) {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.ios .cal-title-card {
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 18px;
+}
+.ios .cal-title-card > i {
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--tint) 30%, transparent);
+}
+.ios .cal-title-card .cal-input {
+  max-height: 94px;
+  padding: 6px 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.34px;
+}
+.ios .cal-notes .cal-input {
+  max-height: 120px;
+  padding: 4px 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.ios .cal-kinds button {
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  color: var(--ink3);
+  letter-spacing: -0.11px;
+}
+.ios :is(.cal-group h4, .cal-hint, .cal-privacy) {
+  color: var(--ink4);
+}
+.ios :is(.cal-hint, .cal-privacy) {
+  font-weight: 500;
+}
+.ios .cal-form-row + .cal-form-row {
+  border-top: 0.5px solid var(--card-line);
+}
+.ios .cal-form-row > span {
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.14px;
+}
+.ios .cal-pill {
+  padding: 7px 12px;
+  border-radius: 18px;
+  background: var(--system-fill);
+  font-size: 17px;
+  line-height: 20px;
+}
+.ios .cal-classes > div {
+  flex-wrap: wrap;
+}
+.ios .cal-classes button {
+  background: var(--surface2);
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  color: var(--ink2);
+}
+.ios .cal-classes .none {
+  color: var(--ink3);
+}
+.ios .cal-classes [aria-pressed="true"] {
+  background: var(--tint);
+  box-shadow: none;
+  color: #fff;
+}
+.ios .cal-classes [aria-pressed="true"] i {
+  background: rgb(255 255 255 / 85%);
+}
+.ios .cal-classes .none[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.ios .cal-reminders {
+  padding: 10px;
+}
+.ios .cal-reminders .segmented {
+  height: 32px;
+}
+.ios .cal-reminders .segmented button {
+  font-size: 13px;
+}
+.ios .cal-notes {
+  gap: 11px;
+  padding: 12px 14px;
+}
+.ios .cal-notes > i {
+  background: var(--teal);
+}
+.ios .cal-delete {
+  color: var(--alert-red);
+}
+.ios .cal-popover {
+  width: 336px;
+  padding: 10px 10px 14px;
+}
+.ios .cal-popover footer {
+  display: none;
+}
+.ios .cal-popover .cal-day {
+  height: 42px;
+}
+
+/* ---------- Android ---------- */
+.android .cal-page[data-rt-scrolled] > .custom-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--line);
+}
+.android .cal-bar {
+  display: flex;
+  padding: 2px 8px;
+}
+.android .cal-bar span {
+  flex: 1;
+}
+/* A 48 dp target around Material's 40 dp container. */
+.android .cal-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+.android .cal-icon::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border-radius: 50%;
+}
+.android .cal-icon[aria-pressed="false"] {
+  color: var(--on-surface-variant);
+}
+.android .cal-icon[aria-pressed="true"] {
+  color: var(--primary);
+}
+.android .cal-icon[aria-pressed="true"]::before {
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.android .cal-icon.add {
+  color: var(--on-primary);
+}
+.android .cal-icon.add::before {
+  background: var(--primary);
+}
+.android .cal-title {
+  padding: 0 20px;
+}
+.android .cal-title h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -0.64px;
+}
+.android .cal-title p {
+  margin-top: 7px;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 19px;
+}
+.android .cal-hero-box {
+  padding: 14px 20px 0;
+}
+.android .cal-hero {
+  padding: 18px 20px 20px;
+  border-radius: 28px;
+  background: var(--always-dark);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 24%);
+}
+.android .cal-veil {
+  background: linear-gradient(
+    color-mix(in srgb, var(--night-veil) 14%, transparent),
+    color-mix(in srgb, var(--night-veil) 66%, transparent)
+  );
+}
+.android :is(.cal-hero-top, .cal-hero-chip) {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.68px;
+}
+.android .cal-hero-top {
+  gap: 8px;
+  color: rgb(255 255 255 / 90%);
+}
+.android .cal-hero-top time {
+  color: rgb(255 255 255 / 60%);
+}
+.android .cal-halo {
+  width: 8px;
+  height: 8px;
+  margin: 3px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tint) 25%, transparent);
+}
+.android .cal-hero-chip {
+  margin-top: 15px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 13%);
+}
+.android .cal-hero > strong {
+  margin-top: 12px;
+  line-height: 26px;
+  letter-spacing: -0.44px;
+}
+.android .cal-hero-count {
+  margin-top: 14px;
+}
+.android .cal-hero-count b {
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+.android .cal-progress {
+  height: 5px;
+  margin-top: 16px;
+}
+.android .cal-hero > p {
+  margin-top: 8px;
+  color: rgb(255 255 255 / 62%);
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.android .cal-segments {
+  overflow: hidden;
+  margin: 18px 20px 0;
+  border-radius: 14px;
+  background: var(--surface-container-high);
+}
+.android .cal-segments .hscroll {
+  gap: 3px;
+  padding: 3px;
+}
+.android .cal-segments button {
+  border-radius: 11px;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.68px;
+}
+.android .cal-segments [aria-pressed="true"] {
+  background: var(--card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 18%);
+  color: var(--on-background);
+}
+.android .cal-scopes {
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0 20px;
+}
+.android .cal-scopes button {
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--on-surface-variant);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.68px;
+}
+.android .cal-scopes [aria-pressed="true"] {
+  background: var(--on-background);
+  box-shadow: none;
+  color: var(--background);
+}
+.android .cal-month {
+  display: grid;
+  gap: 9px;
+  padding: 10px 20px 0;
+}
+.android .cal-month h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 12px 2px 1px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: -0.44px;
+}
+.android .cal-month h2.current {
+  color: var(--primary);
+}
+.android .cal-month h2 small {
+  color: var(--outline-variant);
+  font-size: 12px;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.android .cal-row {
+  gap: 12px;
+  padding: 12px 13px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 1px 2px rgb(0 0 0 / 12%);
+}
+.android .cal-row:active {
+  transform: none;
+}
+.android .cal-date {
+  width: 42px;
+}
+.android .cal-date b {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 21px;
+  letter-spacing: -0.42px;
+}
+.android .cal-date small {
+  margin-top: 3px;
+  color: var(--outline-variant);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 0.4px;
+}
+.android .cal-tile:not(.mine) {
+  box-shadow: 0 3px 7px color-mix(in srgb, var(--tint) 35%, transparent);
+}
+.android .cal-text header {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.android .cal-text header small {
+  color: var(--outline-variant);
+  font-size: 11px;
+}
+.android .cal-text em {
+  font-size: 10.5px;
+}
+.android .cal-text strong {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.14px;
+}
+.android .cal-text p {
+  margin-top: 3px;
+  color: var(--on-surface-variant);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.android .cal-go {
+  color: var(--outline-variant);
+}
+.android .cal-empty {
+  padding: 80px 40px;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 19px;
+  text-align: center;
+}
+.android .cal-empty.mine {
+  padding: 56px 32px;
+}
+.android .cal-empty strong {
+  color: var(--on-background);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+}
+.android .cal-empty p {
+  margin-top: 6px;
+  color: var(--outline-variant);
+  font-size: 13px;
+}
+.android .cal-empty button {
+  margin-top: 18px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.android .cal-grid {
+  padding: 12px 20px 0;
+}
+.android .cal-month-card {
+  padding: 16px 14px 10px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 1px 2px rgb(0 0 0 / 12%);
+}
+.android .cal-month-card header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 12px 6px;
+}
+.android .cal-month-card header strong {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.36px;
+}
+.android .cal-month-card header button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+}
+.android .cal-weekdays {
+  padding: 2px 0;
+  color: var(--outline-variant);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+}
+.android .cal-day {
+  gap: 3px;
+  padding: 4px 0;
+}
+.android .cal-day b {
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.android .cal-day.today b {
+  background: var(--surface-container);
+  color: var(--primary);
+  font-weight: 700;
+}
+.android .cal-day.selected b {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+}
+.android .cal-day.selected .cal-marks i {
+  --tint: var(--on-hero) !important;
+}
+.android .cal-picked {
+  padding: 16px 6px 10px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: -0.36px;
+}
+.android .cal-picked small {
+  color: var(--outline-variant);
+  font-size: 12px;
+  letter-spacing: 1.1px;
+}
+.android .cal-list {
+  display: grid;
+  gap: 9px;
+}
+.android .cal-add-day {
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 13.5px;
+  line-height: 19px;
+}
+.android .cal-synced {
+  padding: 22px 24px;
+  color: var(--outline-variant);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+  text-align: center;
+}
+
+/* Detail sheet */
+.android .sheet-layer[data-sheet="calendar.event"] {
+  --sheet: var(--surface);
+}
+.android .cal-sheet {
+  padding: 0 22px 28px;
+}
+.android .cal-sheet header {
+  align-items: flex-start;
+  gap: 13px;
+}
+.android .cal-sheet .cal-tile {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+}
+.android .cal-sheet header small {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.68px;
+}
+.android .cal-sheet header strong {
+  margin-top: 3px;
+  line-height: 24px;
+  letter-spacing: -0.4px;
+}
+.android .cal-sheet header button {
+  width: 36px;
+  height: 36px;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+}
+.android .cal-strip {
+  gap: 10px;
+  margin-top: 16px;
+  padding: 15px 16px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .cal-strip b {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 38px;
+  letter-spacing: -1.14px;
+}
+.android .cal-strip span {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .cal-strip time {
+  color: var(--outline-variant);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+.android .cal-meta {
+  gap: 9px;
+  margin-top: 10px;
+}
+.android .cal-meta > div {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--surface-container);
+}
+.android .cal-meta dt {
+  color: var(--outline-variant);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.android .cal-meta dd {
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.15px;
+}
+.android :is(.cal-note, .cal-class) {
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  font-size: 13.5px;
+  line-height: 19px;
+}
+.android .cal-class {
+  font-weight: 600;
+}
+.android .cal-fixed {
+  margin-top: 10px;
+  padding: 7px 13px;
+  border-radius: 99px;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.68px;
+}
+.android .cal-actions button {
+  min-height: 46px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .cal-actions .cal-fill {
+  gap: 9px;
+  height: 52px;
+  border-radius: 26px;
+  background: var(--tint);
+  color: var(--on-hero);
+  font-size: 15px;
+  font-weight: 700;
+}
+.android .cal-edit {
+  background: var(--tint);
+  color: var(--on-hero);
+}
+.android :is(.cal-done, .cal-trash) {
+  background: var(--surface-container-high);
+}
+.android .cal-done .icon {
+  color: var(--tint);
+}
+.android .cal-done.reopen .icon {
+  color: var(--on-surface-variant);
+}
+.android .cal-trash {
+  width: 56px;
+  color: var(--status-bad);
+}
+
+/* Composer */
+.android .sheet-layer[data-sheet="calendar.composer"] {
+  --sheet: var(--background);
+}
+.android .cal-form {
+  padding: 0 16px 28px;
+}
+.android .cal-form-bar {
+  display: flex;
+  align-items: center;
+  padding-bottom: 8px;
+}
+.android .cal-form-bar strong {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+.android .cal-form-bar button {
+  height: 40px;
+  padding: 0 12px;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .cal-form-bar .save {
+  color: var(--primary);
+  font-weight: 700;
+}
+.android .cal-form-bar .save:disabled {
+  color: color-mix(in srgb, var(--on-surface) 38%, transparent);
+}
+.android :is(.cal-title-card, .cal-group > div, .cal-delete) {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .cal-title-card {
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 18px;
+}
+.android .cal-title-card > i {
+  margin-top: 11px;
+}
+.android .cal-input {
+  max-height: 128px;
+  padding: 16px;
+  font-size: 16px;
+  line-height: 24px;
+}
+.android .cal-notes .cal-input {
+  max-height: 176px;
+}
+.android .cal-input::placeholder {
+  color: var(--on-surface-variant);
+}
+.android .cal-kinds button {
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--on-surface-variant);
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.android :is(.cal-group h4, .cal-hint, .cal-privacy) {
+  color: var(--outline-variant);
+}
+.android :is(.cal-hint, .cal-privacy) {
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.android .cal-hint.alone {
+  letter-spacing: 1.68px;
+}
+.android .cal-form-row > span {
+  font-size: 14.5px;
+  line-height: 19px;
+}
+.android .cal-pill {
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.68px;
+}
+.android .cal-classes > div {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.android .cal-classes button {
+  background: var(--surface-container-high);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--on-surface-variant);
+  line-height: 16px;
+  letter-spacing: 1.68px;
+}
+.android .cal-classes [aria-pressed="true"] {
+  background: var(--tint);
+  box-shadow: none;
+  color: var(--on-hero);
+}
+.android .cal-classes [aria-pressed="true"] i {
+  display: none;
+}
+.android .cal-classes .none[aria-pressed="true"] {
+  background: var(--on-background);
+  color: var(--background);
+}
+.android .cal-reminders {
+  padding: 10px;
+}
+.android .cal-reminders .segmented {
+  border-radius: 12px;
+}
+.android .cal-reminders .segmented button {
+  height: 30px;
+  border-radius: 9px;
+  font-size: 12px;
+  letter-spacing: 1.68px;
+}
+.android .cal-notes {
+  gap: 11px;
+  padding: 12px 14px;
+}
+.android .cal-notes > i {
+  margin-top: 15px;
+  background: var(--p-teal);
+}
+.android .cal-delete {
+  color: var(--status-bad);
+}
+.android .cal-confirm footer .destructive {
+  color: var(--status-bad);
+}
+
+/* Material date picker */
+.android .cal-m3 {
+  width: 360px;
+  padding: 16px 0 12px;
+}
+.android .cal-m3 > p {
+  margin: 0;
+  padding: 0 24px;
+  font-weight: 600;
+}
+.android .cal-m3 > header {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px 8px 24px;
+}
+.android .cal-m3 > header strong {
+  flex: 1;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -0.7px;
+}
+.android .cal-m3 > header button,
+.android .cal-m3-nav button:not(:first-child) {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--on-surface-variant);
+}
+.android .cal-m3 hr {
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--outline-variant);
+  opacity: 0.6;
+}
+.android .cal-m3-nav {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 12px;
+}
+.android .cal-m3-nav button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  margin-right: auto;
+  padding: 0 12px;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .cal-m3-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  min-height: 336px;
+  padding: 0 12px;
+  align-content: start;
+  justify-items: center;
+}
+.android .cal-m3-days i {
+  height: 48px;
+  font-size: 16px;
+  line-height: 48px;
+}
+.android .cal-m3-days button {
+  width: 40px;
+  height: 40px;
+  margin: 4px;
+  border-radius: 50%;
+  font-size: 16px;
+  text-align: center;
+}
+.android .cal-m3-days .today {
+  box-shadow: inset 0 0 0 1px var(--primary);
+  color: var(--primary);
+}
+.android .cal-m3 .selected {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.android .cal-m3-years {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 8px;
+  min-height: 336px;
+  padding: 8px 24px;
+  align-content: start;
+}
+.android .cal-m3-years button {
+  height: 36px;
+  border-radius: 18px;
+  color: var(--on-surface-variant);
+  font-size: 16px;
+  text-align: center;
+}
+.android .cal-m3-field {
+  position: relative;
+  display: block;
+  margin: 26px 24px 0;
+  padding: 16px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--outline);
+  font-size: 16px;
+  line-height: 24px;
+}
+.android .cal-m3-field:focus-within {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.android .cal-m3-field small {
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  padding: 0 4px;
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .cal-m3-field input {
+  width: 100%;
+}
+.android .cal-m3 footer {
+  margin-top: 12px;
+  padding: 0 12px;
+}

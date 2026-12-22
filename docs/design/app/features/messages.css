@@ -1,0 +1,1157 @@
+/* Mensagens. Every class here starts with "msg-". */
+
+/* ---------- iOS ---------- */
+.ios .msg-wash {
+  position: absolute;
+  inset: 0 -50px auto;
+  height: 300px;
+  mask-image: linear-gradient(#000, transparent 92%);
+  opacity: 0.16;
+}
+.ios .msg-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.ios .msg-hero {
+  margin: 8px 16px 22px;
+  padding: 18px 18px 16px;
+  border-radius: 26px;
+  background:
+    radial-gradient(
+      120% 120% at 100% 0,
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 46%
+    ),
+    var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 8px 24px rgb(20 16 32 / 7%);
+}
+.ios .msg-kicker {
+  color: var(--ink3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.ios .msg-headline {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 4px;
+}
+.ios .msg-headline > b {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 60px;
+  letter-spacing: -2.34px;
+}
+.ios .msg-headline > span {
+  color: var(--ink3);
+  font-size: 14px;
+  font-weight: 500;
+}
+.ios .msg-headline > i {
+  display: grid;
+  align-self: center;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--teal-readable) 16%, transparent);
+  color: var(--teal-readable);
+}
+.ios .msg-headline > strong {
+  align-self: center;
+  font-size: 24px;
+  letter-spacing: -0.72px;
+}
+.ios .msg-headline > em {
+  margin-left: auto;
+  color: var(--ink3);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: right;
+}
+.ios .msg-headline em b {
+  display: block;
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 31px;
+  letter-spacing: -0.78px;
+}
+.msg-bar {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  margin-top: 16px;
+}
+.msg-bar i {
+  border-radius: 4px;
+  transition: flex 0.3s;
+}
+.msg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+.msg-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink2);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.msg-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.ios .msg-legend b {
+  color: var(--ink4);
+  font-weight: 600;
+}
+.ios .msg-read-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 41px;
+  margin-top: 15px;
+  border-radius: 13px;
+  background: var(--surface2);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.14px;
+}
+.ios .msg-chips {
+  gap: 7px;
+  margin-bottom: 4px;
+  padding: 0 16px 14px;
+}
+.ios .msg-chips button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 15px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 2px 3px rgb(20 16 32 / 4%);
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.13px;
+  transition: background 0.15s;
+}
+.ios .msg-chips b {
+  color: var(--ink4);
+  font-size: 11.5px;
+}
+.ios .msg-chips [aria-pressed="true"] {
+  background: var(--accent);
+  box-shadow: 0 4px 6px rgb(0 0 0 / 12%);
+  color: #fff;
+}
+.ios .msg-chips [aria-pressed="true"] b {
+  color: rgb(255 255 255 / 85%);
+}
+.ios .msg-none {
+  padding: 70px 40px;
+  color: var(--ink3);
+  font-weight: 500;
+  text-align: center;
+}
+.ios .msg-group {
+  padding: 0 16px 22px;
+}
+.ios .msg-group h2 {
+  padding: 0 4px 10px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.6px;
+}
+.ios .msg-group small {
+  margin-left: 3px;
+  color: var(--ink4);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ios .msg-card {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.ios .msg-row {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 14px;
+}
+.ios .msg-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.ios .msg-row:active {
+  background: var(--surface2) !important;
+}
+.ios .msg-row.unread {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.ios .msg-row.unread::before {
+  content: "";
+  position: absolute;
+  inset: 12px auto 12px 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.ios .msg-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 70px;
+  height: 0.5px;
+  background: var(--line);
+}
+.ios .msg-row header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink4);
+}
+.ios .msg-row header strong {
+  flex: 1;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.31px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ios .msg-row time {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.ios .msg-row.unread header strong {
+  font-weight: 700;
+}
+.ios .msg-row.unread time {
+  color: var(--accent);
+  font-weight: 700;
+}
+.ios .msg-role {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 13px;
+  letter-spacing: 0.22px;
+  text-transform: uppercase;
+}
+.ios .msg-subject {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.14px;
+}
+.ios .msg-preview {
+  margin-top: 4px;
+  color: var(--ink2);
+  font-size: 13.5px;
+  line-height: 19px;
+}
+.ios .msg-subject + .msg-preview {
+  margin-top: 2px;
+  color: var(--ink3);
+}
+.msg-hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 7px;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 600;
+}
+.msg-hint span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ios .msg-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  background: color-mix(in srgb, var(--tint) 12%, transparent);
+  color: var(--tint);
+}
+.ios .msg-avatar.solid {
+  background: var(--tint);
+  box-shadow: 0 4px 6px color-mix(in srgb, var(--tint) 27%, transparent);
+  color: #fff;
+  font-weight: 700;
+}
+.ios .msg-avatar.person {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tint) 36%, transparent);
+}
+.msg-synced {
+  padding-bottom: 8px;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Detail */
+.msg-tint {
+  position: absolute;
+  inset: 0 -30px auto;
+  height: 240px;
+  background: radial-gradient(50% 100% at 50% 0, var(--tint), transparent 72%);
+  opacity: 0.18;
+}
+.ios .msg-detail {
+  padding: 8px 16px 0;
+}
+.ios .msg-sender {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 18px;
+  padding: 15px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.ios .msg-sender small {
+  color: var(--tint);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22px;
+  text-transform: uppercase;
+}
+.ios .msg-sender strong {
+  display: block;
+  margin: 3px 0;
+  font-size: 17px;
+  letter-spacing: -0.34px;
+}
+.ios .msg-sender p {
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ios .msg-when {
+  display: grid;
+  gap: 10px;
+  padding: 0 4px 16px;
+  color: var(--ink4);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ios .msg-when h1 {
+  color: var(--ink);
+  font-size: 27px;
+  line-height: 32px;
+  letter-spacing: -0.94px;
+}
+.ios .msg-body {
+  padding: 0 4px 22px;
+  color: var(--ink2);
+  font-size: 16px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.msg-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.msg-images[data-count="1"] {
+  grid-template-columns: 1fr;
+}
+.msg-images button {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tint) 19%, transparent),
+    color-mix(in srgb, var(--tint) 6%, transparent)
+  );
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  color: var(--tint);
+}
+.msg-detail h4 {
+  padding: 0 4px 10px;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.44px;
+  text-transform: uppercase;
+}
+.msg-files {
+  display: grid;
+  gap: 8px;
+}
+.msg-files button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 4px 12px rgb(20 16 32 / 4%);
+  color: var(--ink3);
+}
+.msg-files i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tint) 13%, transparent);
+  color: var(--tint);
+}
+.msg-files span {
+  flex: 1;
+  min-width: 0;
+}
+.msg-files strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.14px;
+}
+.msg-files small {
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Share */
+.ios .msg-share {
+  padding: 12px 20px 24px;
+}
+.ios .msg-caption {
+  margin: 16px 0;
+  color: var(--ink3);
+  font-size: 13px;
+}
+.ios .msg-share-card {
+  width: 248px;
+  margin: 22px auto 6px;
+  overflow: hidden;
+  padding: 12px 15px 11px;
+  border-top: 2.3px solid var(--tint);
+  border-radius: 9px;
+  background:
+    radial-gradient(
+      88% 66px at 12% 0,
+      color-mix(in srgb, var(--tint) 16%, transparent),
+      transparent 72%
+    ),
+    var(--surface);
+  box-shadow: 0 10px 36px rgb(20 10 40 / 20%);
+  font-size: 7.1px;
+}
+.ios .msg-share-card header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5px;
+  font-size: 7.8px;
+  font-weight: 800;
+}
+.ios .msg-share-card header i {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--amber), var(--coral), var(--magenta));
+}
+.ios .msg-share-card > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 10px 0 9px;
+}
+.ios .msg-share-card strong {
+  display: block;
+  font-size: 8.3px;
+}
+.ios .msg-share-card small {
+  color: var(--ink3);
+  font-size: 5.7px;
+}
+.ios .msg-share-card h3 {
+  margin-bottom: 4px;
+  font-size: 12.4px;
+  line-height: 15px;
+  letter-spacing: -0.4px;
+}
+.ios .msg-share-card time {
+  color: var(--ink4);
+  font-size: 5.5px;
+  font-weight: 600;
+}
+.ios .msg-share-card p {
+  margin: 8px 0 11px;
+  color: var(--ink2);
+  line-height: 11px;
+  white-space: pre-line;
+}
+.ios .msg-share-card footer {
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  color: var(--ink4);
+  font-size: 4.8px;
+}
+.ios .msg-share-text {
+  margin: 0;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  color: var(--ink2);
+  font: 12.5px/18px var(--font-mono);
+  white-space: pre-wrap;
+}
+.ios .msg-share-bar {
+  flex: none;
+  padding: 10px 20px calc(var(--safe-bottom) + 8px);
+}
+
+/* ---------- Android ---------- */
+.android .msg-header {
+  padding: 20px 20px 14px;
+}
+.android .msg-header h1 {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 35px;
+  letter-spacing: -0.85px;
+}
+.android .msg-header p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--outline);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.android .msg-header b {
+  color: var(--primary);
+  font-weight: 800;
+}
+.android .msg-header i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--outline-variant);
+}
+.android .msg-hero {
+  margin: 0 16px;
+  padding: 20px;
+  border-radius: 26px;
+  background: var(--surface-container);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .msg-kicker {
+  margin-bottom: 6px;
+  color: var(--outline-variant);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 1.54px;
+  text-transform: uppercase;
+}
+.android .msg-headline {
+  display: flex;
+  justify-content: space-between;
+}
+.android .msg-headline > div > b {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 48px;
+  letter-spacing: -2.08px;
+}
+.android .msg-headline span {
+  display: inline-block;
+  margin-left: 12px;
+  color: var(--outline);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.android .msg-headline em {
+  color: var(--outline-variant);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+.android .msg-headline em b {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--on-surface-variant);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 30px;
+  letter-spacing: -0.9px;
+}
+.android .msg-bar {
+  margin: 18px 0 14px;
+}
+.android .msg-legend {
+  gap: 8px 18px;
+  margin: 0;
+}
+.android .msg-legend span {
+  gap: 7px;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  font-weight: 600;
+}
+.android .msg-legend i {
+  width: 9px;
+  height: 9px;
+}
+.android .msg-legend b {
+  color: var(--outline-variant);
+  font-weight: 800;
+}
+.android :is(.msg-hero, .msg-detail, .msg-share-card) hr {
+  height: 1px;
+  margin: 16px 0;
+  border: 0;
+  background: var(--line);
+}
+.android .msg-read-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--primary) 16%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 32%, transparent);
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+.android .msg-chips {
+  gap: 8px;
+  padding: 18px 16px 8px;
+}
+.android .msg-chips button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-background) 18%, transparent);
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .msg-chips b {
+  color: var(--outline-variant);
+  font-size: 13px;
+  font-weight: 800;
+}
+.android .msg-chips [aria-pressed="true"] {
+  padding-left: 8px;
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--on-primary);
+  font-weight: 700;
+}
+.android .msg-chips [aria-pressed="true"] b {
+  color: inherit;
+  opacity: 0.85;
+}
+.android .msg-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px 8px;
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.android .msg-group small {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--surface-container);
+  color: var(--outline-variant);
+  font-size: 11px;
+}
+.android .msg-group h2 i {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.android .msg-row {
+  display: flex;
+  gap: 13px;
+  width: calc(100% - 24px);
+  margin: 3px 12px;
+  padding: 14px 14px 14px 16px;
+  border-radius: 20px;
+}
+.android .msg-row.unread {
+  background: color-mix(in srgb, var(--primary) 8%, var(--card));
+}
+.android .msg-row:active {
+  background: color-mix(in srgb, var(--on-background) 9%, transparent);
+}
+.android .msg-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.android .msg-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tint) 18%, transparent);
+  color: var(--tint);
+}
+.android .msg-role {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tint);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+}
+.android .msg-role .icon {
+  color: var(--outline-variant);
+}
+.android .msg-row strong {
+  margin-top: 3px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 19px;
+  letter-spacing: -0.16px;
+}
+.android .msg-row.unread strong {
+  font-weight: 800;
+}
+.android .msg-preview {
+  margin-top: 4px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 18px;
+}
+.android .msg-row.unread .msg-preview {
+  color: var(--on-surface-variant);
+}
+.android .msg-row aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding-top: 2px;
+  color: var(--outline-variant);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.android .msg-row.unread aside {
+  color: var(--primary);
+  font-weight: 800;
+}
+.android .msg-row aside i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.android .msg-none {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 56px 24px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+}
+.android .msg-none .icon {
+  color: var(--outline-variant);
+}
+.android .msg-none strong {
+  color: var(--on-surface-variant);
+  font-size: 16px;
+}
+.android .msg-none p {
+  max-width: 240px;
+}
+.android .msg-bar-row {
+  display: flex;
+  align-items: center;
+  padding: calc(var(--safe-top) + 6px) 8px 0;
+  color: var(--on-surface-variant);
+}
+.android .msg-bar-row span {
+  flex: 1;
+}
+.android .msg-star {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.android .msg-star[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--primary) 16%, var(--card));
+  color: var(--primary);
+}
+.android .msg-loading {
+  display: grid;
+  place-items: center;
+  height: 560px;
+}
+.android .msg-detail {
+  padding: 12px 16px 64px;
+}
+.android .msg-sender {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--tint) 12%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 24%, transparent);
+}
+.android .msg-sender > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tint) 22%, transparent);
+  color: var(--tint);
+}
+.android .msg-sender small {
+  display: block;
+  color: var(--tint);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 0.88px;
+  text-transform: uppercase;
+}
+.android .msg-sender strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 24px;
+  letter-spacing: -0.42px;
+}
+.android .msg-sender p {
+  margin-top: 4px;
+  color: var(--outline);
+  font-size: 13px;
+}
+.android .msg-detail > time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 4px 4px;
+  color: var(--outline);
+  font-size: 13px;
+  font-weight: 600;
+}
+.android .msg-detail > time .icon {
+  color: var(--outline-variant);
+}
+.android .msg-detail hr {
+  margin: 14px 0 18px;
+}
+.android .msg-body {
+  display: grid;
+  gap: 16px;
+  color: var(--on-surface-variant);
+  font-size: 16px;
+  line-height: 26px;
+  overflow-wrap: anywhere;
+}
+.android .msg-body h1 {
+  color: var(--on-background);
+  font-size: 21px;
+  line-height: 26px;
+  letter-spacing: -0.44px;
+}
+.android .msg-images {
+  margin: 20px 0 0;
+}
+.android .msg-images button {
+  border-radius: 12px;
+}
+.android .msg-files {
+  margin-top: 20px;
+}
+.android .msg-detail h4 {
+  padding: 0 0 0 4px;
+  color: var(--outline-variant);
+  font-size: 10px;
+  letter-spacing: 1.1px;
+}
+.android .msg-files button {
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  color: var(--on-surface-variant);
+}
+.android .msg-files i {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.android .msg-files strong {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.android .msg-files small {
+  color: var(--outline-variant);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.android .msg-saved {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  margin-top: 24px;
+  padding: 9px 15px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--primary) 16%, var(--card));
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+.android .msg-share header {
+  display: flex;
+  padding: 0 8px 12px 16px;
+}
+.android .msg-share header > div {
+  flex: 1;
+}
+.android .msg-share header strong {
+  display: block;
+  font-size: 22px;
+  line-height: 27px;
+  letter-spacing: -0.44px;
+}
+.android .msg-share header small {
+  display: block;
+  margin-top: 3px;
+  color: var(--outline);
+  font-size: 13px;
+  font-weight: 600;
+}
+.android .msg-modes {
+  display: flex;
+  margin: 0 16px 12px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.android .msg-modes button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .msg-modes button:first-child {
+  border-radius: 20px 0 0 20px;
+}
+.android .msg-modes button:last-child {
+  border-radius: 0 20px 20px 0;
+}
+.android .msg-modes [aria-pressed="true"] {
+  background: color-mix(in srgb, var(--primary) 22%, var(--surface));
+  color: var(--primary);
+  font-weight: 800;
+}
+.device .sheet-panel > .msg-share-plate {
+  padding: 16px;
+  background: var(--surface-container-high);
+}
+.android .msg-share-card {
+  padding: 25px 25px 20px;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 19px;
+}
+.android .msg-share-card header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.android .msg-share-card header i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.android .msg-share-card header b {
+  display: block;
+  color: var(--on-background);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 14px;
+}
+.android .msg-share-card header small {
+  display: block;
+  color: var(--outline-variant);
+  font-size: 7.4px;
+  font-weight: 600;
+  line-height: 9px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+.android .msg-share-card > div {
+  display: flex;
+  gap: 10px;
+}
+.android .msg-share-card > div > i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--tint) 18%, transparent);
+  color: var(--tint);
+}
+.android .msg-share-card > div :is(small, strong, em, time) {
+  display: block;
+  line-height: 1.5;
+}
+.android .msg-share-card > div small {
+  color: var(--tint);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.android .msg-share-card > div strong {
+  color: var(--on-background);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.android .msg-share-card > div em {
+  font-size: 9.5px;
+  font-weight: 600;
+}
+.android .msg-share-card > div time {
+  color: var(--outline-variant);
+  font-size: 9px;
+}
+.android .msg-share-card p + p {
+  margin-top: 12px;
+}
+.android .msg-share-card footer {
+  color: var(--outline-variant);
+  font-size: 8.5px;
+  font-weight: 600;
+}
+.android .msg-share-text {
+  display: grid;
+  gap: 10px;
+  margin: 0 16px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 22px;
+}
+.android .msg-share-text strong {
+  color: var(--on-background);
+  font-size: 15px;
+  font-weight: 800;
+}
+.android .msg-share-text :is(small, time) {
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 16px;
+}
+.android .msg-share-text footer {
+  color: var(--outline-variant);
+  font-size: 12px;
+  font-weight: 600;
+}
+.android .msg-share-bar {
+  display: grid;
+  flex: none;
+  gap: 10px;
+  padding: 14px 16px calc(22px + var(--safe-bottom));
+  border-top: 1px solid var(--line);
+}
+.android .msg-share-bar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 50px;
+  border-radius: 25px;
+  box-shadow: inset 0 0 0 1px var(--outline-variant);
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+.android .msg-share-bar .primary {
+  background: var(--primary);
+  box-shadow: none;
+  color: var(--on-primary);
+}

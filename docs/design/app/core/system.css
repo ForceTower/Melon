@@ -1,0 +1,426 @@
+/* The system's own surfaces; see system.js. */
+.device .sheet-layer:is([data-sheet="system.biometrics"]) .sheet-scrim {
+  background: rgb(0 0 0 / 12%);
+}
+.ios .sheet-layer[data-sheet="system.biometrics"] .sheet-panel {
+  inset: 40% auto auto 50%;
+  width: 156px;
+  border-radius: 34px;
+  background: color-mix(in srgb, var(--surface3) 88%, transparent);
+  backdrop-filter: blur(24px);
+  translate: -50% 0;
+}
+.sys-faceid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 26px 0 20px !important;
+}
+.sys-faceid .icon {
+  color: var(--live-green);
+}
+.sys-faceid span {
+  font-weight: 600;
+}
+.sys-share {
+  padding: 24px 0 20px;
+}
+.android .sys-share {
+  padding: 0 0 calc(var(--safe-bottom) + 8px);
+}
+.sys-share header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 16px;
+}
+.sys-share header > div {
+  flex: 1;
+  min-width: 0;
+}
+.sys-share header > i {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--surface3);
+}
+.sys-share header small {
+  color: var(--ink3, var(--outline));
+  font-size: 13px;
+}
+.sys-share header button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface3, transparent);
+}
+.sys-row {
+  display: flex;
+  gap: 14px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+}
+.sys-row button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.sys-row :is(b, i) {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--surface3);
+  color: var(--ink2);
+  font-size: 22px;
+  font-weight: 600;
+}
+.sys-row i {
+  color: #fff;
+}
+.ios .sys-row i {
+  border-radius: 14px;
+}
+.sys-list {
+  margin: 4px 16px 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--surface2);
+}
+.sys-list button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 16px;
+}
+.sys-list button + button {
+  border-top: 1px solid var(--line);
+}
+.sys-browser {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: var(--safe-top);
+}
+.sys-browser header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.sys-browser header span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 38px;
+  border-radius: 19px;
+  background: var(--surface3, var(--surface-container-high));
+  font-size: 15px;
+}
+.sys-browser header button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+}
+.sys-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 190px 40px 0;
+  color: var(--ink3, var(--outline));
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.sys-page strong {
+  color: var(--ink);
+  font-size: 20px;
+}
+.sys-confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 34px 28px 24px;
+  text-align: center;
+}
+.android .sys-confirm {
+  padding-top: 4px;
+}
+.sys-confirm > i {
+  color: var(--accent);
+}
+.sys-confirm > strong {
+  font-size: 20px;
+}
+.sys-confirm p {
+  color: var(--ink3, var(--outline));
+}
+.sys-confirm :is(.go, .no) {
+  width: 100%;
+  height: 50px;
+  border-radius: 25px;
+  font-weight: 600;
+  text-align: center;
+}
+.sys-confirm .go {
+  margin-top: 14px;
+  background: var(--system-blue, var(--primary));
+  color: #fff;
+}
+.sys-finger {
+  margin: 18px 0;
+  color: var(--primary);
+}
+.sys-files {
+  display: grid;
+  padding: 4px 20px 40px;
+}
+.sys-files button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sys-files button i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 52px;
+  border-radius: 8px;
+  background: var(--surface3, var(--surface-container-high));
+  color: var(--accent);
+}
+.sys-files strong {
+  display: block;
+  font-weight: 500;
+}
+.sys-files small {
+  color: var(--ink3, var(--outline));
+}
+.sys-field {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface2, var(--surface-container));
+}
+.sys-field.muted {
+  color: var(--ink3, var(--outline));
+}
+.sys-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.sys-photos button {
+  aspect-ratio: 1;
+}
+
+/* ---------- Lock screen, home screen, notifications ---------- */
+.os {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: #15101f;
+  color: #fff;
+}
+.os > :not(.mesh) {
+  position: relative;
+}
+.os.lock {
+  padding-top: calc(var(--safe-top) + 22px);
+}
+.os-date {
+  font-size: 19px;
+  font-weight: 600;
+}
+.os-date::first-letter {
+  text-transform: uppercase;
+}
+.os-clock {
+  font-size: 96px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -3px;
+}
+.android .os-clock {
+  font-weight: 500;
+}
+.os-widgets {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.os-stack {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 12px 52px;
+}
+.android .os-stack {
+  justify-content: flex-start;
+  padding-top: 26px;
+}
+.os.home {
+  padding-top: calc(var(--safe-top) + 16px);
+}
+.os-body {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+}
+.os-icons,
+.os-dock {
+  display: grid;
+  grid-template-columns: repeat(4, 60px);
+  gap: 26px 34px;
+  margin-top: 28px;
+}
+.os-dock {
+  margin: auto 0 22px;
+  padding: 15px;
+  border-radius: 34px;
+  background: rgb(255 255 255 / 18%);
+  gap: 26px;
+}
+:is(.os-icons, .os-dock) i {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 20%);
+}
+.android :is(.os-icons, .os-dock) i {
+  border-radius: 50%;
+}
+.os-note {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 24px;
+  background: rgb(245 243 248 / 78%);
+  backdrop-filter: blur(20px);
+  color: #15101a;
+}
+.device[data-theme="dark"] .os-note {
+  background: rgb(38 32 46 / 80%);
+  color: #fff;
+}
+.os-note img {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+}
+.os-note > span {
+  flex: 1;
+  min-width: 0;
+}
+.os-note header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.os-note strong {
+  font-size: 15px;
+}
+.os-note time {
+  opacity: 0.6;
+  font-size: 13px;
+}
+.os-note p {
+  font-size: 15px;
+  line-height: 19px;
+}
+.android .os-note {
+  align-items: flex-start;
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+.android .os-note img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.ios .island.live {
+  width: 232px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  color: #fff;
+  pointer-events: auto;
+}
+.ios .island.expanded {
+  width: 372px;
+  height: auto;
+  min-height: 84px;
+  display: block;
+  padding: 14px 18px;
+  border-radius: 42px;
+}
+
+/* ---------- Apple Watch: states with device: "watch" ---------- */
+.device[data-device="watch"] {
+  background: none;
+  box-shadow: none;
+}
+.device[data-device="watch"] .display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 208px;
+  height: 248px;
+  border-radius: 46px;
+  background: #000;
+  box-shadow:
+    0 0 0 9px #000,
+    0 0 0 13px #3d3a42,
+    0 0 0 15px #6e6877,
+    0 26px 50px rgb(20 10 40 / 45%);
+  color: #fff;
+  transform: translate(-50%, -50%) scale(1.72);
+}
+.device[data-device="watch"]::before {
+  content: "";
+  position: absolute;
+  inset: 40px 90px;
+  border-radius: 60px;
+  background: linear-gradient(#2b2830, #17151b 30%, #17151b 70%, #2b2830);
+}
+.device[data-device="watch"] :is(.system-bar, .home-bar, .tabs-slot) {
+  display: none;
+}
+.device[data-device="watch"] .page > .pg:not(.bare) > .scroll {
+  padding: 40px 8px 24px;
+}
+
+/* The clock makes room for a Live Activity. */
+.ios .system-bar:has(.island.live) > time {
+  translate: -22px 0;
+}
+.android .sheet-layer[data-sheet="system.biometrics"] .sys-confirm {
+  padding-top: 28px;
+}

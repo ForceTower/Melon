@@ -1,0 +1,1618 @@
+/* Horário. Every class here starts with "sch-". */
+
+/* Both systems cut a single line at any letter, not between words. */
+[data-screen="schedule"] .clamp-1 {
+  word-break: break-all;
+}
+
+/* ---------- iOS · both views ---------- */
+.ios [data-screen="schedule"] {
+  --page: var(--surface);
+}
+.ios .sch-wash {
+  position: absolute;
+  inset: -80px -50px auto;
+  height: 300px;
+  mask-image: linear-gradient(#000, transparent 92%);
+  opacity: 0.26;
+}
+.sch-center {
+  position: absolute;
+  inset: var(--safe-top) 0 0;
+  display: grid;
+  place-items: center;
+}
+.sch-eyebrow {
+  padding: 2px 20px 10px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+.sch-today {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin: 6px !important;
+  padding: 0 14px !important;
+  border-radius: 16px;
+  background: var(--ink) !important;
+  color: var(--surface) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.13px;
+}
+.sch-place {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.sch-place .icon {
+  opacity: 0.65;
+}
+.sch-place.unset {
+  color: var(--ink3);
+}
+.sch-place b {
+  font-weight: 600;
+}
+.sch-place i {
+  opacity: 0.4;
+}
+.sch-place em {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--surface2);
+  color: var(--ink3);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+}
+.sch-place.prose {
+  align-items: flex-start;
+}
+.sch-place.prose .icon {
+  margin-top: 1px;
+}
+.sch-place.prose span {
+  line-height: 18px;
+  white-space: normal;
+}
+.sch-place.prose p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+}
+.sch-place.prose p b {
+  color: var(--ink3);
+  font-size: 11px;
+}
+/* On the hero and on the running class the place turns white. */
+:is(.sch-on-dark, .sch-class.now) .sch-place {
+  color: #fff;
+}
+:is(.sch-on-dark, .sch-class.now) :is(.sch-place.unset, .sch-place.prose p b) {
+  color: rgb(255 255 255 / 72%);
+}
+:is(.sch-on-dark, .sch-class.now) .sch-place em {
+  background: rgb(255 255 255 / 18%);
+  color: #fff;
+}
+
+/* ---------- iOS · day list ---------- */
+.sch-strip {
+  display: flex;
+  gap: 2px;
+  padding: 0 12px 4px;
+}
+.sch-strip button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0 8px;
+}
+.sch-strip small {
+  color: var(--ink3);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14px;
+}
+.sch-strip b {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: -0.34px;
+  text-align: center;
+  transition: background 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.sch-strip span {
+  display: flex;
+  gap: 2.5px;
+  height: 4px;
+}
+.sch-strip span i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink4) 50%, transparent);
+}
+.sch-strip .weekend :is(small, b) {
+  color: var(--ink4);
+}
+.sch-strip .today :is(small, b) {
+  color: var(--accent);
+}
+.sch-strip .today b {
+  font-weight: 700;
+}
+.sch-strip [aria-pressed="true"] b {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+.sch-strip [aria-pressed="true"] span i {
+  background: var(--accent);
+}
+.ios .sch-day {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 20px 12px;
+}
+.ios .sch-day h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.66px;
+}
+.ios .sch-day span {
+  color: var(--ink3);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero */
+.sch-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 16px 20px;
+  border-radius: 28px;
+  background: #141019;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--tint) 12%, transparent);
+  color: #fff;
+}
+.sch-hero > div:last-child {
+  position: relative;
+  padding: 16px 18px 18px;
+  background: linear-gradient(155deg, rgb(10 8 16 / 18%), rgb(10 8 16 / 66%));
+}
+.sch-hero header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.sch-hero header > i:not(.live-dot) {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+}
+.sch-hero header strong {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.sch-hero header time {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+.sch-hero section {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 14px;
+}
+.sch-hero section > div {
+  flex: 1;
+  min-width: 0;
+}
+.sch-hero h3 {
+  margin-bottom: 8px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.78px;
+}
+.sch-on-dark {
+  opacity: 0.9;
+}
+.sch-hero section > p {
+  flex: none;
+  color: rgb(255 255 255 / 65%);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.3px;
+  text-align: right;
+}
+.sch-hero section > p b {
+  display: block;
+  margin-bottom: 3px;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -1.2px;
+  font-variant-numeric: tabular-nums;
+}
+.sch-progress {
+  overflow: hidden;
+  height: 5px;
+  margin-top: 14px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 20%);
+}
+.sch-progress i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #fff;
+}
+.sch-over {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 16px 20px;
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.sch-over i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--success);
+}
+.sch-over strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19px;
+  letter-spacing: -0.32px;
+}
+.sch-over p {
+  margin-top: 1px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+/* Timeline */
+.ios .sch-timeline {
+  display: grid;
+  gap: 4px;
+  padding: 0 16px 20px 12px;
+  animation: sch-day-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes sch-day-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+.sch-class {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+.sch-class > :is(time, button) {
+  transition: opacity 0.25s ease-out;
+}
+.sch-class.done > * {
+  opacity: 0.55;
+}
+.sch-class time {
+  flex: none;
+  width: 44px;
+  padding-top: 16px;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.sch-class time b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink2);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17px;
+  letter-spacing: -0.28px;
+}
+.sch-class:is(.now, .next) time b {
+  color: var(--ink);
+  font-weight: 700;
+}
+.sch-class button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 16px 16px 15px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 16px var(--shadow);
+}
+.sch-class button:active {
+  scale: 0.985;
+}
+.sch-class button::before {
+  content: "";
+  position: absolute;
+  inset: 14px auto 14px 0;
+  width: 4px;
+  border-radius: 3px;
+  background: var(--tint);
+}
+.sch-class.done button::before {
+  opacity: 0.5;
+}
+.sch-class.now button {
+  background: var(--solid);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--solid) 13%, transparent);
+  color: #fff;
+}
+.sch-class.now button::before {
+  display: none;
+}
+.sch-class-mesh {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+}
+.sch-class button > :not(.sch-class-mesh) {
+  position: relative;
+}
+.sch-class header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 19px;
+  margin-bottom: 7px;
+}
+.sch-class code,
+.ios .sch-sheet code {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tint) 12%, transparent);
+  color: var(--tint);
+  font: 700 10.5px/13px var(--font);
+  letter-spacing: 0.3px;
+}
+.sch-class.now code {
+  background: rgb(255 255 255 / 20%);
+  color: #fff;
+}
+.sch-class header > .icon {
+  opacity: 0.6;
+}
+.sch-class header em {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.3px;
+}
+.sch-class header em.live {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 22%);
+  font-size: 10.5px;
+  line-height: 13px;
+  letter-spacing: 0.42px;
+  text-transform: uppercase;
+}
+.sch-class header span {
+  margin-left: auto;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sch-class.now header span {
+  color: rgb(255 255 255 / 75%);
+}
+.sch-class strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: -0.45px;
+}
+.sch-class strong:has(+ p) {
+  margin-bottom: 4px;
+}
+.sch-class button > p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.sch-class button > p .icon {
+  opacity: 0.7;
+}
+.sch-class.now button > p {
+  color: rgb(255 255 255 / 86%);
+}
+.sch-class footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.sch-class footer .sch-place {
+  flex: 1;
+}
+.sch-class footer small {
+  flex: none;
+  max-width: 108px;
+  color: var(--ink3);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.sch-class.now footer small {
+  color: rgb(255 255 255 / 78%);
+}
+/* A finished class fades its place once more. */
+.sch-class.done .sch-place {
+  opacity: 0.55;
+}
+.ios .sch-gap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px 8px 62px;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.2px;
+}
+.ios .sch-gap hr {
+  flex: 1;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--line);
+}
+.sch-now {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 2px 8px;
+}
+.sch-now time {
+  flex: none;
+  width: 46px;
+  color: var(--alert-red);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 13px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.sch-now i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--alert-red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--alert-red) 18%, transparent);
+}
+.sch-now hr {
+  flex: 1;
+  height: 2px;
+  margin: 0;
+  border: 0;
+  border-radius: 1px;
+  background: var(--alert-red);
+}
+.sch-free {
+  text-align: center;
+}
+.ios .sch-free {
+  padding: 60px 30px 40px;
+}
+.ios .sch-free strong {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.4px;
+}
+.ios .sch-free p {
+  margin-top: 4px;
+  color: var(--ink3);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+}
+
+/* ---------- Week grid, both platforms ---------- */
+.sch-grid-days {
+  display: flex;
+}
+.sch-grid-days > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+}
+.sch-grid-days small {
+  text-transform: uppercase;
+}
+.sch-grid-days b {
+  border-radius: 50%;
+  text-align: center;
+}
+.sch-canvas {
+  position: relative;
+  display: flex;
+}
+.sch-rail {
+  position: relative;
+  flex: none;
+}
+.sch-rail time {
+  position: absolute;
+  right: 0;
+  white-space: nowrap;
+}
+.sch-columns {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+.sch-columns > hr {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
+  border: 0;
+  background: var(--line);
+}
+.sch-columns > div {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.sch-block {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.sch-block :is(b, span) {
+  flex: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sch-grid-now {
+  position: absolute;
+  z-index: 5;
+  animation: sch-fade-in 0.5s 0.5s backwards;
+  pointer-events: none;
+}
+@keyframes sch-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.sch-grid-now::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+/* ---------- iOS · week grid ---------- */
+.ios .sch-eyebrow:has(+ .sch-grid-days) {
+  padding-bottom: 4px;
+}
+.ios .sch-grid-days {
+  padding: 10px 12px 8px 56px;
+}
+.ios .sch-grid-days > div {
+  gap: 3px;
+}
+.ios .sch-grid-days small {
+  color: var(--ink4);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+  letter-spacing: 0.4px;
+}
+.ios .sch-grid-days b {
+  width: 25px;
+  height: 25px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 25px;
+  letter-spacing: -0.3px;
+}
+.ios .sch-grid-days .today small {
+  color: var(--accent);
+}
+.ios .sch-grid-days .today b {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+.ios .sch-canvas {
+  margin: 0 12px 28px;
+}
+.ios .sch-rail {
+  width: 44px;
+  background: repeating-linear-gradient(var(--line) 0 3px, transparent 3px 6px) right / 1px 100%
+    no-repeat;
+}
+.ios .sch-rail time {
+  right: 9px;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+  translate: 0 -7px;
+}
+.ios .sch-columns > hr {
+  height: 0.5px;
+}
+.ios .sch-columns > div.today {
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+}
+.ios .sch-columns > div + div {
+  box-shadow: inset 0.5px 0 var(--line);
+}
+.ios .sch-block {
+  right: 1px;
+  left: 1px;
+  padding: 5px 5px 5px 8px;
+  border-radius: 7px;
+  background: linear-gradient(
+      color-mix(in srgb, var(--tint) 14%, transparent),
+      color-mix(in srgb, var(--tint) 14%, transparent)
+    )
+    var(--surface);
+  box-shadow: inset 3px 0 var(--tint);
+  color: var(--tint);
+}
+.ios[data-theme="dark"] .sch-block {
+  background: color-mix(in srgb, var(--tint) 20%, var(--surface));
+}
+.ios .sch-block:active {
+  scale: 0.985;
+}
+.ios .sch-block b {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 13px;
+  letter-spacing: -0.11px;
+}
+.ios .sch-block span {
+  margin-top: 1px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 12px;
+  opacity: 0.85;
+}
+.ios .sch-block small {
+  margin-top: 2px;
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 12px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.55;
+}
+.ios .compact .sch-block {
+  padding: 4px 4px 4px 6px;
+}
+.ios .compact .sch-block b {
+  font-size: 10px;
+  line-height: 12px;
+}
+.ios .compact .sch-block :is(span, small) {
+  font-size: 9px;
+  line-height: 11px;
+}
+.sch-block.done {
+  opacity: 0.5;
+}
+.ios[data-theme] .sch-block.now {
+  background: var(--solid);
+  box-shadow: inset 3px 0 rgb(255 255 255 / 55%);
+  color: #fff;
+}
+.ios .sch-block.now small {
+  opacity: 0.8;
+}
+.ios .sch-grid-now {
+  inset: auto 0 auto -6px;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: var(--alert-red);
+}
+.ios .sch-grid-now::before {
+  top: -3.25px;
+}
+.ios .sch-agenda {
+  display: grid;
+  gap: 20px;
+  padding: 4px 16px 28px;
+}
+.sch-empty-week {
+  padding: 0 20px 24px;
+  color: var(--ink3);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+.ios .sch-agenda h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 4px 7px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.sch-agenda h3.today {
+  color: var(--accent) !important;
+}
+.ios .sch-agenda h3 small {
+  color: var(--ink4);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ios .sch-agenda section > div {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 0.5px var(--card-line);
+}
+.sch-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.sch-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.sch-row > i {
+  flex: none;
+  align-self: stretch;
+  border-radius: 2px;
+  background: var(--tint);
+}
+.ios .sch-row {
+  padding: 11px 14px;
+}
+.ios .sch-row + .sch-row {
+  box-shadow: inset 0 0.5px var(--line);
+}
+.ios .sch-row.done > * {
+  opacity: 0.5;
+}
+.ios .sch-row:active {
+  scale: 0.985;
+}
+.ios .sch-row time {
+  flex: none;
+  width: 44px;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ios .sch-row time b {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17px;
+  letter-spacing: -0.28px;
+}
+.ios .sch-row > i {
+  width: 3px;
+}
+.ios .sch-row strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.3px;
+}
+.ios .sch-row p {
+  margin-top: 1px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.ios .sch-row em {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--alert-red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.ios .sch-row > .icon {
+  color: var(--ink4);
+  opacity: 0.7;
+}
+
+/* Class sheet */
+.ios .sch-sheet {
+  padding: 20px 16px 0;
+}
+.sch-sheet header {
+  display: flex;
+  align-items: center;
+}
+.ios .sch-sheet header {
+  gap: 8px;
+  padding: 0 4px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ios .sch-sheet code {
+  background: color-mix(in srgb, var(--tint) 14%, transparent);
+  font-size: 11px;
+}
+.ios .sch-sheet h2 {
+  padding: 6px 4px 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: -0.72px;
+}
+.ios .sch-sheet dl {
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 0.5px var(--card-line);
+}
+.ios .sch-sheet dl > div {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.ios .sch-sheet dl > div:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 16px;
+  height: 0.5px;
+  background: var(--line);
+}
+.ios .sch-sheet dt {
+  flex: none;
+  color: var(--ink3);
+}
+.ios .sch-sheet dd {
+  text-align: right;
+}
+.sch-sheet footer {
+  display: flex;
+  gap: 10px;
+}
+.ios .sch-sheet footer {
+  margin-top: 14px;
+}
+
+/* ---------- Android · both views ---------- */
+.sch-pinned {
+  position: relative;
+  background: var(--background);
+}
+.sch-pinned::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--line);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.pg[data-rt-scrolled] .sch-pinned::after {
+  opacity: 1;
+}
+.sch-header {
+  padding: 20px 20px 4px;
+  animation: sch-drop 0.5s 0.08s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+:is(.sch-week, .android .sch-grid-days) {
+  animation: sch-drop 0.55s 0.14s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes sch-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.sch-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -0.64px;
+}
+.sch-header p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 0.72px;
+  text-transform: uppercase;
+}
+.sch-header b {
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 1.44px;
+}
+.sch-header i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--outline-variant);
+}
+.android .sch-free {
+  padding: 40px 40px 60px;
+}
+.android .sch-free strong {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22px;
+}
+.android .sch-free p {
+  max-width: 220px;
+  margin: 4px auto 0;
+  color: var(--outline);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---------- Android · day list ---------- */
+.sch-week {
+  display: flex;
+  margin: 14px 14px 0;
+  padding: 12px 6px 10px;
+  border-radius: 26px;
+  background: var(--surface-container);
+}
+.sch-week button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+.sch-week small {
+  color: var(--outline-variant);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.48px;
+}
+.sch-week b {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--on-surface-variant);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 34px;
+  text-align: center;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.sch-week span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 5px;
+}
+.sch-week span i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--outline-variant) 60%, transparent);
+}
+.sch-week .today :is(small, b) {
+  color: var(--primary);
+}
+.sch-week .today b {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.sch-week [aria-selected="true"] small {
+  color: var(--primary);
+}
+.sch-week [aria-selected="true"] b {
+  background: var(--primary);
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--primary) 35%, transparent);
+  color: var(--on-primary);
+}
+.sch-week [aria-selected="true"] span i {
+  background: var(--primary);
+}
+.android .sch-day {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 22px 20px 12px;
+}
+.android .sch-day h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.22px;
+}
+.android .sch-day p {
+  margin-top: 2px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 16px;
+}
+.android .sch-day > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 16px;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.68px;
+}
+.android .sch-day > span .icon {
+  color: var(--outline);
+}
+.android .sch-timeline ul {
+  position: relative;
+  padding: 4px 20px 24px;
+}
+.android .sch-timeline ul::before {
+  content: "";
+  position: absolute;
+  inset: 20px auto 30px 79px;
+  width: 2px;
+  background: var(--line);
+}
+.android .sch-timeline li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding-bottom: 14px;
+}
+.android .sch-timeline li > time {
+  flex: none;
+  width: 52px;
+  padding: 14px 12px 0 0;
+  color: var(--outline-variant);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: right;
+}
+.android .sch-timeline li > time b {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--on-background);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.android .sch-timeline li > i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 18px 9.5px 0 3.5px;
+  border-radius: 50%;
+  background: var(--tint);
+}
+.android .sch-timeline li.sch-gap {
+  align-items: center;
+  gap: 8px;
+  padding-left: 52px;
+  color: var(--outline);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.android .sch-timeline li.sch-gap > i {
+  width: 6px;
+  height: 6px;
+  margin: 0 3px 0 5px;
+  background: var(--outline-variant);
+}
+.android .sch-gap .icon {
+  color: var(--outline-variant);
+}
+.android .sch-gap hr {
+  flex: 1;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+}
+.sch-card {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--tint) 9%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 26%, transparent);
+  transition: box-shadow 0.2s;
+  cursor: pointer;
+}
+.sch-card[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 42%, transparent);
+}
+.sch-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+.android :is(.sch-card, .sch-sheet) code {
+  height: 24px;
+  padding: 0 11px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tint) 20%, transparent);
+  color: var(--tint);
+  font: 700 12px/24px var(--font);
+  letter-spacing: 0.48px;
+}
+.sch-card header span {
+  color: var(--outline-variant);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.68px;
+}
+.sch-card strong {
+  display: block;
+  margin-bottom: 11px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.17px;
+}
+.sch-card p {
+  display: flex;
+  gap: 5px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 18px;
+}
+.sch-card p .icon {
+  margin-top: 1px;
+  color: var(--outline-variant);
+}
+.sch-card .sch-topic {
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  height: 26px;
+  margin: -3px 0 11px;
+  padding: 0 11px 0 9px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tint) 14%, transparent);
+  color: var(--tint);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.68px;
+}
+.sch-card .sch-topic .icon {
+  margin: 0;
+  color: inherit;
+}
+.sch-card .sch-teacher {
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+.sch-teacher i {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tint) 22%, transparent);
+  color: var(--tint);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: 1.1px;
+  text-align: center;
+  text-indent: 1px;
+}
+.sch-teacher span {
+  padding-top: 2px;
+}
+.sch-actions {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s;
+}
+[aria-expanded="true"] > .sch-actions {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+.sch-actions > div {
+  overflow: hidden;
+}
+.sch-actions footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.sch-actions button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tint) 8%, transparent);
+  color: var(--tint);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+
+/* ---------- Android · week grid ---------- */
+.android .sch-grid-days {
+  padding: 14px 12px 11px 52px;
+}
+.android .sch-grid-days > div {
+  gap: 5px;
+}
+.android .sch-grid-days small {
+  color: var(--outline-variant);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.8px;
+}
+.android .sch-grid-days b {
+  width: 30px;
+  height: 30px;
+  color: var(--on-surface-variant);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 30px;
+}
+.android .sch-grid-days .today small {
+  color: var(--primary);
+}
+.android .sch-grid-days .today b {
+  background: var(--primary);
+  box-shadow: 0 3px 7px color-mix(in srgb, var(--primary) 35%, transparent);
+  color: var(--on-primary);
+}
+.android .sch-canvas {
+  margin: 6px 12px 20px;
+  animation: sch-fade-in 0.4s 0.2s backwards;
+}
+.android .sch-rail {
+  width: 40px;
+  border-right: 1px solid var(--line);
+}
+.android .sch-rail time {
+  right: 7px;
+  color: var(--outline-variant);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+  translate: 0 -6px;
+}
+.android .sch-columns > hr {
+  height: 1px;
+}
+.android .sch-columns > div.today {
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+.android[data-theme="dark"] .sch-columns > div.today {
+  background: color-mix(in srgb, var(--primary) 9%, transparent);
+}
+.android .sch-columns > div + div {
+  box-shadow: inset 1px 0 var(--line);
+}
+.android .sch-block {
+  padding: 5px 5px 5px 7px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tint) 13%, var(--background));
+  box-shadow: inset 3px 0 var(--tint);
+  color: var(--tint);
+  letter-spacing: 0.1px;
+}
+.android[data-theme="dark"] .sch-block {
+  background: color-mix(in srgb, var(--tint) 22%, var(--background));
+}
+.android .sch-block b {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+}
+.android .sch-block span {
+  margin-top: 2px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 11px;
+  opacity: 0.8;
+}
+.android .sch-block small {
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 11.5px;
+  opacity: 0.55;
+}
+.android .sch-block.done {
+  opacity: 0.45;
+}
+.android[data-theme] .sch-block.now {
+  background: var(--tint);
+  box-shadow:
+    inset 3px 0 rgb(255 255 255 / 60%),
+    0 3px 7px color-mix(in srgb, var(--tint) 45%, transparent);
+  color: #fff;
+}
+.android .sch-block.now :is(span, small) {
+  opacity: 0.85;
+}
+.android .sch-grid-now {
+  inset: auto 0 auto 0;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--primary);
+}
+.android .sch-grid-now::before {
+  top: -3px;
+}
+.android .sch-agenda {
+  padding: 8px 20px 0;
+}
+.android .sch-agenda section {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 22px;
+}
+.android .sch-agenda h3 {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0 2px 2px;
+  color: var(--outline);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 16px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+.android .sch-agenda h3 small {
+  color: var(--outline-variant);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.68px;
+  text-transform: none;
+}
+.android .sch-row {
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--tint) 7%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 24%, transparent);
+}
+.android[data-theme="dark"] .sch-row {
+  background: color-mix(in srgb, var(--tint) 10%, var(--card));
+}
+.android .sch-row.done {
+  opacity: 0.5;
+}
+.android .sch-row time {
+  flex: none;
+  width: 44px;
+  color: var(--outline-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .sch-row time b {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--on-background);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.android .sch-row > i {
+  width: 4px;
+}
+.android .sch-row strong {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: -0.15px;
+}
+.android .sch-row p {
+  margin-top: 1px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 17px;
+}
+.android .sch-row em {
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: var(--tint);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.android .sch-sheet {
+  padding-bottom: 12px;
+}
+.android .sch-sheet header {
+  gap: 9px;
+  padding: 0 24px;
+  color: var(--outline);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.68px;
+}
+.android .sch-sheet code {
+  height: 26px;
+  font-weight: 800;
+  line-height: 26px;
+}
+.android .sch-sheet em {
+  color: var(--tint);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.android .sch-sheet h2 {
+  padding: 9px 24px 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.48px;
+}
+.android .sch-sheet dl {
+  margin: 18px 16px 0;
+  padding: 4px 0;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--tint) 8%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 22%, transparent);
+}
+.android[data-theme="dark"] .sch-sheet dl {
+  background: color-mix(in srgb, var(--tint) 12%, var(--card));
+}
+.android .sch-sheet dl > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+}
+.android .sch-sheet dl .icon {
+  color: var(--tint);
+}
+.android .sch-sheet dt {
+  color: var(--outline-variant);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.android .sch-sheet dd {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.android .sch-sheet footer {
+  padding: 18px 20px 16px;
+}
+.android .sch-sheet footer button {
+  flex: 1;
+  height: 48px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--tint) 16%, transparent);
+  color: var(--tint);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+.android .sch-sheet footer button:first-child {
+  background: var(--tint);
+  color: #fff;
+}

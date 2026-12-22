@@ -1,0 +1,1697 @@
+/* The phones and every shared component ui.js draws. Sizes are the apps' own points and dp. */
+
+.device,
+.device * {
+  box-sizing: border-box;
+}
+
+/* ---------- Phone ---------- */
+.device {
+  --safe-top: 62px;
+  --safe-bottom: 34px;
+  --tabs: 0px;
+  position: relative;
+  flex: none;
+  padding: 11px;
+  border-radius: 66px;
+  background: linear-gradient(145deg, #55505c, #1d1a22 22%, #17141b 78%, #4a4551);
+  box-shadow:
+    inset 0 0 0 1.5px #6e6877,
+    inset 0 0 0 4px #0b090d,
+    0 40px 80px -30px rgb(20 10 40 / 45%);
+  color: var(--ink);
+  font: 400 15px/1.3 var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+  user-select: none;
+}
+.device.ios {
+  width: 424px;
+  height: 896px;
+}
+.device.android {
+  --safe-top: 38px;
+  --safe-bottom: 24px;
+  --ink: var(--on-background);
+  --page: var(--background);
+  --accent: var(--primary);
+  width: 432px;
+  height: 912px;
+  padding: 10px;
+  border-radius: 50px;
+  background: linear-gradient(145deg, #4c4f57, #17181c 20%, #131417 80%, #3f424a);
+  color: var(--on-background);
+}
+.display {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 55px;
+  background: var(--page);
+  isolation: isolate;
+}
+.android .display {
+  border-radius: 40px;
+}
+.viewport,
+.pages,
+.sheets,
+.overlay,
+.toast-slot,
+.tabs-slot {
+  position: absolute;
+  inset: 0;
+}
+.viewport {
+  overflow: hidden;
+}
+.tabs-slot,
+.sheets,
+.overlay,
+.toast-slot {
+  pointer-events: none;
+}
+.tabs-slot > *,
+.sheets > *,
+.overlay > *,
+.toast-slot > * {
+  pointer-events: auto;
+}
+:where(.device) button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+:where(.device) button:disabled {
+  cursor: default;
+}
+:where(.device) :is(p, h1, h2, h3, h4, ul, ol, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+}
+:where(.device) :is(ul, ol) {
+  list-style: none;
+}
+:where(.device) :is(strong, b, small, i, em) {
+  font-style: normal;
+}
+:where(.device) a {
+  color: inherit;
+  text-decoration: none;
+}
+:where(.device) :is(input, textarea) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+:where(.device) ::placeholder {
+  color: var(--ink4, var(--outline-variant));
+  opacity: 1;
+}
+.device .icon {
+  flex: none;
+  display: block;
+}
+.device :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.device :is(input, textarea):focus-visible {
+  outline: 0;
+}
+/* A control that shrinks while pressed, as cards and buttons do in both apps. */
+.device .press {
+  transition: transform 0.15s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.device .press:active {
+  transform: scale(0.97);
+}
+
+/* ---------- System chrome ---------- */
+.system-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--safe-top);
+  color: var(--ink);
+  pointer-events: none;
+}
+.device[data-bar="light"] :is(.system-bar, .home-bar) {
+  color: #fff;
+}
+/* Behind a large iOS sheet only the status bar turns light; the home bar is on the sheet. */
+.device[data-bar="sheet"] .system-bar {
+  color: #fff;
+}
+.device[data-bar="dark"] :is(.system-bar, .home-bar) {
+  color: #000;
+}
+.ios .system-bar {
+  padding: 3px 31px 0 56px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.ios .island {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 122px;
+  height: 36px;
+  border-radius: 20px;
+  background: #000;
+  translate: -50% 0;
+}
+.system-bar .signals {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.android .system-bar {
+  padding: 4px 22px 0 26px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .signals {
+  gap: 3px;
+}
+.android .punch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 6%);
+  translate: -50% 0;
+}
+.home-bar {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  z-index: 9;
+  width: 140px;
+  height: 5px;
+  border-radius: 3px;
+  background: currentcolor;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.android .home-bar {
+  bottom: 9px;
+  width: 112px;
+  height: 4px;
+  opacity: 0.75;
+}
+
+/* ---------- Pages ---------- */
+.page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--page);
+}
+/* Kept laid out while covered, so entrances never replay and scroll offsets survive. */
+.page[hidden] {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+}
+.page[hidden] * {
+  animation-play-state: paused !important;
+}
+.pg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pg > .backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.scroll,
+.fixed {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.scroll {
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.device ::-webkit-scrollbar {
+  display: none;
+}
+.device .hscroll {
+  display: flex;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.hscroll > * {
+  flex: none;
+}
+.fixed {
+  display: flex;
+  flex-direction: column;
+}
+
+/* iOS: content runs under the glass bars. */
+.ios .page > .pg:not(.bare) > :is(.scroll, .fixed) {
+  padding-top: calc(var(--safe-top) + 52px);
+}
+.ios .page > .pg:has(> .custom-header) > :is(.scroll, .fixed) {
+  padding-top: 0;
+}
+.ios .page > .pg > .scroll {
+  padding-bottom: 46px;
+}
+.ios .page[data-tabs="true"] > .pg > .scroll {
+  padding-bottom: 104px;
+}
+.ios .pg.with-footer > .scroll {
+  padding-bottom: 20px;
+}
+/* Android: the navigation bar is opaque, so pages end above it. */
+.android .page[data-tabs="true"] {
+  bottom: calc(81px + var(--safe-bottom));
+}
+.android .page > .pg > .scroll {
+  padding-bottom: 24px;
+}
+.android .page[data-tabs="false"] > .pg > .scroll {
+  padding-bottom: calc(24px + var(--safe-bottom));
+}
+/* Pull to refresh. */
+.scroll[data-refresh] {
+  transition: padding-top 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.pull {
+  position: absolute;
+  inset: calc(var(--safe-top) + 62px) 0 auto;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.ios .page > .pg.refreshing:not(.bare) > .scroll {
+  padding-top: calc(var(--safe-top) + 104px);
+}
+.android .pull {
+  inset: 40px auto auto 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-container-high);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 22%);
+  translate: -50% 0;
+}
+.custom-header {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  order: -1;
+  padding-top: var(--safe-top);
+}
+.pg-footer {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  padding: 12px 16px calc(var(--safe-bottom) + 4px);
+}
+.android .page[data-tabs="true"] .pg-footer {
+  padding-bottom: 12px;
+}
+
+.large-title {
+  margin: 5px 16px 8px !important;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 41px;
+  letter-spacing: -0.4px;
+}
+.navbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  height: calc(var(--safe-top) + 52px);
+  padding: calc(var(--safe-top) - 1px) 16px 7px;
+  pointer-events: none;
+}
+.navbar > * {
+  pointer-events: auto;
+}
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--page) 78%, transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.pg[data-rt-scrolled] > .navbar::before {
+  opacity: 0.94;
+}
+.nav-side {
+  display: flex;
+  flex: 1 0 0;
+}
+.nav-side.end {
+  justify-content: flex-end;
+}
+.nav-title {
+  flex: 0 1 auto;
+  overflow: hidden;
+  padding: 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+.navbar.large .nav-title {
+  opacity: 0;
+}
+.pg[data-rt-titled] > .navbar.large .nav-title {
+  opacity: 1;
+}
+.glass-group,
+.glass {
+  background: var(--glass);
+  box-shadow:
+    inset 0 0 0 0.7px var(--glass-line),
+    0 0 0 0.5px rgb(0 0 0 / 7%),
+    0 6px 22px rgb(0 0 0 / 7%);
+  backdrop-filter: blur(16px) saturate(1.8);
+}
+.glass-group {
+  display: flex;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 22px;
+}
+.nav-item {
+  display: grid;
+  grid-auto-flow: column;
+  place-items: center;
+  gap: 6px;
+  min-width: 44px;
+  height: 44px;
+}
+.device .nav-item.text {
+  padding: 0 15px;
+  font-size: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.device .nav-item.filled {
+  border-radius: 22px;
+  background: var(--accent);
+  color: #fff;
+}
+.nav-item:disabled {
+  opacity: 0.35;
+}
+
+.topbar,
+.android .sheet-bar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 64px;
+  padding: 0 4px;
+}
+.topbar {
+  height: calc(var(--safe-top) + 64px);
+  padding-top: var(--safe-top);
+  background: var(--background);
+}
+.pg[data-rt-scrolled] > .topbar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--line);
+}
+.android .nav-item {
+  width: auto;
+  min-width: 48px;
+  height: 48px;
+  border-radius: 24px;
+}
+.topbar-title {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.44px;
+}
+.nav-item + .topbar-title {
+  padding-left: 4px;
+}
+.topbar-title > div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topbar-title small {
+  display: block;
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+}
+.topbar-actions {
+  display: flex;
+}
+
+/* ---------- Tab bar ---------- */
+.ios .tabbar {
+  position: absolute;
+  inset: auto 21px 21px;
+  display: flex;
+  height: 62px;
+  padding: 4px;
+  border-radius: 31px;
+  background: var(--glass);
+  box-shadow:
+    inset 0 0 0 0.7px var(--glass-line),
+    0 0 0 0.5px rgb(0 0 0 / 9%),
+    0 8px 30px rgb(0 0 0 / 10%);
+  backdrop-filter: blur(18px) saturate(1.8);
+}
+.ios .tab {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 62px;
+  border-radius: 27px;
+  color: var(--ink);
+}
+.ios .tab span {
+  margin-top: 2px;
+  padding: 0 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+.ios .tab i {
+  position: relative;
+}
+.ios .tab[aria-current="true"] {
+  background: var(--system-fill);
+  color: var(--accent);
+}
+.tab-badge {
+  position: absolute;
+  top: -5px;
+  left: calc(50% + 6px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+}
+.android .tabbar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  height: calc(81px + var(--safe-bottom));
+  padding: 0 4px var(--safe-bottom);
+  border-top: 1px solid var(--line);
+  background: var(--surface-container);
+}
+.android .tab {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 12px !important;
+  color: var(--outline);
+}
+.android .tab i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 32px;
+  border-radius: 16px;
+  transition: background 0.2s;
+}
+.android .tab span {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.android .tab[aria-current="true"] {
+  color: var(--primary);
+}
+.android .tab[aria-current="true"] i {
+  background: color-mix(in srgb, var(--primary) 20%, transparent);
+}
+.android .tab[aria-current="true"] span {
+  font-weight: 700;
+}
+.android .tab-badge {
+  top: 0;
+  left: calc(50% + 2px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background: var(--primary);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* ---------- Sheets ---------- */
+.sheet-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+.sheet-scrim,
+.dialog-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 22%);
+}
+.android :is(.sheet-scrim, .dialog-scrim) {
+  background: rgb(0 0 0 / 40%);
+}
+.sheet-panel {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - var(--safe-top) - 10px);
+  overflow: hidden;
+  background: var(--sheet, var(--surface));
+}
+.ios .sheet-panel {
+  border-radius: 38px 38px 0 0;
+}
+/* iOS 26 floats a sheet that is not at its large detent. */
+.ios .sheet-layer:is([data-detent="fit"], [data-detent="medium"]) .sheet-panel {
+  inset: auto 7px 7px;
+  border-radius: 40px 40px 48px 48px;
+}
+.sheet-layer[data-detent="medium"] .sheet-panel {
+  height: 52%;
+}
+.sheet-layer[data-detent="large"] .sheet-panel {
+  height: calc(100% - var(--safe-top) - 10px);
+}
+.device .sheet-layer[data-detent="full"] .sheet-panel {
+  inset: 0;
+  max-height: none;
+  border-radius: 0;
+  background: var(--page);
+}
+.android .sheet-panel {
+  border-radius: 28px 28px 0 0;
+  background: var(--sheet, var(--surface-container-low));
+}
+.grabber {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  height: 18px;
+  cursor: grab;
+  touch-action: none;
+}
+.grabber i {
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ink4);
+  opacity: 0.5;
+}
+.android .grabber {
+  position: relative;
+  flex: none;
+  height: 48px;
+}
+.android .grabber i {
+  width: 32px;
+  height: 4px;
+  background: var(--on-surface-variant);
+  opacity: 0.4;
+}
+.ios .sheet-bar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 16px 16px 8px;
+}
+.android .sheet-bar {
+  padding: 0 12px;
+}
+.android .sheet-title {
+  flex: 1;
+  padding: 0 12px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.44px;
+}
+.sheet-panel > .scroll {
+  flex: 0 1 auto;
+  padding-bottom: var(--safe-bottom);
+}
+.sheet-layer:not([data-detent="fit"]) .sheet-panel > .scroll {
+  flex: 1;
+}
+.sheet-panel > .pg {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-height: 0;
+}
+.sheet-panel .topbar {
+  height: 64px;
+  padding-top: 0;
+}
+.device .sheet-layer[data-detent="full"] .topbar {
+  height: calc(var(--safe-top) + 64px);
+  padding-top: var(--safe-top);
+}
+
+/* ---------- Menus and dialogs ---------- */
+.overlay {
+  z-index: 7;
+}
+.menu {
+  position: absolute;
+  min-width: 220px;
+  max-width: 300px;
+  overflow: hidden;
+  animation: menu-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+.menu hr {
+  height: 1px;
+  margin: 6px 16px;
+  border: 0;
+  background: var(--separator, var(--line));
+}
+.ios .menu {
+  padding: 8px 0;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  box-shadow:
+    inset 0 0 0 0.7px var(--glass-line),
+    0 0 0 0.5px rgb(0 0 0 / 10%),
+    0 18px 60px rgb(0 0 0 / 22%);
+  backdrop-filter: blur(24px) saturate(1.8);
+}
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  font-size: 17px;
+}
+.menu button span {
+  flex: 1;
+}
+.menu button small {
+  display: block;
+  color: var(--ink3, var(--outline));
+  font-size: 12px;
+}
+.menu .check {
+  width: 16px;
+}
+.menu .danger {
+  color: #ff3b30;
+}
+.menu button:disabled {
+  opacity: 0.4;
+}
+.android .menu {
+  min-width: 180px;
+  padding: 8px 0;
+  border-radius: 12px;
+  background: var(--surface-container);
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 18%),
+    0 1px 2px rgb(0 0 0 / 22%);
+}
+.android .menu button {
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.android .menu .danger {
+  color: var(--error);
+}
+.dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  animation: menu-in 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.dialog > strong {
+  display: block;
+}
+.ios .dialog {
+  width: 300px;
+  padding: 22px 16px 16px;
+  border-radius: 34px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow:
+    inset 0 0 0 0.7px var(--glass-line),
+    0 24px 80px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(30px) saturate(1.8);
+}
+.ios .dialog > :is(strong, p) {
+  padding: 0 8px;
+}
+.ios .dialog > strong {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.ios .dialog > p {
+  margin-top: 6px;
+  color: var(--ink2);
+  font-size: 15px;
+  line-height: 20px;
+}
+.ios .dialog footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+.ios .dialog footer.stacked {
+  flex-direction: column;
+}
+.ios .dialog footer button {
+  flex: 1;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 24px;
+  background: var(--system-fill);
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+}
+.ios .dialog .primary {
+  background: var(--accent);
+  color: #fff;
+}
+.ios .dialog .destructive {
+  color: #ff3b30;
+}
+.dialog button:disabled {
+  opacity: 0.4;
+}
+/* A confirmation dialog (action sheet). */
+.ios .dialog.sheet {
+  top: auto;
+  bottom: 24px;
+  width: 340px;
+  translate: -50% 0;
+}
+.ios .dialog.sheet > :is(strong, p) {
+  font-size: 13px;
+  line-height: 17px;
+  text-align: center;
+}
+.android .dialog {
+  width: 312px;
+  padding: 24px;
+  border-radius: 28px;
+  background: var(--surface-container-high);
+}
+.android .dialog-icon {
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  color: var(--primary);
+}
+.android .dialog > strong {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.44px;
+}
+.android .dialog > p {
+  margin-top: 16px;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 19px;
+}
+.android .dialog footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}
+.android .dialog footer button {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 20px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .dialog footer .destructive {
+  color: var(--error);
+}
+
+/* ---------- Toast ---------- */
+.toast-slot {
+  z-index: 6;
+}
+.toast {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  animation: toast-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.toast span {
+  flex: 1;
+}
+.toast button {
+  flex: none;
+  font-weight: 600 !important;
+}
+.ios .toast {
+  bottom: 100px;
+  left: 50%;
+  gap: 8px;
+  width: max-content;
+  max-width: 340px;
+  padding: 12px 18px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 14px;
+  font-weight: 500;
+  translate: -50% 0;
+}
+.ios:not([data-tabs]) .toast {
+  bottom: 44px;
+}
+.android .toast {
+  inset: auto 16px 16px;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--on-surface);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 25%);
+  color: var(--surface);
+  font-size: 14px;
+}
+.android[data-tabs] .toast {
+  bottom: calc(97px + var(--safe-bottom));
+}
+.android .toast button {
+  color: var(--p-amber);
+}
+
+/* ---------- Keyboard ---------- */
+.device {
+  --keyboard: 0px;
+}
+.device[data-keyboard] {
+  --keyboard: 300px;
+}
+.device[data-keyboard] .viewport {
+  bottom: var(--keyboard);
+}
+.device[data-keyboard] .tabs-slot {
+  display: none;
+}
+.android[data-keyboard] .page[data-tabs="true"] {
+  bottom: 0;
+}
+.keyboard {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  height: var(--keyboard);
+  padding: 12px 6px 0;
+  background: #d3d5da;
+  color: #000;
+  animation: keyboard-in 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.device[data-theme="dark"] .keyboard {
+  background: #2b2b2e;
+  color: #fff;
+}
+@keyframes keyboard-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+.keyboard > div {
+  display: flex;
+  gap: 6px;
+}
+.keyboard .inset {
+  padding: 0 18px;
+}
+.keyboard b {
+  flex: 1;
+  height: 43px;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 43px;
+  text-align: center;
+}
+.device[data-theme="dark"] .keyboard b {
+  background: #6b6b6f;
+}
+.keyboard b.wide {
+  flex: 1.5;
+  font-size: 15px;
+}
+.keyboard b.space {
+  flex: 5;
+  font-size: 15px;
+}
+.keyboard b.return {
+  flex: 2.4;
+}
+.keyboard.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 48px;
+  gap: 7px;
+}
+.keyboard.pad b {
+  height: 48px;
+  font-size: 25px;
+  line-height: 48px;
+}
+.keyboard.pad .blank {
+  visibility: hidden;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 54px;
+  transition: transform 0.15s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.device .btn {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.17px;
+  text-align: center;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn.loading {
+  position: relative;
+}
+.btn.loading > span {
+  opacity: 0;
+}
+.btn.loading > .spinner {
+  position: absolute;
+}
+.ios .btn {
+  border-radius: 16px;
+}
+.ios .btn:disabled:not(.loading) {
+  opacity: 0.4;
+}
+.ios .btn.dark {
+  background: var(--ink);
+  color: var(--surface);
+}
+.ios .btn.light {
+  background: var(--paper);
+  color: #1a1420;
+}
+.device .btn.accent {
+  background: var(--accent);
+  color: #fff;
+}
+.ios .btn.glass {
+  background: rgb(255 255 255 / 10%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 16%);
+  color: var(--paper);
+}
+.ios .btn.neutral {
+  background: var(--surface2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+}
+.android .btn {
+  border-radius: 27px;
+  font-weight: 500;
+}
+.android .btn.dark {
+  background: var(--on-background);
+  color: var(--surface);
+}
+.android .btn.dark:active {
+  background: var(--on-surface-variant);
+}
+.android .btn.light {
+  background: var(--paper);
+  color: #1a1420;
+}
+.android .btn.accent {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.android .btn.neutral {
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  color: var(--on-background);
+}
+.android .btn.glass {
+  background: rgb(255 255 255 / 8%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+  color: var(--paper);
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--system-fill) !important;
+  transition: background 0.25s;
+}
+.switch i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 39px;
+  height: 24px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 16%);
+  transition: translate 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.device .switch[aria-checked="true"] {
+  background: var(--on, #34c759) !important;
+}
+.switch[aria-checked="true"] i {
+  translate: 21px 0;
+}
+.switch:disabled {
+  opacity: 0.45;
+}
+.android .switch {
+  width: 52px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--surface-container-highest) !important;
+  box-shadow: inset 0 0 0 2px var(--outline);
+}
+.android .switch i {
+  top: 8px;
+  left: 8px;
+  width: 16px;
+  height: 16px;
+  background: var(--outline);
+  box-shadow: none;
+}
+.android .switch[aria-checked="true"] {
+  background: var(--on, var(--primary)) !important;
+  box-shadow: none;
+}
+.android .switch[aria-checked="true"] i {
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  background: var(--on-primary);
+  translate: 16px 0;
+}
+
+.segmented {
+  position: relative;
+  display: flex;
+}
+.segmented button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.segmented button i {
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+.ios .segmented {
+  height: 36px;
+  padding: 2px;
+  border-radius: 18px;
+  background: var(--system-fill);
+}
+.ios .segmented::before {
+  content: "";
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: calc((100% - 4px) / var(--count));
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  transition: translate 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+  translate: calc(100% * var(--index)) 0;
+}
+.ios .segmented button {
+  position: relative;
+  font-size: 14px;
+  font-weight: 500;
+}
+.ios .segmented [aria-selected="true"] {
+  font-weight: 600;
+}
+.android .segmented {
+  gap: 3px;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--surface-container-high);
+}
+.android .segmented button {
+  height: 28px;
+  border-radius: 11px;
+  color: var(--on-surface-variant);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.12px;
+}
+.android .segmented [aria-selected="true"] {
+  background: var(--card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 18%);
+  color: var(--on-background);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: var(--surface2, var(--surface-container));
+  color: var(--ink3, var(--outline));
+  transition: box-shadow 0.15s;
+  cursor: text;
+}
+.search:focus-within {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.search input {
+  flex: 1;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.16px;
+}
+.search ::placeholder {
+  color: var(--ink4, var(--outline-variant));
+}
+.search-clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface3, transparent) !important;
+}
+.android .search {
+  height: 48px;
+  border-radius: 14px;
+}
+
+.banner {
+  display: flex;
+  width: 100%;
+}
+.ios .banner {
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 26%, transparent);
+}
+.ios .banner.neutral {
+  background: var(--surface2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.ios .banner > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--tone);
+  color: #fff;
+  font-size: 12px;
+}
+.ios .banner > div {
+  flex: 1;
+}
+.ios .banner strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.13px;
+}
+.ios .banner p {
+  color: var(--ink2);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.ios .banner button {
+  margin-top: 5px;
+  color: var(--tone);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.android .banner {
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px !important;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--tone) 14%, var(--card)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 30%, transparent);
+}
+.android .banner > .icon:first-child {
+  color: var(--tone);
+}
+.android .banner > .go {
+  color: var(--outline-variant);
+}
+.android .banner > span {
+  flex: 1;
+}
+.android .banner strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+}
+.android .banner small {
+  display: block;
+  margin-top: 1px;
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ---------- Small pieces ---------- */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.78px;
+  text-transform: uppercase;
+}
+.android .eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.68px;
+}
+.live-dot {
+  flex: none;
+  border-radius: 50%;
+  animation: live 1.8s ease-in-out infinite;
+}
+@keyframes live {
+  50% {
+    opacity: 0.35;
+  }
+}
+.spinner {
+  display: inline-block;
+  flex: none;
+  border-style: solid;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.spokes {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+.spokes b {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 5%);
+  width: 10%;
+  height: 28%;
+  border-radius: 99px;
+  background: currentcolor;
+  transform: rotate(calc(var(--i) * 45deg));
+  transform-origin: 50% 178.5%;
+  animation: spokes 0.8s linear infinite;
+  animation-delay: calc(var(--i) * 0.1s - 0.8s);
+}
+@keyframes spokes {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.2;
+  }
+}
+.skeleton {
+  display: block;
+  background: var(--surface3, var(--skeleton-plate));
+}
+.ios .skeleton {
+  animation: skeleton 1.1s ease-in-out infinite alternate;
+}
+@keyframes skeleton {
+  to {
+    opacity: 0.45;
+  }
+}
+.android .skeleton {
+  background: linear-gradient(100deg, transparent 30%, var(--skeleton-sheen) 50%, transparent 70%) 0
+    0 / 250% 100% var(--skeleton-plate);
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 125% 0;
+  }
+  to {
+    background-position: -125% 0;
+  }
+}
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 40px;
+  text-align: center;
+}
+.placeholder strong {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.34px;
+}
+.placeholder p {
+  margin-top: 6px;
+  color: var(--ink3, var(--outline));
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.placeholder button {
+  margin-top: 14px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.ring {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+.ring svg {
+  position: absolute;
+}
+.ring-value {
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.ring > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Mesh ---------- */
+.mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* A 48 pt blurred disc, drawn as a gradient so many phones stay cheap to paint. */
+.mesh i {
+  --ink-c: color-mix(in srgb, var(--c) var(--a), transparent);
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--ink-c) 0 var(--p1),
+    color-mix(in srgb, var(--ink-c) 50%, transparent) var(--p2),
+    transparent var(--p3)
+  );
+  animation: drift-a 14s ease-in-out infinite;
+}
+.mesh .drift-b {
+  animation-name: drift-b;
+}
+.mesh .drift-c {
+  animation-name: drift-c;
+}
+@keyframes drift-a {
+  50% {
+    transform: translate(14%, 10%) scale(1.12);
+  }
+}
+@keyframes drift-b {
+  50% {
+    transform: translate(-14%, 8%) scale(0.92);
+  }
+}
+@keyframes drift-c {
+  50% {
+    transform: translate(10%, -14%) scale(1.08);
+  }
+}
+
+/* ---------- Entrances: add with style="--delay:0.1s" ---------- */
+.fade-up {
+  animation: fade-up 0.6s var(--delay, 0s) cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+.slide-in {
+  animation: slide-in 0.6s var(--delay, 0s) cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+.scale-in {
+  animation: scale-in 0.6s var(--delay, 0s) cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+.pop-in {
+  animation: pop-in 0.5s var(--delay, 0s) cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* Paused motion and the Map's thumbnails show every entrance finished and every loop still. */
+body.paused .device :is(*, *::before, *::after),
+.device.frozen :is(*, *::before, *::after) {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+}
+.device.frozen {
+  pointer-events: none;
+}
+
+/* ---------- Android type scale ---------- */
+.t-display-l {
+  font: 800 46px/44px var(--font);
+  letter-spacing: -1.84px;
+}
+.t-display-m {
+  font: 700 38px/38px var(--font);
+  letter-spacing: -1.14px;
+}
+.t-display-s {
+  font: 700 32px/36px var(--font);
+  letter-spacing: -0.96px;
+}
+.t-headline-l {
+  font: 700 28px/30px var(--font);
+  letter-spacing: -0.7px;
+}
+.t-headline-m {
+  font: 700 27px/30px var(--font);
+  letter-spacing: -0.54px;
+}
+.t-headline-s {
+  font: 700 22px/27px var(--font);
+  letter-spacing: -0.44px;
+}
+.t-title-l {
+  font: 700 22px/28px var(--font);
+  letter-spacing: -0.44px;
+}
+.t-title-m {
+  font: 700 17px/22px var(--font);
+}
+.t-title-s {
+  font: 600 15px/20px var(--font);
+}
+.t-body-l {
+  font: 400 16px/24px var(--font);
+}
+.t-body-m {
+  font: 400 14px/19px var(--font);
+}
+.t-body-s {
+  font: 400 12px/16px var(--font);
+}
+.t-label-l {
+  font: 600 14px/20px var(--font);
+}
+.t-label-m {
+  font: 700 12px/16px var(--font);
+  letter-spacing: 1.68px;
+}
+.t-label-s {
+  font: 700 11px/15px var(--font);
+  letter-spacing: 1.1px;
+}
+.clamp-1,
+.clamp-2,
+.clamp-3 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+/* Both systems cut a single line at any letter, not between words. */
+.clamp-1 {
+  word-break: break-all;
+  -webkit-line-clamp: 1;
+}
+.clamp-2 {
+  -webkit-line-clamp: 2;
+}
+.clamp-3 {
+  -webkit-line-clamp: 3;
+}
+
+/* ---------- Prototype notices ---------- */
+.missing,
+.unavailable {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 48px;
+  color: var(--ink3, var(--outline));
+  font-size: 15px;
+  text-align: center;
+}
+.missing {
+  color: #d6336c;
+}
+.unavailable strong {
+  color: var(--ink);
+  font-size: 20px;
+}

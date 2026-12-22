@@ -1,0 +1,2166 @@
+/* Progresso do curso and the flow chart. Every class here starts with "prg-". */
+
+/* ---------- What each situation looks like ---------- */
+.ios [data-situation="completed"] {
+  --tone: var(--ok);
+}
+.ios [data-situation="in_progress"] {
+  --tone: var(--teal-readable);
+}
+.ios [data-situation="available"] {
+  --tone: var(--violet);
+}
+.ios [data-situation="withdrawn"] {
+  --tone: var(--tangerine);
+}
+.ios [data-situation="failed"] {
+  --tone: var(--danger);
+}
+.ios [data-situation="blocked"] {
+  --tone: var(--ink3);
+}
+.ios [data-situation="not_taken"] {
+  --tone: var(--ink4);
+}
+.android [data-situation="completed"] {
+  --tone: var(--status-ok);
+}
+.android [data-situation="in_progress"] {
+  --tone: var(--p-sky);
+}
+.android [data-situation="available"] {
+  --tone: var(--p-violet);
+}
+.android [data-situation="withdrawn"] {
+  --tone: var(--p-orange);
+}
+.android [data-situation="failed"] {
+  --tone: var(--status-bad);
+}
+.android [data-situation="blocked"] {
+  --tone: var(--outline);
+}
+.android [data-situation="not_taken"] {
+  --tone: var(--outline-variant);
+}
+
+/* Glyph and edge tell the situations apart; the color only repeats it. */
+.prg-badge,
+.prg-cell {
+  --edge: color-mix(in srgb, var(--tone) 55%, transparent);
+  border: 1px solid var(--edge);
+}
+.prg-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--tone);
+}
+:is(.prg-badge, .prg-cell)[data-situation="completed"] {
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+:is(.prg-badge, .prg-cell):is([data-situation="in_progress"], [data-situation="failed"]) {
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+}
+:is(.prg-badge, .prg-cell)[data-situation="in_progress"] {
+  border: 2px solid var(--tone);
+}
+:is(.prg-badge, .prg-cell)[data-situation="blocked"] {
+  --edge: color-mix(in srgb, var(--tone) 75%, transparent);
+  border-style: dashed;
+}
+:is(.prg-badge, .prg-cell)[data-situation="withdrawn"] {
+  --edge: color-mix(in srgb, var(--tone) 75%, transparent);
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tone) 14%, transparent) 0 3px,
+    transparent 3px 5px
+  );
+}
+:is(.prg-badge, .prg-cell)[data-situation="not_taken"] {
+  --edge: var(--line);
+}
+.prg-badge[data-situation="completed"]:not(.manual) {
+  border-color: var(--tone);
+  background: var(--tone);
+  color: #fff;
+}
+.prg-badge.manual {
+  border: 1.5px dashed var(--tone);
+}
+.prg-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);
+  color: var(--tone);
+  white-space: nowrap;
+}
+.prg-chip[data-situation="not_taken"] {
+  border-color: var(--line);
+}
+
+/* ---------- Shared pieces ---------- */
+.prg-card {
+  overflow: hidden;
+  width: 100%;
+  background: var(--card);
+}
+.prg-meter {
+  position: relative;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--surface3, var(--surface-container-high));
+}
+.prg-meter i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 7px;
+  border-radius: 99px;
+  background: var(--tone, var(--ok, var(--status-ok)));
+  transition: width 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.prg-meter.hatched {
+  background-image: repeating-linear-gradient(135deg, var(--stripe) 0 4px, transparent 4px 6.4px);
+}
+.prg-version {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  background: var(--card);
+}
+.prg-version > i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.prg-version > i.current {
+  background: var(--ok, var(--status-ok));
+}
+.prg-version > span {
+  flex: 1;
+  min-width: 0;
+}
+.prg-version strong {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+.prg-version small {
+  margin-top: 2px;
+}
+.prg-version :is(small, em) {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.prg-version em {
+  font-weight: 600;
+}
+.prg-version > .icon {
+  color: var(--muted);
+}
+.prg-overall header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.prg-overall header small {
+  display: block;
+  text-transform: uppercase;
+}
+.prg-overall header p {
+  text-align: right;
+}
+.prg-overall header p b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+.prg-overall footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.prg-flow-card > header {
+  display: flex;
+  align-items: center;
+}
+.prg-flow-card > header > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.prg-flow-card > header > span {
+  flex: 1;
+}
+.prg-flow-card :is(strong, small) {
+  display: block;
+}
+.prg-mini {
+  display: flex;
+  gap: 4px;
+}
+.prg-mini > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  text-align: center;
+}
+.prg-mini p {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 3px;
+}
+.prg-mini i {
+  height: 7px;
+  border-radius: 2.5px;
+  background: var(--surface3, var(--surface-container-high));
+}
+.prg-mini i[data-situation="completed"] {
+  background: var(--tone);
+}
+.prg-mini i:is([data-situation="in_progress"], [data-situation="failed"]) {
+  background: color-mix(in srgb, var(--tone) 22%, transparent);
+}
+.prg-mini i[data-situation="in_progress"] {
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+.prg-mini i[data-situation="withdrawn"] {
+  border: 1px dashed color-mix(in srgb, var(--tone) 80%, transparent);
+}
+.prg-mini small {
+  color: var(--faint);
+}
+.prg-mini .now small {
+  color: var(--accent);
+}
+.prg-requirement + .prg-requirement {
+  border-top: 1px solid var(--line);
+}
+.prg-requirement header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.prg-requirement header strong {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.prg-requirement header b {
+  flex: none;
+  font-size: 13.5px;
+}
+.prg-requirement u {
+  text-decoration: none;
+}
+.prg-requirement footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+.prg-requirement footer > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.prg-requirement footer > b {
+  color: var(--muted-strong);
+  font-weight: 600;
+}
+.prg-requirement.unobserved {
+  --tone: var(--caution-tone);
+}
+.prg-requirement .warn {
+  color: var(--caution-tone);
+}
+.prg-requirement > p {
+  border: 1px solid color-mix(in srgb, var(--caution-tone) 24%, transparent);
+  font-size: 11.5px;
+}
+.prg-outlined {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.prg-remaining header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.prg-remaining div p {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+}
+.prg-remaining div i {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+.prg-remaining div i.warn {
+  background: var(--caution-tone);
+}
+.prg-remaining div span {
+  flex: 1;
+}
+.prg-remaining footer {
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 11.5px;
+}
+.prg-footer {
+  text-align: center;
+}
+.prg-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.prg-explainer header {
+  display: flex;
+}
+.prg-explainer header i {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.prg-explainer :is(strong, small) {
+  display: block;
+}
+
+.prg-picker h2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.6px;
+}
+.prg-picker h2 + p {
+  margin: 3px 0 12px;
+  font-size: 12.5px;
+}
+.prg-picker > div {
+  display: grid;
+  gap: 9px;
+}
+.prg-picker > footer {
+  margin: 11px 2px 0;
+  font-size: 11.5px;
+  line-height: 17px;
+}
+.prg-picker .prg-outlined {
+  margin-top: 12px;
+}
+.prg-option {
+  display: block;
+  width: 100%;
+  padding: 14px 15px 13px;
+  border-radius: 18px;
+  background: var(--card);
+}
+.prg-option.selected {
+  box-shadow: inset 0 0 0 1.5px var(--accent) !important;
+}
+.prg-option .name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.prg-option .name > i:not(.spokes, .spinner) {
+  flex: 1;
+}
+.prg-option .name strong {
+  font-size: 15.5px;
+  letter-spacing: -0.4px;
+}
+.prg-option .name em {
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--muted) 11%, transparent);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+.prg-option .name em.current {
+  background: color-mix(in srgb, var(--ok, var(--status-ok)) 11%, transparent);
+  color: var(--ok, var(--status-ok));
+}
+.prg-option > small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.prg-option .hours {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 13px 0 7px;
+  font-size: 12px;
+}
+.prg-option .hours b {
+  font-weight: 600;
+}
+.prg-option .hours strong {
+  font-size: 13px;
+}
+.prg-option:not(.selected) .prg-meter i {
+  opacity: 0.45;
+}
+.prg-option .fit {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Flow chart */
+.prg-rail {
+  position: relative;
+  padding: 0 16px;
+}
+.prg-rail button {
+  display: grid;
+  background: var(--card);
+  text-align: center;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.prg-rail strong {
+  font-size: 15px;
+}
+.prg-rail i {
+  overflow: hidden;
+  height: 3px;
+  border-radius: 2px;
+}
+.prg-rail u {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+.prg-rail small {
+  font-size: 9.5px;
+}
+.prg-title h2 {
+  font-weight: 700;
+}
+.prg-title p {
+  color: var(--faint);
+  font-size: 12.5px;
+}
+.from-next > .prg-page {
+  animation: prg-next 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.from-previous > .prg-page {
+  animation: prg-previous 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes prg-next {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes prg-previous {
+  from {
+    transform: translateX(-100%);
+  }
+}
+.prg-entry {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+}
+:is(.prg-entry, .prg-related, .prg-tile, .prg-cell) {
+  transition: opacity 0.25s;
+}
+.prg-entry + .prg-entry,
+.prg-related + .prg-related,
+.prg-related + .code,
+.code + .prg-related {
+  border-top: 1px solid var(--line);
+}
+:is(.prg-entry, .prg-related) > span:not(.prg-chip) {
+  flex: 1;
+  min-width: 0;
+}
+:is(.prg-entry, .prg-related) > .icon {
+  color: var(--faint);
+}
+:is(.prg-entry, .prg-related) strong {
+  display: block;
+  font-weight: 600;
+}
+.prg-related {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.prg-related small {
+  display: block;
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 600;
+}
+.prg-next {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.prg-next span {
+  flex: 1;
+}
+.prg-next :is(strong, small) {
+  display: block;
+}
+.prg-next small {
+  color: var(--faint);
+  font-size: 11.5px;
+}
+.prg-next .icon {
+  color: var(--faint);
+}
+.prg-map {
+  display: flex;
+  gap: 4px;
+}
+.prg-map > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.prg-map > div > button:first-child {
+  width: 28px;
+  color: var(--faint);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: center;
+}
+.prg-map .now {
+  color: var(--accent) !important;
+}
+.prg-legend {
+  display: flex;
+  flex-wrap: wrap;
+}
+.prg-hint {
+  color: var(--faint);
+  font-size: 11.5px;
+}
+:is(.prg-page, .prg-ficha) h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--faint);
+  font-size: 11.5px;
+  text-transform: uppercase;
+}
+.prg-trail h4 span {
+  text-transform: none;
+}
+.prg-grid .columns {
+  gap: 8px;
+}
+.prg-grid .columns > div {
+  display: flex;
+  flex-direction: column;
+  width: 156px;
+}
+.prg-grid .columns header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.prg-grid .columns header b {
+  font-size: 13px;
+  letter-spacing: -0.26px;
+}
+.prg-cell {
+  display: flex;
+  flex-direction: column;
+  width: 156px;
+  background-color: var(--card);
+}
+.prg-cell > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.prg-cell strong {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.12px;
+}
+.prg-cell b {
+  font-size: 10.5px;
+}
+.prg-cell small {
+  color: var(--faint);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.prg-cell em {
+  color: var(--tone);
+  font-size: 10px;
+}
+.prg-trail-bar {
+  display: flex;
+  align-items: center;
+}
+.prg-trail-bar span {
+  flex: 1;
+}
+
+/* Discipline sheet */
+.prg-ficha > header {
+  display: flex;
+}
+.prg-ficha > header > div {
+  flex: 1;
+}
+.prg-ficha > header small {
+  display: block;
+  color: var(--faint);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.prg-ficha h3 {
+  font-size: 20px;
+}
+.prg-ficha dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.prg-ficha dl > div {
+  min-width: 0;
+  background: var(--surface2, var(--surface-container));
+}
+.prg-ficha dt {
+  color: var(--faint);
+  font-size: 10.5px;
+}
+.prg-ficha dd {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- iOS ---------- */
+.ios :is(.prg-body, .prg-flow-head, .prg-page, .prg-ficha, .prg-picker, .prg-explainer) {
+  --faint: var(--ink4);
+  --muted: var(--ink4);
+  --muted-strong: var(--ink3);
+  --caution-tone: var(--tangerine);
+  --hairline: var(--card-line);
+  --stripe: color-mix(in srgb, var(--ink) 9%, transparent);
+  line-height: 1.2;
+}
+.prg-wash {
+  position: absolute;
+  inset: 0 -50px auto;
+  height: 270px;
+  opacity: 0.3;
+  mask-image: linear-gradient(#000, transparent 92%);
+}
+.ios .prg-body {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 14px;
+  padding: 0 16px;
+}
+.ios :is(.prg-card, .prg-version, .prg-option) {
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px rgb(20 16 32 / 5%);
+}
+.ios .prg-card {
+  border-radius: 20px;
+}
+.ios .prg-subtitle {
+  padding: 0 4px 2px;
+  color: var(--ink3);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.13px;
+}
+.ios .prg-section {
+  padding: 0 4px 10px;
+}
+.ios .prg-section h2 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.53px;
+}
+.ios .prg-section p {
+  margin-top: 3px;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ios .prg-overall {
+  padding: 17px 17px 16px;
+}
+.ios .prg-overall header {
+  margin-bottom: 14px;
+}
+.ios .prg-overall header small {
+  color: var(--ink4);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+.ios .prg-overall header > div b {
+  display: block;
+  margin-top: 7px;
+  font-size: 48px;
+  line-height: 57px;
+  letter-spacing: -2.1px;
+}
+.ios .prg-overall header .hours {
+  font-size: 44px;
+  line-height: 52px;
+  letter-spacing: -1.7px;
+}
+.ios .prg-overall header i {
+  margin-left: 6px;
+  color: var(--ink3);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ios .prg-overall header p {
+  flex: none;
+  color: var(--ink4);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.ios .prg-overall header p b {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+.ios .prg-overall footer {
+  align-items: baseline;
+  margin-top: 11px;
+  color: var(--ink3);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ios .prg-overall footer em {
+  flex: none;
+  color: var(--ink4);
+  font-size: 11.5px;
+}
+.ios .prg-flow-card {
+  padding: 15px 16px 14px;
+}
+.ios .prg-flow-card:disabled {
+  opacity: 0.55;
+}
+.ios .prg-flow-card > header {
+  gap: 12px;
+}
+.ios .prg-flow-card > header > i {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--surface2);
+  color: var(--ink2);
+}
+.ios .prg-flow-card strong {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.ios .prg-flow-card header :is(small, .icon:last-child) {
+  color: var(--ink4);
+}
+.ios .prg-flow-card header > i .icon:last-child {
+  color: inherit;
+}
+.ios .prg-flow-card header small {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.ios .prg-mini {
+  margin-top: 14px;
+}
+.ios .prg-mini small {
+  margin-top: 5px;
+  font-size: 8.5px;
+  font-weight: 600;
+}
+.ios .prg-requirement {
+  padding: 13px 15px 14px;
+}
+.ios .prg-requirement + .prg-requirement {
+  border-top-width: 0.5px;
+}
+.ios .prg-requirement header {
+  align-items: baseline;
+  margin-bottom: 9px;
+}
+.ios .prg-requirement header strong {
+  letter-spacing: -0.2px;
+}
+.ios .prg-requirement header b {
+  font-weight: 600;
+  letter-spacing: -0.1px;
+}
+.ios .prg-requirement u {
+  color: var(--ink4);
+}
+.ios .prg-requirement.unobserved header b {
+  color: var(--ink3);
+}
+.ios .prg-requirement footer {
+  margin-top: 8px;
+  font-weight: 500;
+}
+.ios .prg-requirement .done b {
+  color: var(--ok);
+}
+.ios .prg-requirement > p {
+  margin-top: 9px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tangerine) 8%, transparent);
+  color: var(--ink2);
+  font-weight: 500;
+  line-height: 16px;
+}
+.ios .prg-outlined {
+  gap: 5px;
+  padding: 11px 0;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  color: var(--ink3);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.ios .prg-body .prg-outlined {
+  margin-top: 8px;
+}
+.ios .prg-remaining header {
+  padding: 14px 15px 12px;
+  border-bottom-width: 0.5px;
+}
+.ios .prg-remaining header strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+.ios .prg-remaining header b {
+  font-size: 17px;
+  letter-spacing: -0.4px;
+}
+.ios .prg-remaining > div {
+  padding: 4px 0;
+}
+.ios .prg-remaining div p {
+  gap: 10px;
+  padding: 8px 15px;
+  color: var(--ink2);
+  font-weight: 500;
+}
+.ios .prg-remaining div i:not(.warn) {
+  opacity: 0.5;
+}
+.ios .prg-remaining div b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ios .prg-remaining footer {
+  padding: 10px 15px 13px;
+  border-top-width: 0.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.ios .prg-footer {
+  padding: 6px 12px 4px;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.ios .prg-center {
+  gap: 14px;
+  height: 560px;
+  padding: 0 32px;
+  color: var(--ink3);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+}
+.ios .prg-center > i:not(.spokes) {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--ink4);
+}
+.ios .prg-center strong {
+  color: var(--ink);
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+.ios .prg-center button {
+  height: 34px;
+  margin-top: 4px;
+  padding: 0 14px;
+  border-radius: 17px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-size: 15px;
+}
+.ios .prg-explainer {
+  display: grid;
+  gap: 14px;
+  padding: 26px 20px 28px;
+  color: var(--ink2);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.ios .prg-explainer header {
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.ios .prg-explainer header i {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tangerine) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tangerine) 30%, transparent);
+  color: var(--tangerine);
+}
+.ios .prg-explainer strong {
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: -0.6px;
+}
+.ios .prg-explainer small {
+  margin-top: 3px;
+  color: var(--ink3);
+  font-size: 12.5px;
+  line-height: 15px;
+}
+.ios .prg-picker {
+  padding: 26px 20px 28px;
+}
+.ios .prg-picker h2 + p {
+  color: var(--ink3);
+  font-weight: 500;
+}
+.ios .prg-picker > footer {
+  color: var(--ink4);
+  font-weight: 500;
+}
+.ios .prg-option .hours b {
+  color: var(--ink3);
+}
+.ios .prg-option > small {
+  font-weight: 500;
+}
+.ios .prg-option:not(.selected):disabled {
+  opacity: 0.75;
+}
+
+/* iOS flow chart */
+.ios .prg-flow-head {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  flex: none;
+  grid-template-columns: 100%;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 0.5px solid var(--line);
+}
+.ios .prg-lens {
+  padding: 0 16px;
+}
+.ios .prg-rail {
+  gap: 7px;
+}
+/* Opens with the chosen semester in the middle: the third one before it leads the row. */
+.ios .prg-rail button:has(+ button + button + [aria-selected="true"]) {
+  scroll-initial-target: nearest;
+}
+.ios .prg-rail button {
+  gap: 5px;
+  width: 52px;
+  padding: 7px 5px 6px;
+  border-radius: 13px;
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.ios .prg-rail strong {
+  letter-spacing: -0.45px;
+}
+.ios .prg-rail i {
+  background: var(--surface3);
+}
+.ios .prg-rail u {
+  background: var(--ok);
+}
+.ios .prg-rail small {
+  color: var(--ink4);
+  font-weight: 600;
+}
+.ios .prg-rail .now small {
+  color: var(--accent);
+}
+.ios .prg-rail [aria-selected="true"] {
+  background: var(--ink);
+  box-shadow: none;
+  color: var(--surface);
+}
+.ios .prg-rail [aria-selected="true"] i {
+  background: color-mix(in srgb, var(--surface) 35%, transparent);
+}
+.ios .prg-rail [aria-selected="true"] u {
+  background: var(--surface);
+}
+.ios .prg-rail [aria-selected="true"] small {
+  color: color-mix(in srgb, var(--surface) 72%, transparent);
+}
+.ios .prg-trail-bar {
+  gap: 8px;
+  margin: 0 16px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal-readable) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal-readable) 30%, transparent);
+  color: var(--teal-readable);
+  font-size: 12px;
+  font-weight: 600;
+}
+.ios .prg-trail-bar span {
+  color: var(--ink2);
+}
+.ios .prg-trail-bar b {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.ios .prg-page {
+  padding: 14px 16px 104px;
+}
+.ios .prg-title {
+  padding: 2px 3px 12px;
+}
+.ios .prg-title h2 {
+  font-size: 24px;
+  line-height: 29px;
+  letter-spacing: -0.84px;
+}
+.ios .prg-title small {
+  margin-left: 8px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ios .prg-title p {
+  margin-top: 5px;
+  font-weight: 500;
+}
+.ios .prg-entry {
+  align-items: flex-start;
+  padding: 12px 14px 13px;
+}
+.ios .prg-entry.lit {
+  background: color-mix(in srgb, var(--tone) 6%, transparent);
+}
+.ios .prg-entry.dimmed {
+  opacity: 0.34;
+}
+.ios :is(.prg-entry, .prg-related) + :is(.prg-entry, .prg-related) {
+  border-top-width: 0.5px;
+}
+.ios .prg-entry > .prg-badge {
+  margin-top: 1px;
+}
+.ios .prg-entry strong {
+  font-size: 14.5px;
+  letter-spacing: -0.17px;
+}
+.ios .prg-entry small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ios .prg-entry small > i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ink4);
+  opacity: 0.6;
+}
+.ios .prg-entry > .icon {
+  margin-top: 6px;
+}
+.ios .prg-chip {
+  gap: 5px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--tone) 11%, transparent);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.ios .prg-chip.small {
+  gap: 4px;
+  padding: 1px 7px 1px 6px;
+  font-size: 10.5px;
+}
+.ios .prg-chip[data-situation="not_taken"] {
+  background: var(--surface2);
+  color: var(--ink3);
+}
+.ios .prg-next {
+  gap: 9px;
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 14px;
+}
+.ios .prg-next strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.ios .prg-next small {
+  margin-top: 2px;
+  font-weight: 500;
+}
+.ios .prg-swipe {
+  margin-top: 13px;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+}
+.ios .prg-map {
+  padding: 13px 12px 11px;
+}
+.ios .prg-map > div {
+  flex: 1;
+}
+.ios .prg-map > div > button:first-child {
+  padding-bottom: 2px;
+}
+.ios .prg-map > div > i {
+  width: 28px;
+  height: 28px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  opacity: 0.5;
+}
+.ios .prg-tile.dimmed {
+  opacity: 0.22;
+}
+.ios .prg-tile.focus .prg-badge {
+  outline: 2px solid var(--tone);
+  outline-offset: 1px;
+}
+.ios :is(.prg-page, .prg-ficha) h4 {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.ios .prg-page > h4 {
+  padding: 14px 3px 9px;
+}
+.ios .prg-trail + h4 {
+  padding-top: 20px;
+}
+.ios .prg-legend {
+  gap: 6px;
+}
+.ios .prg-legend .prg-chip {
+  padding-block: 2px;
+}
+.ios .prg-hint {
+  padding: 14px 3px 2px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.ios .prg-trail {
+  margin-top: 18px;
+}
+.ios .prg-trail > header {
+  display: flex;
+  gap: 11px;
+  padding: 0 3px 2px;
+}
+.ios .prg-trail > header strong {
+  font-size: 17px;
+  letter-spacing: -0.5px;
+}
+.ios .prg-trail > header p {
+  margin-top: 4px;
+  color: var(--ink4);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.ios .prg-trail h4 {
+  justify-content: space-between;
+  padding: 14px 3px 8px;
+}
+.ios .prg-trail .none {
+  padding: 0 3px;
+  color: var(--ink4);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.ios .prg-related {
+  gap: 11px;
+  padding: 10px 13px;
+}
+.ios .prg-related strong {
+  font-size: 13.5px;
+  letter-spacing: -0.16px;
+}
+.ios .prg-related small {
+  margin-top: 3px;
+}
+.ios .prg-grid {
+  padding-inline: 0;
+}
+.ios .prg-grid :is(.prg-title, .prg-legend) {
+  padding-inline: 19px;
+}
+.ios .prg-grid .columns {
+  padding: 0 16px 6px;
+}
+.ios .prg-grid .columns > div {
+  gap: 7px;
+}
+.ios .prg-grid .columns header {
+  margin-bottom: 6px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: var(--surface2);
+  color: color-mix(in srgb, var(--ink2) 70%, transparent);
+}
+.ios .prg-grid .columns header b {
+  color: var(--ink2);
+}
+.ios .prg-grid .columns header.now {
+  background: var(--ink);
+  color: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+.ios .prg-grid .columns header.now b {
+  color: var(--surface);
+}
+.ios .prg-grid .prg-legend {
+  padding-top: 10px;
+}
+.ios .prg-cell {
+  gap: 7px;
+  padding: 9px 10px 10px;
+  border-radius: 14px;
+}
+.ios .prg-cell.dimmed {
+  opacity: 0.3;
+}
+.ios .prg-cell b {
+  color: var(--ink3);
+  letter-spacing: 0.3px;
+}
+.ios .prg-cell em {
+  font-weight: 600;
+}
+
+/* iOS discipline sheet */
+.ios .prg-sheet-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 16px 16px 4px;
+}
+.ios .prg-sheet-bar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.ios .prg-sheet-bar strong {
+  flex: 1;
+  padding-right: 44px;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+.ios .prg-pushed {
+  animation: prg-next 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.ios .prg-ficha {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 13px;
+  padding: 22px 18px 0;
+}
+.ios .prg-pushed .prg-ficha {
+  padding-top: 8px;
+}
+.ios .prg-ficha > header {
+  gap: 12px;
+}
+.ios .prg-ficha > header small {
+  letter-spacing: 0.6px;
+}
+.ios .prg-ficha h3 {
+  margin-top: 3px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+.ios .prg-ficha > header > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--ink3);
+}
+.ios .prg-ficha dl {
+  gap: 8px;
+  padding: 3px 0;
+}
+.ios .prg-ficha dl > div {
+  padding: 10px 12px;
+  border-radius: 13px;
+}
+.ios .prg-ficha dt {
+  font-weight: 600;
+}
+.ios .prg-ficha dd {
+  margin-top: 3px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+.ios .prg-ficha h4 {
+  margin-bottom: 8px;
+}
+.ios .prg-ficha .none {
+  padding: 0 2px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ios .prg-ficha .code {
+  padding: 12px 13px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ios .prg-ficha .btn {
+  font-size: 14px;
+}
+.ios .prg-ficha .mark p {
+  margin-top: 8px;
+  padding: 0 8px;
+  color: var(--ink4);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* ---------- Android ---------- */
+.android
+  :is(.prg-body, .prg-rail, .prg-page, .prg-ficha, .prg-picker, .prg-explainer, .prg-segments) {
+  --faint: var(--outline-variant);
+  --muted: var(--outline);
+  --muted-strong: var(--outline);
+  --caution-tone: var(--p-orange);
+  --hairline: var(--line);
+  --stripe: color-mix(in srgb, var(--outline-variant) 45%, transparent);
+}
+/* The large title scrolls under a bar whose own title then appears. */
+.android .prg-screen > .topbar::after,
+.android .prg-flow > .topbar::after {
+  display: none;
+}
+.android .prg-collapsed {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.android .pg[data-rt-titled] .prg-collapsed {
+  opacity: 1;
+}
+.android .prg-large {
+  padding: 30px 16px 28px;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: -0.8px;
+}
+.android .prg-body {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 14px;
+  padding: 0 16px;
+}
+.android .prg-card {
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .prg-subtitle {
+  padding-left: 4px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 16px;
+}
+.android :is(.prg-version, .prg-option) {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .prg-version strong {
+  line-height: 20px;
+}
+.android .prg-section {
+  padding: 0 4px 12px;
+}
+.android .prg-section h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: -0.38px;
+}
+.android .prg-section p {
+  margin-top: 3px;
+  color: var(--outline-variant);
+  font-size: 12.5px;
+  line-height: 16px;
+}
+.android .prg-overall {
+  padding: 20px 20px 18px;
+  border-radius: 28px;
+}
+.android .prg-overall header small {
+  color: var(--outline-variant);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  line-height: 16px;
+}
+.android .prg-overall header > div b {
+  display: block;
+  margin-top: 10px;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 44px;
+  letter-spacing: -1.8px;
+}
+.android .prg-overall header i {
+  margin-left: 5px;
+  color: var(--outline);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.android .prg-overall header p {
+  flex: none;
+  color: var(--outline-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .prg-overall header p b {
+  color: var(--on-background);
+  line-height: 20px;
+}
+.android .prg-overall .prg-meter {
+  margin: 16px 0 14px;
+}
+.android .prg-overall .prg-meter:not(.hatched) {
+  background: color-mix(in srgb, var(--status-ok) 18%, transparent);
+}
+.android .prg-overall footer {
+  align-items: center;
+  color: var(--outline-variant);
+  font-size: 12px;
+  font-weight: 600;
+}
+.android .prg-overall footer span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 8px;
+  border-radius: 99px;
+  background: var(--surface-container);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--on-surface-variant);
+  font-weight: 700;
+  line-height: 16px;
+}
+.android .prg-overall footer .icon {
+  color: var(--primary);
+}
+.android .prg-flow-card {
+  padding: 16px 18px 17px;
+}
+.android .prg-flow-card > header {
+  gap: 14px;
+}
+.android .prg-flow-card > header > i {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+}
+.android .prg-flow-card strong {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.24px;
+}
+.android .prg-flow-card header small {
+  margin-top: 3px;
+  color: var(--outline-variant);
+  font-size: 12.5px;
+  line-height: 16px;
+}
+.android .prg-flow-card header > .icon {
+  color: var(--outline-variant);
+}
+.android .prg-mini {
+  margin-top: 16px;
+}
+.android .prg-mini i {
+  border-radius: 3px;
+}
+.android .prg-mini i[data-situation="withdrawn"] {
+  border-style: solid;
+}
+.android .prg-mini small {
+  margin-top: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 15px;
+}
+.android .prg-requirement {
+  padding: 15px 18px 16px;
+}
+.android .prg-requirement header {
+  margin-bottom: 10px;
+  line-height: 18px;
+}
+.android .prg-requirement header strong {
+  letter-spacing: -0.14px;
+}
+.android .prg-requirement.unobserved header b {
+  color: var(--outline);
+}
+.android .prg-requirement footer {
+  margin-top: 9px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.android .prg-requirement .done {
+  color: var(--status-ok);
+}
+.android .prg-requirement .done b {
+  font-weight: 600;
+}
+.android .prg-requirement > p {
+  margin-top: 11px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--p-orange) 10%, transparent);
+  color: var(--on-surface-variant);
+  line-height: 17px;
+}
+.android .prg-outlined {
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 24px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--outline-variant);
+  color: var(--on-surface-variant);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.android .prg-outlined .icon {
+  color: var(--outline);
+}
+.android .prg-body .prg-outlined {
+  margin-top: 10px;
+}
+.android .prg-picker .prg-outlined,
+.android .prg-picker .prg-outlined .icon {
+  gap: 7px;
+  color: var(--primary);
+}
+.android .prg-remaining header {
+  padding: 16px 18px 13px;
+}
+.android .prg-remaining header strong {
+  font-size: 15px;
+  letter-spacing: -0.22px;
+}
+.android .prg-remaining header b {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.36px;
+}
+.android .prg-remaining > div {
+  padding: 6px 0;
+}
+.android .prg-remaining div p {
+  gap: 11px;
+  padding: 9px 18px;
+  color: var(--on-surface-variant);
+  line-height: 20px;
+}
+.android .prg-remaining div i {
+  width: 6px;
+  height: 6px;
+}
+.android .prg-remaining div b {
+  color: var(--on-background);
+}
+.android .prg-remaining footer {
+  padding: 12px 18px 15px;
+  line-height: 17px;
+}
+.android .prg-footer {
+  padding: 6px 12px 0;
+  color: var(--outline-variant);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+.android .prg-center {
+  height: 460px;
+  padding: 0 32px;
+  color: var(--outline);
+  font-size: 13.5px;
+  line-height: 19px;
+}
+.android .prg-center > .spinner + p {
+  margin-top: 18px;
+  font-size: 14px;
+}
+.android .prg-center > .icon {
+  margin-bottom: 16px;
+  color: var(--outline-variant);
+}
+.android .prg-center strong {
+  margin-bottom: 8px;
+  color: var(--on-background);
+  font-size: 17px;
+  line-height: 22px;
+}
+.android .prg-center button {
+  height: 40px;
+  margin-top: 20px;
+  padding: 0 24px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--outline-variant);
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .prg-notice {
+  --tone: var(--outline);
+  display: flex;
+  gap: 12px;
+  padding: 14px 15px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 28%, transparent);
+}
+.android .prg-notice[data-tone="orange"] {
+  --tone: var(--p-orange);
+}
+.android .prg-notice[data-tone="sky"] {
+  --tone: var(--p-sky);
+}
+.android .prg-notice[data-tone="violet"] {
+  --tone: var(--p-violet);
+}
+.android .prg-notice[data-tone="bad"] {
+  --tone: var(--status-bad);
+}
+.android .prg-notice > .icon {
+  color: var(--tone);
+}
+.android .prg-notice strong {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+}
+.android .prg-notice p {
+  margin-top: 3px;
+  color: var(--on-surface-variant);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+.android .prg-explainer {
+  padding: 0 22px 28px;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 21px;
+}
+.android .prg-explainer header {
+  gap: 14px;
+}
+.android .prg-explainer header i {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--p-orange) 14%, transparent);
+  color: var(--p-orange);
+}
+.android .prg-explainer strong {
+  color: var(--on-background);
+  font-size: 21px;
+  line-height: 24px;
+  letter-spacing: -0.42px;
+}
+.android .prg-explainer small {
+  margin-top: 4px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 19px;
+}
+.android .prg-explainer p {
+  margin-top: 12px;
+}
+.android .prg-explainer header + p {
+  margin-top: 18px;
+}
+.android .prg-explainer p b {
+  color: var(--on-background);
+  font-weight: 800;
+}
+.android .prg-picker {
+  padding: 0 20px 28px;
+}
+.android .prg-picker h2 + p {
+  color: var(--on-surface-variant);
+}
+.android .prg-picker > footer {
+  color: var(--outline);
+}
+.android .prg-option .hours b {
+  color: var(--on-surface-variant);
+}
+.android .prg-option .prg-meter:not(.hatched) {
+  background: color-mix(in srgb, var(--status-ok) 18%, transparent);
+}
+.android .prg-option .name .icon {
+  flex: none;
+}
+
+/* Android flow chart */
+.android .prg-flow > .topbar .topbar-title {
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+.android .prg-code {
+  padding-right: 14px;
+  color: var(--outline-variant);
+  font-size: 11.5px;
+}
+.android .prg-segments {
+  display: flex;
+  flex: none;
+  margin: 4px 16px;
+}
+.android .prg-segments button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  margin-left: -1px;
+  border: 1px solid var(--outline);
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .prg-segments button:first-child {
+  margin: 0;
+  border-radius: 20px 0 0 20px;
+}
+.android .prg-segments button:last-child {
+  border-radius: 0 20px 20px 0;
+}
+.android .prg-segments [aria-selected="true"] {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+.android .prg-trail-bar {
+  gap: 10px;
+  flex: none;
+  margin: 8px 16px 0;
+  padding: 4px 6px 4px 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--p-sky) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-sky) 30%, transparent);
+  color: var(--p-sky);
+}
+.android .prg-trail-bar span {
+  color: var(--on-surface-variant);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.android .prg-trail-bar button {
+  height: 40px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.android .prg-rail {
+  flex: none;
+  gap: 8px;
+  margin-top: 8px;
+}
+.android .prg-rail button {
+  gap: 6px;
+  width: 56px;
+  padding: 8px 5px;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .prg-rail strong {
+  line-height: 20px;
+  letter-spacing: -0.3px;
+}
+.android .prg-rail i {
+  background: var(--surface-container-high);
+}
+.android .prg-rail u {
+  background: var(--status-ok);
+}
+.android .prg-rail small {
+  color: var(--outline-variant);
+  font-weight: 700;
+  line-height: 15px;
+}
+.android .prg-rail .now small {
+  color: var(--primary);
+}
+.android .prg-rail [aria-selected="true"] {
+  background: var(--primary-container);
+  box-shadow: none;
+  color: var(--on-primary-container);
+}
+.android .prg-rail [aria-selected="true"] i {
+  background: color-mix(in srgb, var(--on-primary-container) 30%, transparent);
+}
+.android .prg-rail [aria-selected="true"] u {
+  background: var(--on-primary-container);
+}
+.android .prg-rail [aria-selected="true"] small {
+  color: color-mix(in srgb, var(--on-primary-container) 75%, transparent);
+}
+.android .prg-page {
+  padding: 16px 16px 24px;
+}
+.android .prg-title {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 0 0 12px 4px;
+}
+.android .prg-title > div {
+  flex: 1;
+}
+.android .prg-title h2 {
+  font-size: 22px;
+  line-height: 27px;
+  letter-spacing: -0.55px;
+}
+.android .prg-title p {
+  margin-top: 6px;
+  line-height: 16px;
+}
+.android .prg-title .arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--outline-variant);
+  color: var(--on-surface-variant);
+}
+.android .prg-title .arrow:disabled {
+  opacity: 0.38;
+}
+.android :is(.prg-entry, .prg-related) {
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+.android .prg-entry:active,
+.android .prg-related:active {
+  background: color-mix(in srgb, var(--on-background) 9%, transparent);
+}
+.android :is(.prg-entry, .prg-tile, .prg-cell, .prg-map button).dimmed {
+  opacity: 0.22;
+}
+.android :is(.prg-entry, .prg-related) strong {
+  font-size: 13.5px;
+  line-height: 17px;
+  letter-spacing: -0.16px;
+}
+.android .prg-related.direct strong {
+  font-weight: 700;
+}
+.android :is(.prg-entry, .prg-related) small {
+  display: block;
+  margin-top: 4px;
+  color: var(--outline-variant);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+}
+.android .prg-chip {
+  gap: 5px;
+  padding: 3px 8px 3px 6px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 16px;
+}
+.android .prg-chip[data-situation="not_taken"] {
+  background: var(--surface-container);
+  color: var(--outline);
+}
+.android .prg-next {
+  gap: 10px;
+  margin-top: 12px;
+  padding: 13px 16px;
+  border-radius: 20px;
+}
+.android .prg-next strong {
+  font-size: 13.5px;
+  line-height: 20px;
+}
+.android .prg-next small {
+  margin-top: 3px;
+  line-height: 16px;
+}
+.android .prg-map {
+  padding: 14px 12px;
+}
+.android .prg-map > div > button:first-child {
+  padding-bottom: 3px;
+  line-height: 15px;
+}
+.android .prg-tile {
+  padding: 2px;
+  border-radius: 11px;
+}
+.android .prg-tile.lit {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tone) 50%, transparent);
+}
+.android .prg-tile.focus {
+  box-shadow: inset 0 0 0 2px var(--tone);
+}
+.android :is(.prg-page, .prg-ficha) h4 {
+  gap: 7px;
+  font-weight: 700;
+  letter-spacing: 0.69px;
+  line-height: 16px;
+}
+.android .prg-page > h4 {
+  padding: 18px 0 10px 4px;
+}
+.android .prg-trail {
+  padding-top: 2px;
+}
+.android .prg-trail h4 {
+  padding: 14px 0 8px 4px;
+}
+.android .prg-trail h4 span {
+  letter-spacing: 0;
+}
+.android :is(.prg-trail, .prg-ficha) .prg-card {
+  border-radius: 20px;
+}
+.android .prg-trail .none {
+  padding: 13px 15px;
+  color: var(--outline);
+  font-size: 12.5px;
+  line-height: 19px;
+}
+.android .prg-legend {
+  gap: 7px;
+}
+.android .prg-hint {
+  padding: 16px 4px 0;
+  line-height: 17px;
+}
+.android .prg-grid {
+  padding-inline: 0;
+}
+.android .prg-grid .prg-title {
+  display: block;
+  padding: 0 20px 12px;
+}
+.android .prg-grid .columns {
+  padding: 0 16px;
+}
+.android .prg-grid .columns > div {
+  gap: 8px;
+}
+.android .prg-grid .columns header {
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--surface-container);
+  color: color-mix(in srgb, var(--on-surface-variant) 72%, transparent);
+}
+.android .prg-grid .columns header b {
+  color: var(--on-surface-variant);
+  line-height: 20px;
+}
+.android .prg-grid .columns header.now {
+  background: var(--primary-container);
+  color: color-mix(in srgb, var(--on-primary-container) 72%, transparent);
+}
+.android .prg-grid .columns header.now b {
+  color: var(--on-primary-container);
+}
+.android .prg-grid .prg-legend {
+  padding: 12px 20px;
+}
+.android .prg-cell {
+  gap: 8px;
+  min-height: 96px;
+  padding: 10px 11px 11px;
+  border-radius: 18px;
+}
+.android .prg-cell > span:last-child {
+  margin-top: auto;
+}
+.android .prg-cell b {
+  color: var(--outline);
+  letter-spacing: 0.32px;
+}
+.android .prg-cell strong {
+  line-height: 15px;
+}
+.android .prg-cell em {
+  font-weight: 700;
+}
+
+/* Android discipline sheet */
+.android .prg-ficha {
+  padding: 0 22px 28px;
+}
+.android .prg-ficha > header {
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.android .prg-ficha > header small {
+  letter-spacing: 0.7px;
+  line-height: 16px;
+}
+.android .prg-ficha h3 {
+  margin-top: 4px;
+  line-height: 23px;
+  letter-spacing: -0.5px;
+}
+.android .prg-ficha .prg-notice {
+  margin-top: 14px;
+}
+.android .prg-ficha dl {
+  gap: 10px;
+  margin: 16px 0 20px;
+}
+.android .prg-ficha dl > div {
+  padding: 12px 14px;
+  border-radius: 16px;
+}
+.android .prg-ficha dt {
+  font-weight: 700;
+  letter-spacing: 0.42px;
+  line-height: 15px;
+  text-transform: uppercase;
+}
+.android .prg-ficha dd {
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.21px;
+}
+.android .prg-ficha h4 {
+  margin-bottom: 10px;
+}
+.android .prg-ficha .prg-card {
+  margin-bottom: 18px;
+}
+.android .prg-ficha .none {
+  margin: 0 0 18px 2px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 19px;
+}
+.android .prg-ficha > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 52px;
+  border-radius: 26px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.android .prg-ficha > .trail {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.android .prg-ficha > .mark {
+  margin-top: 10px;
+  box-shadow: inset 0 0 0 1px var(--outline-variant);
+  color: var(--primary);
+}
+.android .prg-ficha > .hint {
+  margin: 10px 8px 0;
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}

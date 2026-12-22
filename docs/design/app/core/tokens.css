@@ -1,0 +1,242 @@
+/* Design tokens, copied from UNESColor.swift (iOS) and MelonColors.kt / Color.kt (Android).
+   Feature styles read these variables and never a raw hex of their own. */
+
+@font-face {
+  font-family: Manrope;
+  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+}
+
+/* Brand and accents that never flip with the theme, shared by both platforms. */
+.device {
+  --plum: #2d1b4e;
+  --magenta: #b23a7a;
+  --coral: #e85d4e;
+  --amber: #f4a23c;
+  --peach: #fbd9a8;
+  --teal: #3b9eae;
+  --rose: #d06aa0;
+  --tangerine: #e8894e;
+  --violet: #7a6ce0;
+  --live-green: #34c759;
+  --success: #2f9e5e;
+  --alert-red: #ff3b30;
+  --night: #12100e;
+  --night-veil: #0a0810;
+  --paper: #fbf7f2;
+  --white: #ffffff;
+  --d0: #e85d4e;
+  --d1: #3b9eae;
+  --d2: #b23a7a;
+  --d3: #7a6ce0;
+  --d4: #f4a23c;
+}
+
+/* ---------- iOS · UNESColor ---------- */
+.device.ios {
+  --font:
+    -apple-system, "SF Pro Text", "SF Pro Display", BlinkMacSystemFont, Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-rounded: ui-rounded, "SF Pro Rounded", var(--font);
+  --ink: #1a1420;
+  --ink2: #3a2f42;
+  --ink3: #6b5e70;
+  --ink4: #9c8fa0;
+  --surface: #ffffff;
+  --surface2: #f7f5f8;
+  --surface3: #f0edf2;
+  --page: #ffffff;
+  --line: rgb(26 20 32 / 8%);
+  --card: #ffffff;
+  --card-line: rgb(26 20 32 / 9%);
+  --accent: #e85d4e;
+  --accent-press: #c94538;
+  --caution: #d9852e;
+  --danger: #e85d4e;
+  --warn: #d9852e;
+  --ok: #2f9e5e;
+  --slate: #6b5e70;
+  --deep-violet: #6b4b9c;
+  --teal-readable: #3b9eae;
+  --transit-003: #2d1b4e;
+  --transit-087: #b23a7a;
+  --transit-088: #e85d4e;
+  --transit-waiting: #b23a7a;
+  /* disciplineReadableColor(index) */
+  --dr0: #e85d4e;
+  --dr1: #3b9eae;
+  --dr2: #b23a7a;
+  --dr3: #7a6ce0;
+  --dr4: #f4a23c;
+  --shadow: rgb(20 16 32 / 5%);
+  --glass: rgb(255 255 255 / 62%);
+  --glass-line: rgb(255 255 255 / 75%);
+  --separator: rgb(60 60 67 / 18%);
+  --system-fill: rgb(120 120 128 / 12%);
+  --system-blue: #007aff;
+}
+.device.ios[data-theme="dark"] {
+  --ink: #f5efe6;
+  --ink2: #d6cec2;
+  --ink3: #9f9386;
+  --ink4: #6b6156;
+  --surface: #15101a;
+  --surface2: #1e1824;
+  --surface3: #2a2232;
+  --page: #0c0810;
+  --line: rgb(245 239 230 / 9%);
+  --card: #1c1624;
+  --card-line: rgb(245 239 230 / 6%);
+  --accent: #f4a23c;
+  --accent-press: #e88a1d;
+  --caution: #d9852e;
+  --ok: #6ad396;
+  --slate: #b46ecf;
+  --deep-violet: #946ecf;
+  --teal-readable: #6ec1cf;
+  --transit-003: #7a5bc0;
+  --transit-087: #d8609e;
+  --transit-088: #f07c6e;
+  --transit-waiting: #d8609e;
+  --dr1: #6ec1cf;
+  --dr2: #cf6da1;
+  --shadow: rgb(20 16 32 / 5%);
+  --glass: rgb(52 44 60 / 58%);
+  --glass-line: rgb(255 255 255 / 14%);
+  --separator: rgb(84 84 88 / 60%);
+  --system-fill: rgb(120 120 128 / 24%);
+  --system-blue: #0a84ff;
+}
+
+/* ---------- Android · MaterialTheme.colorScheme + MaterialTheme.melon ---------- */
+.device.android {
+  --font: Manrope, system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, Menlo, monospace;
+  /* colorScheme, by slot name */
+  --primary: #e85d4e;
+  --on-primary: #ffffff;
+  --primary-container: #fbd9a8;
+  --on-primary-container: #1a1420;
+  --secondary: #2d1b4e;
+  --secondary-container: #b23a7a;
+  --on-secondary-container: #ffffff;
+  --background: #ffffff;
+  --on-background: #1a1420;
+  --surface: #ffffff;
+  --on-surface: #1a1420;
+  --surface-variant: #ffffff;
+  --on-surface-variant: #3a2f42;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #ffffff;
+  --surface-container: #f7f5f8;
+  --surface-container-high: #f0edf2;
+  --surface-container-highest: #f0edf2;
+  --outline: #6b5e70;
+  --outline-variant: #9c8fa0;
+  --error: #ba1a1a;
+  /* melon.surface */
+  --card: #ffffff;
+  --card-line: rgb(0 0 0 / 5%);
+  --line: rgb(26 20 32 / 9%);
+  --pressed-accent: #c94538;
+  --preview-plate: #2a2233;
+  --preview-card: rgb(255 255 255 / 14%);
+  --skeleton-plate: rgb(156 143 160 / 18%);
+  --skeleton-sheen: rgb(255 255 255 / 70%);
+  /* melon.status */
+  --status-ok: #2f9e5e;
+  --status-warn: #c77f16;
+  --status-bad: #d64a3c;
+  /* melon.fixed */
+  --surface-light: #ffffff;
+  --on-surface-light: #1a1420;
+  --destructive: #c94538;
+  --fixed-ok: #4aa679;
+  --ok-on-dark: #7fd4a2;
+  --hero-night: #201133;
+  --hero-veil: #180c28;
+  --on-hero: #ffffff;
+  --live: #6be29a;
+  --live-text: #a8f0c4;
+  --always-dark: #1a0f28;
+  /* melon.palette */
+  --p-coral: #e85d4e;
+  --p-amber: #f4a23c;
+  --p-magenta: #b23a7a;
+  --p-teal: #3b9eae;
+  --p-plum: #2d1b4e;
+  --p-rose: #c64a6d;
+  --p-sky: #3c7dc9;
+  --p-emerald: #2e8b5c;
+  --p-indigo: #4a5fb8;
+  --p-mustard: #a0741f;
+  --p-violet: #7c4dd6;
+  --p-green: #2f9e5e;
+  --p-jade: #1f9e93;
+  --p-orange: #e8894e;
+  /* melon.transit */
+  --transit-003: #2d1b4e;
+  --transit-087: #b23a7a;
+  --transit-088: #e85d4e;
+  --transit-waiting: #b23a7a;
+  /* melon.verdict (fixed) */
+  --verdict-passed: #4fd69c;
+  --verdict-track: #5ad1e0;
+  --verdict-warn: #f4b54c;
+  --verdict-ember: #f0805e;
+  --verdict-lost: #c97bd6;
+  /* melon.vault (fixed) */
+  --vault-night: #14231e;
+  --vault-veil: #081410;
+}
+.device.android[data-theme="dark"] {
+  --primary: #f4a23c;
+  --on-primary: #15101a;
+  --primary-container: #2d1b4e;
+  --on-primary-container: #f5efe6;
+  --secondary: #b23a7a;
+  --secondary-container: #2d1b4e;
+  --on-secondary-container: #f5efe6;
+  --background: #0c0810;
+  --on-background: #f5efe6;
+  --surface: #15101a;
+  --on-surface: #f5efe6;
+  --surface-variant: #1e1824;
+  --on-surface-variant: #d6cec2;
+  --surface-container-lowest: #0c0810;
+  --surface-container-low: #15101a;
+  --surface-container: #1e1824;
+  --surface-container-high: #2a2232;
+  --surface-container-highest: #1c1624;
+  --outline: #9f9386;
+  --outline-variant: #6b6156;
+  --error: #ffb4ab;
+  --card: #1c1624;
+  --card-line: rgb(245 239 230 / 6%);
+  --line: rgb(245 239 230 / 10%);
+  --pressed-accent: #e88a1d;
+  --preview-plate: #181020;
+  --preview-card: rgb(60 52 72 / 85%);
+  --skeleton-plate: #2a2232;
+  --skeleton-sheen: rgb(255 255 255 / 15%);
+  --status-ok: #4ab878;
+  --status-warn: #f4a23c;
+  --status-bad: #f26d5b;
+  --p-coral: #f27e6e;
+  --p-magenta: #d46299;
+  --p-teal: #5bb8c6;
+  --p-plum: #b39ddb;
+  --p-rose: #e88aa5;
+  --p-sky: #79aee8;
+  --p-emerald: #5fc48e;
+  --p-indigo: #8a9ee8;
+  --p-mustard: #d4a84c;
+  --p-violet: #b08cf0;
+  --p-green: #4ab878;
+  --p-jade: #3fc3b5;
+  --p-orange: #f2a26b;
+  --transit-003: #7a5bc0;
+  --transit-087: #d8609e;
+  --transit-088: #f07c6e;
+  --transit-waiting: #d8609e;
+}

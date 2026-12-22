@@ -1,0 +1,526 @@
+/* The page around the phones. */
+:root {
+  --s-bg: #f4f2f5;
+  --s-panel: #fbfafc;
+  --s-ink: #1f1826;
+  --s-muted: #756b7d;
+  --s-line: rgb(31 24 38 / 10%);
+  --s-hover: rgb(31 24 38 / 6%);
+  --s-accent: #b23a7a;
+  --s-accent-soft: rgb(178 58 122 / 11%);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --s-bg: #131016;
+  --s-panel: #1a161e;
+  --s-ink: #ede8f0;
+  --s-muted: #968b9f;
+  --s-line: rgb(255 255 255 / 9%);
+  --s-hover: rgb(255 255 255 / 6%);
+  --s-accent: #ec8fbd;
+  --s-accent-soft: rgb(236 143 189 / 14%);
+  color-scheme: dark;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  overflow: hidden;
+  background: var(--s-bg);
+  color: var(--s-ink);
+  font:
+    13px/1.4 Manrope,
+    system-ui,
+    sans-serif;
+}
+#app {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  height: 100%;
+}
+#app [hidden] {
+  display: none;
+}
+#app .page[hidden] {
+  display: block;
+}
+:is(.navigator, .toolbar, .stepper, .map, .phone figcaption) button {
+  cursor: pointer;
+}
+:where(.navigator, .toolbar, .stepper, .phone figcaption) button,
+.map > header button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+/* ---------- Navigator ---------- */
+.navigator {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--s-line);
+  background: var(--s-panel);
+}
+.navigator header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 12px;
+}
+.navigator header img {
+  border-radius: 9px;
+}
+.navigator header strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 18px;
+}
+.navigator header small {
+  color: var(--s-muted);
+}
+.nav-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px 8px;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: var(--s-hover);
+  color: var(--s-muted);
+}
+.nav-search input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--s-ink);
+  font: inherit;
+}
+.nav-search:focus-within {
+  box-shadow: 0 0 0 2px var(--s-accent);
+}
+kbd {
+  padding: 0 5px;
+  border: 1px solid var(--s-line);
+  border-radius: 4px;
+  font:
+    11px/16px Manrope,
+    system-ui,
+    sans-serif;
+}
+.navigator nav {
+  flex: 1;
+  overflow: auto;
+  padding: 0 8px 24px;
+  scrollbar-width: thin;
+}
+.navigator h3 {
+  margin: 14px 8px 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.navigator h3 button {
+  padding: 0;
+  color: var(--s-muted);
+}
+.navigator h3 button:is(:hover, [aria-current="true"]) {
+  color: var(--s-accent);
+}
+.navigator .entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.navigator .entry svg {
+  color: var(--s-muted);
+}
+.navigator .entry span {
+  flex: 1;
+}
+.navigator .entry small {
+  color: var(--s-muted);
+  font-variant-numeric: tabular-nums;
+}
+.navigator button.entry:hover,
+.navigator .states button:hover {
+  background: var(--s-hover);
+}
+.navigator [data-active="true"] .entry,
+.navigator [data-active="true"] .entry svg {
+  color: var(--s-accent);
+}
+.navigator .states {
+  margin: 1px 0 8px 15px;
+  padding-left: 9px;
+  border-left: 1px solid var(--s-line);
+}
+.navigator .states button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 9px;
+  border-radius: 7px;
+  color: var(--s-ink);
+  line-height: 17px;
+}
+.navigator .states em {
+  color: var(--s-muted);
+  font-size: 11px;
+  font-style: normal;
+}
+.navigator .states [aria-current="true"] {
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+  font-weight: 700;
+}
+.navigator .states h4 {
+  margin: 9px 9px 2px;
+  color: var(--s-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.navigator .none {
+  padding: 12px;
+  color: var(--s-muted);
+}
+
+/* ---------- Toolbar ---------- */
+main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.toolbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+}
+.toolbar .gap {
+  flex: 1;
+}
+.choice {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--s-hover);
+}
+.choice button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--s-muted);
+  font-weight: 600;
+}
+.choice [aria-pressed="true"] {
+  background: var(--s-panel);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 14%);
+  color: var(--s-ink);
+}
+.tool {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.tool.icon-only {
+  width: 34px;
+  padding: 0;
+}
+.tool:hover {
+  background: var(--s-hover) !important;
+}
+.tool[aria-pressed="true"] {
+  background: var(--s-accent-soft);
+  color: var(--s-accent);
+}
+#app > main :is(.tool, .choice button, .entry):focus-visible,
+.navigator button:focus-visible,
+.map .card:focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 1px;
+}
+.simulate {
+  position: absolute;
+  top: 54px;
+  right: 96px;
+  width: 300px;
+  max-height: calc(100vh - 90px);
+  overflow: auto;
+  padding: 8px 16px 14px;
+  border: 1px solid var(--s-line);
+  border-radius: 14px;
+  background: var(--s-panel);
+  box-shadow: 0 18px 50px -12px rgb(20 10 40 / 35%);
+}
+.simulate .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  font-weight: 600;
+}
+.simulate .stacked {
+  flex-direction: column;
+  align-items: stretch;
+}
+.simulate small {
+  display: block;
+  color: var(--s-muted);
+  font-weight: 400;
+}
+.simulate h4 {
+  margin: 10px 0 2px;
+  font-size: 12px;
+  color: var(--s-muted);
+}
+.simulate h4 ~ .row {
+  padding: 4px 0;
+  font-weight: 400;
+}
+.simulate code {
+  font:
+    12px ui-monospace,
+    Menlo,
+    monospace;
+}
+.simulate input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--s-accent);
+}
+.simulate select {
+  height: 32px;
+  border: 1px solid var(--s-line);
+  border-radius: 8px;
+  background: var(--s-bg);
+  color: inherit;
+  font: inherit;
+}
+
+/* ---------- Stage ---------- */
+.stage {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.phones {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 56px;
+  padding: 4px 24px 0;
+}
+.phone {
+  flex: none;
+  margin: 0;
+}
+.phone-fit {
+  width: calc(432px * var(--fit));
+  height: calc(912px * var(--fit));
+}
+.phone[data-platform="ios"] .phone-fit {
+  width: calc(424px * var(--fit));
+}
+.phone-fit > .device {
+  transform: scale(var(--fit));
+  transform-origin: 0 0;
+}
+.phone[data-platform="ios"] .device {
+  margin-top: calc(8px * var(--fit));
+}
+.phone figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  color: var(--s-muted);
+}
+.phone figcaption strong {
+  color: var(--s-ink);
+}
+.phone figcaption button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: var(--s-hover);
+  color: var(--s-ink);
+  font-weight: 600;
+}
+.stepper {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--s-line);
+}
+.stepper > div {
+  min-width: 260px;
+  max-width: 560px;
+  text-align: center;
+}
+.stepper small {
+  display: block;
+  color: var(--s-muted);
+}
+.stepper strong {
+  font-size: 14px;
+}
+.stepper p {
+  margin: 1px 0 0;
+  color: var(--s-muted);
+}
+
+/* ---------- Map ---------- */
+.map {
+  flex: 1;
+  overflow: auto;
+  padding: 4px 24px 60px;
+}
+.map > header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.map > header h2 {
+  margin: 4px 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+.map > header p {
+  margin: 0;
+  color: var(--s-muted);
+}
+.map > header .tool {
+  color: var(--s-accent);
+}
+.map > section > h3 {
+  margin: 28px 0 0;
+  font-size: 16px;
+}
+.map .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card), 1fr));
+  gap: 26px 22px;
+  margin-top: 14px;
+}
+.map {
+  --card: 300px;
+  --thumb: 0.33;
+}
+.map:not([data-platforms="both"]) {
+  --card: 176px;
+  --thumb: 0.4;
+}
+.map .cards > h4 {
+  grid-column: 1 / -1;
+  margin: 6px 0 -10px;
+  color: var(--s-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.map .card {
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.map .pair {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 9px;
+  transition: translate 0.2s;
+}
+.map .card:hover .pair {
+  translate: 0 -3px;
+}
+.map .card:hover > strong {
+  color: var(--s-accent);
+}
+.map .card > strong {
+  display: block;
+  font-weight: 700;
+}
+.map .card > small {
+  color: var(--s-muted);
+  font:
+    11px ui-monospace,
+    Menlo,
+    monospace;
+}
+.thumb {
+  display: block;
+  flex: none;
+  width: calc(432px * var(--thumb));
+  height: calc(912px * var(--thumb));
+  border-radius: calc(54px * var(--thumb));
+  background: var(--s-hover);
+}
+.thumb > .device {
+  box-shadow: none;
+  transform: scale(var(--thumb));
+  transform-origin: 0 0;
+}
+.thumb > .device.ios {
+  width: 432px;
+  height: 912px;
+}
+
+/* ---------- Embedding and small windows ---------- */
+.framed #app {
+  grid-template-columns: 1fr;
+}
+.framed :is(.navigator, .toolbar, .stepper, figcaption) {
+  display: none;
+}
+.framed .phones {
+  padding-top: 12px;
+}
+@media (max-width: 860px) {
+  #app {
+    grid-template-columns: 1fr;
+    grid-template-rows: 220px minmax(0, 1fr);
+  }
+  .navigator {
+    border-right: 0;
+    border-bottom: 1px solid var(--s-line);
+  }
+}

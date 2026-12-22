@@ -1,0 +1,696 @@
+/* Documentos: the request sheet and the PDF viewer. Every class here starts with "doc-". */
+
+.doc-sheet > header {
+  display: flex;
+}
+.doc-sheet > header > :is(i, button) {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.doc-sheet > header > div {
+  flex: 1;
+}
+.doc-sheet > header :is(strong, small) {
+  display: block;
+}
+.doc-sheet dl {
+  overflow: hidden;
+}
+.doc-sheet dl > div {
+  display: flex;
+  align-items: center;
+}
+.doc-sheet dt {
+  flex: none;
+  color: var(--tint);
+}
+.doc-stage {
+  animation: doc-in 0.25s ease-out backwards;
+}
+@keyframes doc-in {
+  from {
+    opacity: 0;
+  }
+}
+.doc-action,
+.doc-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color: #fff;
+}
+.doc-footnote {
+  text-align: center;
+}
+.doc-file {
+  display: flex;
+  align-items: center;
+}
+.doc-file > i {
+  display: grid;
+  flex: none;
+}
+.doc-file > div {
+  flex: 1;
+  min-width: 0;
+}
+.doc-file p {
+  display: flex;
+}
+.doc-file small {
+  display: flex;
+  align-items: baseline;
+}
+.doc-file small i {
+  flex: none;
+  border-radius: 50%;
+}
+.doc-generating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.doc-failure {
+  display: flex;
+}
+.doc-failure :is(strong, small) {
+  display: block;
+}
+
+/* ---------- iOS ---------- */
+.ios .doc-sheet {
+  padding: 24px 18px 6px;
+}
+.ios .doc-sheet > header {
+  align-items: center;
+  gap: 12px;
+}
+.ios .doc-sheet > header > i {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--tint);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--tint) 33%, transparent);
+  color: #fff;
+}
+.ios .doc-sheet > header strong {
+  font-size: 22px;
+  line-height: 26px;
+  letter-spacing: -0.66px;
+}
+.ios .doc-sheet > header small {
+  margin-top: 2px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ios .doc-sheet > header > button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--ink3);
+}
+.ios .doc-sheet dl {
+  margin: 16px 0;
+  padding: 0 14px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.ios .doc-sheet dl > div {
+  gap: 12px;
+  padding: 11px 0;
+}
+.ios .doc-sheet dl > div + div {
+  border-top: 0.5px solid var(--line);
+}
+.ios .doc-sheet dt {
+  width: 82px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.ios .doc-sheet dd {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: -0.14px;
+}
+.ios .doc-action {
+  gap: 7px;
+  height: 45px;
+  border-radius: 16px;
+  background: var(--tint);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--tint) 27%, transparent);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.14px;
+}
+.ios .doc-ghost {
+  gap: 7px;
+  height: 40px;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  color: var(--ink3);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.14px;
+}
+.ios .doc-footnote {
+  margin-top: 9px;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 500;
+}
+.ios .doc-prompt {
+  color: var(--ink3);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.ios .doc-stage > * + :is(.doc-action, .doc-ghost) {
+  margin-top: 14px;
+}
+.ios .doc-stage > .doc-captcha + .doc-ghost {
+  margin-top: 10px;
+}
+.ios .doc-file {
+  gap: 13px;
+  padding: 14px 15px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.ios .doc-file > i {
+  align-items: end;
+  justify-items: center;
+  width: 42px;
+  height: 52px;
+  padding-bottom: 6px;
+  border: 1.5px solid var(--tint);
+  border-radius: 8px;
+  background: var(--surface2);
+  color: var(--tint);
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.ios .doc-file p {
+  gap: 7px;
+  align-items: center;
+}
+.ios .doc-file strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.14px;
+}
+.ios .doc-file p b {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--surface2);
+  color: var(--ink4);
+  font-size: 9.5px;
+  line-height: 11px;
+  letter-spacing: 0.3px;
+}
+.ios .doc-file small {
+  gap: 5px;
+  margin-top: 3px;
+  color: var(--ink4);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.ios .doc-file small i {
+  align-self: center;
+  width: 6px;
+  height: 6px;
+  background: var(--success);
+}
+.ios .doc-file.stale {
+  background: color-mix(in srgb, var(--caution) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--caution) 27%, transparent);
+}
+.ios .doc-file.stale > i {
+  border-color: var(--caution);
+  color: var(--caution);
+}
+.ios .doc-file.stale small {
+  color: var(--caution);
+}
+.ios .doc-file.stale small i {
+  background: var(--caution);
+}
+.ios .doc-generating {
+  padding: 22px 0 8px;
+}
+.ios .doc-generating strong {
+  margin-top: 18px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+.ios .doc-generating small {
+  margin-top: 4px;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ios .doc-failure {
+  gap: 12px;
+  padding: 15px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--alert-red) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--alert-red) 27%, transparent);
+}
+.ios .doc-failure > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--alert-red);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+.ios .doc-failure strong {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.ios .doc-failure small {
+  margin-top: 3px;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ---------- Android ---------- */
+.android .doc-sheet {
+  padding: 0 22px 2px;
+}
+.android .doc-sheet > header {
+  gap: 14px;
+}
+.android .doc-sheet > header > i {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tint) 18%, transparent);
+  color: var(--tint);
+}
+.android .doc-sheet > header > div {
+  padding-top: 1px;
+}
+.android .doc-sheet > header strong {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 23px;
+  letter-spacing: -0.42px;
+}
+.android .doc-sheet > header small {
+  margin-top: 3px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 16px;
+}
+.android .doc-sheet > header > button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+}
+.android .doc-sheet dl {
+  margin-top: 20px;
+  border-radius: 20px;
+  background: var(--surface-container);
+}
+.android .doc-sheet dl > div {
+  gap: 16px;
+  padding: 14px 16px;
+}
+.android .doc-sheet dl > div + div {
+  border-top: 1px solid var(--line);
+}
+.android .doc-sheet dt {
+  width: 76px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.android .doc-sheet dd {
+  font-weight: 600;
+  line-height: 19px;
+}
+.android .doc-stage {
+  padding-top: 16px;
+}
+.android .doc-stage:has(> .doc-file, > .doc-failure) {
+  padding-top: 14px;
+}
+.android .doc-action {
+  gap: 9px;
+  height: 52px;
+  border-radius: 26px;
+  font-weight: 600;
+}
+.android .doc-ghost {
+  gap: 8px;
+  height: 50px;
+  margin-top: 10px;
+  border-radius: 25px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .doc-footnote {
+  margin-top: 14px;
+  color: var(--outline-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .doc-prompt {
+  color: var(--outline);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.android .doc-file {
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--surface-container);
+}
+.android .doc-file > i {
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid color-mix(in srgb, var(--tint) 45%, transparent);
+  border-radius: 12px;
+  color: var(--tint);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.66px;
+}
+.android .doc-file p {
+  gap: 7px;
+  align-items: flex-end;
+}
+.android .doc-file strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.android .doc-file p b {
+  color: var(--outline-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .doc-file small {
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .doc-file small i {
+  width: 7px;
+  height: 7px;
+  background: var(--status-ok);
+}
+.android .doc-stage > * + .doc-action {
+  margin-top: 16px;
+}
+.android .doc-stage > .doc-failure + .doc-action {
+  margin-top: 14px;
+}
+.android :is(.doc-stale, .doc-failure) {
+  display: flex;
+}
+.android .doc-stale {
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--status-warn) 12%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-warn) 30%, transparent);
+}
+.android .doc-stale > .icon {
+  color: var(--status-warn);
+}
+.android :is(.doc-stale, .doc-failure) :is(strong, small) {
+  display: block;
+}
+.android .doc-stale strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.android :is(.doc-stale, .doc-failure) small {
+  margin-top: 2px;
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .doc-failure {
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--status-bad) 12%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-bad) 30%, transparent);
+}
+.android .doc-failure > .icon {
+  color: var(--status-bad);
+}
+.android .doc-failure strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.android .doc-generating {
+  padding: 24px 0 30px;
+}
+.android .doc-generating strong {
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.android .doc-generating small {
+  margin-top: 4px;
+  color: var(--outline-variant);
+  font-size: 13px;
+  line-height: 16px;
+}
+
+/* ---------- Google's captcha page, in Google's own colors ---------- */
+.doc-captcha {
+  --robot-ground: #f9f9f9;
+  --robot-line: #d3d3d3;
+  --robot-text: #000000;
+  --robot-hint: #555555;
+  height: 480px;
+  margin-top: 10px;
+  padding-top: 8px;
+  overflow: hidden;
+  border-radius: 15px;
+  font-family: Roboto, var(--font);
+}
+.device[data-theme="dark"] .doc-captcha {
+  --robot-ground: #222222;
+  --robot-line: #525252;
+  --robot-text: #ffffff;
+  --robot-hint: #bdbdbd;
+}
+.doc-robot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 304px;
+  height: 78px;
+  margin: 0 auto;
+  padding: 0 12px;
+  border: 1px solid var(--robot-line);
+  border-radius: 3px;
+  background: var(--robot-ground);
+  box-shadow: 0 0 4px 1px rgb(0 0 0 / 8%);
+  color: var(--robot-text);
+  font-size: 14px;
+}
+.doc-robot button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #c1c1c1;
+  border-radius: 2px;
+  background: #fff;
+}
+.doc-robot button:has(.spinner) {
+  border-color: transparent;
+  background: none;
+}
+.doc-robot > span {
+  flex: 1;
+}
+.doc-robot small {
+  color: var(--robot-hint);
+  font-size: 8px;
+  text-align: center;
+}
+.doc-robot small b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10px;
+  font-weight: 400;
+}
+.doc-challenge {
+  width: 320px;
+  margin: 0 auto;
+  padding: 7px;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  background: #fff;
+  color: #000;
+}
+.doc-challenge header {
+  padding: 14px 16px;
+  background: #1a73e8;
+  color: #fff;
+  font-size: 14px;
+}
+.doc-challenge header strong {
+  display: block;
+  font-size: 26px;
+  line-height: 30px;
+}
+.doc-challenge > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 7px 0;
+}
+.doc-challenge > div button {
+  display: grid;
+  place-items: center;
+  height: 88px;
+  background: linear-gradient(#b9d7ea 45%, #8d99a6 45%);
+  color: #c0392b;
+  transition: transform 0.15s;
+}
+.doc-challenge > div button:nth-child(3n + 2) {
+  background: linear-gradient(#cfe3f0 60%, #7fa36b 60%);
+}
+.doc-challenge > div button:nth-child(4n) {
+  background: linear-gradient(#f3d9b1 50%, #6d7a86 50%);
+}
+.doc-challenge > div [aria-pressed="true"] {
+  outline: 3px solid #1a73e8;
+  transform: scale(0.86);
+}
+.doc-challenge footer {
+  display: flex;
+  justify-content: flex-end;
+}
+.doc-challenge footer button {
+  padding: 11px 22px;
+  border-radius: 2px;
+  background: #1a73e8;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* ---------- PDF viewer ---------- */
+.doc-viewer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: var(--safe-top);
+  background: var(--surface3, var(--surface-container-high));
+}
+.doc-viewer header {
+  display: flex;
+  align-items: center;
+}
+.doc-viewer > header strong {
+  flex: 1;
+}
+.ios .doc-viewer > header {
+  gap: 10px;
+  padding: 0 16px 8px;
+}
+.ios .doc-viewer > header strong {
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+.android .doc-viewer > header {
+  gap: 8px;
+  height: 64px;
+  padding: 0 4px;
+  background: var(--surface);
+}
+.android .doc-viewer > header strong {
+  font-size: 18px;
+  font-weight: 500;
+}
+/* Paper is white in both themes. */
+.doc-paper {
+  display: flex;
+  flex-direction: column;
+  min-height: 512px;
+  margin: 16px;
+  padding: 26px 22px 18px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 14%);
+  color: #1a1420;
+  font-size: 10px;
+  line-height: 15px;
+}
+.device .doc-paper > header {
+  display: block;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1a1420;
+  font-size: 9px;
+  letter-spacing: 0.4px;
+  text-align: center;
+  text-transform: uppercase;
+}
+.device .doc-paper > header strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.doc-paper p b {
+  display: inline-block;
+  width: 62px;
+}
+.doc-paper h3 {
+  margin: 18px 0 4px;
+  font-size: 11px;
+}
+.doc-paper table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.doc-paper :is(th, td) {
+  padding: 4px 6px 4px 0;
+  border-bottom: 0.5px solid #c9c4cd;
+  text-align: left;
+  vertical-align: top;
+}
+.doc-paper footer {
+  margin-top: auto;
+  padding-top: 22px;
+  color: #6b5e70;
+  font-size: 8.5px;
+  text-align: center;
+}

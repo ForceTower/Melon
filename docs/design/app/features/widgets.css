@@ -1,0 +1,2165 @@
+/* Widgets, notifications, Spotlight, Siri and the Apple Watch. Every class here starts with "wg-". */
+
+/* ---------- Countdown ---------- */
+/* Whole seconds left, animated by the browser and split into digits below. */
+@property --wg-left {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --wg-hours {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --wg-minutes {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --wg-seconds {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+.wg-timer {
+  --wg-left: var(--from);
+  font-variant-numeric: tabular-nums;
+  animation: wg-count calc(var(--from) * 1s) linear;
+}
+@keyframes wg-count {
+  to {
+    --wg-left: 0;
+  }
+}
+/* Rounding to the nearest integer minus a half is a floor. */
+.wg-timer::before {
+  --wg-minutes: calc((var(--wg-left) - 29.5) / 60);
+  --wg-seconds: calc(var(--wg-left) - var(--wg-minutes) * 60);
+  counter-reset: m var(--wg-minutes) s var(--wg-seconds);
+  content: counter(m) ":" counter(s, decimal-leading-zero);
+}
+.wg-timer.hours::before {
+  --wg-hours: calc((var(--wg-left) - 1799.5) / 3600);
+  --wg-minutes: calc((var(--wg-left) - var(--wg-hours) * 3600 - 29.5) / 60);
+  --wg-seconds: calc(var(--wg-left) - var(--wg-hours) * 3600 - var(--wg-minutes) * 60);
+  counter-reset: h var(--wg-hours) m var(--wg-minutes) s var(--wg-seconds);
+  content: counter(h) ":" counter(m, decimal-leading-zero) ":" counter(s, decimal-leading-zero);
+}
+
+/* ---------- The widget card ---------- */
+.wg-widget {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 338px;
+  height: 158px;
+  text-align: left;
+}
+.wg-widget.small {
+  width: 158px;
+}
+.wg-widget.large {
+  height: 354px;
+}
+.wg-widget h3 {
+  flex: none;
+}
+.wg-widget > div:last-child {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 16px;
+}
+.wg-widget .grow {
+  flex: 1;
+  min-height: 0;
+}
+.wg-widget .mesh i {
+  animation: none;
+}
+.wg-widget :is(header, footer) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.wg-widget header {
+  justify-content: space-between;
+}
+.wg-widget h3 {
+  max-width: 100%;
+}
+.wg-widget time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.wg-widget .wg-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.wg-widget .wg-eyebrow > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wg-ends {
+  justify-content: space-between;
+  gap: 8px;
+}
+.wg-ends em {
+  display: flex;
+  gap: 5px;
+}
+.wg-main {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  width: 100%;
+}
+.wg-main > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.wg-code {
+  display: inline-block;
+}
+.wg-strip {
+  width: 100%;
+}
+.wg-strip > div {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+}
+.wg-strip p {
+  flex: 1;
+  min-width: 0;
+}
+.wg-strip b {
+  display: block;
+  overflow: hidden;
+}
+.wg-progress {
+  width: 100%;
+}
+.wg-progress > div {
+  overflow: hidden;
+}
+.wg-progress > div i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.wg-progress p {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* iOS */
+.ios .wg-widget {
+  border-radius: 24px;
+  color: #fff;
+}
+.ios .wg-widget.hero {
+  background: var(--night);
+}
+.ios .wg-widget.calm {
+  background: var(--card);
+  color: var(--ink);
+}
+.wg-scrim {
+  position: absolute;
+  inset: 0;
+}
+.ios .wg-widget .wg-scrim {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--night-veil) 14%, transparent),
+    color-mix(in srgb, var(--night-veil) 66%, transparent)
+  );
+}
+.ios .wg-widget h3 {
+  font-weight: 700;
+  line-height: 1.19;
+  letter-spacing: -0.03em;
+}
+.ios .wg-widget .wg-code + h3 {
+  margin-top: 7px;
+}
+.ios .wg-widget .wg-eyebrow {
+  color: rgb(255 255 255 / 90%);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+.ios .wg-widget .wg-eyebrow > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--live-green);
+}
+.ios .wg-widget header > time {
+  color: rgb(255 255 255 / 60%);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ios .wg-widget .wg-code {
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: rgb(127 212 224 / 16%);
+  color: #7fd4e0;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.4px;
+}
+.ios .wg-widget .wg-ends {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgb(255 255 255 / 16%);
+  color: rgb(255 255 255 / 82%);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.ios .wg-widget .wg-ends em {
+  color: rgb(255 255 255 / 60%);
+}
+.ios .wg-widget .wg-topic {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: rgb(255 255 255 / 72%);
+  font-size: 13px;
+}
+.ios .wg-widget .wg-topic .icon {
+  opacity: 0.6;
+}
+.ios .wg-widget footer:not(.wg-ends) {
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+  color: rgb(255 255 255 / 88%);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.ios .wg-widget footer span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ios .wg-widget footer .icon {
+  opacity: 0.62;
+}
+.ios .wg-widget footer s {
+  width: 1px;
+  height: 12px;
+  background: rgb(255 255 255 / 20%);
+}
+.wg-count {
+  flex: none;
+  text-align: right;
+}
+.wg-count p {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 3px;
+}
+.wg-count b {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.wg-count p span {
+  opacity: 0.7;
+  font-size: 15px;
+  font-weight: 600;
+}
+.wg-count small {
+  display: block;
+  opacity: 0.6;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+.ios .wg-widget .wg-progress {
+  margin-top: 12px;
+}
+.ios .wg-progress > div {
+  height: 5px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 20%);
+}
+.ios .wg-progress > div i {
+  background: var(--live-green);
+}
+.ios .wg-progress p {
+  margin-top: 7px;
+  color: rgb(255 255 255 / 60%);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ios .wg-widget.large .wg-main {
+  margin-top: 14px;
+}
+.ios .wg-widget.large .wg-code {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+.ios .wg-widget.large .wg-code + h3 {
+  margin-top: 9px;
+  letter-spacing: -0.035em;
+}
+.ios .wg-widget.large .wg-count b {
+  font-size: 40px;
+  line-height: 48px;
+}
+.ios .wg-widget.large .wg-count p span {
+  font-size: 17px;
+}
+.ios .wg-widget.large .wg-topic {
+  margin-top: 12px;
+  font-size: 13.5px;
+}
+.ios .wg-widget.large .wg-progress {
+  margin-top: 14px;
+}
+.ios .wg-widget.large footer:not(.wg-ends) {
+  margin-top: 0;
+}
+.ios .wg-strip small {
+  color: rgb(255 255 255 / 50%);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+}
+.ios .wg-strip p {
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 8%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%);
+  color: rgb(255 255 255 / 60%);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 13px;
+}
+.ios .wg-strip b {
+  margin-bottom: 3px;
+  color: rgb(255 255 255 / 70%);
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+.ios .wg-strip .next {
+  background: rgb(127 212 224 / 22%);
+  box-shadow: inset 0 0 0 1px rgb(127 212 224 / 50%);
+}
+.ios .wg-strip .next b {
+  color: #9fe0ea;
+}
+.ios .wg-strip .done {
+  opacity: 0.45;
+}
+/* Day done */
+.ios .wg-widget.calm .wg-eyebrow {
+  color: var(--ink3);
+}
+.ios .wg-widget.calm h3 {
+  font-size: 22px;
+  line-height: 26px;
+}
+.ios .wg-widget.calm.small h3 {
+  font-size: 18px;
+  line-height: 21.5px;
+}
+.ios .wg-widget.calm.small .wg-eyebrow {
+  max-width: 100%;
+  font-size: 8.8px;
+}
+.ios .wg-widget.calm.small .wg-ends span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ios .wg-widget h3 em {
+  color: var(--accent);
+}
+.ios .wg-then {
+  margin-top: 5px;
+  color: var(--ink3);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.ios .wg-widget.calm .wg-ends {
+  padding-top: 11px;
+  border-color: var(--line);
+  color: var(--ink3);
+  font-weight: 500;
+}
+.ios .wg-widget.calm:not(.small) .wg-ends {
+  margin-top: 12px;
+}
+.ios .wg-widget.calm.small .wg-ends {
+  gap: 6px;
+  font-size: 9.6px;
+}
+.wg-widget .wg-ends em i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.ios .calm .wg-strip :is(small, p) {
+  color: var(--ink4);
+}
+.ios .calm .wg-strip p {
+  background: var(--surface2);
+  box-shadow: none;
+}
+.ios .calm .wg-strip b {
+  color: var(--ink3);
+}
+/* Signed out */
+.ios .wg-widget.signedOut h3 {
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+.ios .wg-widget.signedOut.small h3 {
+  font-size: 20px;
+}
+.wg-hint {
+  margin-top: 6px;
+  color: rgb(255 255 255 / 70%);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Android: MelonWidgetTheme, which follows the system appearance and uses system fonts. */
+.device.android {
+  --wg-surface: #fbf7f2;
+  --wg-ink: #1a1420;
+  --wg-ink2: #3a2f42;
+  --wg-ink3: #6b5e70;
+  --wg-ink4: #9c8fa0;
+  --wg-line: rgb(26 20 32 / 8%);
+  --wg-divider: rgb(26 20 32 / 15%);
+  --wg-veil-top: rgb(251 247 242 / 55%);
+  --wg-veil-bottom: rgb(251 247 242 / 78%);
+  --wg-cell: rgb(26 20 32 / 4%);
+  --wg-track: rgb(26 20 32 / 10%);
+  --wg-strength: 0.35;
+  --wg-blob1: #c94538;
+  --wg-blob2: #f4a23c;
+  --wg-blob3: #fbd9a8;
+}
+.device.android[data-theme="dark"] {
+  --wg-surface: #1a0f28;
+  --wg-ink: #fbf7f2;
+  --wg-ink2: rgb(251 247 242 / 92%);
+  --wg-ink3: rgb(251 247 242 / 78%);
+  --wg-ink4: rgb(251 247 242 / 55%);
+  --wg-line: rgb(251 247 242 / 15%);
+  --wg-divider: rgb(251 247 242 / 20%);
+  --wg-veil-top: rgb(26 15 40 / 8%);
+  --wg-veil-bottom: rgb(26 15 40 / 55%);
+  --wg-cell: rgb(251 247 242 / 6%);
+  --wg-track: rgb(251 247 242 / 12%);
+  --wg-strength: 1;
+  --wg-blob1: #1e3a5f;
+  --wg-blob2: #3b9eae;
+  --wg-blob3: #88d4c1;
+}
+/* Two rows of a Pixel launcher are taller than the 158 dp the layouts are named after. */
+.android .wg-widget {
+  height: 196px;
+  border-radius: 28px;
+  background: var(--wg-surface);
+  color: var(--wg-ink);
+  font-family: Roboto, system-ui, sans-serif;
+}
+.android .wg-widget::before,
+.android .wg-widget::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+/* The mesh is a square picture stretched over the card, so its circles become ellipses. */
+.android .wg-widget::before {
+  opacity: var(--wg-strength);
+  background:
+    radial-gradient(
+      70% 70% at 65% 125%,
+      color-mix(in srgb, var(--wg-blob3) 85%, transparent),
+      color-mix(in srgb, var(--wg-blob3) 78%, transparent) 35%,
+      color-mix(in srgb, var(--wg-blob3) 45%, transparent) 60%,
+      color-mix(in srgb, var(--wg-blob3) 16%, transparent) 82%,
+      transparent
+    ),
+    radial-gradient(
+      75% 75% at 125% 110%,
+      color-mix(in srgb, var(--wg-blob2) 85%, transparent),
+      color-mix(in srgb, var(--wg-blob2) 78%, transparent) 35%,
+      color-mix(in srgb, var(--wg-blob2) 45%, transparent) 60%,
+      color-mix(in srgb, var(--wg-blob2) 16%, transparent) 82%,
+      transparent
+    ),
+    radial-gradient(
+      80% 80% at 70% 67%,
+      color-mix(in srgb, var(--wg-blob1) 85%, transparent),
+      color-mix(in srgb, var(--wg-blob1) 78%, transparent) 35%,
+      color-mix(in srgb, var(--wg-blob1) 45%, transparent) 60%,
+      color-mix(in srgb, var(--wg-blob1) 16%, transparent) 82%,
+      transparent
+    );
+}
+.android .wg-widget::after {
+  background:
+    radial-gradient(70% 70% at 30% 20%, rgb(255 255 255 / 8%), transparent),
+    linear-gradient(var(--wg-veil-top), var(--wg-veil-bottom));
+}
+.android .wg-widget.flat::before,
+.android .wg-widget.flat::after,
+.android .wg-widget.empty::before,
+.android .wg-widget.empty::after {
+  content: none;
+}
+.android .wg-widget.empty {
+  background: #1a0f28;
+}
+.android .wg-widget > div {
+  z-index: 1;
+}
+.android .wg-widget.small > div {
+  padding: 14px;
+}
+.android .wg-widget.large {
+  height: 354px;
+}
+.android .wg-widget.large > div {
+  padding: 18px;
+}
+.android .wg-widget .wg-eyebrow {
+  gap: 6px;
+  color: var(--wg-ink3);
+  font: 400 9.5px/13px var(--font-mono);
+  text-transform: uppercase;
+}
+.android .wg-widget .wg-eyebrow i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.android .wg-widget.small .wg-eyebrow {
+  font-size: 8.5px;
+}
+.android .wg-widget.large .wg-eyebrow {
+  font-size: 10px;
+}
+.android .wg-widget.large .wg-eyebrow i {
+  width: 5px;
+  height: 5px;
+}
+.android .wg-widget.medium.inClass .wg-eyebrow {
+  color: var(--amber);
+  font-weight: 500;
+}
+.android .wg-widget header time {
+  color: var(--wg-ink4);
+  font: 400 9.5px/13px var(--font-mono);
+}
+.android .wg-widget .wg-code {
+  margin-top: 14px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tint) 13%, transparent);
+  color: var(--tint);
+  font: 500 9.5px/13px var(--font-mono);
+}
+.android .wg-widget.small .wg-code {
+  margin-top: 12px;
+  padding: 0;
+  background: none;
+}
+.android .wg-widget.small h3 {
+  margin-top: 4px;
+}
+.android .wg-widget.large .wg-code {
+  margin-top: 18px;
+  padding: 4px 9px;
+  font-size: 11px;
+}
+.android .wg-widget h3 {
+  margin-top: 6px;
+  font:
+    400 26px/1.2 "Noto Serif",
+    Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+.android .wg-widget.dayDone.flat h3 {
+  margin-top: 14px;
+}
+.android .wg-widget.large h3 {
+  margin-top: 10px;
+  font-size: 34px;
+}
+.android .wg-widget h3 em {
+  color: var(--coral);
+  font-style: italic;
+}
+.android .wg-widget .wg-topic {
+  margin-top: 4px;
+  color: var(--wg-ink3);
+  font-size: 11px;
+  font-style: italic;
+  line-height: 14px;
+}
+.android .wg-widget.small .wg-topic {
+  margin-top: 6px;
+}
+.android .wg-widget.large .wg-topic {
+  margin-top: 10px;
+  color: var(--wg-ink2);
+  font-size: 13px;
+  line-height: 17px;
+}
+.android .wg-widget footer:not(.wg-ends) {
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--wg-line);
+  color: var(--wg-ink2);
+  font-size: 11px;
+  line-height: 14px;
+}
+.android .wg-widget.large footer {
+  padding-top: 12px !important;
+  font-size: 12px;
+}
+.android .wg-widget footer s {
+  width: 1px;
+  height: 10px;
+  background: var(--wg-divider);
+}
+.android .wg-widget .wg-ends {
+  padding-top: 10px;
+  border-top: 1px solid var(--wg-line);
+  color: var(--wg-ink3);
+  font-size: 11px;
+  line-height: 14px;
+}
+.android .wg-widget.small .wg-ends {
+  padding-top: 8px;
+  font: 400 10px/13px var(--font-mono);
+}
+.android .wg-widget .wg-ends em {
+  gap: 4px;
+}
+.android .wg-widget .wg-ends em i {
+  width: 6px;
+  height: 6px;
+  background: var(--fixed-ok);
+}
+.android .wg-widget :is(.wg-room, .wg-then) {
+  margin-top: 2px;
+  color: var(--wg-ink3);
+  font-size: 12px;
+  line-height: 15px;
+}
+.android .wg-widget .wg-then {
+  margin-top: 4px;
+}
+.android .wg-widget.flat .wg-room {
+  color: var(--wg-ink4);
+  font-size: 11px;
+}
+.android .wg-progress > div {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--wg-track);
+}
+.android .wg-progress > div i {
+  background: var(--amber);
+}
+.android .wg-progress p {
+  margin-top: 6px;
+  color: var(--wg-ink3);
+  font: 400 9.5px/13px var(--font-mono);
+}
+.android .wg-strip {
+  margin-top: 18px;
+}
+.android .wg-strip small {
+  display: block;
+  color: var(--wg-ink3);
+  font: 400 9px/12px var(--font-mono);
+}
+.android .wg-strip > div {
+  margin-top: 8px;
+}
+.android .wg-strip p {
+  flex: none;
+  width: 60px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--wg-cell);
+  color: var(--wg-ink3);
+  font: 400 9.5px/13px var(--font-mono);
+}
+.android .wg-strip b {
+  margin-bottom: 3px;
+  color: var(--tint);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 12px;
+}
+.android .wg-strip .next {
+  width: 84px;
+  background: color-mix(in srgb, var(--tint) 19%, transparent);
+}
+.android .wg-strip .done {
+  color: color-mix(in srgb, var(--wg-ink3) 40%, transparent);
+}
+.android .wg-strip .done b {
+  opacity: 0.4;
+}
+
+/* ---------- Home screen ---------- */
+.wg-os,
+.wg-lock {
+  position: absolute;
+  inset: 0;
+}
+.wg-dots {
+  position: absolute;
+  inset: auto 0 124px;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+.wg-dots button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+.wg-dots button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentcolor;
+  opacity: 0.35;
+  transition: opacity 0.2s;
+}
+.wg-dots [aria-pressed="true"]::before {
+  opacity: 1;
+}
+.wg-os > .wg-dots {
+  color: #fff;
+}
+
+/* Widget gallery */
+.wg-gallery {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--safe-top) + 8px) 24px 48px;
+  background: var(--surface2, var(--surface-container));
+  text-align: center;
+}
+.ios .wg-gallery header {
+  align-self: flex-end;
+}
+.ios .wg-gallery header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.wg-gallery h2 {
+  margin-top: 18px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+.wg-gallery > p {
+  margin-top: 6px;
+  color: var(--ink2);
+  font-size: 17px;
+  line-height: 22px;
+}
+.wg-preview {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  pointer-events: none;
+}
+.wg-preview .wg-widget {
+  box-shadow: 0 18px 50px rgb(20 16 32 / 22%);
+}
+.wg-gallery .wg-dots {
+  position: static;
+  margin-bottom: 22px;
+}
+.wg-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  border-radius: 26px;
+  background: var(--system-blue, var(--primary));
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+.android .wg-gallery {
+  align-items: stretch;
+}
+.android .wg-gallery header strong {
+  display: block;
+  padding: 16px 0 20px;
+  font-size: 22px;
+}
+.android .wg-gallery section {
+  padding: 16px 13px 20px;
+  border-radius: 28px;
+  background: var(--card);
+}
+.wg-owner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px !important;
+  font-weight: 600;
+}
+.wg-owner img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+.android .wg-gallery h2 {
+  font-size: 17px;
+  letter-spacing: 0;
+}
+.android .wg-gallery h2 ~ p {
+  margin-top: 4px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 18px;
+}
+.android .wg-add {
+  width: auto;
+  height: 40px;
+  margin: 16px auto 0;
+  padding: 0 24px;
+  color: var(--on-primary);
+  font-size: 14px;
+}
+
+/* ---------- Lock screen ---------- */
+.wg-lock .os-date {
+  visibility: hidden;
+}
+.wg-inline {
+  position: absolute;
+  top: -136px;
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+.wg-accessory {
+  height: 72px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+}
+.wg-accessory.wide {
+  width: 160px;
+  padding: 0 10px;
+}
+.wg-accessory.round {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  border-radius: 50%;
+}
+:is(.wg-accessory, .wg-complication, .wg-stacked) p {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  white-space: nowrap;
+}
+:is(.wg-accessory, .wg-complication, .wg-stacked) p:empty {
+  display: none;
+}
+:is(.wg-accessory, .wg-complication, .wg-stacked) strong {
+  margin: 1px 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 18px;
+}
+:is(.wg-accessory, .wg-complication, .wg-stacked) .dim {
+  opacity: 0.8;
+  font-weight: 500;
+}
+:is(.wg-accessory, .wg-complication, .wg-stacked) .caps {
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.wg-accessory .ring b,
+.wg-complication .ring b {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 17px;
+}
+.wg-accessory .ring .time,
+.wg-complication .ring .time,
+.wg-accessory .ring small + b:not(.time) {
+  letter-spacing: -0.5px;
+}
+.wg-accessory .ring .time,
+.wg-complication .ring .time {
+  font-size: 13px;
+}
+:is(.wg-accessory, .wg-complication) small {
+  opacity: 0.85;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 10px;
+}
+:is(.wg-accessory, .wg-complication) > small.time {
+  font-size: 11px;
+  line-height: 13px;
+}
+
+/* ---------- Notifications ---------- */
+.wg-note p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+.android .wg-note p {
+  -webkit-line-clamp: 2;
+}
+.wg-pile,
+.wg-note {
+  width: 100%;
+}
+.wg-pile {
+  position: relative;
+  margin-bottom: 18px;
+}
+.wg-pile > div {
+  position: relative;
+  z-index: 2;
+}
+.wg-pile > i {
+  position: absolute;
+  inset: 14px 12px -9px;
+  z-index: 1;
+  border-radius: 24px;
+  background: rgb(245 243 248 / 55%);
+}
+.wg-pile > i:last-child {
+  inset: 14px 26px -17px;
+  z-index: 0;
+  background: rgb(245 243 248 / 32%);
+}
+.device[data-theme="dark"] .wg-pile > i {
+  background: rgb(58 50 68 / 80%);
+}
+.wg-less {
+  align-self: flex-end;
+  padding: 6px 14px !important;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 24%) !important;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- Spotlight ---------- */
+.wg-spotlight {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #1a1420;
+  color: #fff;
+}
+.wg-spotlight .mesh {
+  filter: blur(30px);
+  opacity: 0.7;
+}
+.wg-spotlight .scroll {
+  padding: calc(var(--safe-top) + 8px) 16px 16px;
+}
+.wg-spotlight section {
+  margin-bottom: 18px;
+}
+.wg-spotlight h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.wg-spotlight h2 img {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+.wg-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.wg-tiles button {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 92px;
+  padding: 10px;
+  border-radius: 18px;
+  /* ShortcutTileColor.orange */
+  background: linear-gradient(#ff9f0a, #f07d00);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14px;
+}
+.wg-hits {
+  overflow: hidden;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 14%);
+  backdrop-filter: blur(20px);
+}
+.wg-hits button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+}
+.wg-hits button + button {
+  border-top: 0.5px solid rgb(255 255 255 / 16%);
+}
+.wg-hits img {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+.wg-hits span {
+  flex: 1;
+  min-width: 0;
+}
+.wg-hits :is(strong, small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-hits strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.wg-hits small {
+  opacity: 0.65;
+  font-size: 13px;
+}
+.wg-none {
+  padding: 120px 0;
+  opacity: 0.7;
+  font-size: 17px;
+  text-align: center;
+}
+.wg-spotlight .search {
+  position: relative;
+  flex: none;
+  height: 48px;
+  margin: 8px 16px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 18%);
+  color: rgb(255 255 255 / 70%);
+}
+.wg-spotlight .search input {
+  color: #fff;
+  font-size: 17px;
+}
+.wg-spotlight .search-clear {
+  background: rgb(255 255 255 / 25%) !important;
+  color: #fff;
+}
+.device:not([data-keyboard]) .wg-spotlight .search {
+  margin-bottom: 40px;
+}
+
+/* ---------- Siri ---------- */
+.wg-siri {
+  position: absolute;
+  inset: 0;
+}
+.wg-dismiss {
+  position: absolute;
+  inset: 0;
+}
+.wg-asked {
+  position: absolute;
+  inset: calc(var(--safe-top) + 4px) 10px auto;
+  z-index: 2;
+}
+.wg-asked > p {
+  margin-bottom: 10px;
+  padding: 0 24px;
+  color: rgb(255 255 255 / 85%);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+}
+.wg-answer {
+  padding: 18px 14px 14px;
+  border-radius: 34px;
+  background: color-mix(in srgb, var(--surface2) 86%, transparent);
+  box-shadow:
+    inset 0 0 0 0.7px var(--glass-line),
+    0 20px 60px rgb(0 0 0 / 30%);
+  backdrop-filter: blur(30px) saturate(1.6);
+  color: var(--ink);
+}
+.wg-answer > p {
+  padding: 0 8px 4px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.wg-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 55px;
+  box-shadow:
+    inset 0 0 26px 4px color-mix(in srgb, var(--violet) 75%, transparent),
+    inset 0 0 70px 6px color-mix(in srgb, var(--coral) 45%, transparent);
+  pointer-events: none;
+  animation: wg-glow 2.4s ease-in-out infinite alternate;
+}
+@keyframes wg-glow {
+  to {
+    opacity: 0.55;
+  }
+}
+.wg-snippet {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 16px !important;
+  border-radius: 20px;
+  background: var(--card) !important;
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.wg-snippet header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wg-snippet header time {
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.wg-snippet .wg-code {
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-size: 11px;
+  line-height: 13px;
+  letter-spacing: 0.4px;
+}
+.wg-snippet h3 {
+  margin-top: 7px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.66px;
+}
+.wg-snippet > p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.wg-snippet > p .icon {
+  color: var(--ink4);
+}
+.wg-snippet .wg-big {
+  align-items: baseline;
+  gap: 8px;
+  color: var(--ink4);
+  font-size: 12px;
+}
+.wg-snippet .wg-big b {
+  color: var(--ink);
+  font-size: 34px;
+  letter-spacing: -1px;
+}
+.wg-snippet ul {
+  display: grid;
+  gap: 12px;
+}
+.wg-snippet li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.wg-snippet li > span {
+  min-width: 0;
+}
+.wg-snippet li time {
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.wg-snippet li strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.wg-snippet li small {
+  flex: none;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 500;
+}
+.wg-snippet .done {
+  opacity: 0.45;
+}
+.wg-snippet .note {
+  display: block;
+}
+.wg-snippet .note p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wg-snippet .note > span {
+  margin-top: 2px;
+  color: var(--ink3);
+  font-size: 13px;
+}
+.wg-snippet dl {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+.wg-snippet dl div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.wg-snippet dt {
+  min-width: 34px;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 700;
+}
+.wg-snippet dd {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+}
+.wg-snippet dl b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.wg-snippet dl small {
+  color: var(--ink4);
+  font-size: 13px;
+  font-weight: 500;
+}
+.wg-score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wg-score small {
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.wg-score p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.wg-score b {
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -1.2px;
+}
+.wg-score em {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 600;
+}
+.wg-score .down {
+  color: var(--coral);
+}
+.wg-choices {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.wg-choices button {
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 23px;
+  background: var(--card);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+/* ---------- Apple Watch ---------- */
+.ios .page > .pg.wg-watch > .scroll,
+.device[data-device="watch"] .wg-face {
+  color: var(--ink);
+}
+.ios .page > .pg.wg-watch {
+  background: #000;
+}
+.ios .page > .pg.wg-watch > .scroll {
+  padding: 0 8px 26px;
+}
+.device[data-device="watch"] .page {
+  background: #000;
+}
+.wg-watch h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 21px;
+  letter-spacing: -0.4px;
+}
+.wg-bar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  margin: 0 -8px;
+  padding: 8px 20px 0 22px;
+  background: linear-gradient(#000 72%, transparent);
+}
+.wg-bar strong {
+  flex: 1;
+  overflow: hidden;
+  color: var(--coral);
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-bar > span {
+  flex: 1;
+}
+.wg-bar time {
+  font-size: 15px;
+  font-weight: 500;
+}
+.wg-bar button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+}
+.wg-bar button.end {
+  margin: 0 -6px 0 2px;
+}
+.wg-watch h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 4px 5px;
+  color: var(--ink3);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.wg-watch h4 > b {
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 10.5px;
+  line-height: 13px;
+}
+.wg-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 22px;
+  background: var(--night);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 6%);
+  color: #fff;
+}
+.wg-card > div:last-child {
+  position: relative;
+  padding: 12px 13px;
+}
+.wg-card .wg-scrim {
+  background: linear-gradient(
+    to bottom right,
+    color-mix(in srgb, var(--wash, #050a0e) 10%, transparent),
+    rgb(5 10 14 / 62%)
+  );
+}
+.wg-card[style] .wg-scrim {
+  background: linear-gradient(
+    to bottom right,
+    color-mix(in srgb, var(--wash) 27%, transparent),
+    rgb(5 10 14 / 62%)
+  );
+}
+.wg-card .wg-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 7px;
+  color: rgb(255 255 255 / 90%);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.wg-card .wg-eyebrow i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--live-green);
+}
+.wg-card .wg-main {
+  gap: 8px;
+}
+.wg-card .soft {
+  margin-top: 2px;
+  color: rgb(255 255 255 / 80%);
+  font-size: 12px;
+  font-weight: 500;
+}
+.wg-starts {
+  flex: none;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: right;
+}
+.wg-starts small {
+  display: block;
+  color: rgb(255 255 255 / 60%);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 12px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.wg-card footer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 0.5px solid rgb(255 255 255 / 14%);
+  color: rgb(255 255 255 / 85%);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.wg-card footer .icon {
+  opacity: 0.76;
+}
+.wg-track {
+  height: 6px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 25%);
+}
+.wg-track i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #fff;
+}
+.wg-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 4px !important;
+  padding: 7px 10px !important;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 11%) !important;
+}
+.wg-row > span {
+  flex: 1;
+  min-width: 0;
+}
+.wg-row strong {
+  display: block;
+  overflow: hidden;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-row small {
+  display: block;
+  overflow: hidden;
+  color: var(--ink3);
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-plain {
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.wg-class {
+  padding-left: 4px !important;
+}
+.wg-class time {
+  flex: none;
+  width: 40px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.wg-class > i {
+  flex: none;
+  width: 4px;
+  height: 28px;
+  border-radius: 2px;
+}
+.wg-class strong {
+  font-size: 15px;
+  line-height: 18px;
+}
+.wg-class strong b {
+  margin-left: 5px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 9px;
+  vertical-align: 1px;
+}
+.wg-class.current strong {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.wg-class.current time {
+  color: var(--ink);
+  font-weight: 700;
+}
+.wg-class.done > * {
+  opacity: 0.45;
+}
+.wg-class.done strong {
+  text-decoration: line-through;
+}
+.wg-now {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 1px 4px 5px;
+  color: var(--alert-red);
+  font-size: 11px;
+  font-weight: 700;
+}
+.wg-now i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+.wg-now s {
+  flex: 1;
+  height: 1.5px;
+  margin-left: -6px;
+  border-radius: 1px;
+  background: currentcolor;
+}
+.wg-sender {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.wg-sender i {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.wg-sender strong {
+  flex: 1;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-sender time {
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 500;
+}
+.wg-sender b,
+.wg-grade > b {
+  flex: none;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tint) 16%, transparent);
+  color: var(--tint);
+  font-size: 11px;
+  line-height: 13px;
+  letter-spacing: 0.4px;
+}
+.wg-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--ink3);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.wg-card .wg-sender {
+  margin-bottom: 7px;
+}
+.wg-card .wg-sender i {
+  background: #fff;
+}
+.wg-card .wg-sender b,
+.wg-kind b {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 22%);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+.wg-card .wg-sender time {
+  color: rgb(255 255 255 / 60%);
+}
+.wg-card .wg-text {
+  color: rgb(255 255 255 / 86%);
+}
+.wg-all {
+  justify-content: space-between;
+  margin-top: 4px !important;
+  color: var(--ink2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.wg-all .icon {
+  color: var(--ink4);
+}
+.wg-updated {
+  margin-top: 10px !important;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+.wg-watch .wg-day {
+  color: var(--ink2);
+  font-size: 12.5px;
+}
+.wg-watch .wg-day.today {
+  color: var(--coral);
+}
+.wg-day i {
+  width: 5px;
+  height: 5px;
+  margin-right: -1px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+.wg-day small {
+  margin-left: auto;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.wg-name {
+  padding: 0 4px 8px;
+}
+.wg-name strong {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.3px;
+}
+.wg-name p {
+  margin-top: 4px;
+  color: var(--ink3);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.wg-partial {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wg-partial p small {
+  display: block;
+  color: rgb(255 255 255 / 78%);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.wg-partial p b {
+  display: block;
+  font-size: 34px;
+  line-height: 40px;
+  letter-spacing: -1px;
+}
+.wg-partial p span {
+  color: rgb(255 255 255 / 70%);
+  font-size: 11px;
+  font-weight: 500;
+}
+.wg-partial .ring small {
+  opacity: 0.85;
+  font-size: 11px;
+  font-weight: 700;
+}
+.wg-grade strong {
+  font-size: 14px;
+  line-height: 17px;
+}
+.wg-grade small {
+  font-size: 11.5px;
+}
+.wg-grade em {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+.wg-absences {
+  display: block;
+  padding: 9px 10px 11px !important;
+}
+.wg-absences p {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 600;
+}
+.wg-absences p b {
+  color: var(--tone);
+  font-size: 24px;
+  line-height: 29px;
+  letter-spacing: -0.5px;
+}
+.wg-absences p small {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+}
+.wg-absences > div {
+  display: flex;
+  gap: 2.5px;
+  margin-top: 8px;
+}
+.wg-absences i {
+  flex: 1;
+  height: 7px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 12%);
+}
+.wg-absences .on {
+  background: var(--tone);
+}
+.wg-watch .wg-unread {
+  margin-top: 2px;
+}
+.wg-watch .wg-unread.some {
+  color: var(--coral);
+}
+.wg-message {
+  align-items: stretch;
+  gap: 7px;
+  padding: 8px 8px 8px 6px !important;
+}
+.wg-message > i {
+  flex: none;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--tint);
+}
+.wg-message > div {
+  flex: 1;
+  min-width: 0;
+}
+.wg-message .wg-sender {
+  margin-bottom: 4px;
+}
+.wg-message:not(.unread) .wg-sender strong {
+  color: var(--ink2);
+  font-weight: 600;
+}
+.wg-message.unread .wg-text {
+  color: var(--ink2);
+  font-weight: 600;
+}
+.wg-file {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px !important;
+  color: var(--ink3);
+  font-size: 11px;
+  font-weight: 600;
+}
+.wg-file span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-kind {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px !important;
+  color: rgb(255 255 255 / 82%);
+  font-size: 11px;
+  font-weight: 600;
+}
+.wg-stamp {
+  margin-top: 3px !important;
+  color: rgb(255 255 255 / 66%);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.wg-body {
+  padding-top: 12px;
+}
+.wg-body h3 {
+  padding: 0 2px 10px;
+  font-size: 16px;
+  line-height: 19px;
+  letter-spacing: -0.3px;
+}
+.wg-body > p {
+  padding: 0 2px 8px;
+  color: var(--ink2);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.wg-attachment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px !important;
+  padding: 8px 9px !important;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 6.5%) !important;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 9%);
+}
+.wg-attachment i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tint) 16%, transparent);
+  color: var(--tint);
+}
+.wg-attachment span {
+  flex: 1;
+  min-width: 0;
+}
+.wg-attachment :is(strong, small) {
+  display: block;
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-attachment small {
+  color: var(--ink4);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.wg-wait {
+  display: grid;
+  place-items: center;
+  height: 150px;
+}
+.wg-unsynced,
+.wg-web {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 0;
+  text-align: center;
+}
+.wg-unsynced strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.wg-unsynced p {
+  color: var(--ink3);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.wg-web {
+  padding-top: 48px;
+  color: var(--ink3);
+}
+
+/* Faces and complications */
+.wg-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 12px 14px;
+  background: #000;
+}
+.wg-face > time {
+  align-self: flex-end;
+  font: 500 50px/46px var(--font-rounded);
+  letter-spacing: -1px;
+}
+.wg-face > div {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+}
+.wg-complication {
+  position: relative;
+  color: #fff;
+}
+.wg-complication.inline {
+  max-width: 172px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-complication.rectangular {
+  align-self: stretch;
+  min-height: 52px;
+  padding: 0 4px;
+}
+.wg-complication.circular,
+.wg-complication.corner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.wg-complication.circular:not(:has(.ring)) {
+  background: rgb(255 255 255 / 12%);
+}
+.wg-complication.circular > svg:not(.icon) {
+  position: absolute;
+  inset: 0;
+}
+.wg-complication.circular > b {
+  position: relative;
+  font-size: 13px;
+  line-height: 15px;
+  letter-spacing: -0.3px;
+}
+.wg-complication.circular > .days {
+  font-size: 18px;
+  line-height: 18px;
+}
+.wg-complication .ring b {
+  font-size: 13px;
+  line-height: 14px;
+}
+.wg-complication .ring .time {
+  font-size: 10.5px;
+}
+.wg-complication .ring small {
+  max-width: 34px;
+  overflow: hidden;
+  font-size: 7.5px;
+  line-height: 9px;
+}
+.wg-face.analog {
+  padding: 0;
+}
+.wg-face.analog > svg {
+  position: absolute;
+  inset: 0;
+}
+.wg-face.analog text {
+  fill: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.wg-complication.corner {
+  position: absolute;
+  top: 12px;
+  left: 6px;
+  width: 40px;
+  height: 40px;
+}
+.wg-figure {
+  align-items: baseline !important;
+  gap: 5px !important;
+}
+.wg-figure b {
+  font-size: 24px;
+  line-height: 28px;
+}
+.wg-figure em {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  color: var(--live-green);
+  font-size: 13px;
+  font-weight: 700;
+}
+.wg-stacked {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 70px;
+  margin-bottom: 5px !important;
+  overflow: hidden;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 13%);
+  color: #fff;
+}
+.wg-stacked.hero {
+  background: var(--night);
+}
+.wg-stacked .wg-scrim {
+  background: linear-gradient(to bottom right, rgb(5 10 14 / 15%), rgb(5 10 14 / 55%));
+}
+.wg-stacked > div:last-child {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 8px 13px;
+}
+.wg-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding-top: 14px;
+}
+.wg-notice img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+.wg-notice > small {
+  color: var(--ink3);
+  font-size: 12px;
+}
+.wg-notice > button {
+  width: 100%;
+  margin-top: 6px !important;
+  padding: 11px 13px !important;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 14%) !important;
+}
+.wg-notice button strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.wg-notice button p {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 18px;
+}
+.wg-notice > .wg-close {
+  height: 44px;
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+}

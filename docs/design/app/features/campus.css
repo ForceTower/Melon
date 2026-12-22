@@ -1,0 +1,1884 @@
+/* Campus event. Every class here starts with "cam-". */
+
+/* The category, audience and palette tones: fixed on iOS, theme-aware on Android. */
+.device.ios {
+  --cam-amber: var(--amber);
+  --cam-teal: var(--teal);
+  --cam-violet: var(--violet);
+  --cam-magenta: var(--magenta);
+  --cam-coral: var(--coral);
+  --cam-orange: var(--tangerine);
+  --cam-green: var(--success);
+  --cam-ok: var(--success);
+  --cam-warn: var(--caution);
+  --cam-ok-on-dark: #54d08a;
+  --cam-live: var(--live-green);
+  --cam-soft: var(--ink3);
+  --cam-faint: var(--ink4);
+}
+.device.android {
+  --cam-amber: var(--p-amber);
+  --cam-teal: var(--p-teal);
+  --cam-violet: var(--p-violet);
+  --cam-magenta: var(--p-magenta);
+  --cam-coral: var(--p-coral);
+  --cam-orange: var(--p-orange);
+  --cam-green: var(--p-green);
+  --cam-ok: var(--status-ok);
+  --cam-warn: var(--status-warn);
+  --cam-ok-on-dark: var(--ok-on-dark);
+  --cam-live: var(--live);
+  --cam-soft: var(--on-surface-variant);
+  --cam-faint: var(--outline);
+}
+
+/* ---------- Shared pieces ---------- */
+.cam-veil {
+  position: absolute;
+  inset: 0;
+}
+.ios .cam-veil {
+  background: linear-gradient(160deg, rgb(10 8 16 / 14%), rgb(10 8 16 / 64%));
+}
+.android .cam-veil {
+  background: linear-gradient(
+    color-mix(in srgb, var(--hero-veil) 14%, transparent),
+    color-mix(in srgb, var(--hero-veil) 64%, transparent)
+  );
+}
+.cam-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: rgb(255 255 255 / 90%);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.81px;
+  text-transform: uppercase;
+}
+.android .cam-eyebrow {
+  letter-spacing: 1.1px;
+}
+.cam-audience,
+.cam-category {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--tint);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cam-audience {
+  padding: 3px 8px 3px 7px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--tint) 12%, transparent);
+  line-height: 13px;
+}
+.cam-audience i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tint);
+}
+.cam-category {
+  padding: 4px 9px 4px 7px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tint) 10%, transparent);
+  line-height: 13px;
+}
+.android :is(.cam-audience, .cam-category) {
+  padding-right: 8px;
+  padding-left: 8px;
+  line-height: 15px;
+}
+.cam-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.ios .cam-avatar {
+  box-shadow: 0 4px 12px rgb(20 16 32 / 18%);
+}
+.android .cam-avatar {
+  letter-spacing: 0;
+}
+.cam-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11.2px;
+  background: var(--tint);
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--tint) 27%, transparent);
+  color: #fff;
+}
+.cam-go {
+  color: var(--cam-faint);
+}
+.cam-section {
+  padding: 0 4px 12px;
+}
+.cam-section h2 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: -0.63px;
+}
+.cam-section p {
+  margin-top: 2px;
+  color: var(--cam-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.android .cam-section h2 {
+  line-height: 28px;
+  letter-spacing: -0.44px;
+}
+.android .cam-section p {
+  font-weight: 400;
+  line-height: 16px;
+}
+/* campusEventCard */
+:is(
+  .cam-links button,
+  .cam-list,
+  .cam-details,
+  .cam-hosts,
+  .cam-where,
+  .cam-speaker,
+  .cam-workshop,
+  .cam-venues,
+  .cam-organization
+) {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 6px 18px rgb(20 16 32 / 5%);
+}
+/* The hairline is drawn above the tints inside the card. */
+:is(
+  .cam-links button,
+  .cam-list,
+  .cam-details,
+  .cam-hosts,
+  .cam-where,
+  .cam-speaker,
+  .cam-workshop,
+  .cam-venues,
+  .cam-organization
+)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  pointer-events: none;
+}
+.android
+  :is(
+    .cam-links button,
+    .cam-list,
+    .cam-details,
+    .cam-hosts,
+    .cam-where,
+    .cam-speaker,
+    .cam-workshop,
+    .cam-venues,
+    .cam-organization
+  ) {
+  box-shadow: 0 1px 4px rgb(0 0 0 / 14%);
+}
+
+/* One line cut mid-word, as both apps do. */
+.device :is(.cam-page, .cam-hero) .clamp-1 {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Big countdown */
+.cam-count {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  text-align: center;
+}
+.cam-count span {
+  min-width: 46px;
+}
+.cam-count b {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 41px;
+  letter-spacing: -1.7px;
+}
+.cam-count small {
+  display: block;
+  margin-top: 4px;
+  color: rgb(255 255 255 / 60%);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.cam-count > i {
+  color: rgb(255 255 255 / 32%);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+}
+.android .cam-count b {
+  line-height: 36px;
+  letter-spacing: -0.96px;
+}
+.android .cam-count small {
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+
+/* ---------- Card on Hoje ---------- */
+.cam-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding: 17px 19px 18px !important;
+  border-radius: 28px;
+  background: var(--night);
+  color: #fff !important;
+}
+.ios .cam-card {
+  box-shadow: 0 20px 46px rgb(20 16 32 / 34%);
+}
+.android .cam-card {
+  background: var(--hero-night);
+}
+.android .cam-card:active {
+  transform: none;
+}
+.cam-card > :not(.mesh, .cam-veil) {
+  position: relative;
+}
+.ios .cam-card .cam-veil {
+  background: linear-gradient(155deg, rgb(10 8 16 / 8%), rgb(10 8 16 / 66%));
+}
+.android .cam-card .cam-veil {
+  background: linear-gradient(
+    color-mix(in srgb, var(--hero-veil) 8%, transparent),
+    color-mix(in srgb, var(--hero-veil) 66%, transparent)
+  );
+}
+.ios .cam-card .cam-eyebrow {
+  letter-spacing: 0.92px;
+}
+.cam-card-edition {
+  display: block;
+  margin-top: 16px;
+  color: rgb(255 255 255 / 72%);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.82px;
+}
+.cam-card-name {
+  margin-top: 2px;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 43px;
+  letter-spacing: -1.44px;
+}
+.cam-eyebrow + .cam-card-name {
+  margin-top: 18px;
+}
+.ios .cam-card-name.long {
+  font-size: 23px;
+  line-height: 28px;
+  letter-spacing: -0.92px;
+}
+/* The tight line box would cut the descenders of a clamped second line. */
+.android .cam-card-name {
+  margin-bottom: -4px;
+  padding-bottom: 4px;
+  font-size: 28px;
+  line-height: 30px;
+  letter-spacing: -1.14px;
+}
+.cam-card-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: 8px;
+}
+.cam-card-row > p {
+  flex: 1;
+  color: rgb(255 255 255 / 82%);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.android .cam-card-row > p {
+  font-weight: 400;
+}
+.cam-card-phase {
+  flex: none;
+  text-align: right;
+}
+.cam-card-phase small {
+  display: block;
+  margin-bottom: 4px;
+  color: rgb(255 255 255 / 55%);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.63px;
+  text-transform: uppercase;
+}
+.cam-card-phase b {
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 36px;
+  letter-spacing: -1.2px;
+}
+.cam-card-phase .hours {
+  margin-left: 5px;
+}
+.cam-card-phase span {
+  margin-left: 2px;
+  color: rgb(255 255 255 / 70%);
+  font-size: 15px;
+  font-weight: 600;
+}
+.cam-card-phase strong {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.54px;
+}
+.android .cam-card-phase small {
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.android .cam-card-phase b {
+  line-height: 30px;
+  letter-spacing: -0.96px;
+}
+.android .cam-card-phase span {
+  margin-left: 0;
+}
+.android .cam-card-phase strong {
+  font-size: 22px;
+  line-height: 27px;
+  letter-spacing: -0.44px;
+}
+.cam-card footer {
+  display: flex;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(255 255 255 / 15%);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.cam-card footer > .icon {
+  color: rgb(255 255 255 / 70%);
+}
+.cam-card footer time {
+  flex: 1;
+  margin: 0 12px 0 10px;
+  color: rgb(255 255 255 / 90%);
+}
+.android .cam-card footer time {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cam-card footer i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 18%);
+}
+.android .cam-card footer i {
+  margin-left: 8px;
+}
+
+/* ---------- Welcome ---------- */
+.cam-welcome {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 30px;
+  background: var(--night);
+  color: #fff;
+  text-align: center;
+  transition: opacity 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.cam-welcome.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+.cam-welcome > :not(.mesh, .cam-welcome-veil, .cam-skip) {
+  position: relative;
+}
+.cam-welcome-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 8%, transparent 120px, rgb(10 8 16 / 72%) 620px);
+}
+.android .cam-welcome-veil {
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent,
+    color-mix(in srgb, var(--night-veil) 72%, transparent) 610px
+  );
+}
+@keyframes cam-appear {
+  from {
+    opacity: 0;
+  }
+}
+.cam-skip {
+  position: absolute;
+  top: calc(var(--safe-top) + 12px);
+  right: 18px;
+  z-index: 1;
+  padding: 8px 14px !important;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 14%) !important;
+  color: #fff !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 16px;
+  animation: cam-appear 0.6s 1.4s backwards;
+}
+.cam-institution {
+  margin-bottom: 20px !important;
+  color: rgb(255 255 255 / 70%);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.08px;
+  text-transform: uppercase;
+}
+.cam-greeting {
+  color: rgb(255 255 255 / 86%);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0.4px;
+}
+.cam-edition {
+  margin-top: 10px !important;
+  color: rgb(255 255 255 / 62%);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19px;
+}
+@keyframes cam-name {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+}
+.cam-welcome h1 {
+  margin-top: 4px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 36px;
+  letter-spacing: -0.9px;
+  text-shadow: 0 12px 40px rgb(0 0 0 / 40%);
+  animation: cam-name 0.6s 0.66s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+}
+.android .cam-welcome h1 {
+  line-height: 31.5px;
+  text-shadow: none;
+}
+.cam-welcome h1.long {
+  font-size: 25px;
+  line-height: 30px;
+  letter-spacing: -0.75px;
+}
+.cam-tagline {
+  max-width: 300px;
+  margin-top: 16px !important;
+  color: rgb(255 255 255 / 82%);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 21.5px;
+}
+.cam-middle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.cam-middle > small {
+  color: rgb(255 255 255 / 60%);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1.15px;
+  text-transform: uppercase;
+}
+.cam-middle time {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+  color: rgb(255 255 255 / 88%);
+  font-size: 14px;
+  font-weight: 600;
+}
+.cam-middle time .icon {
+  opacity: 0.8;
+}
+.cam-glass {
+  padding: 15px 20px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 8%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+}
+.cam-glass-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 6px;
+}
+.cam-glass-row strong {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 27px;
+  letter-spacing: -0.66px;
+}
+.cam-glass-row.done {
+  padding: 0 2px;
+  color: rgb(255 255 255 / 90%);
+  font-size: 16px;
+  font-weight: 600;
+}
+.cam-glass-row .icon {
+  color: var(--cam-ok-on-dark);
+}
+.cam-enter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 30px !important;
+  padding: 15px 30px !important;
+  border-radius: 99px;
+  background: #fff !important;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 35%);
+  color: var(--night) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.16px;
+}
+.android .cam-institution {
+  font-weight: 700;
+  line-height: 15px;
+}
+.android .cam-greeting {
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: 0;
+}
+.android .cam-tagline {
+  font-weight: 400;
+  line-height: 19px;
+}
+.android .cam-middle > small {
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+.android .cam-glass-row strong {
+  line-height: 28px;
+  letter-spacing: -0.44px;
+}
+.android .cam-glass-row.done {
+  font-size: 17px;
+}
+.android .cam-enter {
+  background: var(--surface-light) !important;
+  box-shadow: none;
+  color: var(--on-surface-light) !important;
+  letter-spacing: 0;
+}
+
+/* ---------- Hub ---------- */
+.ios .cam-page {
+  --page: var(--surface);
+  background: var(--surface);
+}
+.cam-page {
+  isolation: isolate;
+}
+.cam-wash {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 300px;
+  mask-image: linear-gradient(rgb(0 0 0 / 45%), transparent);
+  opacity: 0.28;
+}
+.ios .cam-wash {
+  inset: -80px -50px auto;
+  mask-image: linear-gradient(#000, transparent 92%);
+}
+.cam-bar {
+  display: flex;
+  align-items: center;
+  padding: calc(var(--safe-top) + 2px) 8px 2px;
+}
+.cam-bar button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+.cam-bar strong {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+.cam-bar span {
+  width: 48px;
+}
+.cam-header {
+  padding: 0 20px;
+  user-select: none;
+}
+.cam-header small {
+  display: block;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.cam-header small + small {
+  margin-top: 3px;
+}
+.ios .cam-header {
+  padding: 8px 20px 18px;
+}
+.ios .cam-header small {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.78px;
+}
+.ios .cam-header p {
+  margin-top: 6px;
+  color: var(--ink3);
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.15px;
+}
+.android .cam-header small {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.android .cam-header h1 {
+  margin-top: 4px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -0.64px;
+}
+.android .cam-header p {
+  margin-top: 7px;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 19px;
+}
+.cam-hero-box {
+  padding: 0 16px 22px;
+}
+.android .cam-hero-box {
+  padding: 14px 16px 0;
+}
+.cam-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 20px 20px;
+  border-radius: 30px;
+  background: var(--night);
+  color: #fff;
+}
+.ios .cam-hero {
+  box-shadow: 0 18px 40px rgb(20 16 32 / 30%);
+}
+.android .cam-hero {
+  background: var(--hero-night);
+}
+.cam-hero > :not(.mesh, .cam-veil) {
+  position: relative;
+}
+.cam-hero-body {
+  margin-top: 16px;
+}
+.cam-hero hr {
+  height: 1px;
+  margin: 18px 0 14px;
+  border: 0;
+  background: rgb(255 255 255 / 14%);
+}
+.cam-hero-activity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.cam-hero-activity > div {
+  flex: 1;
+  min-width: 0;
+}
+.cam-hero-activity small {
+  display: block;
+  color: rgb(255 255 255 / 55%);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 13px;
+  letter-spacing: 0.53px;
+  text-transform: uppercase;
+}
+.cam-hero-activity small.live {
+  color: var(--cam-ok-on-dark);
+}
+.cam-hero-activity strong {
+  margin-top: 1px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: -0.3px;
+}
+.cam-hero-activity p {
+  margin-top: 1px;
+  color: rgb(255 255 255 / 70%);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.android .cam-hero-activity small {
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.android .cam-hero-activity strong {
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.android .cam-hero-activity p {
+  font-weight: 400;
+  line-height: 16px;
+}
+.cam-day-of {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cam-day-of strong {
+  font-size: 13px;
+  letter-spacing: -0.13px;
+}
+.cam-day-of time {
+  color: rgb(255 255 255 / 60%);
+  font-size: 12px;
+  font-weight: 500;
+}
+.android .cam-day-of time {
+  font-weight: 400;
+}
+.cam-progress {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.cam-progress i {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 22%);
+}
+.cam-progress .done {
+  background: rgb(255 255 255 / 90%);
+}
+.cam-progress .now {
+  background: var(--cam-live);
+}
+.cam-thanks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cam-thanks > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--cam-live) 22%, transparent);
+  color: var(--cam-ok-on-dark);
+}
+.cam-thanks strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 31px;
+  letter-spacing: -0.78px;
+}
+.cam-thanks p {
+  margin-top: 6px;
+  color: rgb(255 255 255 / 78%);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.android .cam-thanks strong {
+  line-height: 27px;
+  letter-spacing: -0.44px;
+}
+.android .cam-thanks p {
+  font-weight: 400;
+}
+.cam-stats {
+  display: flex;
+  gap: 20px;
+}
+.cam-stats b {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 29px;
+  letter-spacing: -0.72px;
+}
+.cam-stats small {
+  display: block;
+  margin-top: 4px;
+  color: rgb(255 255 255 / 55%);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.46px;
+  text-transform: uppercase;
+}
+.android .cam-stats b {
+  font-size: 22px;
+  line-height: 27px;
+  letter-spacing: -0.44px;
+}
+.android .cam-stats small {
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.cam-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 16px 26px;
+}
+.android .cam-links {
+  padding: 20px 16px 0;
+}
+.cam-links button {
+  padding: 15px;
+}
+.cam-links button::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  right: -24px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tint) 13%, transparent);
+}
+.android .cam-links button::before {
+  top: 0;
+  right: 0;
+  border-radius: 0;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--tint) 13%, transparent),
+    transparent
+  );
+}
+.android .cam-links button:active {
+  transform: none;
+}
+.cam-links i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--tint) 13%, transparent);
+  color: var(--tint);
+}
+.cam-links strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: -0.3px;
+}
+.cam-links small {
+  display: block;
+  margin-top: 1px;
+  color: var(--cam-soft);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+}
+.android .cam-links strong {
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.android .cam-links small {
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.android .cam-schedule {
+  padding-top: 26px;
+}
+.cam-schedule .cam-section {
+  margin: 0 20px;
+}
+.android .cam-schedule .cam-section {
+  margin: 0 16px;
+}
+.device .cam-days {
+  gap: 8px;
+  padding: 4px 16px 18px;
+}
+.device.android .cam-days {
+  padding-bottom: 4px;
+}
+.cam-days button {
+  width: 60px;
+  padding: 10px 0 8px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 4px 12px rgb(20 16 32 / 4%);
+  text-align: center;
+  transition:
+    background 0.3s,
+    transform 0.15s;
+}
+.cam-days small {
+  display: block;
+  color: var(--cam-soft);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.44px;
+  text-transform: uppercase;
+}
+.cam-days b {
+  display: block;
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+  letter-spacing: -0.6px;
+}
+.cam-days span {
+  display: grid;
+  place-items: center;
+  height: 9px;
+  margin-top: 4px;
+}
+.cam-days i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.cam-days .busy {
+  background: var(--accent);
+}
+.cam-days em {
+  color: var(--accent);
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.51px;
+  text-transform: uppercase;
+}
+.cam-days .today {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.cam-days [aria-pressed="true"] {
+  background: var(--ink);
+  box-shadow: 0 8px 20px rgb(20 16 32 / 22%);
+  color: var(--surface);
+}
+.cam-days [aria-pressed="true"] small {
+  color: inherit;
+  opacity: 0.65;
+}
+.cam-days [aria-pressed="true"] em {
+  color: inherit;
+}
+.cam-days [aria-pressed="true"] i {
+  background: currentcolor;
+  opacity: 0.7;
+}
+.android .cam-days button {
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.android .cam-days .today {
+  box-shadow: inset 0 0 0 1.5px var(--primary);
+}
+.android .cam-days small {
+  font-weight: 700;
+  line-height: 15px;
+}
+.android .cam-days b {
+  line-height: 22px;
+  letter-spacing: -0.44px;
+}
+.android .cam-days span {
+  height: 12px;
+  margin-top: 2px;
+}
+.android .cam-days em {
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+.android .cam-days [aria-pressed="true"] {
+  background: var(--on-background);
+  box-shadow: none;
+  color: var(--background);
+}
+.cam-filter {
+  padding: 0 16px 14px;
+}
+.android .cam-filter {
+  padding: 10px 16px 0;
+}
+.cam-summary {
+  padding: 2px 20px 10px !important;
+  color: var(--cam-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.android .cam-summary {
+  padding-top: 14px !important;
+  line-height: 20px;
+}
+.cam-list {
+  margin: 0 16px;
+}
+.cam-none {
+  padding: 40px 20px !important;
+  color: var(--cam-soft);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: center;
+}
+.android .cam-none {
+  font-weight: 400;
+}
+.cam-row {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 12px 13px 14px;
+}
+.cam-row.live {
+  background: color-mix(in srgb, var(--tint) 7%, transparent);
+}
+.cam-row.past > * {
+  opacity: 0.55;
+}
+.cam-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 74px;
+  height: 0.5px;
+  background: var(--line);
+}
+.android .cam-row:not(:last-child)::after {
+  height: 1px;
+}
+.cam-row > time {
+  flex: none;
+  width: 46px;
+  padding-top: 2px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.cam-row time b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 16px;
+}
+.cam-row time small {
+  display: block;
+  margin-top: 2px;
+  color: var(--cam-faint);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 14px;
+}
+.android .cam-row time b {
+  line-height: 20px;
+}
+.android .cam-row time small {
+  font-weight: 400;
+}
+.cam-rail {
+  flex: none;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--tint);
+}
+.cam-row.live .cam-rail {
+  width: 4px;
+}
+.ios .cam-row.live .cam-rail {
+  box-shadow: 0 0 8px var(--tint);
+}
+.cam-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.cam-row header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.cam-now,
+.cam-past {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 13px;
+}
+.cam-now {
+  gap: 5px;
+  padding: 3px 8px 3px 7px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--cam-ok) 12%, transparent);
+  color: var(--cam-ok);
+  text-transform: uppercase;
+}
+.cam-past {
+  gap: 4px;
+  color: var(--cam-faint);
+}
+.cam-row strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 19px;
+  letter-spacing: -0.31px;
+}
+.android .cam-row strong {
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.cam-row.past strong {
+  text-decoration: line-through;
+  text-decoration-color: var(--cam-faint);
+}
+.cam-row p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  color: var(--cam-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.android .cam-row p {
+  font-weight: 400;
+}
+.cam-row p .icon {
+  color: var(--cam-faint);
+}
+.cam-row > .cam-go {
+  align-self: center;
+}
+.cam-credit {
+  padding: 22px 24px 8px !important;
+  color: var(--cam-faint);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+.android .cam-credit {
+  font-weight: 400;
+}
+.cam-blank {
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+}
+
+/* ---------- Detail pages ---------- */
+.cam-tint {
+  position: absolute;
+  inset: -60px -50px auto;
+  height: 280px;
+  background: radial-gradient(
+    circle at 50% 0,
+    color-mix(in srgb, var(--tint) 26%, transparent),
+    transparent 340px
+  );
+}
+/* Compose centres the wash instead of hanging it from the top. */
+.android .cam-tint {
+  inset: -60px 0 auto;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--tint) 26%, transparent),
+    transparent 343px
+  );
+}
+.cam-detail {
+  padding: 8px 16px 24px;
+}
+.android .cam-detail {
+  padding: 0 16px 8px;
+}
+.cam-subtitle {
+  margin-bottom: 18px !important;
+  padding: 0 4px !important;
+  color: var(--cam-soft);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.android .cam-subtitle {
+  font-weight: 400;
+  line-height: 19px;
+}
+
+/* Activity */
+.cam-activity {
+  display: grid;
+  gap: 16px;
+}
+.cam-activity-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 20px 20px;
+  border-radius: 28px;
+  background: var(--night);
+  color: #fff;
+}
+.ios .cam-activity-hero {
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--tint) 27%, transparent);
+}
+.android .cam-activity-hero {
+  background: var(--hero-night);
+}
+.cam-activity-hero > :not(.mesh, .cam-veil) {
+  position: relative;
+}
+.cam-activity-hero header {
+  display: flex;
+  gap: 8px;
+}
+.cam-activity-hero header > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 18%);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 15px;
+}
+.ios .cam-activity-hero .cam-audience {
+  padding: 5px 11px 5px 9px;
+  font-size: 12.5px;
+}
+.android .cam-activity-hero .cam-audience {
+  --tint: var(--on-hero) !important;
+  padding: 4px 10px;
+  background: rgb(255 255 255 / 18%);
+  font-size: 12px;
+}
+.cam-activity-hero h1 {
+  margin-top: 14px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.75px;
+}
+.android .cam-activity-hero h1 {
+  line-height: 30px;
+  letter-spacing: -0.44px;
+}
+.cam-activity-hero hr {
+  height: 1px;
+  margin: 18px 0 15px;
+  border: 0;
+  background: rgb(255 255 255 / 16%);
+}
+.cam-activity-hero footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.cam-activity-hero footer small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgb(255 255 255 / 55%);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.53px;
+  text-transform: uppercase;
+}
+.android .cam-activity-hero footer small {
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+.cam-activity-hero footer .icon {
+  opacity: 0.9;
+}
+.cam-activity-hero footer p {
+  margin-top: 4px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.cam-details {
+  padding: 16px !important;
+  color: var(--ink2, var(--on-surface));
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 24.5px;
+}
+.android .cam-details {
+  font-weight: 400;
+  line-height: 24px;
+}
+.cam-signup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--cam-amber) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cam-amber) 20%, transparent);
+  color: var(--ink2, var(--on-surface));
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.cam-signup i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--cam-amber) 15%, transparent);
+  color: var(--cam-warn);
+}
+.cam-hosts > div,
+.cam-where,
+.cam-venues button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+}
+.cam-hosts > div {
+  position: relative;
+  padding: 12px 14px;
+}
+.cam-hosts > div:not(:last-child)::after,
+.cam-venues button:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 69px;
+  height: 0.5px;
+  background: var(--line);
+}
+.cam-venues button:not(:last-child)::after {
+  left: 67px;
+}
+.android :is(.cam-hosts > div, .cam-venues button)::after {
+  height: 1px !important;
+}
+:is(.cam-hosts, .cam-where, .cam-venues) span {
+  flex: 1;
+  min-width: 0;
+}
+:is(.cam-hosts, .cam-where, .cam-venues) strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.3px;
+}
+:is(.cam-hosts, .cam-where, .cam-venues) small {
+  display: block;
+  margin-top: 1px;
+  color: var(--cam-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.android :is(.cam-hosts, .cam-where, .cam-venues) strong {
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.android :is(.cam-hosts, .cam-where, .cam-venues) small {
+  font-weight: 400;
+  line-height: 16px;
+}
+.cam-where {
+  padding: 15px !important;
+}
+.cam-where > i,
+.cam-venues button > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  background: color-mix(in srgb, var(--tint) 13%, transparent);
+  color: var(--tint);
+}
+.cam-where > i {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+}
+
+/* Speakers */
+.cam-speakers {
+  display: grid;
+  gap: 10px;
+}
+.cam-speaker {
+  display: block;
+  width: 100%;
+}
+.cam-speaker header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+}
+.cam-speaker .cam-avatar {
+  width: 46px;
+  height: 46px;
+  font-size: 17.5px;
+}
+.cam-speaker header > div {
+  flex: 1;
+  min-width: 0;
+}
+.cam-speaker header p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.cam-speaker strong {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 19px;
+  letter-spacing: -0.31px;
+}
+.cam-speaker em {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--cam-violet) 10%, transparent);
+  color: var(--cam-violet);
+  font-size: 10px;
+  font-weight: 700;
+}
+.cam-speaker small {
+  margin-top: 2px;
+  color: var(--cam-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.android .cam-speaker strong {
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.android .cam-speaker small {
+  font-weight: 400;
+  line-height: 16px;
+}
+.cam-speaker .cam-go {
+  transition: rotate 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.cam-speaker.open .cam-go {
+  rotate: 90deg;
+}
+.cam-bio {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.cam-speaker.open .cam-bio {
+  grid-template-rows: 1fr;
+}
+.cam-bio p {
+  overflow: hidden;
+  min-height: 0;
+  padding: 0 15px !important;
+  border-top: 0 solid var(--line);
+  color: var(--ink2, var(--on-surface));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.cam-speaker.open .cam-bio p {
+  padding: 12px 15px 15px !important;
+  border-top-width: 0.5px;
+}
+.android .cam-bio p {
+  font-weight: 400;
+  line-height: 21px;
+}
+.android .cam-speaker.open .cam-bio p {
+  border-top-width: 1px;
+}
+
+/* Workshops */
+.cam-workshops {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.cam-workshops .cam-section {
+  margin-bottom: -12px;
+}
+.cam-workshop {
+  padding: 15px;
+}
+.ios .cam-workshop::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tint) 10%, transparent);
+}
+.cam-workshop header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cam-workshop header i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tint) 12%, transparent);
+  color: var(--tint);
+}
+.cam-workshop header strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19px;
+  letter-spacing: -0.32px;
+}
+.cam-workshop > p {
+  margin-top: 12px;
+  color: var(--cam-soft);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.cam-workshop > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.cam-workshop > div span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--surface2, var(--surface-variant));
+  color: var(--ink2, var(--on-surface));
+  font-size: 12.5px;
+  line-height: 15px;
+}
+.cam-workshop > div b {
+  font-weight: 600;
+}
+.cam-workshop > div .icon {
+  color: var(--cam-faint);
+}
+.cam-workshop footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--line);
+}
+.cam-workshop em {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--cam-ok) 12%, transparent);
+  color: var(--cam-ok);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 15px;
+}
+.cam-workshop em.signup {
+  background: color-mix(in srgb, var(--cam-amber) 12%, transparent);
+  color: var(--cam-warn);
+}
+.android .cam-workshop header strong {
+  line-height: 22px;
+  letter-spacing: 0;
+}
+.android .cam-workshop > p {
+  font-weight: 400;
+  line-height: 19px;
+}
+/* The Android row never wraps: the chips share it and their text breaks instead. */
+.android .cam-workshop > div {
+  flex-wrap: nowrap;
+}
+.android .cam-workshop > div span {
+  min-width: 0;
+  line-height: 16px;
+}
+.android .cam-workshop footer {
+  border-top-width: 1px;
+}
+
+/* Venues */
+.cam-map {
+  position: relative;
+  aspect-ratio: 1368 / 1150;
+  margin-bottom: 18px;
+  overflow: hidden;
+  border-radius: 24px;
+  user-select: none;
+}
+.ios .cam-map {
+  box-shadow: 0 8px 24px rgb(20 16 32 / 8%);
+}
+.cam-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  pointer-events: none;
+}
+/* The apps' own campus illustration, copied from the Android resources. */
+.cam-map > i {
+  position: absolute;
+  inset: 0;
+  background: #c3ce91 url("../assets/campus_map.webp") 0 0 / 100% 100%;
+  transform-origin: 0 0;
+  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.cam-pin {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition:
+    left 0.6s cubic-bezier(0.2, 0.9, 0.3, 1),
+    top 0.6s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.cam-map.dragging :is(i, .cam-pin) {
+  transition: none;
+}
+.cam-pin.active {
+  z-index: 1;
+}
+.cam-pin i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 2.5px var(--card);
+  color: #fff;
+  transition:
+    width 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    height 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.cam-pin.active i {
+  width: 30px;
+  height: 30px;
+}
+.cam-pin b {
+  padding: 5px 9px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.ios .cam-pin {
+  translate: -50% -50%;
+}
+.ios .cam-pin i {
+  box-shadow:
+    inset 0 0 0 2.5px var(--card),
+    0 5px 16px color-mix(in srgb, var(--tint) 40%, transparent);
+}
+.ios .cam-pin b {
+  box-shadow: 0 5px 16px rgb(0 0 0 / 25%);
+  animation: pop-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+/* Android hangs the pin from its left edge, so a selected label runs to the right. */
+.android .cam-pin {
+  translate: -12px -24px;
+}
+.android .cam-pin.active {
+  translate: -15px -58px;
+}
+.android .cam-pin b {
+  background: var(--on-background);
+  color: var(--background);
+}
+.cam-venues button {
+  position: relative;
+  padding: 12px 14px;
+}
+.cam-venues button > i {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+.cam-venues button > b {
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--surface2, var(--surface-variant));
+  color: var(--cam-soft);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+}
+
+/* Student groups */
+.cam-organizations {
+  display: grid;
+  gap: 12px;
+}
+.cam-organization {
+  display: flex;
+}
+.cam-organization > i {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 76px;
+  overflow: hidden;
+  background: var(--night);
+  color: rgb(255 255 255 / 92%);
+}
+.android .cam-organization > i {
+  background: var(--hero-night);
+}
+.cam-organization > i > .icon {
+  position: relative;
+}
+.cam-organization > div {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 15px;
+}
+.cam-organization header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cam-organization strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19px;
+  letter-spacing: -0.32px;
+}
+.cam-organization em {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tint) 10%, transparent);
+  color: var(--tint);
+  font-size: 10px;
+  font-weight: 700;
+}
+.cam-organization small {
+  display: block;
+  margin-top: 1px;
+  color: var(--cam-faint);
+  font-size: 12px;
+  font-weight: 500;
+}
+.cam-organization p {
+  margin-top: 8px;
+  color: var(--cam-soft);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19.5px;
+}
+.android .cam-organization strong {
+  line-height: 22px;
+  letter-spacing: 0;
+}
+.android .cam-organization small {
+  font-weight: 400;
+}
+.android .cam-organization p {
+  font-weight: 400;
+  line-height: 18px;
+}

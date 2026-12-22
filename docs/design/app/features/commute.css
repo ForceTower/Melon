@@ -1,0 +1,2040 @@
+/* Meu trajeto. Every class here starts with "bus-". */
+
+/* ---------- Line badge, chips, estimate ---------- */
+.device .bus-badge {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: 40px;
+  height: 25px;
+  padding: 0 7px;
+  border-radius: 7px;
+  background: var(--bus);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.3px;
+}
+.device .bus-badge.small {
+  min-width: 30px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-size: 10.5px;
+}
+.device .bus-badge.large {
+  min-width: 50px;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 17px;
+}
+.device .bus-badge.ghost {
+  background: color-mix(in srgb, var(--bus) 15%, transparent);
+  color: var(--bus);
+}
+.bus-chip {
+  --tone: var(--ink3, var(--outline));
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 99px;
+  background: var(--surface2, var(--surface-variant));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 30%, transparent);
+  color: var(--tone);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.bus-chip.small {
+  gap: 4px;
+  padding: 2px 7px 2px 6px;
+  font-size: 10.5px;
+  line-height: 13px;
+}
+.bus-chip:is(.live, .waiting) {
+  --tone: var(--accent);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.bus-chip.waiting {
+  --tone: var(--transit-waiting);
+}
+.bus-chip.stale {
+  --tone: var(--ink4, var(--outline-variant));
+}
+.bus-chip.flaky {
+  outline: 1px dashed var(--tone);
+  outline-offset: -1px;
+  background: none;
+  box-shadow: none;
+}
+.bus-chip.dark {
+  --tone: var(--white);
+  background: rgb(255 255 255 / 14%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%);
+}
+.bus-chip.dark.flaky {
+  box-shadow: none;
+}
+.bus-chip.live .icon {
+  animation: bus-pulse 0.9s linear infinite alternate;
+}
+@keyframes bus-pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+.bus-fresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.bus-fresh.lost {
+  color: var(--ink3, var(--outline));
+}
+.bus-fresh > i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentcolor;
+  opacity: 0.8;
+}
+.bus-fresh.dark {
+  color: rgb(255 255 255 / 62%);
+}
+.bus-fresh.dark.lost {
+  color: rgb(255 255 255 / 75%);
+}
+.device .bus-number {
+  color: var(--ink);
+  font-size: var(--size);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.19;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.device .bus-number i {
+  font-size: 0.72em;
+  letter-spacing: 0;
+  opacity: 0.55;
+}
+.device .bus-number.dim {
+  color: var(--ink2, var(--on-surface-variant));
+  font-weight: 600;
+}
+.device .bus-number.dark {
+  color: var(--white);
+}
+.bus-number.stale {
+  opacity: 0.45;
+}
+.android .bus-number {
+  line-height: 1;
+}
+
+/* ---------- Route line ---------- */
+.bus-route {
+  --track: var(--surface3, var(--surface-container-high));
+  --ring: var(--ink);
+  --plate: var(--card);
+  position: relative;
+  height: 40px;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+}
+.bus-route.dark {
+  --track: #4d4d4d; /* White at 22% over the island's black, so the line stays behind the dots. */
+  --ring: var(--white);
+  --plate: #000;
+  color: rgb(255 255 255 / 60%);
+}
+.bus-route.bare {
+  height: 28px;
+}
+.bus-route > i {
+  position: absolute;
+}
+.bus-route :is(.track, .done) {
+  top: 12px;
+  left: 8%;
+  width: 84%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--track);
+}
+.bus-route .done {
+  background: var(--bus);
+  transition: width 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.bus-route .dot {
+  top: 13.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--track);
+  translate: -50% -50%;
+}
+.bus-route .dot.passed {
+  background: var(--bus);
+}
+.bus-route .dot.mine {
+  width: 11px;
+  height: 11px;
+  box-shadow: inset 0 0 0 2.5px var(--ring);
+}
+.bus-route .bus {
+  top: 2.5px;
+  left: calc(100% * var(--x));
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--bus);
+  box-shadow: 0 0 0 3px var(--plate);
+  color: var(--white);
+  transition: left 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+  translate: -50% 0;
+}
+.bus-route :is(span, b) {
+  position: absolute;
+  top: 28px;
+  white-space: nowrap;
+}
+.bus-route b {
+  color: var(--ring);
+  font-weight: 700;
+  translate: -50% 0;
+}
+.bus-route .from {
+  left: calc(8% + 14px);
+  translate: -50% 0;
+}
+.bus-route .to {
+  left: calc(92% - 10px);
+  translate: -50% 0;
+}
+.android .bus-route {
+  height: 39px;
+}
+.android .bus-route :is(.track, .done) {
+  top: 10.5px;
+}
+.android .bus-route .dot {
+  top: 12px;
+}
+.android .bus-route .bus {
+  top: 2px;
+  left: calc((100% - 24px) * var(--x) + 2px);
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--plate);
+  translate: none;
+}
+.android .bus-route :is(span, b) {
+  top: 24px;
+  line-height: 15px;
+}
+.android .bus-route .from {
+  left: calc(8% - 4px);
+  translate: none;
+}
+.android .bus-route .to {
+  right: calc(8% - 4px);
+  left: auto;
+  translate: none;
+}
+
+/* ---------- Cards, headers, notices ---------- */
+.bus-card {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.ios .bus-card {
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px rgb(0 0 0 / 4%);
+}
+.android .bus-card {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.bus-card.degraded {
+  opacity: 0.6;
+}
+.bus-card > button + button {
+  border-top: 1px solid var(--line);
+}
+.bus-section {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 0 4px 9px;
+}
+.bus-section > div {
+  flex: 1;
+}
+.device .bus-section h2 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.42px;
+}
+.bus-section p {
+  margin-top: 2px;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.android .bus-section h2 {
+  line-height: 22px;
+}
+.android .bus-section p {
+  margin-top: 0;
+  line-height: 16px;
+}
+.device .bus-section button {
+  flex: none;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+}
+.android .bus-section button {
+  padding: 4px 0;
+  line-height: 20px;
+}
+.bus-block {
+  padding-bottom: 18px;
+}
+.bus-none {
+  padding: 0 4px !important;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 13.5px;
+  line-height: 18px;
+}
+.bus-foot {
+  padding: 4px 4px 0 !important;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 11.5px;
+  line-height: 14px;
+}
+.bus-foot.last {
+  font-size: 12px;
+  line-height: 15px;
+}
+.android .bus-foot {
+  line-height: 16px;
+}
+/* MelonBanner cuts its text after two lines, whatever does not fit. */
+.android .bus-notice small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.bus-warning {
+  padding-bottom: 14px;
+}
+.bus-loading {
+  display: grid;
+  place-items: center;
+  padding-top: 40px;
+}
+
+/* ---------- Board ---------- */
+.ios .bus-page {
+  background: var(--surface);
+}
+.bus-board {
+  padding: 8px 16px 24px;
+}
+.android .bus-board {
+  padding: 4px 16px 0;
+}
+.bus-board > .segmented {
+  margin-bottom: 18px;
+}
+.bus-picker {
+  display: flex;
+  height: 44px;
+  margin-bottom: 18px;
+}
+.device .bus-picker button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--on-background) 16%, transparent);
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  font-weight: 600;
+}
+.bus-picker button:first-child {
+  border-radius: 22px 0 0 22px;
+}
+.bus-picker button:last-child {
+  margin-left: -1px;
+  border-radius: 0 22px 22px 0;
+}
+.device .bus-picker [aria-selected="true"] {
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  color: var(--primary);
+  font-weight: 700;
+}
+.bus-head {
+  padding: 6px 4px 16px;
+}
+.bus-head p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink3, var(--outline));
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.device .bus-head h1 {
+  margin-top: 6px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -0.98px;
+}
+.bus-head small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink3, var(--outline));
+  font-size: 13.5px;
+  line-height: 17px;
+}
+.android .bus-head p {
+  line-height: 20px;
+}
+.android .bus-head h1 {
+  line-height: 30px;
+  letter-spacing: -0.7px;
+}
+.android .bus-head small {
+  line-height: 19px;
+}
+.bus-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+.device .bus-row {
+  padding: 14px 14px 14px 16px;
+}
+.bus-row:active {
+  background: var(--surface2, var(--surface-container));
+}
+.bus-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.bus-row > .bus-badge {
+  margin-top: 3px;
+}
+.bus-row > .icon {
+  margin-top: 8px;
+  color: var(--ink4, var(--outline-variant));
+}
+.device .bus-row.fromCampus {
+  align-items: center;
+  padding-block: 13px;
+}
+.bus-row.fromCampus > :is(.bus-badge, .icon) {
+  margin-top: 0;
+}
+.bus-when {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.bus-when > span {
+  color: var(--ink3, var(--outline));
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.bus-row p {
+  margin-top: 3px;
+  color: var(--ink3, var(--outline));
+  font-size: 12.5px;
+  line-height: 16px;
+}
+.bus-row p.historical {
+  color: var(--ink4, var(--outline-variant));
+}
+.device .bus-missing {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 19px;
+}
+.bus-missing + p {
+  margin-top: 4px;
+}
+.bus-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+}
+.fromCampus .bus-chips {
+  margin-top: 7px;
+}
+/* Compose keeps the chips on one line and lets the last one run short. */
+.android .bus-chips {
+  flex-wrap: nowrap;
+}
+.device .bus-today {
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 2px 16px 6px;
+  scroll-padding-left: 16px;
+}
+.bus-slot {
+  --edge: var(--card-line);
+  min-width: 94px;
+  padding: 9px 10px 8px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--card);
+  font-variant-numeric: tabular-nums;
+}
+.android .bus-slot {
+  --edge: var(--line);
+  min-width: 74px;
+}
+.bus-slot span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 13px;
+  color: var(--ink4, var(--outline-variant));
+}
+.device .bus-slot b {
+  color: var(--tint, var(--bus));
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.device .bus-slot strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 23px;
+  letter-spacing: -0.57px;
+}
+.bus-slot small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 10px;
+  line-height: 12px;
+}
+.bus-slot.passed {
+  opacity: 0.45;
+}
+.bus-slot.passed strong {
+  text-decoration: line-through;
+}
+.bus-slot.next {
+  --edge: var(--ink);
+  --tint: var(--surface);
+  background: var(--ink);
+  color: var(--surface);
+  scroll-initial-target: nearest;
+}
+.bus-slot.next small {
+  color: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+.android .bus-slot.next {
+  --tint: var(--background);
+  color: var(--background);
+}
+.bus-slot.flaky {
+  --edge: var(--ink4, var(--outline-variant));
+}
+.ios .bus-slot.flaky {
+  border-style: dashed;
+}
+
+/* ---------- No service, first use ---------- */
+.bus-closed {
+  margin-bottom: 18px;
+  padding: 20px 18px 18px;
+}
+.bus-closed > div {
+  display: flex;
+  gap: 14px;
+}
+.bus-closed > div > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--surface2, var(--surface-container-high));
+  color: var(--ink2, var(--on-surface-variant));
+}
+.device .bus-closed h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 27px;
+  letter-spacing: -0.66px;
+}
+.android .bus-closed h2 {
+  letter-spacing: -0.44px;
+}
+.bus-closed p {
+  margin-top: 8px;
+  color: var(--ink3, var(--outline));
+  font-size: 13.5px;
+  line-height: 18px;
+}
+.bus-closed footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.bus-closed footer > span {
+  flex: 1;
+  color: var(--ink3, var(--outline));
+  font-size: 13px;
+  font-weight: 500;
+}
+.bus-intro {
+  padding: 18px 4px 0;
+}
+.bus-intro > i {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--surface2, var(--surface-container-high));
+  color: var(--ink2, var(--on-surface-variant));
+}
+.device .bus-intro h1 {
+  margin-top: 18px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 38px;
+  letter-spacing: -1.28px;
+}
+.android .bus-intro h1 {
+  line-height: 36px;
+  letter-spacing: -0.96px;
+}
+.bus-intro > p {
+  margin-top: 10px;
+  color: var(--ink3, var(--outline));
+  font-size: 15.5px;
+  line-height: 22px;
+}
+.bus-intro ul {
+  display: grid;
+  gap: 10px;
+  margin: 26px 0 32px;
+}
+.bus-intro li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink3, var(--outline));
+  font-size: 12.5px;
+  line-height: 16px;
+}
+.bus-intro li i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  color: var(--ink2, var(--on-surface-variant));
+}
+.android .bus-intro li i {
+  border-radius: 17px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.device .bus-intro li b {
+  display: block;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.bus-intro > small {
+  display: block;
+  margin-top: 10px;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 12.5px;
+  text-align: center;
+}
+
+/* ---------- Como calculamos ---------- */
+.bus-how {
+  padding: 24px 20px 26px;
+  font-size: 15px;
+  line-height: 21px;
+}
+.android .bus-how {
+  padding: 0 20px 8px;
+  line-height: 22px;
+}
+.bus-how > header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.android .bus-how > header {
+  margin-bottom: 12px;
+}
+.device .bus-how h2 {
+  flex: 1;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.66px;
+}
+.bus-how > header button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface2, transparent);
+  color: var(--ink3, var(--on-surface-variant));
+}
+.android .bus-how > header button {
+  width: 48px;
+  height: 48px;
+  margin-right: -4px;
+}
+.bus-example {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ios .bus-how p + p {
+  margin-top: 4px;
+}
+.bus-chart {
+  margin-top: 18px;
+  padding: 14px 14px 10px;
+}
+.bus-chart > div {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 64px;
+}
+.bus-chart .band {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bus) 12%, transparent);
+}
+.bus-chart b {
+  position: relative;
+  flex: 1;
+  border-radius: 3px;
+  background: var(--surface3, var(--surface-container-high));
+}
+.bus-chart b.in {
+  background: var(--bus);
+}
+.bus-chart footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 10.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 13px;
+}
+.bus-chart footer strong {
+  color: var(--ink);
+}
+.bus-how ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.bus-how li {
+  display: flex;
+  gap: 12px;
+  color: var(--ink3, var(--outline));
+  font-size: 12.5px;
+  line-height: 16px;
+}
+.bus-how li i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--surface2, transparent);
+  color: var(--ink2, var(--on-surface-variant));
+}
+.bus-how li b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17px;
+}
+.android .bus-how li b {
+  margin-bottom: 0;
+  line-height: 20px;
+}
+.bus-how > footer {
+  margin-top: 16px;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ---------- Maps ---------- */
+.bus-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.ios .bus-frame.picker {
+  margin-top: 14px;
+  border-radius: 18px;
+}
+.ios .bus-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  pointer-events: none;
+}
+.android .bus-frame {
+  border-radius: 20px;
+}
+.android .bus-frame.picker {
+  margin-top: 14px;
+}
+.bus-map {
+  display: block;
+  width: 100%;
+  /* The system's map, mixed from the theme: quiet land under lighter streets. */
+  background: color-mix(in srgb, var(--ink) 6%, var(--surface));
+}
+.device[data-theme="dark"] .bus-map {
+  background: color-mix(in srgb, var(--ink) 11%, var(--surface));
+}
+.bus-map text {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-linejoin: round;
+  stroke-width: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  paint-order: stroke;
+  text-anchor: middle;
+}
+.bus-map .area {
+  fill: var(--ink4);
+  stroke: none;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.bus-map.picker .area {
+  display: none;
+}
+.bus-map .park {
+  fill: color-mix(in srgb, var(--success) 20%, transparent);
+}
+.bus-map .streets {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 1.6;
+}
+.device[data-theme="dark"] .bus-map :is(.streets, .avenues) {
+  stroke: color-mix(in srgb, var(--ink) 20%, var(--surface));
+}
+.bus-map .avenues {
+  fill: none;
+  stroke: var(--surface);
+  stroke-linejoin: round;
+  stroke-width: 6;
+}
+.android[data-theme] .bus-map {
+  background: var(--surface-container-high);
+}
+.android[data-theme] .bus-map .streets {
+  stroke: color-mix(in srgb, var(--on-background) 8%, transparent);
+  stroke-width: 1.2;
+}
+.bus-map .blocks {
+  fill: color-mix(in srgb, var(--on-background) 4.5%, transparent);
+}
+.bus-map :is(.path, .casing) {
+  fill: none;
+  stroke: var(--bus);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+.bus-map .casing {
+  stroke: none;
+}
+.android .bus-map .path {
+  stroke-width: 4.5;
+}
+.android .bus-map .casing {
+  stroke: var(--surface-container-high);
+  stroke-width: 9;
+}
+.bus-map .mark {
+  transition: transform 1s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.bus-map .stop circle {
+  fill: var(--card);
+  stroke: var(--bus);
+  stroke-width: 2;
+}
+.bus-map .halo {
+  fill: color-mix(in srgb, var(--bus) 20%, transparent);
+}
+.bus-map .ring {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.bus-map .pip {
+  fill: var(--ink);
+}
+.bus-map .campus rect {
+  fill: var(--card);
+  stroke: var(--line);
+}
+.bus-map .campus .icon {
+  color: var(--ink);
+}
+.android .bus-map .campus rect {
+  fill: color-mix(in srgb, var(--on-background) 12%, transparent);
+  stroke: none;
+}
+.bus-map .plate {
+  fill: color-mix(in srgb, var(--card) 90%, transparent);
+}
+.ios .bus-map .plate {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 30%));
+}
+.bus-map .vehicle .body {
+  fill: var(--bus);
+}
+.android .bus-map .vehicle path {
+  stroke: var(--card);
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+.bus-map .vehicle.other {
+  opacity: 0.5;
+}
+.ios .bus-map .vehicle.other > * {
+  scale: 0.85;
+}
+.bus-map .you {
+  --me: var(--system-blue, var(--p-sky));
+}
+.bus-map .you .halo {
+  fill: color-mix(in srgb, var(--me) 18%, transparent);
+}
+.bus-map .you .body {
+  fill: var(--me);
+  stroke: var(--white);
+  stroke-width: 2.5;
+}
+.android .bus-map .you .body {
+  stroke: var(--card);
+}
+.bus-frame.picker {
+  --bus: var(--outline);
+}
+.android .bus-map.picker .halo {
+  fill: color-mix(in srgb, var(--primary) 20%, transparent);
+}
+.android .bus-map.picker .you .halo {
+  fill: color-mix(in srgb, var(--me) 18%, transparent);
+}
+.bus-map.picker .mark:not(.you) {
+  cursor: pointer;
+}
+.device .bus-map .touch {
+  fill: transparent;
+  stroke: none;
+}
+.bus-map .pin {
+  fill: var(--ink3);
+}
+.bus-map .on .pin {
+  fill: var(--ink);
+}
+.bus-map .glyph .icon {
+  color: var(--surface);
+}
+.bus-caption {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 4px 0 !important;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 10.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 13px;
+}
+.device .bus-fab {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow:
+    0 3px 8px rgb(0 0 0 / 20%),
+    0 1px 3px rgb(0 0 0 / 14%);
+  color: var(--on-surface-variant);
+}
+.device .bus-fab.on {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* ---------- Following ---------- */
+.bus-follow {
+  padding: 4px 16px 24px;
+}
+.android .bus-follow {
+  padding-bottom: 0;
+}
+.bus-headline {
+  padding: 4px 4px 14px;
+}
+.bus-headline.lost {
+  opacity: 0.55;
+}
+.bus-headline .bus-when {
+  gap: 12px;
+}
+.bus-headline .bus-when > span {
+  font-size: 14px;
+}
+.bus-headline p {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+}
+.android .bus-headline .bus-when {
+  align-items: flex-end;
+}
+.android .bus-headline .bus-when > span {
+  padding-bottom: 6px;
+  line-height: 19px;
+  white-space: normal;
+}
+.android .bus-headline p {
+  line-height: 24px;
+}
+.device .bus-headline h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 27px;
+  letter-spacing: -0.66px;
+}
+.device .bus-headline h3 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.bus-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 12px;
+}
+.bus-line-card {
+  margin-top: 14px;
+  padding: 14px;
+}
+.android .bus-line-card {
+  padding-bottom: 10px;
+}
+.bus-follow .btn {
+  margin-top: 12px;
+}
+.bus-follow .bus-notice:not(:first-child) {
+  margin-top: 10px;
+}
+.ios .btn.bus-quiet {
+  font-size: 15px;
+}
+.android .btn.bus-quiet {
+  gap: 10px;
+}
+
+/* ---------- Setup ---------- */
+.bus-steps {
+  display: flex;
+  gap: 4px;
+  padding: 0 20px 6px;
+}
+.bus-steps i {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-container-high);
+}
+.bus-steps .on {
+  background: var(--primary);
+}
+.bus-form {
+  padding: 6px 20px 116px;
+}
+.android .bus-form {
+  padding: 10px 20px 96px;
+}
+.bus-form > small {
+  display: block;
+  color: var(--ink4, var(--outline-variant));
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.66px;
+  text-transform: uppercase;
+}
+.android .bus-form > small {
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.device .bus-form > h1 {
+  margin-top: 6px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -1.05px;
+}
+.android .bus-form > h1 {
+  line-height: 33px;
+  letter-spacing: -0.96px;
+}
+.bus-form > h1 + p {
+  margin: 8px 0 18px;
+  color: var(--ink3, var(--outline));
+  font-size: 14.5px;
+  line-height: 20px;
+}
+/* The call to action floats over a fade, with the content running under it. */
+.bus-setup > .pg-footer {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 14px 16px calc(var(--safe-bottom) + 8px);
+  background: linear-gradient(transparent, var(--page) 30%);
+  pointer-events: none;
+}
+.ios .bus-setup > .pg-footer {
+  background: linear-gradient(transparent, var(--surface) 30%);
+}
+.device[data-keyboard] .bus-setup > .pg-footer {
+  padding-bottom: 8px;
+}
+.android .page .bus-setup > .pg-footer {
+  padding-bottom: 16px;
+}
+.bus-setup .pg-footer .btn {
+  pointer-events: auto;
+}
+/* The Android button does not dim while it is off. */
+.android .bus-setup .btn:disabled {
+  opacity: 1;
+}
+.bus-options {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.device .bus-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--card-line);
+  color: var(--ink3, var(--outline));
+  font-size: 13px;
+  line-height: 16px;
+}
+.device .bus-option.on {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.bus-option > i:first-child {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--surface2, var(--surface-container-high));
+  color: var(--ink2, var(--on-surface-variant));
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.bus-option.on > i:first-child {
+  background: var(--ink);
+  color: var(--surface);
+}
+.bus-option > span {
+  flex: 1;
+}
+.device .bus-option b {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.26px;
+}
+.android .bus-option {
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  line-height: 18px;
+}
+.android .bus-option.on {
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--primary);
+}
+.android .bus-option.on > i:first-child {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.android .bus-option b {
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: 0;
+}
+.bus-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--ink4);
+  color: var(--surface);
+  transition: background 0.2s;
+}
+.bus-check.on {
+  background: var(--ink);
+  box-shadow: none;
+}
+.android .bus-check {
+  width: 18px;
+  height: 18px;
+  margin: 3px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 2px var(--on-surface-variant);
+  color: var(--on-primary);
+}
+.android .bus-check.on {
+  background: var(--primary);
+  box-shadow: none;
+}
+.device .bus-remove {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 22px;
+  color: var(--alert-red);
+  font-size: 15px;
+  font-weight: 600;
+}
+.android .bus-remove {
+  min-height: 48px;
+  color: var(--destructive);
+}
+.bus-setup .bus-search {
+  margin-bottom: 10px;
+}
+.android .bus-search {
+  gap: 12px;
+  height: 52px;
+  padding: 0 6px 0 16px;
+  border-radius: 26px;
+  background: var(--surface-container-high);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--on-surface-variant);
+}
+.android .bus-search:focus-within {
+  box-shadow: inset 0 0 0 1px var(--on-surface-variant);
+}
+.android .bus-search > .icon {
+  width: 22px;
+  height: 22px;
+}
+.android .bus-search input {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.android .bus-search ::placeholder {
+  color: var(--on-surface-variant);
+}
+.android .bus-search .search-clear {
+  width: 40px;
+  height: 40px;
+}
+.bus-setup .bus-search ~ .bus-notice + .bus-notice,
+.bus-setup .btn + .bus-notice {
+  margin-top: 16px;
+}
+.bus-stops {
+  padding-top: 16px;
+}
+.android .bus-stops {
+  padding-top: 18px;
+}
+.android :is(.bus-stops, .bus-walk) > h2 {
+  padding: 0 4px;
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.68px;
+  text-transform: uppercase;
+}
+.android .bus-stops > h2 {
+  margin-bottom: 12px;
+}
+.bus-stop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.device .bus-stop {
+  padding: 12px 14px 12px 16px;
+}
+.bus-stop > .icon {
+  color: var(--ink4, var(--outline-variant));
+}
+.bus-stop.on {
+  background: var(--surface2);
+}
+.bus-stop.on > .icon {
+  color: var(--ink);
+}
+.android .bus-stop.on {
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+.android .bus-stop.on > .icon {
+  color: var(--primary);
+}
+.bus-stop > span {
+  flex: 1;
+  min-width: 0;
+}
+.device .bus-stop b:not(.bus-badge) {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.15px;
+}
+.android .bus-stop b:not(.bus-badge) {
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.bus-stop small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.ios .bus-stop .bus-badge + .bus-badge {
+  margin-left: -2px;
+}
+.bus-stop em {
+  color: var(--ink3, var(--outline));
+}
+.bus-stop u {
+  color: var(--ink4, var(--outline-variant));
+  text-decoration: none;
+}
+.android .bus-stop {
+  padding-right: 10px;
+}
+.bus-radio {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 2px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--on-surface-variant);
+}
+.bus-radio.on {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.bus-radio.on::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.device .bus-more {
+  width: 100%;
+  padding: 12px 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+.android .bus-more {
+  min-height: 48px;
+  font-weight: 600;
+}
+.bus-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.device .bus-pick {
+  padding: 13px 14px;
+  color: var(--ink3, var(--outline));
+  font-size: 12.5px;
+  line-height: 16px;
+}
+.bus-pick.off {
+  opacity: 0.45;
+}
+.bus-pick > span {
+  flex: 1;
+}
+.device .bus-pick b:not(.bus-badge) {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.15px;
+}
+.android .bus-pick {
+  padding: 10px 6px 10px 14px;
+}
+.android .bus-pick b:not(.bus-badge) {
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.android .bus-pick.off {
+  padding-right: 66px;
+}
+.bus-walk {
+  padding-top: 22px;
+}
+.ios .bus-walk .bus-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 12px 16px;
+}
+.ios .bus-walk .bus-card > i {
+  color: var(--ink3);
+}
+.device .bus-walk .bus-card b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.ios .bus-walk .bus-card strong {
+  margin-left: auto;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.bus-stepper {
+  display: flex;
+}
+.device .bus-stepper button {
+  width: 47px;
+  height: 32px;
+  background: var(--system-fill);
+  font-size: 22px;
+  line-height: 28px;
+  text-align: center;
+}
+.bus-stepper button:first-child {
+  border-radius: 16px 0 0 16px;
+}
+.bus-stepper button:last-child {
+  border-radius: 0 16px 16px 0;
+}
+.bus-stepper button:disabled {
+  color: var(--ink4);
+}
+.android .bus-walk > p {
+  margin: 3px 0 10px;
+  padding: 0 4px;
+  color: var(--outline-variant);
+  font-size: 12.5px;
+  line-height: 16px;
+}
+.android .bus-walk .bus-card {
+  margin-bottom: 8px;
+  padding: 14px 16px 8px;
+}
+.android .bus-walk .bus-card > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.android .bus-walk .bus-card > div:first-child .icon {
+  color: var(--outline);
+}
+.android .bus-walk .bus-card > div:first-child b {
+  flex: 1;
+}
+.android .bus-walk .bus-card strong {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 28px;
+  letter-spacing: -0.44px;
+}
+/* The Material 3 slider: a 16 dp track, a 4 × 44 dp thumb and a 6 dp gap on each side. */
+.bus-slider {
+  --at: calc(2px + (100% - 4px) * var(--value));
+  position: relative;
+  height: 44px;
+  margin-top: 4px;
+  cursor: pointer;
+  touch-action: none;
+}
+.bus-slider > * {
+  position: absolute;
+  top: 14px;
+  height: 16px;
+}
+.bus-slider i {
+  left: 0;
+  width: max(0px, calc(var(--at) - 8px));
+  border-radius: 8px 2px 2px 8px;
+  background: var(--primary);
+}
+.bus-slider u {
+  right: 0;
+  left: calc(var(--at) + 8px);
+  border-radius: 2px 8px 8px 2px;
+  background:
+    radial-gradient(circle at calc(100% - 8px) 50%, var(--primary) 2px, transparent 2.5px),
+    var(--secondary-container);
+}
+.bus-slider b {
+  top: 0;
+  left: calc(var(--at) - 2px);
+  width: 4px;
+  height: 44px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+.android .bus-walk footer {
+  display: flex;
+  justify-content: space-between;
+  color: var(--outline-variant);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+/* ---------- On Hoje ---------- */
+.bus-hero {
+  position: relative;
+  color: var(--white);
+}
+/* The iOS hero is always dark, so it takes the dark line colors in both themes. */
+.ios :is(.bus-hero, .bus-island) {
+  --transit-003: #7a5bc0;
+  --transit-087: #d8609e;
+  --transit-088: #f07c6e;
+}
+.bus-hero:not(.bus-hero-card) {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(255 255 255 / 16%);
+}
+.android .bus-hero:not(.bus-hero-card) {
+  margin-top: 16px;
+}
+.bus-hero-card {
+  overflow: hidden;
+  padding: 18px 20px 20px;
+  border-radius: 30px;
+  background: var(--night);
+  box-shadow: 0 18px 40px rgb(20 16 32 / 28%);
+}
+.android .bus-hero-card {
+  border-radius: 24px;
+  background: var(--hero-night);
+  box-shadow: none;
+}
+.bus-hero-card > .veil {
+  --veil: var(--night-veil, var(--hero-veil));
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--veil) 12%, transparent),
+    color-mix(in srgb, var(--veil) 60%, transparent)
+  );
+}
+.android .bus-hero-card > .veil {
+  --veil: var(--hero-veil);
+}
+.bus-hero-card > :is(.bus-hero-tap, .bus-hero-row) {
+  position: relative;
+}
+.bus-hero-tap {
+  cursor: pointer;
+}
+.bus-hero small {
+  color: rgb(255 255 255 / 72%);
+  font-size: 12.5px;
+  line-height: 15px;
+  letter-spacing: -0.06px;
+}
+.android .bus-hero small {
+  line-height: 16px;
+  letter-spacing: 0;
+}
+.device .bus-hero b:not(.bus-badge) {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17px;
+}
+.device.android .bus-hero b:not(.bus-badge) {
+  font-weight: 700;
+  line-height: 20px;
+}
+.bus-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bus-hero-row > i {
+  color: rgb(255 255 255 / 75%);
+}
+.bus-hero-row > .bright {
+  color: rgb(255 255 255 / 80%);
+}
+.bus-hero-row > span {
+  flex: 1;
+}
+.bus-hero-row :is(b, small) {
+  display: block;
+}
+.ios .bus-hero-row small {
+  margin-top: 2px;
+}
+.device .bus-hero-go {
+  flex: none;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 17px;
+  background: var(--white);
+  color: #000;
+  font-size: 13px;
+  font-weight: 600;
+}
+.device.android .bus-hero-go {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 19px;
+  color: var(--on-surface-light);
+  font-weight: 700;
+}
+.bus-hero-inbound {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.bus-hero-inbound > div {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  justify-items: start;
+}
+.bus-hero-inbound p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 6px;
+}
+.bus-hero-inbound > div {
+  min-width: 0;
+}
+/* Whatever does not fit beside the chip is cut. */
+.bus-hero-inbound .bus-fresh {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.bus-fresh > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bus-hero-inbound s {
+  flex: 1;
+}
+.bus-hero .go {
+  color: rgb(255 255 255 / 60%);
+}
+.bus-hero-inbound > .go {
+  margin-top: 4px;
+}
+.bus-hero-inbound.waiting > .bus-badge {
+  background: rgb(255 255 255 / 22%);
+}
+.android .bus-hero-inbound.waiting > .bus-badge {
+  background: var(--bus);
+  opacity: 0.4;
+}
+.bus-hero-inbound u {
+  width: 116px;
+  height: 26px;
+  margin: 2px 0 3px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 22%);
+}
+.android .bus-hero-inbound u {
+  width: 96px;
+  margin: 0;
+  background: rgb(255 255 255 / 18%);
+}
+.bus-hero-home > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.bus-hero-home > div > span {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+.bus-hero-home p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.android .bus-hero-home > div {
+  align-items: center;
+}
+.android .bus-hero-home .bus-number {
+  flex-basis: 100%;
+}
+
+/* ---------- Outside the app ---------- */
+.device .bus-activity {
+  width: 100%;
+  padding: 12px 16px 10px;
+  border-radius: 26px;
+  background: rgb(255 255 255 / 78%);
+  backdrop-filter: blur(24px) saturate(1.6);
+  color: var(--ink);
+}
+.device[data-theme="dark"] .bus-activity {
+  background: rgb(22 22 24 / 72%);
+}
+:is(.bus-activity, .bus-island) > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+:is(.bus-activity, .bus-island) > header span {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+:is(.bus-activity, .bus-island) > p {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.3px;
+}
+.bus-activity .bus-route,
+.bus-island .bus-route {
+  margin-top: 6px;
+}
+.bus-activity .bus-route {
+  --plate: color-mix(in srgb, var(--card) 90%, transparent);
+}
+.bus-activity-board {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bus-activity-board > div {
+  display: grid;
+  gap: 2px;
+}
+.bus-activity-board > div:last-child:not(:first-child) {
+  justify-items: end;
+}
+.bus-activity-board small {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.22px;
+  opacity: 0.55;
+}
+.bus-activity-board .frozen {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  letter-spacing: 0;
+  opacity: 0.75;
+}
+.device .bus-island {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  color: var(--white);
+}
+.device .bus-island em {
+  color: rgb(255 255 255 / 75%);
+  font-size: 12px;
+  font-weight: 600;
+}
+.device .bus-island.large {
+  display: block;
+  height: auto;
+  padding: 0 2px;
+}
+.ios .island:has(.bus-island) {
+  transition:
+    width 0.4s cubic-bezier(0.3, 1.3, 0.5, 1),
+    height 0.4s;
+}
+/* The status bar makes room for the wider island. */
+.ios .system-bar:has(.bus-island:not(.minimal)) > time {
+  translate: -22px 0;
+}
+.ios .island.live:has(.minimal) {
+  width: 122px;
+  margin-left: -22px;
+  padding: 0;
+}
+.device .bus-island.minimal {
+  position: absolute;
+  left: calc(100% + 8px);
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #000;
+  letter-spacing: -0.33px;
+}
+.device .bus-island.minimal b {
+  font-size: 11px;
+  font-weight: 600;
+}
+.bus-island.minimal > .icon {
+  color: rgb(255 255 255 / 75%);
+}
+.bus-outside {
+  position: absolute;
+  inset: 0;
+}
+.bus-live {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px 6px;
+  border-radius: 24px;
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  cursor: pointer;
+}
+.bus-live > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bus);
+  color: var(--white);
+}
+.bus-live > div {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 8px;
+}
+.bus-live header {
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+.bus-live strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.bus-live p {
+  color: var(--on-surface-variant);
+  font-size: 13.5px;
+  line-height: 19px;
+}
+.device .bus-live button {
+  min-height: 40px;
+  margin-top: 4px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.bus-track {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  color: var(--bus);
+}
+.bus-track > div {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 3px;
+}
+.bus-track i {
+  overflow: hidden;
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--bus) 30%, transparent);
+}
+.bus-track i b {
+  display: block;
+  height: 100%;
+  background: var(--bus);
+  transition: width 0.8s;
+}
+.bus-track em {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bus);
+  color: var(--white);
+  transition: left 0.8s;
+  translate: -50% -50%;
+}
+.bus-track.plain > div {
+  overflow: hidden;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--bus) 24%, transparent);
+}
+.bus-track.plain i {
+  height: 100%;
+  border-radius: 0;
+  background: var(--bus);
+}
+.device .bus-live-chip {
+  position: absolute;
+  top: 8px;
+  left: 72px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px 0 6px;
+  border-radius: 11px;
+  background: var(--bus);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bus-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: calc(var(--safe-top) + 12px) 12px;
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(18px);
+  animation: bus-shade 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes bus-shade {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}

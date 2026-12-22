@@ -1,0 +1,1556 @@
+/* Hoje and the session sheets. Every class here starts with "home-". */
+
+/* ---------- iOS ---------- */
+.ios [data-screen="home"] {
+  --page: var(--surface);
+}
+.ios .home-wash {
+  position: absolute;
+  inset: -80px -50px auto;
+  height: 320px;
+  mask-image: linear-gradient(#000, transparent 92%);
+  opacity: 0.28;
+}
+.home-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.home-avatar i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--coral), var(--amber));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.home-notice {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 0 16px 10px;
+}
+.home-center {
+  position: absolute;
+  inset: var(--safe-top) 0 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.home-center * {
+  pointer-events: auto;
+}
+.home-eyebrow {
+  padding: 2px 20px 16px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+.home-stack {
+  padding: 0 16px;
+}
+.home-lead {
+  margin-bottom: 22px;
+}
+
+/* Hero */
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+.home-hero-body {
+  position: relative;
+}
+.ios .home-hero {
+  margin-bottom: 22px;
+  border-radius: 30px;
+  background: var(--night);
+  box-shadow: 0 18px 40px rgb(20 16 32 / 28%);
+}
+.ios .home-hero-body {
+  padding: 18px 20px 20px;
+  background: linear-gradient(155deg, rgb(10 8 16 / 15%), rgb(10 8 16 / 62%));
+}
+.home-hero-class {
+  display: block;
+  width: 100%;
+  transition: transform 0.15s ease-out;
+}
+.home-hero-class:active {
+  transform: scale(0.985);
+}
+.home-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: rgb(255 255 255 / 90%);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.home-hero-eyebrow strong {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+.home-hero-eyebrow span {
+  margin-left: auto;
+  color: rgb(255 255 255 / 60%);
+  font-size: 13px;
+  font-weight: 500;
+}
+.home-pulse {
+  position: relative;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--live-green);
+}
+.home-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.35;
+  animation: home-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes home-pulse {
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+.home-hero-title {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 16px;
+}
+.home-hero-title > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.ios .home-hero h2 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 37px;
+  letter-spacing: -0.9px;
+}
+.ios .home-hero h2.tight {
+  font-size: 25px;
+  line-height: 31px;
+}
+.ios .home-hero-title p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: rgb(255 255 255 / 82%);
+  font-size: 14px;
+  line-height: 17px;
+}
+.ios .home-hero-title p .icon {
+  color: rgb(255 255 255 / 60%);
+}
+.home-count {
+  flex: none;
+  text-align: right;
+}
+.home-count small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.4px;
+  opacity: 0.6;
+}
+.home-count b {
+  display: block;
+  margin-top: 3px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -1.36px;
+  font-variant-numeric: tabular-nums;
+}
+.home-count b i {
+  margin-left: 4px;
+  line-height: 1;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  opacity: 0.7;
+}
+.home-progress > div {
+  overflow: hidden;
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 16%);
+}
+.home-progress > div i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--live-green);
+}
+.home-progress p {
+  display: flex;
+  justify-content: space-between;
+}
+.ios .home-progress {
+  margin-top: 16px;
+}
+.ios .home-progress p {
+  margin-top: 7px;
+  color: rgb(255 255 255 / 60%);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+}
+.home-hero-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 43px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
+.home-hero-foot hr {
+  flex: none;
+  width: 1px;
+  height: 13px;
+  margin: 0;
+  border: 0;
+  background: rgb(255 255 255 / 20%);
+}
+.home-hero-foot > b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 16%);
+}
+.home-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: rgb(255 255 255 / 88%);
+  font-size: 13px;
+  font-weight: 500;
+}
+.home-meta .icon {
+  opacity: 0.62;
+}
+
+/* Widgets */
+.home-widgets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.home-widget {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 158px;
+  padding: 16px !important;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px rgb(20 16 32 / 6%);
+}
+.home-widget h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: auto;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.13px;
+}
+.home-widget .none {
+  color: var(--ink4);
+}
+.home-score {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.home-score b {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 55px;
+  letter-spacing: -1.84px;
+}
+.home-score span {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 600;
+}
+.home-score .down {
+  color: var(--alert-red);
+}
+.home-spark {
+  flex: none;
+  overflow: visible;
+  margin-top: 8px;
+  fill: none;
+  stroke: var(--tangerine);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.home-spark circle {
+  fill: var(--tangerine);
+  stroke: none;
+}
+.home-attendance {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 5px;
+}
+.home-attendance b {
+  display: block;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: -1.6px;
+  font-variant-numeric: tabular-nums;
+}
+.home-attendance b small {
+  line-height: 1;
+  color: var(--ink3);
+  font-size: 18px;
+  letter-spacing: 0;
+}
+.home-attendance p {
+  margin-top: 4px;
+  color: var(--ink3);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+}
+.home-attendance .ring {
+  margin: -3.5px;
+}
+.home-exam > b {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 55px;
+  letter-spacing: -1.84px;
+  font-variant-numeric: tabular-nums;
+}
+.home-exam > b.today {
+  font-size: 34px;
+  line-height: 41px;
+}
+.home-exam > b small {
+  margin-left: 6px;
+  line-height: 1;
+  color: var(--ink3);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.home-exam strong {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17px;
+  letter-spacing: -0.14px;
+}
+.home-exam p {
+  margin-top: 1px;
+  color: var(--ink3);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.home-exam p.free {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 16px;
+}
+.ios .home-messages {
+  --home-rose: #1a0f28;
+  overflow: hidden;
+  padding: 0 !important;
+  background: var(--home-rose);
+  box-shadow: 0 6px 18px rgb(20 16 32 / 6%);
+  color: #fff;
+}
+.ios .home-messages > div:last-child {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+  background: linear-gradient(160deg, rgb(16 10 26 / 12%), rgb(16 10 26 / 50%));
+}
+.ios .home-messages header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: auto;
+}
+.ios .home-messages header b {
+  min-width: 20px;
+  height: 20px;
+  margin: -2px 0;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--alert-red);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+.home-sender {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.home-sender i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--magenta), var(--coral));
+  font-size: 12px;
+  font-weight: 600;
+}
+.home-sender strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.ios .home-messages p {
+  min-height: 35px;
+  margin-top: 6px;
+  color: rgb(255 255 255 / 78%);
+  font-size: 12.5px;
+  line-height: 17.5px;
+}
+.ios .home-messages p.none {
+  min-height: 0;
+  color: rgb(255 255 255 / 78%);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+/* Seu dia */
+.ios .home-section {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 4px 12px;
+}
+.ios .home-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.66px;
+}
+.ios .home-section button {
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.15px;
+}
+.ios .home-day {
+  margin-bottom: 26px;
+}
+.home-card {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.ios .home-free {
+  padding: 24px 0;
+  color: var(--ink3);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+.home-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 0 12px 0 14px !important;
+  transition: background 0.15s ease-out;
+}
+.home-row:active {
+  background: var(--surface2) !important;
+}
+.home-row.done > * {
+  opacity: 0.5;
+}
+.home-row.divided::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 88px;
+  height: 0.5px;
+  background: var(--line);
+}
+.home-row time {
+  flex: none;
+  width: 44px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.home-row.next time {
+  color: var(--ink);
+  font-weight: 700;
+}
+.home-row > i {
+  flex: none;
+  width: 4px;
+  height: 34px;
+  border-radius: 2px;
+}
+.home-row > div {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+}
+.home-row > .icon {
+  color: var(--ink4);
+}
+.home-row strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 19px;
+  letter-spacing: -0.32px;
+}
+.home-row.done strong span {
+  text-decoration: line-through;
+}
+.home-row em {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.3px;
+}
+.home-row p {
+  margin-top: 2px;
+  color: var(--ink3);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.home-now {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 0;
+  padding: 0 14px 0 12px;
+}
+.home-now.top {
+  margin-top: 14px;
+}
+.home-now.bottom {
+  margin-bottom: 14px;
+}
+.home-now time {
+  flex: none;
+  width: 46px;
+  color: var(--alert-red);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.11px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.home-now i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--alert-red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--alert-red) 18%, transparent);
+}
+.home-now hr {
+  flex: 1;
+  height: 2px;
+  margin: 0;
+  border: 0;
+  border-radius: 1px;
+  background: var(--alert-red);
+}
+
+/* Turmas */
+.home-disciplines {
+  margin-bottom: 20px;
+}
+.home-disciplines .home-section {
+  padding: 0 22px 12px;
+}
+.home-disciplines .hscroll {
+  gap: 12px;
+  margin: -20px 0;
+  padding: 22px 18px 26px;
+}
+.home-discipline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  width: 138px;
+  height: 158px;
+  padding: 15px !important;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      circle at 124px 14px,
+      color-mix(in srgb, var(--tint) 14%, transparent) 42px,
+      transparent 42.5px
+    ),
+    var(--card) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.home-discipline em {
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--tint) 12.5%, transparent);
+  color: var(--tint);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.4px;
+}
+.home-discipline strong {
+  margin: 12px 0 auto;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.32px;
+}
+.home-discipline small {
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.home-discipline b {
+  margin-top: 2px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 31px;
+  letter-spacing: -0.78px;
+  font-variant-numeric: tabular-nums;
+}
+.home-discipline .none {
+  color: var(--ink4);
+}
+.home-updated {
+  padding: 4px 0;
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+  text-align: center;
+}
+
+/* ---------- Android ---------- */
+.home-header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 20px 11px;
+}
+.home-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--line);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.pg[data-rt-scrolled] .home-header::after {
+  opacity: 1;
+}
+.home-header > div {
+  flex: 1;
+  min-width: 0;
+}
+.home-header p {
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.68px;
+  text-transform: uppercase;
+}
+.home-header h1 {
+  margin-top: 6px;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: -0.54px;
+}
+.home-header small {
+  margin-top: 5px;
+  color: var(--outline);
+  font-size: 14px;
+  line-height: 19px;
+}
+.home-header button {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 20%, transparent);
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+.home-body {
+  padding: 8px 20px 28px;
+}
+.home-body > .banner {
+  margin-bottom: 22px;
+}
+.android .home-lead:has(> .bus-hero-card) {
+  margin-bottom: 26px;
+}
+.android .home-hero {
+  margin-bottom: 26px;
+  border-radius: 24px;
+  background: var(--hero-night);
+}
+.android .home-hero-body {
+  padding: 22px 20px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--hero-veil) 28%, transparent),
+    color-mix(in srgb, var(--hero-veil) 10%, transparent) 45%,
+    color-mix(in srgb, var(--hero-veil) 32%, transparent)
+  );
+}
+.android .home-hero header {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+}
+.android .home-hero header strong {
+  color: rgb(255 255 255 / 75%);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.68px;
+  text-transform: uppercase;
+}
+.android .home-hero header.live strong,
+.android .home-hero header.done {
+  color: var(--live-text);
+}
+.android .home-hero header.done {
+  gap: 6px;
+  min-height: 17px;
+}
+.android .home-hero header.done strong {
+  color: inherit;
+}
+.android .home-hero header.live {
+  gap: 7px;
+}
+.android .home-pulse {
+  width: 8px;
+  height: 8px;
+  background: var(--live);
+}
+.android .home-pulse::before {
+  opacity: 0.6;
+  animation: home-halo 1.8s linear infinite;
+}
+@keyframes home-halo {
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+.home-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 5px 11px;
+  border-radius: 13px;
+  background: rgb(255 255 255 / 18%);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.android .home-hero h2 {
+  margin: 16px 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: -0.7px;
+  text-shadow: 0 2px 12px color-mix(in srgb, var(--hero-veil) 35%, transparent);
+}
+.android .home-hero ul {
+  display: grid;
+  gap: 10px;
+}
+.android .home-hero li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgb(255 255 255 / 92%);
+  font-size: 14px;
+  line-height: 19px;
+}
+.android .home-hero li .icon {
+  color: rgb(255 255 255 / 70%);
+}
+.home-details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 46px;
+  margin-top: 18px !important;
+  border-radius: 23px;
+  background: rgb(255 255 255 / 12%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 30%);
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .home-progress {
+  margin-top: 18px;
+}
+.android .home-progress p {
+  margin-bottom: 7px;
+  color: rgb(255 255 255 / 82%);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.android .home-progress p b {
+  color: #fff;
+  font-weight: 700;
+}
+.android .home-progress > div {
+  background: rgb(255 255 255 / 20%);
+}
+.android .home-progress > div i {
+  background: #fff;
+}
+.android .home-hero h3 {
+  margin-top: 18px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 27px;
+  letter-spacing: -0.44px;
+  text-shadow: 0 2px 12px color-mix(in srgb, var(--hero-veil) 35%, transparent);
+}
+.android .home-hero-body > p {
+  margin-top: 8px;
+  color: rgb(255 255 255 / 75%);
+  font-size: 14px;
+  line-height: 19px;
+}
+.android .home-hero-body > hr {
+  height: 1px;
+  margin: 18px 0;
+  border: 0;
+  background: rgb(255 255 255 / 16%);
+}
+.android .home-hero-body > small {
+  display: block;
+  color: rgb(255 255 255 / 60%);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.home-tomorrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 10%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+}
+.home-tomorrow time {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding-top: 8px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 14%);
+  color: rgb(255 255 255 / 70%);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+  text-align: center;
+}
+.home-tomorrow time b {
+  display: block;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 16px;
+}
+.home-tomorrow span {
+  flex: 1;
+  min-width: 0;
+}
+.home-tomorrow strong {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.home-tomorrow em {
+  margin-top: 2px;
+  color: rgb(255 255 255 / 72%);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Reta final */
+.home-stretch {
+  margin-bottom: 24px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 1px 3px rgb(0 0 0 / 12%);
+}
+.home-stretch-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.home-stretch.exam {
+  padding: 20px;
+  border-radius: 22px;
+}
+.home-stretch header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.home-stretch header em {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+}
+.home-days {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  margin: 14px 0 12px;
+  color: var(--outline);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.home-days b {
+  color: var(--on-surface);
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 44px;
+  letter-spacing: -1.84px;
+}
+.home-stretch.exam > strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+}
+.home-stretch.exam > small {
+  display: block;
+  margin-top: 3px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 19px;
+}
+.home-stretch.semester {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+}
+.home-stretch.semester > b {
+  min-width: 50px;
+  color: var(--primary);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 38px;
+  letter-spacing: -1.14px;
+  text-align: center;
+}
+.home-stretch.semester p {
+  margin-top: 3px;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+/* Seu dia */
+.android .home-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 14px !important;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 19px;
+}
+.android :is(.home-section h2, .home-messages h2) {
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.68px;
+  text-transform: uppercase;
+}
+.android .home-day {
+  margin-bottom: 22px;
+}
+.android .home-day ul {
+  position: relative;
+  display: grid;
+  gap: 12px;
+}
+.android .home-day ul::before {
+  content: "";
+  position: absolute;
+  inset: 18px auto 18px 55px;
+  width: 2px;
+  background: var(--line);
+}
+.home-slot {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+.home-slot time {
+  flex: none;
+  width: 42px;
+  padding-top: 13px;
+  color: var(--outline);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+  text-align: right;
+}
+.home-slot time small {
+  display: block;
+  color: var(--outline-variant);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.home-slot:is(.now, .next) time {
+  color: var(--on-surface);
+  font-weight: 700;
+}
+.home-slot > i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 15px 8.5px 0 9.5px;
+  border: 2px solid var(--outline-variant);
+  border-radius: 50%;
+  background: var(--background);
+}
+.home-slot:is(.now, .next) > i {
+  width: 11px;
+  height: 11px;
+  margin: 16px 7.5px 0 8.5px;
+  border: 0;
+  background: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+.home-slot button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 11px 14px !important;
+  border-radius: 16px;
+  background: var(--card) !important;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.home-slot button > span {
+  flex: 1;
+  min-width: 0;
+}
+.home-slot strong {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.home-slot button small {
+  margin-top: 2px;
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 16px;
+}
+.home-slot.done button {
+  opacity: 0.68;
+}
+.home-slot.done strong {
+  color: var(--on-surface-variant);
+}
+.home-slot:is(.now, .next) button {
+  background: color-mix(in srgb, var(--primary) 8%, var(--card)) !important;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.home-slot:is(.now, .next) strong {
+  font-weight: 700;
+}
+.home-slot em {
+  flex: none;
+  padding: 5px 11px;
+  border-radius: 13px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+}
+.android .home-free {
+  padding: 26px 16px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--outline);
+  font-size: 14px;
+  line-height: 19px;
+  text-align: center;
+}
+
+/* Mensagens */
+.android .home-messages h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  margin-bottom: 12px;
+}
+.android .home-messages h2 b {
+  min-width: 20px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-align: center;
+}
+.android .home-messages button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 1px 3px rgb(0 0 0 / 12%);
+}
+.android .home-messages i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+.android .home-messages span {
+  flex: 1;
+  min-width: 0;
+}
+.android .home-messages strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.android .home-messages small {
+  margin-top: 2px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 19px;
+}
+.android .home-messages aside {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  color: var(--outline-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .home-messages em {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* Update ready: sits between the page and the navigation bar. */
+.android .page[data-tabs="true"] .pg-footer:has(> .home-update) {
+  padding: 8px 16px;
+  background: var(--surface);
+  animation: home-update 0.28s cubic-bezier(0.2, 0, 0, 1) backwards;
+}
+@keyframes home-update {
+  from {
+    margin-bottom: -76px;
+    opacity: 0;
+  }
+}
+.home-update {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px 6px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--primary) 14%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+.home-update > span {
+  flex: 1;
+}
+.home-update strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+}
+.home-update small {
+  display: block;
+  margin-top: 1px;
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 16px;
+}
+.home-update button {
+  height: 48px;
+  padding: 0 12px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+.home-update button:last-child {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  padding: 0;
+  color: var(--outline-variant);
+}
+
+/* ---------- Session sheets ---------- */
+.home-sheet header {
+  display: flex;
+  gap: 12px;
+}
+.home-sheet header > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.home-error {
+  margin-top: 10px !important;
+}
+.home-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: text;
+}
+.home-eye {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.ios .home-sheet {
+  padding: 24px 18px 0;
+}
+.ios .home-sheet header > i {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--tone);
+  color: #fff;
+}
+.ios .home-sheet h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 23px;
+  letter-spacing: -0.4px;
+}
+.ios .home-sheet header p {
+  margin-top: 3px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.home-fields {
+  overflow: hidden;
+  margin-top: 18px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.ios .home-field {
+  min-height: 62px;
+  padding: 0 16px;
+  color: var(--ink4);
+  transition: background 0.18s ease-in-out;
+}
+.ios .home-fields.focusable .home-field:focus-within {
+  background: var(--surface2);
+}
+.ios .home-field + .home-field::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 46px;
+  height: 1px;
+  background: var(--line);
+}
+.ios .home-field > .icon {
+  margin-right: calc(30px - 19.5px);
+}
+.ios .home-field > span {
+  flex: 1;
+  min-width: 0;
+}
+.ios .home-field small {
+  display: block;
+  color: var(--ink3);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.44px;
+  text-transform: uppercase;
+}
+.ios .home-field :is(input, b) {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 21px;
+}
+.ios .home-field b {
+  color: var(--ink3);
+}
+.ios .home-eye {
+  color: var(--ink4);
+}
+.ios .home-error {
+  color: var(--danger);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.ios .home-hint {
+  margin-top: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 19px;
+}
+.ios .home-sheet footer {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+/* A disabled UNES button dims even while it shows its spinner. */
+.ios .home-sheet .btn.loading {
+  opacity: 0.4;
+}
+.home-later {
+  color: var(--ink3) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 17px;
+  text-align: center !important;
+}
+.home-later:disabled {
+  opacity: 0.5;
+}
+.android .home-sheet {
+  padding: 4px 24px 28px;
+}
+.android .home-sheet header {
+  align-items: center;
+}
+.android .home-sheet header > i {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 25%, transparent);
+  color: var(--tone);
+}
+.android .home-sheet h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 27px;
+  letter-spacing: -0.33px;
+}
+.android .home-sheet header + p {
+  margin: 16px 0 20px;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 19px;
+}
+.android .home-sheet header + p:has(+ .home-hint) {
+  margin-bottom: 10px;
+}
+.android .home-hint {
+  font-size: 13px;
+  line-height: 19px;
+}
+.android .home-field {
+  height: 56px;
+  margin-top: 8px;
+  padding: 0 0 0 16px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--outline);
+}
+.android .home-field + .home-field {
+  margin-top: 18px;
+}
+.android .home-field:focus-within {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.android .home-field:has(input:disabled) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-surface) 12%, transparent);
+  color: color-mix(in srgb, var(--on-surface) 38%, transparent);
+}
+.android .home-field input {
+  flex: 1;
+  height: 100%;
+  padding-right: 16px;
+  font-size: 16px;
+}
+/* The label rests inside the empty field and floats onto its outline. */
+.android .home-field > span {
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  padding: 0 4px;
+  color: var(--on-surface-variant);
+  font-size: 16px;
+  line-height: 24px;
+  transition: all 0.15s;
+  pointer-events: none;
+}
+.android .home-field :is(input:focus, input:not(:placeholder-shown)) + span {
+  top: -8px;
+  background: var(--surface);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .home-field input:focus + span {
+  color: var(--primary);
+}
+.android .home-field input:disabled + span {
+  color: color-mix(in srgb, var(--on-surface) 38%, var(--surface));
+}
+.android .home-eye {
+  width: 48px;
+  height: 48px;
+  margin-right: 4px;
+  color: var(--on-surface-variant);
+}
+.android .home-error {
+  color: var(--status-bad);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .home-sheet footer {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+/* MelonPrimaryButton does not dim while disabled. */
+.android .home-sheet .btn:disabled:not(.loading) {
+  opacity: 1;
+}

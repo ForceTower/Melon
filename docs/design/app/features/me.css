@@ -1,0 +1,1992 @@
+/* Eu, the profile editor, about, signing out and the farewell. Every class here starts with "me-". */
+
+/* The library tile's tint, lifted in the dark as UNESColor.readable does. */
+.device.ios {
+  --me-library: #4a5a8c;
+}
+.device.ios[data-theme="dark"] {
+  --me-library: #6e85cf;
+}
+
+/* ---------- Avatar and photo, shared ---------- */
+.me-avatar {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--amber), var(--coral) 55%, var(--magenta));
+  color: #fff;
+}
+.me-avatar b {
+  font-size: calc(var(--size) * 0.45);
+  font-weight: 700;
+  line-height: 1;
+}
+.android .me-avatar b {
+  font-size: calc(var(--size) * 0.42);
+  font-weight: 800;
+}
+.me-picture {
+  position: absolute;
+  inset: 0;
+}
+.me-picture i {
+  position: absolute;
+  top: calc(50% + var(--y) * 100%);
+  left: calc(50% + var(--x) * 100%);
+  height: calc(var(--zoom) * 100%);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: linear-gradient(140deg, var(--a), var(--b));
+  container-type: size;
+  translate: -50% -50%;
+}
+.me-picture i::before,
+.me-picture i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+.me-picture i::before {
+  top: 21cqh;
+  width: 35cqh;
+  height: 42cqh;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 43% 40% at 50% 60%, var(--peach) 98%, transparent), var(--plum);
+}
+.me-picture i::after {
+  bottom: -18cqh;
+  width: 74cqh;
+  height: 54cqh;
+  border-radius: 50% 50% 0 0;
+  background: var(--paper);
+}
+
+/* ---------- Hub · iOS ---------- */
+.ios .me-hub {
+  --page: var(--surface);
+  background: var(--surface);
+}
+.ios .me-wash {
+  position: absolute;
+  inset: -80px -50px auto;
+  height: 320px;
+  mask-image: linear-gradient(#000, transparent 92%);
+  opacity: 0.34;
+}
+.ios .me-body {
+  padding: 8px 16px 12px;
+}
+.ios .me-hero {
+  position: relative;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #160e1f;
+  box-shadow: 0 18px 40px rgb(20 16 32 / 28%);
+  color: #fff;
+}
+.ios .me-hero-body {
+  position: relative;
+  padding: 18px 20px;
+  background: linear-gradient(160deg, rgb(12 8 20 / 15%), rgb(12 8 20 / 62%));
+}
+.me-identity {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+.ios .me-identity {
+  padding-top: 2px !important;
+}
+.me-portrait {
+  position: relative;
+  flex: none;
+}
+.ios .me-hero .me-avatar {
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--coral) 40%, transparent);
+}
+.ios .me-pencil {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #160e1f;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 22%);
+  color: rgb(255 255 255 / 90%);
+}
+.me-who {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+.me-who > :is(strong, span, small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ios .me-who > strong {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 27px;
+  letter-spacing: -0.69px;
+}
+.ios .me-who > span {
+  margin-top: 3px;
+  color: rgb(255 255 255 / 82%);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.ios .me-who > small {
+  margin-top: 3px;
+  color: rgb(255 255 255 / 55%);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 14px;
+}
+.ios .me-stats {
+  display: flex;
+  gap: 4px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(255 255 255 / 15%);
+}
+.ios .me-stats > * {
+  flex: 1;
+}
+.ios .me-stats :is(small, b, i) {
+  display: block;
+}
+.ios .me-stats small {
+  margin-bottom: 6px;
+  color: rgb(255 255 255 / 55%);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.ios .me-stats b {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 29px;
+  letter-spacing: -0.72px;
+}
+.ios .me-stats em {
+  color: rgb(255 255 255 / 55%);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ios .me-stats i {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 3px;
+  color: #7fe0a8;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+}
+.ios .me-stats i.falling {
+  color: #ff9a8f;
+}
+
+.ios :is(.me-semester, .me-settings, .me-sign-out) {
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.ios .me-semester {
+  margin-bottom: 22px;
+  padding: 15px 16px;
+  border-radius: 22px;
+}
+.ios .me-semester header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.ios .me-semester strong {
+  font-size: 16px;
+  line-height: 19px;
+  letter-spacing: -0.32px;
+}
+.ios .me-semester strong b {
+  color: var(--accent);
+}
+.ios .me-semester header span {
+  color: var(--ink3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.me-blocks {
+  display: flex;
+  gap: 3px;
+}
+.me-blocks i {
+  position: relative;
+  flex: 1;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--surface3);
+}
+.me-blocks .done {
+  background: var(--ink);
+}
+.me-blocks .current {
+  background: var(--accent);
+}
+.me-blocks .current::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1.5px solid var(--accent);
+  border-radius: 8px;
+  opacity: 0.5;
+  animation: me-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes me-pulse {
+  to {
+    opacity: 0.15;
+  }
+}
+.ios .me-semester footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 13px;
+}
+
+.ios .me-body h2 {
+  padding: 0 4px 12px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.66px;
+}
+.me-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ios .me-grid {
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.me-tile {
+  display: flex;
+  flex-direction: column;
+}
+.me-tile header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.me-tile header i {
+  display: grid;
+  place-items: center;
+}
+.ios .me-tile {
+  min-height: 100px;
+  padding: 13px 12px 12px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 16px var(--shadow);
+}
+.ios .me-tile header {
+  margin-bottom: 11px;
+}
+.ios .me-tile header i {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--tint);
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--tint) 33%, transparent);
+  color: #fff;
+}
+.ios .me-tile strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.13px;
+}
+.ios .me-tile small {
+  margin-top: 3px;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 13px;
+}
+.ios .me-beta {
+  padding: 3px 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--coral) 11%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--coral) 28%, transparent);
+  color: var(--coral);
+  font-size: 8.5px;
+  font-weight: 800;
+  line-height: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.me-settings {
+  overflow: hidden;
+}
+.me-settings button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.me-settings button > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.me-settings button > span {
+  flex: 1;
+}
+.me-settings :is(strong, small) {
+  display: block;
+}
+.ios .me-settings {
+  margin-bottom: 22px;
+  border-radius: 20px;
+}
+.ios .me-settings button {
+  gap: 13px;
+  padding: 11px 14px;
+  color: var(--ink4);
+}
+.ios .me-settings button + button {
+  box-shadow: inset 0 0.5px var(--line);
+}
+.ios .me-settings button:active {
+  background: var(--surface2);
+}
+.ios .me-settings button > i {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: #fff;
+}
+.ios .me-settings strong {
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.15px;
+}
+.ios .me-settings small {
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.me-sign-out {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.ios .me-sign-out {
+  gap: 8px;
+  height: 48px;
+  border-radius: 20px;
+  color: #e5453a;
+  font-weight: 600;
+}
+.me-footer {
+  text-align: center;
+}
+.ios .me-footer {
+  padding: 14px 16px 4px;
+  color: var(--ink4);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.ios .me-footer b {
+  font-weight: 500;
+}
+
+/* ---------- Hub · Android ---------- */
+.android .me-header {
+  position: relative;
+  padding: 20px 20px 18px;
+  animation: me-drop 0.6s 0.02s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes me-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.android .me-hub[data-rt-scrolled] .me-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--line);
+}
+.android .me-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -0.96px;
+}
+.android .me-header p {
+  margin-top: 7px;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 16px;
+}
+.android .me-body {
+  padding: 0 20px;
+}
+.android .me-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--hero-night);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 22%);
+  color: var(--on-hero);
+  animation: me-card-in 0.5s 0.12s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes me-card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.android .me-hero-body {
+  position: relative;
+  padding: 22px 20px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--hero-veil) 28%, transparent),
+    color-mix(in srgb, var(--hero-veil) 10%, transparent) 45%,
+    color-mix(in srgb, var(--hero-veil) 34%, transparent)
+  );
+}
+.android .me-identity {
+  gap: 16px;
+  border-radius: 20px;
+}
+.android .me-hero .me-avatar {
+  background: linear-gradient(135deg, var(--amber), var(--coral) 52%, var(--magenta));
+  box-shadow: 0 4px 12px var(--hero-veil);
+}
+.android .me-pencil {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid color-mix(in srgb, var(--on-hero) 22%, var(--hero-night));
+  border-radius: 50%;
+  background: var(--hero-night);
+  color: rgb(255 255 255 / 90%);
+}
+.android .me-who > strong {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 23px;
+  letter-spacing: -0.4px;
+}
+.android .me-who > span {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 16px;
+  opacity: 0.86;
+}
+.android .me-campus {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 9px;
+  padding: 4px 10px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 15%);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.88px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.android .me-campus .icon {
+  opacity: 0.85;
+}
+.android .me-hero hr {
+  height: 1px;
+  margin: 18px 0 16px;
+  border: 0;
+  background: rgb(255 255 255 / 16%);
+}
+.android .me-stats {
+  display: flex;
+}
+.android .me-stats > * {
+  flex: 1;
+}
+.android .me-stats > * + * {
+  padding-left: 18px;
+  border-left: 1px solid rgb(255 255 255 / 14%);
+}
+.android .me-stats small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.2px;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+.android .me-stats b {
+  display: flex;
+  align-items: flex-end;
+  margin: 7px 0 5px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 26px;
+  letter-spacing: -0.52px;
+}
+.android .me-stats b i {
+  margin-left: 3px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  opacity: 0.7;
+}
+.android .me-stats b .icon {
+  margin: 0 0 6px 5px;
+  opacity: 0.6;
+}
+.android .me-stats em {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: rgb(255 255 255 / 60%);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .me-stats em.rising {
+  color: var(--live);
+  font-weight: 700;
+}
+.android .me-stats em.falling {
+  color: var(--status-bad);
+  font-weight: 700;
+}
+.android .me-gap {
+  height: 26px;
+}
+.android :is(.me-semester, .me-settings) {
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .me-semester {
+  margin-top: 14px;
+  padding: 18px 18px 16px;
+}
+.android .me-semester header {
+  display: flex;
+  align-items: center;
+  line-height: 20px;
+}
+.android .me-semester strong {
+  font-weight: 700;
+}
+.android .me-semester header :is(b, span, em) {
+  color: var(--primary);
+}
+.android .me-semester header em {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 9px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.22px;
+}
+.android .me-semester header span {
+  margin-left: auto;
+  font-weight: 800;
+}
+.android .me-meter {
+  height: 12px;
+  margin: 14px 0 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--primary) 20%, transparent);
+}
+.android .me-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--primary);
+  animation: me-fill 1s 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes me-fill {
+  from {
+    width: 0;
+  }
+}
+.android .me-semester footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .me-semester footer b {
+  color: var(--on-surface-variant);
+}
+.android .me-semester footer .icon {
+  color: var(--outline-variant);
+}
+.android .me-semester footer .icon:last-child {
+  color: var(--primary);
+}
+.android .me-semester footer span + span {
+  margin-left: auto;
+}
+.android .me-body h2 {
+  margin-bottom: 14px;
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.44px;
+  text-transform: uppercase;
+}
+.android .me-grid {
+  gap: 12px;
+  margin-bottom: 26px;
+}
+.android .me-tile {
+  padding: 12px 12px 14px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--tint) 8%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 20%, transparent);
+}
+.android .me-tile header {
+  margin-bottom: 12px;
+}
+.android .me-tile header i {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tint) 20%, transparent);
+  color: var(--tint);
+}
+.android .me-tile strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.android .me-tile small {
+  margin-top: 2px;
+  color: var(--outline);
+  font-size: 11px;
+  line-height: 14px;
+}
+.android .me-beta {
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  color: var(--primary);
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.android .me-settings {
+  margin-bottom: 16px;
+}
+.android .me-settings button {
+  gap: 14px;
+  padding: 14px 16px;
+  color: var(--outline-variant);
+}
+.android .me-settings button + button {
+  border-top: 1px solid var(--line);
+}
+.android .me-settings button:active {
+  background: color-mix(in srgb, var(--on-background) 8%, transparent);
+}
+.android .me-settings button > i {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tint) 16%, transparent);
+  color: var(--tint);
+}
+.android .me-settings button.neutral > i {
+  background: var(--surface-container);
+}
+.android .me-settings strong {
+  color: var(--on-background);
+  font-weight: 600;
+  line-height: 20px;
+}
+.android .me-settings small {
+  margin-top: 2px;
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .me-sign-out {
+  gap: 9px;
+  height: 52px;
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--status-bad) 12%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-bad) 32%, transparent);
+  color: var(--status-bad);
+  font-weight: 600;
+}
+.android .me-footer {
+  padding: 20px 0 8px;
+  color: var(--outline-variant);
+  font-size: 12px;
+  line-height: 18px;
+}
+.android :is(.me-footer, .me-about > p) b {
+  color: var(--status-bad);
+  font-weight: 400;
+}
+/* The save confirmation: Material's own inverse surface, which the theme leaves at its default. */
+.android .toast.me-toast {
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: #322f35;
+  box-shadow: none;
+  color: #f5eff7;
+  font-weight: 600;
+  line-height: 20px;
+}
+.android[data-theme="dark"] .toast.me-toast {
+  background: #e6e0e9;
+  color: #322f35;
+}
+.android .me-toast .icon {
+  color: var(--status-ok);
+}
+
+/* ---------- Edit profile · iOS (a native form in its sheet) ---------- */
+.ios .sheet-layer[data-sheet="me.profile"] .sheet-panel {
+  --sheet: #f2f2f7;
+  --me-cell: #ffffff;
+  --accent: var(--coral);
+}
+.ios[data-theme="dark"] .sheet-layer[data-sheet="me.profile"] .sheet-panel {
+  --sheet: #1c1c1e;
+  --me-cell: #2c2c2e;
+}
+/* The sheet grows to its large detent while the keyboard is up. */
+.ios[data-keyboard] .sheet-layer[data-sheet="me.profile"] .sheet-panel {
+  height: calc(100% - var(--safe-top) - 10px);
+}
+.ios .me-form {
+  padding: 8px 16px 24px;
+}
+.ios .me-form-photo {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  color: var(--accent);
+  font-weight: 500;
+}
+.ios .me-form-photo > button:first-child {
+  position: relative;
+}
+.ios .me-form-photo .me-avatar + i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--surface);
+  color: #fff;
+}
+.ios .me-form h3 {
+  margin: 22px 16px 8px;
+  color: var(--ink3);
+  font-weight: 600;
+}
+.ios .me-cells {
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--me-cell);
+}
+.ios .me-cells > * {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  font-size: 17px;
+}
+.ios .me-cells button {
+  border-top: 0.5px solid var(--separator);
+  color: var(--accent);
+}
+.ios .me-cells input {
+  flex: 1;
+}
+.ios .me-form p {
+  margin: 8px 16px 0;
+  color: var(--ink3);
+  font-size: 13px;
+  line-height: 18px;
+}
+.ios .me-form .me-error {
+  color: #ff3b30;
+}
+/* iOS 26 draws the choices as a bubble that points at the photo. */
+.ios .dialog.sheet.me-bubble {
+  bottom: 48px;
+  width: 280px;
+}
+
+/* ---------- Bottom sheets · Android ---------- */
+.android .me-sheet {
+  padding: 4px 22px 12px;
+}
+.android .me-sheet-header {
+  display: flex;
+  gap: 14px;
+}
+.android .me-sheet-header > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tint) 16%, var(--card));
+  color: var(--tint);
+}
+.android .me-sheet-header > div {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+}
+.android .me-sheet-header strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 23px;
+  letter-spacing: -0.42px;
+}
+.android .me-sheet-header small {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--outline);
+  font-size: 13px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.android .me-sheet-header > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+}
+.android .me-edit-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+.android .me-edit-photo > div {
+  position: relative;
+}
+.android .me-edit-photo .me-avatar {
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--hero-veil) 45%, transparent);
+}
+.android .me-edit-photo > div button {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--surface);
+  border-radius: 14px;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.android .me-remove-photo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  color: var(--status-bad);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.android .me-sheet h3 {
+  margin-bottom: 10px;
+  color: var(--on-surface-variant);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 0.66px;
+  text-transform: uppercase;
+}
+.android .me-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  padding: 0 14px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--line);
+  color: var(--outline);
+}
+.android[data-keyboard] .me-field {
+  box-shadow: inset 0 0 0 2px var(--primary);
+  color: var(--primary);
+}
+.android .me-field input {
+  flex: 1;
+  color: var(--on-background);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.16px;
+}
+.android .me-field ::placeholder {
+  color: var(--outline);
+  font-weight: 400;
+}
+.android .me-field button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-container-highest);
+  color: var(--on-surface-variant);
+}
+.android .me-restore {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 14px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.android .me-note {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 17px;
+}
+.android .me-note b {
+  color: var(--on-surface-variant);
+}
+.android .me-note.me-error {
+  align-items: center;
+  margin-top: 12px;
+  background: color-mix(in srgb, var(--status-bad) 12%, var(--card));
+  color: var(--on-background);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.android .me-error .icon {
+  color: var(--status-bad);
+}
+.android .me-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  padding-bottom: 12px;
+}
+.android .me-actions button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  border-radius: 26px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-weight: 600;
+}
+.android .me-actions .go {
+  flex: 1.25;
+  background: var(--tint);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--tint) 34%, transparent);
+  color: var(--on-primary);
+}
+.android .me-source {
+  padding: 0 22px calc(28px + var(--safe-bottom));
+}
+.android .me-source h3 {
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: -0.36px;
+}
+.android .me-source > div {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--card);
+}
+.android .me-source button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 16px;
+}
+.android .me-source button + button {
+  border-top: 1px solid var(--line);
+}
+.android .me-source button i {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--tint) 16%, var(--card));
+  color: var(--tint);
+}
+.android .me-source :is(strong, small) {
+  display: block;
+}
+.android .me-source strong {
+  font-weight: 600;
+  line-height: 20px;
+}
+.android .me-source small {
+  margin-top: 2px;
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ---------- Camera stand-in ---------- */
+.me-camera {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: calc(var(--safe-top) + 34px);
+  background: #000;
+  color: #fff;
+}
+.me-viewfinder {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #000;
+}
+.me-camera footer {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 0 24px var(--safe-bottom);
+  font-size: 17px;
+}
+.me-camera footer > * {
+  flex: 1;
+}
+.device .me-camera .shutter {
+  flex: none;
+  width: 68px;
+  height: 68px;
+  border: 3px solid #000;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px #fff;
+}
+
+/* ---------- Photo crop ---------- */
+.me-crop {
+  --night: #08060c;
+  --veil: #08060c;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--safe-top) 0 var(--safe-bottom);
+  background: var(--night);
+  color: #fff;
+}
+.android .me-crop {
+  --night: var(--hero-night);
+  --veil: var(--hero-veil);
+}
+.me-crop h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.ios .me-crop h2 {
+  padding-top: 18px;
+  line-height: 20px;
+  text-align: center;
+}
+.android .me-crop header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+}
+.me-stage {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  overflow: hidden;
+  container-type: size;
+  touch-action: none;
+  cursor: grab;
+}
+.me-stage:active {
+  cursor: grabbing;
+}
+.me-stage > :is(div, i) {
+  grid-area: 1 / 1;
+  width: min(72cqw, 72cqh);
+  aspect-ratio: 1;
+}
+.me-stage > div {
+  position: relative;
+}
+.me-stage > i {
+  position: relative;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1.5px rgb(255 255 255 / 90%),
+    0 0 0 900px color-mix(in srgb, var(--veil) 74%, transparent);
+}
+.android .me-stage > i:not(.spinner) {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 90%),
+    inset 0 0 0 1px rgb(255 255 255 / 90%),
+    0 0 0 900px color-mix(in srgb, var(--veil) 74%, transparent);
+}
+.me-stage > .spinner {
+  width: 40px;
+  box-shadow: none;
+}
+.me-stage p {
+  position: absolute;
+  inset: auto 0 18px;
+  color: rgb(255 255 255 / 60%);
+  font-size: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+.ios .me-stage p {
+  font-weight: 500;
+}
+.me-crop-bar {
+  display: grid;
+  gap: 16px;
+  padding: 12px 22px 16px;
+}
+.me-zoom {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: rgb(255 255 255 / 50%);
+}
+.me-zoom input {
+  flex: 1;
+  height: 28px;
+  appearance: none;
+  cursor: pointer;
+}
+.me-zoom input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--coral) var(--fill), rgb(255 255 255 / 22%) var(--fill));
+}
+.me-zoom input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--coral) var(--fill), rgb(255 255 255 / 22%) var(--fill));
+}
+.me-zoom input::-webkit-slider-thumb {
+  width: 38px;
+  height: 24px;
+  margin-top: -9px;
+  appearance: none;
+  border-radius: 12px;
+  background: #fff;
+}
+.me-zoom input::-moz-range-thumb {
+  width: 38px;
+  height: 24px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+}
+.android .me-zoom input {
+  height: 44px;
+}
+.android .me-zoom input::-webkit-slider-runnable-track {
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--primary) var(--fill),
+    rgb(255 255 255 / 22%) var(--fill)
+  );
+}
+.android .me-zoom input::-moz-range-track {
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--primary) var(--fill),
+    rgb(255 255 255 / 22%) var(--fill)
+  );
+}
+.android .me-zoom input::-webkit-slider-thumb {
+  width: 4px;
+  height: 44px;
+  margin-top: -14px;
+  border-radius: 2px;
+  background: var(--primary);
+  box-shadow: 0 0 0 6px var(--night);
+}
+.android .me-zoom input::-moz-range-thumb {
+  width: 4px;
+  height: 44px;
+  border-radius: 2px;
+  background: var(--primary);
+  box-shadow: 0 0 0 6px var(--night);
+}
+.ios .me-crop footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgb(255 255 255 / 80%);
+  font-size: 16px;
+  font-weight: 500;
+}
+.ios .me-crop .go {
+  padding: 12px 26px;
+  border-radius: 22px;
+  background: var(--coral);
+  color: #fff;
+  font-weight: 600;
+  line-height: 19px;
+}
+.android .me-crop-bar {
+  gap: 14px;
+  padding: 10px 22px 24px;
+}
+.android .me-crop .go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 54px;
+  border-radius: 27px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+/* ---------- About ---------- */
+.me-about > section {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  color: #fff;
+}
+.me-about > section > div:last-child {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.me-about > section i {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.me-about > section span {
+  flex: 1;
+}
+.me-about > section .mesh {
+  display: block;
+}
+.me-about > section .mesh i {
+  display: block;
+}
+.me-cells-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.me-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.me-about > p {
+  text-align: center;
+}
+.ios .me-about {
+  padding: 24px 18px 12px;
+}
+.ios .me-about > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ios .me-about > header > i {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #0a84ff;
+  box-shadow: 0 6px 14px rgb(10 132 255 / 33%);
+  color: #fff;
+}
+.ios .me-about > header > div {
+  flex: 1;
+}
+.ios .me-about > header :is(strong, small) {
+  display: block;
+}
+.ios .me-about > header strong {
+  font-size: 22px;
+  line-height: 26px;
+  letter-spacing: -0.66px;
+}
+.ios .me-about > header small {
+  margin-top: 2px;
+  color: var(--ink3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ios .me-about > header button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--ink3);
+}
+.ios .me-about > section {
+  margin-top: 18px;
+  background: #160e1f;
+  box-shadow: 0 14px 32px rgb(20 16 32 / 28%);
+}
+.ios .me-about > section > div:last-child {
+  gap: 13px;
+  padding: 16px 16px 15px;
+  background: linear-gradient(155deg, rgb(10 8 16 / 15%), rgb(10 8 16 / 62%));
+}
+.ios .me-about > section > div:last-child > i {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--amber), var(--coral) 52%, var(--magenta));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--coral) 42%, transparent);
+  font-size: 28px;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+}
+.ios .me-about > section :is(strong, small) {
+  display: block;
+}
+.ios .me-about > section strong {
+  font-size: 23px;
+  line-height: 27px;
+  letter-spacing: -0.92px;
+}
+.ios .me-about > section small {
+  margin-top: 4px;
+  color: rgb(255 255 255 / 64%);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ios .me-about > section b {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.72px;
+}
+.ios .me-cells-grid {
+  gap: 8px;
+  margin-top: 12px;
+}
+.ios .me-cells-grid > div {
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--surface2);
+}
+.ios .me-cells-grid small {
+  display: block;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 13px;
+}
+.ios .me-cells-grid strong {
+  margin: 4px 0 3px;
+  font-size: 16px;
+  line-height: 19px;
+  letter-spacing: -0.32px;
+}
+.ios .me-cells-grid .mono strong {
+  font: 600 13px/19px var(--font-mono);
+  letter-spacing: 0.13px;
+}
+.ios .me-copy {
+  gap: 8px;
+  height: 45px;
+  margin-top: 14px;
+  border-radius: 16px;
+  background: var(--ink);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 20%);
+  color: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s ease-out;
+}
+.ios .me-copy.done {
+  background: var(--success);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--success) 35%, transparent);
+  color: #fff;
+}
+.ios .me-about > p {
+  margin-top: 13px;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+.ios .me-about > p b {
+  font-weight: 500;
+}
+.android .me-about {
+  padding: 0 22px 2px;
+}
+.android .me-about .me-sheet-header > i {
+  background: color-mix(in srgb, var(--tint) 18%, transparent);
+}
+.android .me-about .me-sheet-header > button {
+  background: var(--surface-container);
+}
+.android .me-about > section {
+  margin: 22px 0 14px;
+  background: var(--hero-night);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 22%);
+}
+.android .me-about > section > div:last-child {
+  gap: 16px;
+  padding: 20px;
+}
+.android .me-about > section > div:last-child > i {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--amber), var(--coral) 55%, var(--magenta));
+  box-shadow: 0 4px 10px var(--hero-veil);
+  font-size: 30px;
+  font-weight: 800;
+}
+.android .me-about > section strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 22px;
+  letter-spacing: -0.44px;
+}
+.android .me-about > section small {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0.82;
+}
+.android .me-about > section b {
+  max-width: 132px;
+  overflow: hidden;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.48px;
+  text-overflow: ellipsis;
+}
+.android .me-cells-grid {
+  gap: 12px;
+}
+.android .me-cells-grid > div {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--surface-container);
+}
+.android .me-cells-grid small {
+  display: block;
+  color: var(--outline);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.66px;
+}
+.android .me-cells-grid strong {
+  margin: 6px 0 3px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.android .me-cells-grid .mono strong {
+  font-family: var(--font-mono);
+  -webkit-line-clamp: 1;
+  word-break: break-all;
+}
+.android .me-cells-grid em {
+  color: var(--outline-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .me-copy {
+  gap: 9px;
+  height: 52px;
+  margin: 16px 0;
+  border-radius: 26px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+.android .me-about > p {
+  color: var(--outline-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ---------- Feedback, handed to Mensagens or the e-mail app ---------- */
+.me-compose {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: var(--safe-top);
+}
+.me-compose .fill {
+  flex: 1;
+  white-space: pre-line;
+}
+.me-compose header {
+  display: flex;
+  align-items: center;
+}
+.ios .me-compose header {
+  padding: 12px 16px;
+  font-size: 17px;
+}
+.ios .me-compose header > * {
+  flex: 1;
+}
+.ios .me-compose header button {
+  color: var(--system-blue);
+  text-align: right;
+}
+.ios .me-compose header strong {
+  flex: none;
+  font-weight: 600;
+}
+.ios .me-compose > p {
+  padding: 10px 16px;
+  border-bottom: 0.5px solid var(--separator);
+  color: var(--ink3);
+}
+.ios .me-compose > p b {
+  color: var(--system-blue);
+  font-weight: 400;
+}
+.ios .me-compose footer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0 12px calc(var(--safe-bottom) + 8px);
+  padding: 8px 8px 8px 14px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--separator);
+  font-size: 16px;
+  line-height: 21px;
+  white-space: pre-line;
+}
+.ios .me-compose footer span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.ios .me-compose footer button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--live-green);
+  color: #fff;
+}
+.android .me-compose header {
+  height: 64px;
+  padding: 0 16px;
+  gap: 18px;
+  font-size: 20px;
+}
+.android .me-compose header strong {
+  flex: 1;
+  font-weight: 500;
+}
+.android .me-compose > p {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--outline);
+}
+.android .me-compose > p b {
+  margin-left: 14px;
+  color: var(--on-background);
+  font-weight: 500;
+}
+.android .me-compose .fill {
+  padding: 16px 18px;
+  line-height: 22px;
+}
+
+/* ---------- Signing out ---------- */
+.ios .me-out {
+  padding: 24px 18px 18px;
+}
+.ios .me-out header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ios .me-out header i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--coral) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--coral) 25%, transparent);
+  color: var(--coral);
+}
+.ios .me-out header strong {
+  display: block;
+  font-size: 22px;
+  line-height: 26px;
+  letter-spacing: -0.66px;
+}
+.ios .me-out header small {
+  margin-top: 2px;
+  color: var(--ink3);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.ios .me-out p {
+  padding: 16px 2px 14px;
+  color: var(--ink2);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 19px;
+}
+.ios .me-out footer {
+  display: flex;
+  gap: 8px;
+}
+.ios .me-out footer button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 45px;
+  border-radius: 16px;
+  background: var(--surface2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ios .me-out footer .go {
+  background: #e5453a;
+  box-shadow: 0 10px 24px rgb(229 69 58 / 35%);
+  color: #fff;
+}
+.android .me-out-text {
+  margin-top: 16px;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+}
+.android .me-sheet:has(.me-out-text) {
+  padding-bottom: calc(12px + var(--safe-bottom));
+}
+.android .me-sheet:has(.me-out-text) .me-sheet-header > i {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 32%, transparent);
+}
+.android .me-sheet:has(.me-out-text) .go {
+  color: #fff;
+}
+.ios .me-farewell {
+  background: var(--surface);
+}
+.me-flash {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: me-fade 0.2s ease-out backwards;
+}
+@keyframes me-fade {
+  from {
+    opacity: 0;
+  }
+}
+.me-flash > i {
+  display: grid;
+  place-items: center;
+}
+.ios .me-flash {
+  gap: 14px;
+  color: var(--ink3);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.ios .me-flash > i {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--coral) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--coral) 30%, transparent);
+  color: var(--coral);
+}
+.android .me-flash {
+  gap: 16px;
+}
+.android .me-flash > i {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--status-bad) 12%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-bad) 32%, transparent);
+  color: var(--status-bad);
+}
+.android .me-flash > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--outline);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.26px;
+}
+.me-goodbye {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 28px;
+}
+.me-goodbye > :not(.me-goodbye-mesh) {
+  position: relative;
+}
+.me-goodbye-mesh {
+  position: absolute;
+  overflow: hidden;
+}
+.me-goodbye small {
+  text-transform: uppercase;
+}
+.me-goodbye h1 b {
+  color: var(--accent);
+}
+.me-goodbye em {
+  text-align: center;
+}
+.ios .me-goodbye-mesh {
+  inset: -40px -60px auto;
+  height: 360px;
+  mask-image: linear-gradient(#000, transparent 94%);
+  opacity: 0.5;
+}
+.ios .me-goodbye small {
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.ios .me-goodbye h1 {
+  margin-bottom: 14px;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 45px;
+  letter-spacing: -1.52px;
+}
+.ios .me-goodbye p {
+  max-width: 280px;
+  margin-bottom: 26px;
+  color: var(--ink2);
+  font-weight: 500;
+  line-height: 23px;
+}
+.ios .me-goodbye button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--ink);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 20%);
+  color: var(--surface);
+  font-weight: 600;
+}
+.ios .me-goodbye em {
+  margin-top: 14px;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+.android .me-goodbye-mesh {
+  inset: 0 0 auto;
+  height: 380px;
+}
+.android .me-goodbye-mesh::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, var(--background) 92%);
+}
+.android .me-goodbye > small {
+  margin-bottom: 12px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.78px;
+}
+.android .me-goodbye h1 {
+  margin-bottom: 16px;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 41px;
+  letter-spacing: -1.6px;
+}
+.android .me-goodbye p {
+  max-width: 300px;
+  margin-bottom: 26px;
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  line-height: 22px;
+}
+.android .me-wiped {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .me-wiped > i {
+  width: 15px;
+  height: 15px;
+  border: 3px solid color-mix(in srgb, var(--fixed-ok) 20%, var(--card));
+  border-radius: 50%;
+  background: var(--fixed-ok);
+}
+.android .me-wiped :is(strong, small) {
+  display: block;
+  text-transform: none;
+}
+.android .me-wiped strong {
+  font-size: 13px;
+  line-height: 19px;
+}
+.android .me-wiped small {
+  margin-top: 1px;
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .me-goodbye .btn {
+  color: var(--background);
+}
+.android .me-goodbye em {
+  margin-top: 16px;
+  color: var(--outline-variant);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.48px;
+}
