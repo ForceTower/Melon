@@ -106,6 +106,45 @@ struct LibraryResultsFeatureTests {
         #expect(requests.value.map(\.offset) == [0])
     }
 
+    // MARK: Clearing filters
+
+    @Test
+    func clearingFiltersTurnsOffOnlyAvailableWithoutSearchingAgain() async {
+        var initial = Self.loaded(Self.works("r", count: 3), total: 3)
+        initial.onlyAvailable = true
+        let store = TestStore(initialState: initial) {
+            LibraryResultsFeature()
+        }
+
+        await store.send(.clearFiltersTapped) {
+            $0.onlyAvailable = false
+        }
+    }
+
+    @Test
+    func clearingFiltersDropsFacetsAndSearchesAgain() async {
+        let everything = Self.works("r", count: 3)
+        var initial = Self.loaded([], total: 0)
+        initial.facets = [.type: ["book"]]
+        initial.onlyAvailable = true
+        let store = TestStore(initialState: initial) {
+            LibraryResultsFeature()
+        } withDependencies: {
+            $0.libraryRepository.search = { Self.page(everything, for: $0) }
+        }
+
+        await store.send(.clearFiltersTapped) {
+            $0.facets = [:]
+            $0.onlyAvailable = false
+            $0.phase = .loading
+        }
+        await store.receive(\.pageLoaded) {
+            $0.phase = .loaded
+            $0.works = everything
+            $0.total = 3
+        }
+    }
+
     // MARK: Availability refresh
 
     @Test

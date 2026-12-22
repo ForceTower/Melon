@@ -132,6 +132,8 @@ struct LibraryResultsFeature {
         case readingsRefreshed
         case facetToggled(LibraryFacetGroup, String)
         case clearFacetsTapped
+        /// Also turns off `onlyAvailable`, which isn't a facet yet can empty the list by itself.
+        case clearFiltersTapped
         case workTapped(LibraryWork)
         case broadenScopeTapped
         case editQueryTapped
@@ -246,9 +248,11 @@ struct LibraryResultsFeature {
                 return reload(&state)
 
             case .clearFacetsTapped:
-                guard state.activeFacetCount > 0 else { return .none }
-                state.facets = [:]
-                return reload(&state)
+                return clearFacets(&state)
+
+            case .clearFiltersTapped:
+                state.onlyAvailable = false
+                return clearFacets(&state)
 
             case let .workTapped(work):
                 analytics.selectContent(contentType: ContentTypes.libraryWork, itemId: work.id)
@@ -271,6 +275,12 @@ struct LibraryResultsFeature {
                 return .none
             }
         }
+    }
+
+    private func clearFacets(_ state: inout State) -> Effect<Action> {
+        guard state.activeFacetCount > 0 else { return .none }
+        state.facets = [:]
+        return reload(&state)
     }
 
     /// Until it lands, the loaded rows answer a different query, so nothing

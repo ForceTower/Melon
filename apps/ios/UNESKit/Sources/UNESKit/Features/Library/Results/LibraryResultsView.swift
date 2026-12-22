@@ -318,7 +318,7 @@ struct LibraryResultsView: View {
                 .foregroundStyle(UNESColor.ink3)
                 .multilineTextAlignment(.center)
             Button {
-                store.send(.clearFacetsTapped)
+                store.send(.clearFiltersTapped)
             } label: {
                 Text(.libraryRefineClear)
                     .font(.system(size: 14.5, weight: .semibold))
