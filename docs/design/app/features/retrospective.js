@@ -1,8 +1,8 @@
 // Retrospectiva: a closed semester told as a story, its share image and its banner on Hoje.
-// iOS only: Features/Retrospective
+// iOS: Features/Retrospective · Android: ui/feature/retrospective
 (() => {
   const { feature, ui } = window.UNES;
-  const { esc, when, each, sf, format } = ui;
+  const { esc, when, each, sf, md, format } = ui;
 
   // ---------- Model ----------
 
@@ -47,10 +47,30 @@
   const currentCard = ({ deck, index }) => cardsOf(deck)[index];
 
   const DWELL = 7;
-  // Paused motion stands for Reduce Motion: bars full and no advancing alone.
+  // Paused motion stands for the system's reduced motion: bars full and no advancing alone.
   const isStill = ({ reduceMotion }) => reduceMotion || document.body.classList.contains("paused");
 
   // ---------- Pieces ----------
+
+  // [name, size, weight]
+  const GLYPHS = {
+    star: { ios: ["star", 20], android: ["Rounded.StarOutline", 22] },
+    check: { ios: ["checkmark", 13, "heavy"], android: ["Rounded.Check", 16] },
+    first: { ios: ["sparkle", 12, "bold"], android: ["Rounded.AutoAwesome", 14] },
+    up: { ios: ["arrowtriangle.up.fill", 11, "regular"], android: ["Rounded.TrendingUp", 16] },
+    down: { ios: ["arrowtriangle.up.fill", 11, "regular"], android: ["Rounded.TrendingDown", 16] },
+    share: { ios: ["square.and.arrow.up", 15, "bold"], android: ["Rounded.Share", 18] },
+    enter: { ios: ["arrow.right", 14, "bold"], android: ["Rounded.ArrowForward", 18] },
+    see: { ios: ["arrow.right", 13, "bold"], android: ["Rounded.ArrowForward", 16] },
+    dismiss: { ios: ["xmark", 10, "bold"], android: ["Rounded.Close", 14] },
+    row: { ios: ["chevron.right", 12, "bold"], android: ["Rounded.KeyboardArrowRight", 18] },
+    toolClose: { ios: ["xmark", 16, "bold"], android: ["Rounded.Close", 17.5] },
+    toolShare: { ios: ["square.and.arrow.up", 16, "bold"], android: ["Rounded.Share", 17.5] },
+  };
+  function glyph(app, id) {
+    const [name, size, weight] = GLYPHS[id][app.platform];
+    return app.ios ? sf(name, size, { weight }) : md(name, size);
+  }
 
   const gap = '<div class="ret-gap"></div>';
   const wordmark = (size) =>
@@ -69,7 +89,7 @@
   const shell = (name, mesh, dim, content) =>
     `<div class="ret-shell ret-is-${name}">${ui.mesh(mesh)}<div class="ret-dim" style="--dim:${dim * 100}%"></div><div class="ret-content">${content}</div></div>`;
 
-  function scoreChart({ series }, down) {
+  function scoreChart(app, { series }, down) {
     const [width, height] = [260, 92];
     const [min, max] = [Math.min(...series) - 0.4, Math.max(...series) + 0.4];
     const points = series.map((value, index) => [
@@ -78,19 +98,30 @@
     ]);
     const line = points.map((point) => point.join(",")).join(" ");
     const [x, y] = points.at(-1);
+    const area = `ret-area-${app.uid}`;
     return `<svg class="ret-chart${down ? " down" : ""}" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">
-      <polygon points="${line} ${width},${height} 0,${height}"/><polyline points="${line}" pathLength="1"/>
+      <linearGradient id="${area}" x2="0" y2="1"><stop stop-color="var(--line)" stop-opacity=".28"/><stop offset="1" stop-color="var(--line)" stop-opacity="0"/></linearGradient>
+      <polygon points="${line} ${width},${height} 0,${height}" fill="url(#${area})"/><polyline points="${line}" pathLength="1"/>
       <circle class="dot" cx="${x}" cy="${y}" r="6.5"/><circle class="ping" cx="${x}" cy="${y}" r="5.5"/></svg>`;
   }
 
-  const trendChip = (score) =>
-    isFirst(score)
-      ? `<span class="ret-chip first fade-up" style="--delay:.62s">${sf("sparkle", 12, { weight: "bold" })}Seu ponto de partida</span>`
-      : `<span class="ret-chip ${isDown(score) ? "down" : "up"} fade-up" style="--delay:.62s">${sf("arrowtriangle.up.fill", 11, { weight: "regular" })}${signed(deltaOf(score))} neste semestre</span>`;
+  function trendChip(app, score) {
+    const [trend, text] = isFirst(score)
+      ? ["first", "Seu ponto de partida"]
+      : [isDown(score) ? "down" : "up", `${signed(deltaOf(score))} neste semestre`];
+    return `<span class="ret-chip ${trend} fade-up" style="--delay:.62s">${glyph(app, trend)}${text}</span>`;
+  }
+
+  // The ring's box is 200 dp on Android; on iOS the stroke spills over a 200 pt circle.
+  function attendanceRing(app) {
+    const [size, radius] = app.ios ? [214, 100] : [200, 93];
+    const circle = `cx="${size / 2}" cy="${size / 2}" r="${radius}"`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle ${circle}/><circle class="value" ${circle} pathLength="1"/></svg>`;
+  }
 
   // ---------- The cards ----------
 
-  const openingCard = ({ label, glance }) =>
+  const openingCard = (app, { label, glance }) =>
     shell(
       "opening",
       "warm",
@@ -103,7 +134,7 @@
         <span><b>${countUp(glance.hours, { delay: 0.62, duration: 1 })}</b>horas de aula</span></div>`,
     );
 
-  const gradesCard = ({ grades: { mean, best, discipline } }) =>
+  const gradesCard = (app, { grades: { mean, best, discipline } }) =>
     shell(
       "grades",
       "sun",
@@ -111,7 +142,7 @@
       `${eyebrow("Suas notas")}${gap}
       <p class="ret-lead fade-up" style="--delay:.16s">Sua média no semestre foi</p>
       <div class="ret-big">${countUp(mean, { decimals: 1, delay: 0.34 })}</div>${gap}
-      <div class="ret-best fade-up" style="--delay:.56s"><i>${sf("star", 20)}</i><div><small>Sua maior nota</small><p><b>${grade(best)}</b>em ${esc(discipline)}</p></div></div>`,
+      <div class="ret-best fade-up" style="--delay:.56s"><i>${glyph(app, "star")}</i><div><small>Sua maior nota</small><p><b>${grade(best)}</b>em ${esc(discipline)}</p></div></div>`,
     );
 
   const missedHeadline = (missed) =>
@@ -125,23 +156,23 @@
         ? "Presença firme do começo ao fim do semestre."
         : "Mesmo nos dias difíceis, você continuou aparecendo.";
 
-  const attendanceCard = ({ attendance: { percent, missed } }) =>
+  const attendanceCard = (app, { attendance: { percent, missed } }) =>
     shell(
       "attendance",
       "cool",
       0.74,
       `${eyebrow("Presença & consistência")}${gap}
-      <div class="ret-ring" style="--off:${1 - percent / 100}"><svg width="214" height="214" viewBox="0 0 214 214" aria-hidden="true"><circle cx="107" cy="107" r="100"/><circle class="value" cx="107" cy="107" r="100" pathLength="1"/></svg><div><b>${countUp(percent, { suffix: "%", delay: 0.38, duration: 1.25 })}</b>de presença</div></div>${gap}
+      <div class="ret-ring" style="--off:${1 - percent / 100}">${attendanceRing(app)}<div><b>${countUp(percent, { suffix: "%", delay: 0.38, duration: 1.25 })}</b>de presença</div></div>${gap}
       <h3 class="fade-up" style="--delay:.62s">${missedHeadline(missed)}</h3>${caption(attendanceNote(percent), 0.78)}`,
     );
 
-  const victoryCard = ({ victory: { discipline, grade: value, viaFinal } }) =>
+  const victoryCard = (app, { victory: { discipline, grade: value, viaFinal } }) =>
     shell(
       "victory",
       "warm",
       0.78,
       `${eyebrow("Sua maior virada")}${gap}
-      <span class="ret-passed fade-up" style="--delay:.16s">${sf("checkmark", 13, { weight: "heavy" })}${viaFinal ? "Aprovada na Final" : "Aprovada"}</span>
+      <span class="ret-passed fade-up" style="--delay:.16s">${glyph(app, "check")}${viaFinal ? "Aprovada na Final" : "Aprovada"}</span>
       <h2 class="fade-up" style="--delay:.28s">${esc(discipline)}</h2>
       <p class="ret-final fade-up" style="--delay:.5s">Nota final<b>${grade(value)}</b></p>${gap}
       ${caption(viaFinal ? "A matéria que mais tirou seu sono. Você foi pra Final e passou. Isso conta muito." : "A disciplina que mais te fez suar — e você fechou.", 0.66)}`,
@@ -154,18 +185,18 @@
         ? "O Score oscila, como todo semestre. O que importa é que você segue no jogo."
         : "Subiu. Cada disciplina fechada empurrou esse número pra cima.";
 
-  const scoreCard = ({ score }) =>
+  const scoreCard = (app, { score }) =>
     shell(
       "score",
       isDown(score) ? "sun" : "fresh",
       0.72,
       `${eyebrow(isFirst(score) ? "Seu Score" : "Seu Score acumulado")}${gap}
-      <div class="ret-score"><div class="ret-big">${countUp(score.value, { decimals: 1, delay: 0.34 })}</div>${trendChip(score)}
-        <div class="ret-trend fade-up" style="--delay:.8s">${isFirst(score) ? '<i class="ret-start"></i><small>Começa aqui. O resto é história.</small>' : scoreChart(score, isDown(score))}</div></div>${gap}
+      <div class="ret-score"><div class="ret-big">${countUp(score.value, { decimals: 1, delay: 0.34 })}</div>${trendChip(app, score)}
+        <div class="ret-trend fade-up" style="--delay:.8s">${isFirst(score) ? '<i class="ret-start"></i><small>Começa aqui. O resto é história.</small>' : scoreChart(app, score, isDown(score))}</div></div>${gap}
       ${caption(scoreCaption(score), 0.9)}`,
     );
 
-  const turmaCard = ({ turma: { discipline, percentile, cohort } }) =>
+  const turmaCard = (app, { turma: { discipline, percentile, cohort } }) =>
     shell(
       "turma",
       "sun",
@@ -199,7 +230,7 @@
       attendance && ["Presença", attendance.percent, "%"],
     ].filter(Boolean);
 
-  function closingCard(deck) {
+  function closingCard(app, deck) {
     const [headline, text] = CLOSING[profileOf(deck)](deck);
     return shell(
       "closing",
@@ -209,7 +240,7 @@
       <h2 class="fade-up" style="--delay:.16s">${headline}</h2>${caption(text, 0.4)}
       <div class="ret-recap fade-up" style="--delay:.56s">${each(recap(deck), ([label, value, extra]) => `<div><small>${label}</small><p><b>${value}</b>${extra ?? ""}</p></div>`)}</div>
       ${when(deck.failures.length, `<p class="ret-retakes fade-up" style="--delay:.66s">${deck.failures.length} pra refazer. ${deck.next} é sua.</p>`)}${gap}
-      <button class="ret-share-button fade-up" style="--delay:.8s" data-act="retrospective.share">${sf("square.and.arrow.up", 15, { weight: "bold" })}Compartilhar retrospectiva</button>`,
+      <button class="ret-share-button fade-up" style="--delay:.8s" data-act="retrospective.share">${glyph(app, "share")}Compartilhar retrospectiva</button>`,
     );
   }
 
@@ -243,18 +274,18 @@
           : "";
     const sharing = app.sheetStack.some(({ name }) => name === "retrospective.share");
     return `<div class="ret-chrome"><div class="ret-bars">${each(cards, (_, index) => `<i>${bar(index)}</i>`)}</div>
-      <div class="ret-tools"><button data-act="retrospective.close" aria-label="Fechar">${sf("xmark", 16, { weight: "bold" })}</button><span></span>${when(story.playback === "paused" && !sharing, "<em>Pausado</em>")}<button data-act="retrospective.share" aria-label="Compartilhar">${sf("square.and.arrow.up", 16, { weight: "bold" })}</button></div></div>`;
+      <div class="ret-tools"><button data-act="retrospective.close" aria-label="${app.ios ? "Fechar" : "Fechar retrospectiva"}">${glyph(app, "toolClose")}</button><span></span>${when(story.playback === "paused" && !sharing, "<em>Pausado</em>")}<button data-act="retrospective.share" aria-label="Compartilhar">${glyph(app, "toolShare")}</button></div></div>`;
   }
 
   // Shown once a semester, before the story starts.
-  const announce = ({ label, glance }) =>
+  const announce = (app, { label, glance }) =>
     `<div class="ret-announce" data-key="announce">${ui.mesh("warm")}<div class="ret-dim"></div>
       <div class="ret-reveal"><div class="fade-up" style="--delay:.15s">${wordmark(22)}</div>
         <p class="lead fade-up" style="--delay:.34s">Chegou a hora de olhar pra trás.</p>
         <p class="kicker fade-up" style="--delay:.52s">Sua Retrospectiva</p>
         <h1 class="fade-up" style="--delay:.68s">${label}</h1>
         <p class="sub fade-up" style="--delay:.9s">${glance.disciplines} disciplinas, ${glance.hours} horas e uma porção de conquistas. Vem ver.</p>
-        <button class="ret-enter fade-up" style="--delay:1.12s" data-act="retrospective.enter">Começar${sf("arrow.right", 14, { weight: "bold" })}</button>
+        <button class="ret-enter fade-up" style="--delay:1.12s" data-act="retrospective.enter">Começar${glyph(app, "enter")}</button>
         <p class="hint fade-up" style="--delay:1.28s">Toque pra avançar · segure pra pausar</p></div>
       <button class="ret-skip" data-act="retrospective.enter">Pular</button></div>`;
 
@@ -263,13 +294,18 @@
   function player(app) {
     const { retrospective: story } = app.data;
     const { deck, index, previous } = story;
-    if (!deck) return ui.page(app, { className: "ret-screen", scroll: false, body: empty });
+    if (!deck)
+      return ui.page(app, {
+        className: "ret-screen",
+        scroll: false,
+        body: when(!story.loading, empty),
+      });
     const cards = cardsOf(deck);
     // The card being left stays under the one arriving, so the change is a crossfade.
     const layers = [previous, index].filter((layer) => layer != null);
-    const body = `${each(layers, (layer) => `<section class="ret-card" data-key="card${layer}">${CARDS[cards[layer]](deck)}</section>`)}
+    const body = `${each(layers, (layer) => `<section class="ret-card" data-key="card${layer}">${CARDS[cards[layer]](app, deck)}</section>`)}
       <div class="ret-press${currentCard(story) === "closing" ? " short" : ""}" data-scrub="retrospective.press"></div>
-      ${chrome(app, story, cards)}${when(!story.seen, announce(deck))}`;
+      ${chrome(app, story, cards)}${when(!story.seen, announce(app, deck))}`;
     return ui.page(app, { className: "ret-screen", scroll: false, body });
   }
 
@@ -338,7 +374,7 @@
       <div class="ret-frame"><article>${ui.mesh(mesh)}<div class="ret-dim"></div><div>
         <header>${wordmark(20)}<span>Retrospectiva</span></header>${gap}<section>${frameContent(story.deck, card)}</section>${gap}
         <footer><b>${esc(app.sample.student.firstName)}</b>${story.deck.label}</footer></div></article></div>
-      <button data-act="retrospective.shareOut">${sf("square.and.arrow.up", 15, { weight: "bold" })}Compartilhar imagem</button></div>`;
+      <button data-act="retrospective.shareOut">${glyph(app, "share")}Compartilhar imagem</button></div>`;
   }
 
   // ---------- The banner on Hoje ----------
@@ -352,22 +388,22 @@
     ["92%", "var(--magenta)", 4.2, -20, "24%"],
   ];
 
-  const announcement = ({ label }) =>
+  const announcement = (app, { label }) =>
     `<div class="ret-banner">${ui.mesh("warm")}<div class="ret-banner-veil"></div>
       ${each(CONFETTI, ([left, color, seconds, drift, rest]) => `<i class="ret-fleck" style="left:${left};--rest:${rest};--drift:${drift}px;background:${color};animation-duration:${seconds}s"></i>`)}
       <div class="ret-banner-body"><p class="eyebrow-line"><i></i>Novidade · semestre encerrado</p>
         <div class="ret-banner-title"><div><h3>Sua Retrospectiva chegou</h3><p>Um resumo do seu ${label}, feito pra guardar e compartilhar.</p></div><b>${label}</b></div>
-        <button class="ret-banner-go press" data-act="retrospective.open">Ver retrospectiva${sf("arrow.right", 13, { weight: "bold" })}</button></div>
-      <button class="ret-banner-close" data-act="retrospective.dismissBanner" aria-label="Fechar">${sf("xmark", 10, { weight: "bold" })}</button></div>`;
+        <button class="ret-banner-go press" data-act="retrospective.open">Ver retrospectiva${glyph(app, "see")}</button></div>
+      <button class="ret-banner-close" data-act="retrospective.dismissBanner" aria-label="${app.ios ? "Fechar" : "Dispensar retrospectiva"}">${glyph(app, "dismiss")}</button></div>`;
 
-  const seenRow = ({ label }) =>
-    `<button class="ret-seen press" data-act="retrospective.open"><i>${ui.mesh("warm")}</i><span><strong>Retrospectiva ${label}</strong><small>Você já viu · toque pra rever</small></span><em>${sf("chevron.right", 12, { weight: "bold" })}</em></button>`;
+  const seenRow = (app, { label }) =>
+    `<button class="ret-seen press" data-act="retrospective.open"><i>${ui.mesh("warm")}</i><span><strong>Retrospectiva ${label}</strong><small>Você já viu · toque pra rever</small></span><em>${glyph(app, "row")}</em></button>`;
 
   // Dismissing only hides the announcement; once seen, the row stays while the story is open.
   window.UNES.parts.retrospectiveCard = (app) => {
     const { deck, seen, dismissed } = app.data.retrospective;
-    if (app.android || !app.flags.retrospective || !deck || (dismissed && !seen)) return "";
-    return `<div class="ret-slot scale-in" style="--delay:.06s">${seen ? seenRow(deck) : announcement(deck)}</div>`;
+    if (!app.flags.retrospective || !deck || (dismissed && !seen)) return "";
+    return `<div class="ret-slot scale-in" style="--delay:.06s">${seen ? seenRow(app, deck) : announcement(app, deck)}</div>`;
   };
 
   // ---------- Behaviour ----------
@@ -444,7 +480,7 @@
     shareOut(app) {
       app.sheet("system.share", {
         title: "Retrospectiva",
-        detail: "Imagem PNG · 1080 × 1920",
+        detail: app.ios ? "Imagem PNG · 1080 × 1920" : "retrospectiva-unes.png",
         icon: "photo",
       });
     },
@@ -479,6 +515,7 @@
   feature("retrospective", {
     data: (app) => ({
       deck: deckOf(app),
+      loading: false,
       seen: false,
       dismissed: false,
       index: 0,
@@ -493,12 +530,13 @@
       reduceMotion: false,
     }),
     screens: {
-      retrospective: { ios: player, tabBar: false, statusBar: "light" },
+      retrospective: { ios: player, android: player, tabBar: false, statusBar: "light" },
     },
     sheets: {
       "retrospective.share": {
         ios: shareSheet,
-        detent: "large",
+        android: shareSheet,
+        detent: (app) => (app.ios ? "large" : "fit"),
         onClose: (app) => play(app, app.data.retrospective.elapsed),
       },
     },
@@ -514,20 +552,17 @@
           {
             id: "retrospective.banner",
             label: "Banner, not seen yet",
-            only: "ios",
-            note: "It shows from the 7th to the 14th day after a semester ends, once most results are out. Android has no retrospective.",
+            note: "It shows from the 7th to the 14th day after a semester ends, once half of its results are out.",
             run: home(),
           },
           {
             id: "retrospective.banner-seen",
             label: "Row to see it again",
-            only: "ios",
             run: home({ seen: true }),
           },
           {
             id: "retrospective.banner-dismissed",
             label: "Banner dismissed",
-            only: "ios",
             note: "The tile in Eu still opens it.",
             run: home({ dismissed: true }),
           },
@@ -535,107 +570,91 @@
           {
             id: "retrospective.announce",
             label: "Reveal, once a semester",
-            only: "ios",
             run: (app) => {
               app.flags.retrospective = true;
               app.tab("me", ["retrospective"]);
             },
           },
-          { id: "retrospective.opening", label: "Opening", only: "ios", run: story("opening") },
-          { id: "retrospective.grades", label: "Grades", only: "ios", run: story("grades") },
+          { id: "retrospective.opening", label: "Opening", run: story("opening") },
+          { id: "retrospective.grades", label: "Grades", run: story("grades") },
           {
             id: "retrospective.attendance",
             label: "Attendance, 90% to 94%",
-            only: "ios",
             run: story("attendance"),
           },
           {
             id: "retrospective.attendance-high",
             label: "Attendance, 95% or more",
-            only: "ios",
             run: story("attendance", { attendance: { percent: 97, missed: 8 } }),
           },
           {
             id: "retrospective.attendance-one",
             label: "One hour missed",
-            only: "ios",
             run: story("attendance", { attendance: { percent: 100, missed: 1 } }),
           },
           {
             id: "retrospective.attendance-perfect",
             label: "No hour missed",
-            only: "ios",
             run: story("attendance", { attendance: { percent: 100, missed: 0 } }),
           },
           {
             id: "retrospective.attendance-tough",
             label: "Attendance, under 90%",
-            only: "ios",
             run: story("attendance", { attendance: { percent: 86, missed: 38 } }),
           },
           {
             id: "retrospective.victory-final",
             label: "Turnaround, passed in the final exam",
-            only: "ios",
             run: story("victory"),
           },
           {
             id: "retrospective.victory",
             label: "Turnaround, passed without it",
-            only: "ios",
             run: story("victory", {
               victory: { discipline: "Física I", grade: 7.2, viaFinal: false },
             }),
           },
-          { id: "retrospective.score-up", label: "Score up", only: "ios", run: story("score") },
+          { id: "retrospective.score-up", label: "Score up", run: story("score") },
           {
             id: "retrospective.score-down",
             label: "Score down",
-            only: "ios",
             run: story("score", DOWN),
           },
           {
             id: "retrospective.score-first",
             label: "First score",
-            only: "ios",
             run: story("score", FIRST),
           },
           {
             id: "retrospective.class",
             label: "You and the class",
-            only: "ios",
             run: story("turma"),
           },
           { heading: "Closing" },
           {
             id: "retrospective.closing-up",
             label: "Score went up",
-            only: "ios",
             run: story("closing"),
           },
           {
             id: "retrospective.closing-down",
             label: "Score went down",
-            only: "ios",
             run: story("closing", DOWN),
           },
           {
             id: "retrospective.closing-tough",
             label: "Disciplines to retake",
-            only: "ios",
             run: story("closing", { failures: ["Circuitos Digitais", "Física I"] }),
           },
           {
             id: "retrospective.closing-first",
             label: "First semester",
-            only: "ios",
             run: story("closing", FIRST),
           },
           { heading: "Playing" },
           {
             id: "retrospective.paused",
             label: "Held, paused",
-            only: "ios",
             note: "A press longer than a tap pauses until it is released. Here it stays until you tap.",
             run: story("score", {}, (app, retrospective) => {
               hold(app);
@@ -645,7 +664,6 @@
           {
             id: "retrospective.parked",
             label: "The story is over",
-            only: "ios",
             note: "The closing card stays with its bar full.",
             run: story("closing", {}, (app, retrospective) => {
               hold(app, "parked");
@@ -654,9 +672,8 @@
           },
           {
             id: "retrospective.reduced-motion",
-            label: "Reduce Motion on",
-            only: "ios",
-            note: "The bar is full from the start and cards only move when tapped.",
+            label: "System animations off",
+            note: "Reduce Motion on iOS, “Remove animations” on Android. The bar is full from the start and cards only move when tapped.",
             run: (app) => {
               app.data.retrospective.reduceMotion = true;
               story("grades")(app);
@@ -665,53 +682,56 @@
           {
             id: "retrospective.offline",
             label: "Offline, no class comparison",
-            only: "ios",
             note: "Only that card needs the network, so the story is one card shorter.",
             run: story("score", { turma: null }),
           },
           {
             id: "retrospective.short",
             label: "Semester without numbers",
-            only: "ios",
             note: "Without grades or class hours only the opening and the closing are left.",
             run: story("closing", NO_NUMBERS),
           },
           {
             id: "retrospective.empty",
             label: "Semester not on this phone",
-            only: "ios",
-            note: "The same screen shows for an instant while the database answers.",
+            note: "iOS shows the same screen for an instant while the database answers.",
             run: story("opening", {}, (app, retrospective) => {
               app.cancel(retrospective.timer);
               retrospective.deck = null;
+            }),
+          },
+          {
+            id: "retrospective.loading",
+            label: "Reading the semester",
+            only: "android",
+            note: "Nothing shows for that instant, not even a way out. iOS shows the empty screen.",
+            run: story("opening", {}, (app, retrospective) => {
+              app.cancel(retrospective.timer);
+              Object.assign(retrospective, { deck: null, loading: true });
             }),
           },
           { heading: "Share" },
           {
             id: "retrospective.share-opening",
             label: "Semester in numbers",
-            only: "ios",
             run: sharing("opening"),
           },
-          { id: "retrospective.share-grades", label: "Mean", only: "ios", run: sharing("grades") },
+          { id: "retrospective.share-grades", label: "Mean", run: sharing("grades") },
           {
             id: "retrospective.share-attendance",
             label: "Attendance",
-            only: "ios",
             run: sharing("attendance"),
           },
           {
             id: "retrospective.share-victory",
             label: "Turnaround",
-            only: "ios",
             run: sharing("victory"),
           },
-          { id: "retrospective.share-score", label: "Score", only: "ios", run: sharing("score") },
-          { id: "retrospective.share-class", label: "Class", only: "ios", run: sharing("turma") },
+          { id: "retrospective.share-score", label: "Score", run: sharing("score") },
+          { id: "retrospective.share-class", label: "Class", run: sharing("turma") },
           {
             id: "retrospective.share-closing",
             label: "Summary",
-            only: "ios",
             run: sharing("closing"),
           },
         ],

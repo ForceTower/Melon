@@ -1,5 +1,5 @@
-/* Retrospectiva (iOS only). Every class here starts with "ret-". It is always dark, so the literal
-   colors below are the source's own, the same in both themes. */
+/* Retrospectiva. Every class here starts with "ret-". It is always dark, so the literal colors
+   below are the source's own, the same in both themes and on both platforms. */
 
 @property --ret-n {
   syntax: "<integer>";
@@ -311,7 +311,7 @@
 .ret-chip.down {
   color: #ffb27a;
 }
-.ret-chip.down .icon {
+.ios .ret-chip.down .icon {
   transform: scaleY(-1);
 }
 .ret-chip.first {
@@ -347,7 +347,6 @@
   --line: #ffb27a;
 }
 .ret-chart polygon {
-  fill: color-mix(in srgb, var(--line) 13%, transparent);
   animation: ret-show 0.5s 0.7s ease-in-out backwards;
 }
 @keyframes ret-show {
@@ -654,8 +653,8 @@
 }
 
 /* ---------- Share ---------- */
-/* The sheet has no visible grabber, but can still be pulled down. */
-.sheet-layer[data-sheet="retrospective.share"] .grabber i {
+/* The iOS sheet has no visible grabber, but can still be pulled down. */
+.ios .sheet-layer[data-sheet="retrospective.share"] .grabber i {
   opacity: 0;
 }
 .ret-share {
@@ -983,4 +982,122 @@
   border-radius: 50%;
   background: var(--surface2);
   color: var(--ink3);
+}
+
+/* ---------- Android ---------- */
+/* The same story in Compose's own line heights, chips and buttons. */
+.android .ret-content h3 {
+  line-height: 34px;
+}
+.android .ret-is-opening h1 {
+  line-height: 96px;
+}
+.android .ret-is-victory h2 {
+  line-height: 48px;
+}
+.android .ret-is-closing h2 {
+  line-height: 42px;
+}
+.android .ret-is-turma .ret-big {
+  letter-spacing: -5px;
+}
+.android .ret-best small {
+  display: block;
+  margin-bottom: 3px;
+}
+.android .ret-chip {
+  font-size: 15px;
+}
+.android .ret-chip.first {
+  font-size: 14px;
+}
+.android .ret-start {
+  box-shadow: 0 4px 10px rgb(92 224 122 / 40%);
+}
+.android .ret-share-button {
+  box-shadow: 0 8px 18px rgb(0 0 0 / 32%);
+}
+.android .ret-empty button {
+  height: 40px;
+  padding: 0 24px;
+  font-size: 15px;
+}
+.android .ret-reveal {
+  padding-top: 0;
+}
+.android .ret-reveal h1 {
+  line-height: 80px;
+  text-shadow: 0 12px 20px rgb(6 4 12 / 40%);
+}
+.android .ret-reveal .sub {
+  line-height: 21px;
+}
+.android .ret-enter {
+  box-shadow: 0 10px 22px rgb(0 0 0 / 34%);
+}
+.android .ret-skip {
+  top: calc(var(--safe-top) + 18px);
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+}
+
+/* The share sheet hugs its content under Material's handle. */
+.android .ret-share > header {
+  padding: 0 20px 6px;
+}
+.android .ret-share > header strong {
+  font-weight: 700;
+  line-height: 27px;
+}
+.android .ret-share > header small {
+  margin-top: 0;
+  color: var(--outline);
+  line-height: 16px;
+}
+.android .ret-frame {
+  margin: 24px auto;
+  box-shadow: 0 18px 36px rgb(0 0 0 / 30%);
+}
+.android .ret-frame section > strong {
+  line-height: 44px;
+}
+.android .ret-frame h1 {
+  line-height: 60px;
+}
+.android .ret-share > button {
+  background: var(--on-background);
+}
+
+.android .ret-banner {
+  box-shadow: 0 14px 28px rgb(0 0 0 / 26%);
+}
+.android .ret-banner-title h3 {
+  line-height: 27px;
+}
+.android .ret-banner-title p {
+  line-height: 19px;
+}
+.android .ret-banner-title > b {
+  line-height: 42px;
+}
+.android .ret-seen {
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.android .ret-seen strong {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.android .ret-seen small {
+  color: var(--outline);
+  line-height: 16px;
+}
+.android .ret-seen em {
+  background: var(--surface-container);
+  color: var(--outline);
+}
+/* Compose leaves the flecks out while animations are off. */
+.paused .android .ret-fleck {
+  display: none;
 }

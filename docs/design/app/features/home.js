@@ -56,6 +56,8 @@
     above(when(app.flags.commute, parts.commuteHero?.(app, { card: true }) ?? ""));
   const campusCard = (app) =>
     above(when(app.flags.campus_event, parts.campusEventCard?.(app) ?? ""), "scale-in");
+  const retrospectiveCard = (app) =>
+    above(when(app.flags.retrospective, parts.retrospectiveCard?.(app) ?? ""));
 
   // ---------- iOS ----------
 
@@ -253,7 +255,7 @@
     return `<p class="home-eyebrow fade-up" style="--delay:.02s">${eyebrow}</p>
       <div class="home-stack">
         ${campusCard(app)}
-        ${above(when(app.flags.retrospective, parts.retrospectiveCard?.(app) ?? ""))}
+        ${retrospectiveCard(app)}
         ${iosHero(app)}
         <div class="home-widgets fade-up" style="--delay:.2s">${scoreWidget(app.sample)}${attendanceWidget(app.sample)}${examWidget(app)}${messagesWidget(app)}</div>
         ${iosDay(app)}
@@ -448,6 +450,24 @@
     );
   }
 
+  // ---------- Android: a connected watch without the app ----------
+
+  const WATCH_TITLE = "UNES no seu relógio";
+  const watchTile = `<i class="home-watch-tile">${md("Rounded.Watch", 18)}</i>`;
+
+  const watchCard = ({ watch, watchDismissed }) =>
+    when(
+      watch && !watchDismissed,
+      `<div class="home-watch"><button data-act="home.installOnWatch">${watchTile}<span><strong class="t-title-s">${WATCH_TITLE}</strong><small class="t-body-s">Instale no ${esc(watch)} e veja suas aulas no pulso.</small></span></button>
+        <button class="home-watch-close" data-act="home.dismissWatch" aria-label="Dispensar">${md("Rounded.Close", 18)}</button></div>`,
+    );
+
+  const watchSheet = (app) =>
+    `<div class="scroll"><div class="home-watch-sheet"><header>${watchTile}<h2 class="t-headline-s">${WATCH_TITLE}</h2></header>
+      <p class="t-body-m">A próxima aula, o seu dia e as mensagens direto no pulso. O ${esc(app.data.home.watch)} está conectado, mas ainda não tem o UNES.</p>
+      <p class="t-body-m">A Play Store abre no relógio para você concluir a instalação.</p>
+      <footer>${ui.button(app, "Instalar no relógio", { arrow: true, action: "home.installOnWatch" })}${ui.button(app, "Agora não", { tone: "neutral", action: "close" })}</footer></div></div>`;
+
   const updateBanner = () =>
     `<div class="home-update"><span><strong>Atualização pronta</strong><small>Uma nova versão do UNES já foi baixada.</small></span><button data-act="state:home.populated">Reiniciar</button><button data-act="home.dismissUpdate" aria-label="Dispensar">${md("Filled.Close", 20)}</button></div>`;
 
@@ -460,7 +480,7 @@
     return ui.page(app, {
       header,
       body: `<div class="home-body">${androidNotice(app)}
-        ${campusCard(app)}${androidHero(app, sessions)}${finalStretch(app)}${androidDay(app, sessions)}${androidMessages(app)}</div>`,
+        ${campusCard(app)}${retrospectiveCard(app)}${androidHero(app, sessions)}${watchCard(app.data.home)}${finalStretch(app)}${androidDay(app, sessions)}${androidMessages(app)}</div>`,
       footer: when(app.data.home.updateReady, updateBanner()),
     });
   }
@@ -598,6 +618,9 @@
     });
   }
 
+  const WATCH_OPENED = "Continue a instalação no relógio";
+  const WATCH_FAILED = "Não foi possível abrir a Play Store no relógio";
+
   const homeActions = {
     refresh,
     retry(app) {
@@ -609,6 +632,17 @@
     },
     dismissUpdate(app) {
       app.data.home.updateReady = false;
+    },
+    // The card stays until the watch has the app; only the X hides it for good.
+    installOnWatch(app) {
+      const failed = app.outcome === "home.watch-error";
+      app.after(700, () => {
+        if (app.sheetStack.at(-1)?.name === "home.watch") app.closeSheet();
+        app.toast(failed ? WATCH_FAILED : WATCH_OPENED, { ms: 3500 });
+      });
+    },
+    dismissWatch(app) {
+      app.data.home.watchDismissed = true;
     },
   };
 
@@ -635,6 +669,7 @@
       ios: "Essa é outra conta. Para trocar de conta, saia primeiro em Eu.",
       android: "Essa é outra conta. Para trocar de conta, saia primeiro em Eu.",
     },
+    // The server's own message, if it sent one, takes this place on Android.
     server: {
       ios: "Não foi possível entrar agora. Tente novamente em instantes.",
       android: "Algo deu errado. Tente novamente.",
@@ -811,6 +846,17 @@
 
   const notice = (flags) => home((app) => Object.assign(app.data.session, flags));
 
+  const watchNearby = (change) =>
+    home((app) => {
+      app.data.home.watch = "Pixel Watch 3";
+      change?.(app);
+    });
+  const watchToast = (text) =>
+    scrolledTo(
+      ".home-watch",
+      watchNearby((app) => app.toast(text, { sticky: true })),
+    );
+
   // A sheet over the notice that opens it. `form` is what the person already did in it.
   const opened = (name, flags, form, change) => (app) => {
     notice({ ...flags, ...form })(app);
@@ -833,12 +879,17 @@
     data: () => ({
       phase: "ready", // iOS: loading | error | ready
       synced: 2, // minutes since the last refresh
-      pullFrom: null,
       updateReady: false,
+      watch: null, // Android: the name of a connected watch that lacks the app
+      watchDismissed: false,
     }),
     screens: { home: { ios: iosHome, android: androidHome } },
+    sheets: { "home.watch": { android: watchSheet } },
     actions: homeActions,
-    outcomes: [["home.refresh-error", "Hoje: the refresh fails"]],
+    outcomes: [
+      ["home.refresh-error", "Hoje: the refresh fails"],
+      ["home.watch-error", "Hoje: the watch does not open the Play Store (Android)"],
+    ],
     catalog: [
       {
         group: "Tabs",
@@ -1135,6 +1186,33 @@
             run: home((app) => {
               app.data.home.updateReady = true;
             }),
+          },
+          { heading: "Watch without the app" },
+          {
+            id: "home.watch-invite",
+            label: "Invitation, the first time",
+            only: "android",
+            note: "It opens by itself once, when a connected watch does not have UNES. iOS has no such invitation.",
+            run: watchNearby((app) => app.sheet("home.watch")),
+          },
+          {
+            id: "home.watch-card",
+            label: "Card that stays on Hoje",
+            only: "android",
+            note: "It leaves when the watch gets the app, or for good with the X.",
+            run: scrolledTo(".home-watch", watchNearby()),
+          },
+          {
+            id: "home.watch-opened",
+            label: "Play Store open on the watch",
+            only: "android",
+            run: watchToast(WATCH_OPENED),
+          },
+          {
+            id: "home.watch-failed",
+            label: "Play Store did not open",
+            only: "android",
+            run: watchToast(WATCH_FAILED),
           },
           { heading: "Sign in again" },
           { id: "session.sign-in", label: "Just opened", run: signInSheet() },

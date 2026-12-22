@@ -1588,8 +1588,12 @@
 }
 
 /* Paused motion and the Map's thumbnails show every entrance finished and every loop still. */
-body.paused .device :is(*, *::before, *::after),
-.device.frozen :is(*, *::before, *::after) {
+body.paused .device *,
+body.paused .device *::before,
+body.paused .device *::after,
+.device.frozen *,
+.device.frozen *::before,
+.device.frozen *::after {
   animation-duration: 0s !important;
   animation-delay: 0s !important;
   animation-iteration-count: 1 !important;

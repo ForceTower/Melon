@@ -19,9 +19,22 @@ before the `#`.
 
 All people, disciplines, grades and messages are made up (`core/sample.js`).
 
-It shows iOS 1.11.0 and Android 12.11.0. Still to draw: Assistentes de IA and approving an assistant's
-sign-in by QR code on both, and on Android Retrospectiva, the app icon picker and the Wear OS app with its
-invitation on Hoje.
+It shows the apps on `main` as of iOS 1.12.1 and Android 12.13.0, with the Apple Watch and Wear OS apps.
+
+## Trying a new design
+
+New designs are tried here before they are built in the app. On `main` the prototype shows the app as it is, so
+work on a branch:
+
+1. Change the screen in its `features/` file, for both platforms, or add a new file for a new feature and load
+   it in `index.html`.
+2. Give every new situation a state in the `catalog`: empty, loading, error, long text, and the last step of the
+   flow. The Map then shows the whole design at once, and each state has a link to review.
+3. Compare with the current design by opening `main` in a second window at the same address.
+4. Build it in SwiftUI and Compose from the prototype, and merge the prototype change with the app change.
+
+When an app change starts in code instead, update its feature file in the same change, so the next design starts
+from the truth.
 
 ## How it is built
 
@@ -71,7 +84,8 @@ Sheet options: `detent: "fit" | "medium" | "large" | "full"`, `grabber: false`, 
 backdrop does not dismiss it), `onClose(app, arg)`, `statusBar`. Any option can be a function of `app`.
 
 State options: `only: "ios" | "android"` when the other app has no such state, `note` (one plain
-sentence shown under the phones), `device: "watch"` for an Apple Watch.
+sentence shown under the phones), `device: "watch"` for an Apple Watch or
+`device: "wear"` for a Wear OS watch.
 
 ### Actions
 
@@ -147,7 +161,7 @@ points or dp, written as `px`.
 `enrollment.discipline` (id), `enrollment.timetable`, `enrollment.review`, `enrollment.success` ·
 `campus`, `campus.activity` (id), `campus.speakers`, `campus.workshops`, `campus.venues`,
 `campus.organizations` · `commute`, `commute.follow`, `commute.setup.direction`, `commute.setup.stop`,
-`commute.setup.lines` · `settings`, `settings.passkeys`, `licenses` · sheets `me.profile`, `me.logout`,
+`commute.setup.lines` · `assistants`, `connect` (request id) · `settings`, `settings.passkeys`, `licenses` · sheets `me.profile`, `me.logout`,
 `me.about`, `me.document` (`certificate` or `history`), `session.reauth` · outside the tabs: `splash`,
 `welcome`, `intro`, `login`, `sync`, `ready`, `farewell`.
 

@@ -355,7 +355,7 @@
       ios: "Sem conexão. Verifique sua internet e tente de novo.",
       android: "Sem conexão. Verifique sua internet.",
     },
-    // Android repeats the server's own message; this one is made up.
+    // Android repeats the server's own message, if it sent one; this one is made up.
     server: {
       ios: IOS_SERVER_ERROR,
       android: "O portal acadêmico está em manutenção. Tente novamente mais tarde.",
@@ -686,6 +686,7 @@
   const LOGIN_OUTCOMES = {
     "auth.invalid-credentials": "invalid",
     "auth.server-error": "server",
+    "auth.server-error-silent": "unexpected",
     "auth.rate-limited": "unexpected",
   };
 
@@ -944,6 +945,7 @@
     outcomes: [
       ["auth.invalid-credentials", "Login: wrong username or password"],
       ["auth.server-error", "Login: the server fails"],
+      ["auth.server-error-silent", "Login: the server fails without a message"],
       ["auth.rate-limited", "Login: too many tries"],
       ["auth.passkey-unavailable", "Login: passkeys are not supported"],
       ["auth.passkey-failed", "Login: the passkey is refused"],
@@ -1094,6 +1096,12 @@
             label: "Server error",
             note: "Android repeats the message the server sends.",
             run: loginFailure("server"),
+          },
+          {
+            id: "auth.server-error-silent",
+            label: "Server error without a message",
+            note: "iOS says the same with or without one.",
+            run: loginFailure("unexpected"),
           },
           {
             id: "auth.rate-limited",

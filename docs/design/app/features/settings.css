@@ -775,14 +775,28 @@
   width: 100%;
   height: 100%;
 }
-/* The grounds of the Ocean and Stripped artwork. */
+.android .set-icon.small {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.android .set-icon.large {
+  box-shadow: none;
+}
+.android .set-icon::after {
+  display: none;
+}
+/* The grounds of the Android, Ocean and Stripped artwork. */
+.set-icon .launcher {
+  background: radial-gradient(circle at 50% 30%, #241338, #0b0714 80%);
+}
 .set-icon .ocean {
   background: linear-gradient(150deg, #3385f4, #35c6d8);
 }
 .set-icon .stripped {
   background: radial-gradient(circle at 50% 40%, #25143a, #170b26);
 }
-.ios .set-icons {
+.device .set-icons {
   padding: 16px 0;
 }
 .set-icons .set-card-head {
@@ -829,6 +843,21 @@
   border-radius: 50%;
   background: var(--accent);
   color: #fff;
+}
+.android .set-icons .hscroll {
+  padding: 3px 13px;
+  margin-top: 11px;
+}
+.android .set-icons button {
+  color: var(--outline);
+  line-height: 16px;
+  letter-spacing: 0;
+}
+.android .set-icons button[aria-pressed="true"] {
+  color: var(--on-background);
+}
+.android .set-icons button b {
+  color: var(--on-primary);
 }
 .set-schedule > strong {
   display: block;

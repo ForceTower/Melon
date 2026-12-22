@@ -568,9 +568,9 @@
     const { version, completed, required, percent: share, current } = progress;
     const context = [current && semesterName(current), state(app).course];
     return `<div class="prg-card prg-overall scale-in" style="--delay:.08s"><header>
-        <div><small>${version ? "Carga horária concluída" : "Horas cumpridas"}</small><b class="${version ? "" : "hours"}">${version ? headline(share) : `${count(completed)}<i>h</i>`}</b></div>
-        <p><b>${version ? `${count(completed)} / ${hoursText(required)}` : "—"}</b>${version ? `faltam ${hoursText(Math.max(0, required - completed))}` : "total do curso desconhecido"}</p></header>
-      ${meter(version ? completed / required : 0, 10, { hatched: !version })}
+        <div><small>${required ? "Carga horária concluída" : "Horas cumpridas"}</small><b class="${required ? "" : "hours"}">${required ? headline(share) : `${count(completed)}<i>h</i>`}</b></div>
+        <p><b>${required ? `${count(completed)} / ${hoursText(required)}` : "—"}</b>${required ? `faltam ${hoursText(Math.max(0, required - completed))}` : "total do curso desconhecido"}</p></header>
+      ${meter(required ? completed / required : 0, 10, { hatched: !required })}
       <footer><span>${esc(context.filter(Boolean).join(" · "))}</span>${when(version, version && `<em>currículo ${codeLabel(version.code)}${when(version.stale, " · defasado")}</em>`)}</footer></div>`;
   }
 
@@ -815,9 +815,9 @@
   function androidGauge(progress) {
     const { version, completed, required, percent: share, current } = progress;
     return `<div class="prg-card prg-overall fade-up" style="--delay:.08s"><header>
-        <div><small>${version ? "Carga horária concluída" : "Horas cumpridas"}</small><b>${version ? headline(share) : `${count(completed)}<i>h</i>`}</b></div>
-        <p><b>${version ? `${count(completed)} de ${count(required)} h` : "—"}</b>${version ? `faltam ${hoursText(Math.max(0, required - completed))}` : "total do curso desconhecido"}</p></header>
-      ${meter(version ? share / 100 : 0, 12, { hatched: !version })}
+        <div><small>${required ? "Carga horária concluída" : "Horas cumpridas"}</small><b>${required ? headline(share) : `${count(completed)}<i>h</i>`}</b></div>
+        <p><b>${required ? `${count(completed)} de ${count(required)} h` : "—"}</b>${required ? `faltam ${hoursText(Math.max(0, required - completed))}` : "total do curso desconhecido"}</p></header>
+      ${meter(required ? share / 100 : 0, 12, { hatched: !required })}
       <footer>${current ? `<span>${md("Filled.School", 15)}${semesterName(current)}</span>` : "<i></i>"}${when(version, version && `<em>currículo ${codeLabel(version.code)}${when(version.stale, " · defasado")}</em>`)}</footer></div>`;
   }
 

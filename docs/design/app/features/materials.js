@@ -1094,7 +1094,7 @@
         app.dialog("system.permission", {
           title: "“UNES” deseja acessar a câmera",
           message:
-            "A câmera tira sua foto de perfil e digitaliza folhas de material de estudo para envio em PDF.",
+            "A câmera tira sua foto de perfil, digitaliza folhas de material de estudo para envio em PDF e lê o QR code da página de entrada dos assistentes de IA.",
           action: "materials.allowCamera",
           denied: "materials.denyCamera",
         });
@@ -1541,7 +1541,7 @@
   ];
 
   feature("materials", {
-    data: (app) => ({
+    data: () => ({
       items: createItems(),
       phase: "ready",
       savedPhase: "ready",

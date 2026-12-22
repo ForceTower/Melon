@@ -1075,7 +1075,7 @@
     const list = works.length
       ? `${resultGroups(app, session, works)}${end}`
       : card(
-          `<p>Nenhuma obra passa pelos filtros ativos.</p><button data-act="library.clearFacets:${id}">Limpar</button>`,
+          `<p>Nenhuma obra passa pelos filtros ativos.</p><button data-act="library.clearFilters:${id}">Limpar</button>`,
           "lib-dead-end",
         );
     return `<div class="lib-body lib-results">${countLine(app, id, session, count, aggregate)}${banner}${bar}<div class="fade-up" style="--delay:.12s">${list}</div></div>`;
@@ -1194,7 +1194,7 @@
           })
         : "";
     const bar = `<div class="lib-scopes hscroll"><button class="lib-sort" data-act="library.refine:${id}">${md("Filled.SwapVert", 18)}${SORTS[session.sort]}</button>${each(facets, ([group, key]) => `<button class="lib-facet" data-act="${esc(`library.facet:${id}:${group}:${key}`)}" aria-label="Remover filtro">${md("Filled.Check", 16)}${esc(facetLabel(app, group, key))}${md("Filled.Close", 15)}</button>`)}${when(facets.length > 1, `<button class="lib-clear" data-act="library.clearFacets:${id}">Limpar filtros</button>`)}</div>`;
-    const deadEnd = `<div class="lib-dead-end">${md("Filled.SearchOff", 34)}<p>Nenhuma obra passa pelos filtros ativos.</p><button data-act="library.clearFacets:${id}">Limpar filtros</button></div>`;
+    const deadEnd = `<div class="lib-dead-end">${md("Filled.SearchOff", 34)}<p>Nenhuma obra passa pelos filtros ativos.</p><button data-act="library.clearFilters:${id}">Limpar filtros</button></div>`;
     const ended = total != null && loaded.length >= total;
     const footer = `${when(phase === "more", each([1, 0.7, 0.4], skeletonRow))}
       ${when(phase === "more-failed", `<button class="lib-append-retry" data-act="library.more:${id}">Carregar mais não funcionou — toque para tentar de novo</button>`)}
@@ -1734,11 +1734,17 @@
         : [...keys, key].toSorted();
       reload(app, session);
     },
+    // The chip row and the refine sheet drop the facets and keep the switches.
     clearFacets(app, id) {
       const session = sessionOf(app, id);
+      if (!activeFacets(session).length) return;
       session.facets = {};
-      session.onlyAvailable = false;
       reload(app, session);
+    },
+    // The empty list also turns off "Só com exemplar livre", which may be what emptied it.
+    clearFilters(app, id) {
+      sessionOf(app, id).onlyAvailable = false;
+      actions.clearFacets(app, id);
     },
     // iOS asks again for every work it opens; Android keeps the reading the list took.
     open(app, id) {
@@ -1989,6 +1995,18 @@
       id: "library.results-filtered-empty",
       label: "Filters leave nothing",
       run: resultsState(CALCULO, undefined, { type: ["cordel"], branch: ["saude"] }),
+    },
+    {
+      id: "library.results-available-empty",
+      label: "Filters leave no free copy",
+      note: "Clearing here also turns off “Só com exemplar livre”. Beside the chips and in the refine sheet it clears only the filters.",
+      run: resultsState(
+        CALCULO,
+        (app, session) => {
+          session.onlyAvailable = true;
+        },
+        { type: ["dissertacao"] },
+      ),
     },
     { heading: "Results: the library's system" },
     {

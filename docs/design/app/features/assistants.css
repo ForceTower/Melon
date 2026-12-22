@@ -1,0 +1,964 @@
+/* Assistentes de IA and Conectar assistente. iOS: Features/Assistants · Android: ui/feature/assistants */
+
+/* ---------- iOS ---------- */
+.ios .ai-page {
+  --page: var(--surface);
+}
+.ios .ai-wash {
+  position: absolute;
+  inset: -80px -50px auto;
+  height: 300px;
+  mask-image: linear-gradient(#000, transparent 92%);
+  opacity: 0.26;
+}
+.ios .ai-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 8px 16px 24px;
+}
+.ios .ai-lead {
+  padding: 0 4px;
+  color: var(--ink3);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: -0.15px;
+}
+.ios .ai-heading {
+  padding: 0 4px 11px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.6px;
+}
+.ios .ai-caption {
+  display: block;
+  color: var(--ink4);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 13px;
+  letter-spacing: 0.66px;
+  text-transform: uppercase;
+}
+.ios .ai-card {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 6px 18px var(--shadow);
+}
+.ios .ai-card hr {
+  height: 1px;
+  margin: 0 0 0 16px;
+  border: 0;
+  background: var(--line);
+}
+.ios .ai-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ios .ai-example {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+}
+.ios .ai-example p {
+  margin-right: 28px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--surface3);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 19.5px;
+}
+.ios .ai-example .question {
+  align-self: flex-end;
+  margin: 0 0 0 28px;
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.ios .ai-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+.ios .ai-block p {
+  color: var(--ink2);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 19.5px;
+}
+.ios .ai-block code {
+  overflow: hidden;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface3);
+  font: 500 13px/16px var(--font-mono);
+  white-space: nowrap;
+  user-select: text;
+}
+
+.device.ios .ai-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 50px;
+  border-radius: 25px;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+.device.ios .ai-button.primary {
+  background: var(--accent);
+  color: var(--surface);
+}
+.device.ios .ai-button.small {
+  width: auto;
+  height: 35px;
+  padding: 0 14px;
+  font-size: 17px;
+  font-weight: 400;
+}
+.ios .ai-button:active {
+  opacity: 0.7;
+}
+.ios .ai-button:disabled {
+  opacity: 0.5;
+}
+
+.ios .ai-steps .segmented {
+  margin-bottom: 12px;
+}
+.ios .ai-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.ios .ai-row.toggle {
+  align-items: center;
+}
+.ios .ai-text {
+  flex: 1;
+}
+.ios .ai-text strong,
+.ios .ai-connection strong,
+.ios .ai-status strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.3px;
+}
+.ios .ai-text p {
+  margin-top: 3px;
+  color: var(--ink3);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.ios .ai-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--card);
+  font-size: 16px;
+  font-weight: 600;
+}
+.ios .ai-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: var(--white);
+}
+
+.ios .ai-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet), var(--magenta));
+  color: var(--white);
+  font-weight: 700;
+}
+.ios .ai-connection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+}
+.ios .ai-connection > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ios .ai-connection p {
+  color: var(--ink3);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.ios .ai-connection small {
+  color: var(--ink4);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14.5px;
+}
+.device.ios .ai-connection button {
+  flex: none;
+  color: var(--alert-red);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.ios .ai-footnote {
+  padding: 10px 4px 0;
+  color: var(--ink4);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 17px;
+}
+.ios .ai-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 22px 20px;
+  text-align: center;
+}
+.ios .ai-status.loading {
+  padding: 32px 0;
+}
+.ios .ai-status.failed {
+  gap: 10px;
+  padding-bottom: 20px;
+}
+.ios .ai-status p {
+  color: var(--ink3);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.ios .ai-status.failed p {
+  font-size: 14.5px;
+}
+.device.ios .ai-site {
+  align-self: center;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* The request */
+.ios .ai-request {
+  padding-top: 12px;
+}
+.ios .ai-client {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+.ios .ai-client > div {
+  flex: 1;
+  min-width: 0;
+}
+.ios .ai-client strong {
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.5px;
+}
+.ios .ai-client p {
+  margin-top: 3px;
+  color: var(--ink3);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.ios .ai-origin {
+  padding: 12px 16px 14px;
+}
+.ios .ai-origin strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.ios .ai-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--caution) 12%, transparent);
+}
+.ios .ai-warning p {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18.7px;
+}
+.ios .ai-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ios .ai-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.ios .ai-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 56px 24px 24px;
+  text-align: center;
+}
+.ios .ai-outcome > .icon {
+  margin-bottom: 4px;
+}
+.ios .ai-outcome > strong {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.5px;
+}
+.ios .ai-outcome > p {
+  color: var(--ink3);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 21px;
+}
+.ios .ai-outcome .ai-answers {
+  align-self: stretch;
+  padding-top: 10px;
+}
+
+/* ---------- Android ---------- */
+.android .ai-bar {
+  height: 48px;
+  padding: 4px 20px 0;
+}
+.android .ai-bar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+}
+.android .ai-bar:not(.still)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--line);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.android .pg[data-rt-scrolled] .ai-bar::after {
+  opacity: 1;
+}
+.android .ai-content {
+  padding: 0 20px;
+}
+.android .ai-content > header {
+  padding: 7px 0 18px;
+}
+.android .ai-content h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -0.96px;
+}
+.android .ai-content > header p {
+  margin-top: 10px;
+  color: var(--outline);
+  font-size: 14px;
+  line-height: 19px;
+}
+.android .ai-label {
+  padding: 26px 0 14px;
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.44px;
+  text-transform: uppercase;
+}
+.android .ai-sections > .ai-label:first-child {
+  padding-top: 0;
+}
+.android .ai-content small {
+  display: block;
+  color: var(--outline);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.android .ai-card {
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--card);
+}
+.android .ai-outlined {
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.android .ai-card hr {
+  height: 1px;
+  margin: 0 16px;
+  border: 0;
+  background: var(--line);
+}
+
+.android .ai-example {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 26px;
+  border-radius: 24px;
+  background: var(--hero-night);
+  color: var(--on-hero);
+  isolation: isolate;
+}
+.android .ai-example > div:last-child {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--hero-veil) 28%, transparent),
+    color-mix(in srgb, var(--hero-veil) 34%, transparent)
+  );
+}
+.android .ai-example small {
+  color: inherit;
+}
+.android .ai-example p {
+  max-width: 300px;
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 6px;
+  background: color-mix(in srgb, var(--hero-veil) 72%, transparent);
+  font-size: 14px;
+  line-height: 19px;
+}
+.android .ai-example .question {
+  align-self: flex-end;
+  border-radius: 18px 18px 6px;
+  background: var(--surface-light);
+  color: var(--on-surface-light);
+}
+
+.android .ai-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+.android .ai-scan {
+  margin-top: 12px;
+}
+.android .ai-block p {
+  color: var(--on-surface);
+  font-size: 14px;
+  line-height: 19px;
+}
+.android .ai-block code {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  font: 400 14px/19px var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+/* A button is 40 dp tall inside a 48 dp touch target. */
+.device.android .ai-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  margin: 4px 0;
+  padding: 0 24px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.device.android .ai-button.filled {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.device.android .ai-button.outlined {
+  box-shadow: inset 0 0 0 1px var(--outline-variant);
+  color: var(--on-surface-variant);
+}
+.device.android .ai-button.text {
+  padding: 0 12px;
+  color: var(--primary);
+}
+.device.android .ai-button.danger {
+  flex: none;
+  width: auto;
+  color: var(--status-bad);
+}
+.device.android .ai-button.filled:disabled {
+  background: color-mix(in srgb, var(--on-surface) 10%, transparent);
+  color: color-mix(in srgb, var(--on-surface) 38%, transparent);
+}
+.device.android .ai-button.text:disabled {
+  color: color-mix(in srgb, var(--on-surface) 38%, transparent);
+}
+.device.android .ai-site {
+  width: fit-content;
+  margin: 16px auto 4px;
+}
+
+.android .ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-bottom: 10px;
+}
+.android .ai-chips button {
+  display: grid;
+  place-items: center;
+  height: 48px;
+}
+.android .ai-chips span {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--outline-variant);
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 32px;
+  transition: background 0.2s;
+}
+.android .ai-chips [aria-pressed="true"] span {
+  background: var(--secondary-container);
+  box-shadow: none;
+  color: var(--on-secondary-container);
+}
+
+.android .ai-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+/* Material centers what stands beside the text while the row's content is under 68 dp tall, and
+   lines it up with the top from there on. */
+.android .ai-beside {
+  flex: none;
+  align-self: stretch;
+}
+.android .ai-beside > * {
+  position: relative;
+  top: clamp(0px, (68px - 100%) * 999, 50% - var(--height) / 2);
+}
+.android .ai-row[role="button"] {
+  cursor: pointer;
+}
+.android .ai-text {
+  flex: 1;
+  min-width: 0;
+}
+.android :is(.ai-text, .ai-status) strong {
+  color: var(--on-surface);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+/* A blank name still takes its line in Compose. */
+.android .ai-text strong {
+  min-height: 20px;
+}
+.android .ai-text p {
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 19px;
+}
+.android .ai-text small {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.android .ai-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.android .ai-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone) 20%, transparent);
+  color: var(--tone);
+  font-size: 17px;
+  font-weight: 700;
+}
+.android .ai-beside > .spinner {
+  display: block;
+  margin: 0 12px;
+}
+.android .ai-footnote {
+  padding: 12px 4px;
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .ai-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.android .ai-status.loading {
+  padding: 30px 0;
+}
+.android .ai-status.failed {
+  gap: 4px;
+  padding: 20px 24px;
+}
+.device.android .ai-status .ai-button {
+  width: auto;
+}
+.android .ai-status.empty {
+  gap: 6px;
+  padding: 26px 24px;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--outline-variant);
+}
+.android .ai-status p {
+  color: var(--outline);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+/* The request */
+.android .ai-loading {
+  display: grid;
+  place-items: center;
+  padding: 48px 0;
+}
+.android .ai-client {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+}
+.android .ai-client > div {
+  min-width: 0;
+}
+.android .ai-client strong {
+  color: var(--on-surface);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.44px;
+}
+.android .ai-client p {
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .ai-origin {
+  padding: 14px 18px;
+}
+.android .ai-origin p {
+  margin-top: 4px;
+  color: var(--on-surface);
+  font-size: 14px;
+  line-height: 19px;
+}
+.android .ai-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--status-warn) 14%, transparent);
+}
+.android .ai-warning p {
+  flex: 1;
+  font-size: 12px;
+  line-height: 16px;
+}
+.android .ai-answers {
+  padding-top: 24px;
+}
+/* Material's indeterminate bar: the track breaks around the moving part. */
+.android .ai-progress {
+  position: relative;
+  overflow: hidden;
+  height: 4px;
+  margin-bottom: 12px;
+  border-radius: 2px;
+  background: var(--secondary-container);
+}
+.android .ai-progress i {
+  position: absolute;
+  inset: 0 auto 0 30%;
+  width: 40%;
+  border-radius: 2px;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--background);
+  animation: ai-progress 1.75s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes ai-progress {
+  from {
+    left: -45%;
+  }
+  to {
+    left: 105%;
+  }
+}
+.android .ai-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 26px 24px;
+  text-align: center;
+}
+.android .ai-outcome strong {
+  margin-top: 14px;
+  color: var(--on-surface);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+}
+.android .ai-outcome p {
+  margin-top: 6px;
+  color: var(--outline);
+  font-size: 14px;
+  line-height: 19px;
+}
+.device.android .ai-dialog footer .destructive {
+  color: var(--status-bad);
+}
+
+/* The clipboard overlay of Android 13 and later. */
+.device.android .toast.ai-clipboard {
+  right: auto;
+  padding: 8px;
+  border-radius: 24px;
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+.android .ai-clipboard span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.android .ai-clipboard b {
+  overflow: hidden;
+  width: 76px;
+  height: 64px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  overflow-wrap: anywhere;
+}
+.device.android .ai-clipboard button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+/* ---------- QR code reader, on both ---------- */
+.ai-camera {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: var(--night);
+}
+.ios .ai-camera > p {
+  position: absolute;
+  bottom: calc(var(--safe-bottom) + 24px);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 48px);
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgb(0 0 0 / 60%);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  translate: -50% 0;
+}
+.ai-room {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    175deg,
+    color-mix(in srgb, var(--peach) 34%, var(--night)) 0 68%,
+    color-mix(in srgb, var(--tangerine) 22%, var(--night)) 68%
+  );
+}
+.ai-monitor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 330px;
+  padding: 9px;
+  border-radius: 14px;
+  background: var(--night);
+  box-shadow: 0 30px 50px rgb(0 0 0 / 45%);
+  transform: translate(-50%, -50%) perspective(900px) rotateY(-5deg) rotate(-1.5deg);
+}
+.ai-monitor::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 84px;
+  height: 62px;
+  background: var(--night);
+  clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+  translate: -50% 0;
+}
+.ai-monitor > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 0 26px;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--plum);
+}
+.ai-monitor b {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.ai-monitor s {
+  width: 150px;
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--plum) 20%, transparent);
+}
+.ai-monitor s:last-child {
+  width: 96px;
+}
+.ai-poster {
+  position: absolute;
+  top: 7%;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 10px 10px;
+  background: var(--peach);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 30%);
+  color: var(--plum);
+  rotate: 4deg;
+}
+.ai-poster b {
+  font-size: 13px;
+  font-weight: 800;
+}
+.ai-code {
+  position: relative;
+  display: block;
+  width: 168px;
+  height: 168px;
+}
+.ai-poster .ai-code {
+  width: 68px;
+  height: 68px;
+}
+.ai-code svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--white);
+  fill: var(--night);
+}
+/* The system marks the code it has read. */
+.ai-code i {
+  position: absolute;
+  inset: -7px;
+  border: 4px solid var(--amber);
+  border-radius: 12px;
+  animation: pop-in 0.25s ease-out;
+}
+.android .ai-viewfinder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 256px;
+  height: 256px;
+  border: 3px solid var(--white);
+  border-radius: 32px;
+  box-shadow: 0 0 0 999px rgb(0 0 0 / 50%);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.device.android .ai-close {
+  position: absolute;
+  top: calc(var(--safe-top) + 8px);
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--white);
+}

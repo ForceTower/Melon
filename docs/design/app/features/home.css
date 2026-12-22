@@ -966,6 +966,70 @@
   line-height: 16px;
 }
 
+/* The watch that still lacks the app */
+.home-watch {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.home-watch > button:first-child {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 0 12px 14px;
+}
+.home-watch :is(strong, small) {
+  display: block;
+}
+.home-watch small {
+  color: var(--on-surface-variant);
+}
+.home-watch-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--outline);
+}
+.home-watch-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 25%, transparent);
+  color: var(--primary);
+}
+.home-watch-sheet {
+  padding: 4px 24px 28px;
+}
+.home-watch-sheet header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.home-watch-sheet p {
+  color: var(--on-surface-variant);
+}
+.home-watch-sheet p + p {
+  margin-top: 10px;
+  color: var(--on-background);
+}
+.home-watch-sheet footer {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
 /* Reta final */
 .home-stretch {
   margin-bottom: 24px;

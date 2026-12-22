@@ -9,8 +9,8 @@
   const data = (app) => app.data.settings;
 
   const VERSION = {
-    ios: "UNES v1.11.0 · build 1842",
-    android: "UNES v12.11.0 · build 2131842",
+    ios: "UNES v1.12.1 · build 1842",
+    android: "UNES v12.13.0 · build 2131842",
   };
   const PASSWORD = "ma·nogue!ra·2024";
 
@@ -146,7 +146,7 @@
     ["dark", "Escuro"],
   ];
 
-  // The three app icons, drawn in place: only Aurora ships as an image.
+  // The app icons, drawn in place: only iOS's Aurora ships as an image.
   const LETTER_U = "M286 246h146v300a80 80 0 0 0 160 0V246h146v300a226 226 0 0 1-452 0Z";
   const iconArt = {
     aurora: () => `<img src="assets/icon-aurora.png" alt="">`,
@@ -157,20 +157,24 @@
       return `<span class="stripped"><svg viewBox="0 0 1024 1024" aria-hidden="true"><clipPath id="${id}"><path d="${LETTER_U}"/></clipPath><g clip-path="url(#${id})">${stripes.map((color, index) => `<rect x="${286 + index * 90.4}" y="200" width="92" height="640" fill="var(--${color})"/>`).join("")}</g></svg></span>`;
     },
   };
-  const APP_ICONS = [
-    ["aurora", "Aurora"],
-    ["ocean", "Oceano"],
-    ["stripped", "Listras"],
-  ];
+  // Android's launcher icon: ic_launcher_foreground over its night ground.
+  const LAUNCHER_DOTS = ["coral", "amber", "magenta", "violet"];
+  const launcherArt = `<span class="launcher"><svg viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(51.2 51.2) scale(.9)"><path fill="var(--paper)" d="M317 174v257a195 195 0 0 0 390 0V174a8 8 0 0 0-8-8H597v265a85 85 0 0 1-170 0V166H325a8 8 0 0 0-8 8Z"/>${LAUNCHER_DOTS.map((color, index) => `<circle cx="${268.5 + index * 162.7}" cy="797.5" r="61.4" fill="var(--${color})"/>`).join("")}</g></svg></span>`;
+  const AURORA = ["aurora", "Aurora"];
+  const APP_ICONS = {
+    ios: [AURORA, ["ocean", "Oceano"], ["stripped", "Listras"]],
+    android: [AURORA],
+  };
 
   // Clip paths need an id of their own per phone and place, as the Map shows many phones at once.
   const appIcon = (app, icon, place) =>
-    `<i class="set-icon ${place}">${iconArt[icon](`${app.uid}-${icon}-${place}`)}</i>`;
+    `<i class="set-icon ${place}">${app.android ? launcherArt : iconArt[icon](`${app.uid}-${icon}-${place}`)}</i>`;
 
   function appIconCard(app) {
     const { appIcon: selected } = data(app);
+    const check = app.ios ? sf("checkmark", 9, { weight: "bold" }) : md("Filled.Check", 11);
     return `<div class="set-card set-icons"><header class="set-card-head">${appIcon(app, selected, "small")}<span><strong>Ícone do app</strong><small>como o UNES aparece na tela inicial</small></span></header>
-      <div class="hscroll">${each(APP_ICONS, ([id, label]) => `<button aria-pressed="${id === selected}" data-act="settings.icon:${id}"><span>${appIcon(app, id, "large")}${when(id === selected, `<b>${sf("checkmark", 9, { weight: "bold" })}</b>`)}</span>${label}</button>`)}</div></div>`;
+      <div class="hscroll">${each(APP_ICONS[app.platform], ([id, label]) => `<button aria-pressed="${id === selected}" data-act="settings.icon:${id}"><span>${appIcon(app, id, "large")}${when(id === selected, `<b>${check}</b>`)}</span>${label}</button>`)}</div></div>`;
   }
 
   // The two schedules at a squint.
@@ -221,7 +225,7 @@
         ],
         scheduleView,
         "schedule",
-      )}</div>${commuteCard(app)}`;
+      )}</div>${appIconCard(app)}${commuteCard(app)}`;
   }
 
   // ---------- Grade privacy ----------
@@ -654,29 +658,29 @@
   });
   const APPLE = { author: "Apple & projeto Swift", license: "Apache-2.0" };
   const IOS_PACKAGES = [
-    swiftPackage("swift-composable-architecture", "1.26.0", "Arquitetura"),
-    swiftPackage("GRDB.swift", "7.11.1", "Banco de dados", "groue/GRDB.swift", {
+    swiftPackage("swift-composable-architecture", "1.26.2", "Arquitetura"),
+    swiftPackage("GRDB.swift", "7.12.1", "Banco de dados", "groue/GRDB.swift", {
       author: "Gwendal Roué",
     }),
-    swiftPackage("combine-schedulers", "1.2.0", "Concorrência"),
-    swiftPackage("swift-case-paths", "1.8.0", "Arquitetura"),
-    swiftPackage("swift-clocks", "1.1.0", "Concorrência"),
-    swiftPackage("swift-concurrency-extras", "1.4.0", "Concorrência"),
-    swiftPackage("swift-custom-dump", "1.6.1", "Diagnóstico"),
-    swiftPackage("swift-dependencies", "1.14.1", "Arquitetura"),
+    swiftPackage("combine-schedulers", "1.2.2", "Concorrência"),
+    swiftPackage("swift-case-paths", "1.10.0", "Arquitetura"),
+    swiftPackage("swift-clocks", "1.1.1", "Concorrência"),
+    swiftPackage("swift-concurrency-extras", "1.4.3", "Concorrência"),
+    swiftPackage("swift-custom-dump", "1.7.3", "Diagnóstico"),
+    swiftPackage("swift-dependencies", "1.17.2", "Arquitetura"),
     swiftPackage("swift-identified-collections", "1.1.1", "Estruturas de dados"),
-    swiftPackage("swift-navigation", "2.10.2", "Navegação"),
-    swiftPackage("swift-perception", "2.0.10", "Arquitetura"),
-    swiftPackage("swift-sharing", "2.9.1", "Arquitetura"),
-    swiftPackage("xctest-dynamic-overlay", "1.10.1", "Diagnóstico"),
+    swiftPackage("swift-navigation", "2.11.2", "Navegação"),
+    swiftPackage("swift-perception", "2.0.12", "Arquitetura"),
+    swiftPackage("swift-sharing", "2.10.1", "Arquitetura"),
+    swiftPackage("swift-issue-reporting", "2.1.2", "Diagnóstico"),
     swiftPackage(
       "swift-collections",
-      "1.6.0",
+      "1.7.7",
       "Estruturas de dados",
       "apple/swift-collections",
       APPLE,
     ),
-    swiftPackage("swift-syntax", "601.0.1", "Macros", "swiftlang/swift-syntax", APPLE),
+    swiftPackage("swift-syntax", "604.0.0", "Macros", "swiftlang/swift-syntax", APPLE),
   ];
 
   // A sample of what the build writes to artifacts.json, which lists every library shipped.
@@ -690,17 +694,17 @@
   });
   const ANDROIDX = "cs.android.com/androidx/platform/frameworks/support";
   const ANDROID_PACKAGES = [
-    ["androidx.compose.ui", "ui", "1.11.2", ANDROIDX],
+    ["androidx.compose.ui", "ui", "1.13.1", ANDROIDX],
     ["androidx.compose.material3", "material3", "1.5.0", ANDROIDX],
     ["androidx.room3", "room3-runtime", "3.0.3", ANDROIDX],
     ["androidx.credentials", "credentials", "1.6.0", ANDROIDX],
     ["androidx.glance", "glance-appwidget", "1.2.0", ANDROIDX],
-    ["com.squareup.okhttp3", "okhttp", "5.3.2", "github.com/square/okhttp"],
-    ["com.google.dagger", "hilt-android", "2.60.1", "github.com/google/dagger"],
+    ["com.squareup.okhttp3", "okhttp", "5.5.1", "github.com/square/okhttp"],
+    ["com.google.dagger", "hilt-android", "2.61", "github.com/google/dagger"],
     ["com.google.code.gson", "gson", "2.13.2", "github.com/google/gson"],
     ["com.jakewharton.timber", "timber", "5.0.1", "github.com/JakeWharton/timber"],
-    ["io.coil-kt.coil3", "coil-compose", "3.6.2", "github.com/coil-kt/coil"],
-    ["io.ktor", "ktor-client-core", "3.5.2", "github.com/ktorio/ktor"],
+    ["io.coil-kt.coil3", "coil-compose", "3.6.3", "github.com/coil-kt/coil"],
+    ["io.ktor", "ktor-client-core", "3.6.2", "github.com/ktorio/ktor"],
     ["co.touchlab", "kermit", "2.2.0", "github.com/touchlab/Kermit"],
     [
       "org.jetbrains.kotlinx",
@@ -711,11 +715,11 @@
     [
       "org.jetbrains.kotlinx",
       "kotlinx-serialization-json",
-      "1.11.0",
+      "1.13.0",
       "github.com/Kotlin/kotlinx.serialization",
     ],
-    ["com.posthog", "posthog-android", "3.64.0", "github.com/PostHog/posthog-android", "MIT"],
-    ["org.slf4j", "slf4j-api", "2.0.17", "github.com/qos-ch/slf4j", "MIT"],
+    ["com.posthog", "posthog-android", "4.2.3", "github.com/PostHog/posthog-android", "MIT"],
+    ["org.slf4j", "slf4j-api", "2.0.20", "github.com/qos-ch/slf4j", "MIT"],
     [
       "com.google.protobuf",
       "protobuf-javalite",
@@ -723,7 +727,7 @@
       "github.com/protocolbuffers/protobuf",
       "BSD-3-Clause",
     ],
-    ["com.google.android.gms", "play-services-basement", "18.9.0", null, "Outras"],
+    ["com.google.android.gms", "play-services-basement", "18.10.0", null, "Outras"],
   ].map(mavenPackage);
 
   const packagesOf = (app) => (app.ios ? IOS_PACKAGES : ANDROID_PACKAGES);
@@ -1352,6 +1356,11 @@
             id: "settings.schedule-list",
             label: "Schedule as a daily list",
             run: settingsState((app) => actions.schedule(app, "list"), "#set-appearance"),
+          },
+          {
+            id: "settings.icon",
+            label: "App icon",
+            run: settingsState(undefined, ".set-icons"),
           },
           {
             id: "settings.icon-ocean",

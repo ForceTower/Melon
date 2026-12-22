@@ -244,8 +244,9 @@
     <div class="dis-chips">${each(listGrades(app, discipline), (grade) => iosChip(app, grade))}</div>
     <div class="dis-card-foot"><div><small>Faltas</small>${iosAbsenceBar(discipline)}</div>${iosNextEvaluation(app, discipline)}</div></button>`;
 
-  const passed = ({ approved, final, finals }) =>
-    approved ?? (final == null ? null : final >= (finals ? 5 : 7));
+  // Null while there is no verdict, such as while the final exam is still to come.
+  const VERDICTS = { approved: true, failed: false };
+  const passed = (discipline) => VERDICTS[statusOf(discipline)] ?? null;
 
   const iosPastRow = (
     discipline,
@@ -1490,6 +1491,15 @@
       run: history((app) => {
         for (const id of ["20242", "20241"]) store(app, id);
         app.data.disciplines.downloaded = ["20242"];
+      }),
+    },
+    {
+      id: "disciplines.history-finals",
+      label: "Final exam still to come",
+      note: "It does not count as passed yet. iOS shows only the mean; Android also says “Prova final”.",
+      run: history((app) => {
+        const [first] = app.sample.past[0].disciplines;
+        Object.assign(first, { final: 6.2, approved: null, finals: true });
       }),
     },
     {

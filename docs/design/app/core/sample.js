@@ -13,6 +13,7 @@
     course_progress: true,
     commute: true,
     evaluation_reminders: true,
+    qr_connect: true,
     campus_event: false,
     retrospective: false,
   };

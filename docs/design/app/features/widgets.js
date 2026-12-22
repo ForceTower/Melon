@@ -229,15 +229,21 @@
   const whiteRing = (value, size, width, body) =>
     ui.ring(value, size, { width, color: "#fff", track: "rgb(255 255 255 / 28%)", body });
 
+  // The first word of the code, shrunk to fit inside the ring.
+  function shortCode({ code }, size) {
+    const [word] = code.split(" ");
+    const scale = Math.min(1, Math.max(0.6, (size - 16) / textWidth(word, 9, 600, 0)));
+    return `<small style="font-size:${(9 * scale).toFixed(1)}px">${esc(word)}</small>`;
+  }
+
   function circular({ kind, item }, now, size = 60) {
-    const code = item?.code.split(" ")[0].slice(0, 5);
     if (kind === "upcoming") {
       const { big, ticking } = clock(item, now);
       return whiteRing(
         (item.start - now) / (60 * MINUTE),
         size,
         size / 11,
-        `<small>${code}</small><b>${ticking ? big : item.startTime}</b>`,
+        `${shortCode(item, size)}<b>${ticking ? big : item.startTime}</b>`,
       );
     }
     if (kind === "inClass")
@@ -1262,7 +1268,7 @@
     };
   }
 
-  // The status complications show dashes until the phone sends something.
+  // The status complications show dashes until the phone first sends something.
   function complications(app) {
     const synced = app.data.watch.phase === "ready";
     const { coefficient, attendance } = app.sample;
@@ -1352,7 +1358,7 @@
       const id = link.split("/").at(-1);
       app.push("watch.messages");
       if (byId(app.sample.messages, id)) return openOnWatch(app, id);
-      // Not on the watch yet: the inbox waits for the phone to bring it.
+      // Not on the watch yet: the inbox shows while the watch fetches it.
       app.after(1600, () => {
         if (app.offline || app.outcome === "notifications.message-missing") return;
         addLateMessage(app);
@@ -1361,6 +1367,15 @@
     } else if (link === "unes://schedule") app.push("watch.week");
     else if (link === "unes://classes" && key.startsWith("grade"))
       app.push("watch.discipline", "d2");
+  }
+  // With data older than this, in minutes, the watch asks the server for its own.
+  const WATCH_STALE = 15;
+  function refreshWatch(app) {
+    const { watch } = app.data;
+    if (watch.synced < WATCH_STALE || app.offline) return;
+    app.after(1600, () => {
+      watch.synced = 0;
+    });
   }
   function openOnWatch(app, id) {
     byId(app.sample.messages, id).unread = false;
@@ -1565,7 +1580,7 @@
   });
 
   feature("watch", {
-    // phase: loading | signedOut | ready · synced: minutes since the phone last sent data
+    // phase: loading | signedOut | ready · synced: minutes since the last update
     data: () => ({ phase: "ready", synced: 0, inlineKind: "class" }),
     screens: {
       "watch.home": { ios: watchHome },
@@ -1582,6 +1597,7 @@
       message: openOnWatch,
       openApp(app) {
         app.root("watch.home");
+        refreshWatch(app);
       },
       follow: followOnWatch,
     },
@@ -1621,7 +1637,8 @@
           },
           {
             id: "watch.today-stale",
-            label: "The phone has not synced for days",
+            label: "Not updated for two days",
+            note: "The watch updates by itself, without the iPhone, when it opens with data older than 15 minutes. Offline, this stays.",
             run: watch([], (app) => {
               app.data.watch.synced = 2 * 1440;
             }),
@@ -1720,7 +1737,7 @@
           {
             id: "watch.notification-late",
             label: "Message the watch does not have yet",
-            note: "The inbox opens first and moves on to the message when the phone sends it.",
+            note: "The inbox opens first and moves on to the message once the watch has fetched it.",
             run: face("watch.notice", "late"),
           },
           {

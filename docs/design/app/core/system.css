@@ -417,6 +417,38 @@
   padding: 40px 8px 24px;
 }
 
+/* ---------- Wear OS: states with device: "wear" ---------- */
+.device[data-device="wear"] {
+  background: none;
+  box-shadow: none;
+}
+.device[data-device="wear"]::before {
+  content: "";
+  position: absolute;
+  inset: 40px 116px;
+  border-radius: 60px;
+  background: linear-gradient(#33363c, #1a1b1f 30%, #1a1b1f 70%, #33363c);
+}
+.device[data-device="wear"] .display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 227px;
+  height: 227px;
+  border-radius: 50%;
+  background: #000;
+  box-shadow:
+    0 0 0 8px #000,
+    0 0 0 12px #3c3f46,
+    0 0 0 14px #70747d,
+    0 26px 50px rgb(20 10 40 / 45%);
+  color: #fff;
+  transform: translate(-50%, -50%) scale(1.7);
+}
+.device[data-device="wear"] :is(.system-bar, .home-bar, .tabs-slot) {
+  display: none;
+}
+
 /* The clock makes room for a Live Activity. */
 .ios .system-bar:has(.island.live) > time {
   translate: -22px 0;

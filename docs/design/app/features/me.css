@@ -342,7 +342,7 @@
   font-weight: 500;
   line-height: 13px;
 }
-.ios .me-beta {
+.ios .me-tag {
   padding: 3px 6px;
   border-radius: 99px;
   background: color-mix(in srgb, var(--coral) 11%, transparent);
@@ -726,7 +726,7 @@
   font-size: 11px;
   line-height: 14px;
 }
-.android .me-beta {
+.android .me-tag {
   padding: 2px 6px;
   border-radius: 10px;
   background: color-mix(in srgb, var(--primary) 16%, transparent);

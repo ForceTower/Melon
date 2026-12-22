@@ -12,7 +12,7 @@
 
   const APP_INFO = {
     ios: {
-      version: "1.11.0",
+      version: "1.12.1",
       build: "1842",
       machineId: "7c3a9f1eb204d8a65f4e0d2c9b817a36",
       device: "iPhone17,3",
@@ -24,7 +24,7 @@
       },
     },
     android: {
-      version: "12.11.0",
+      version: "12.13.0",
       build: "2131842",
       machineId: "7c3a9f1eb204d8a6",
       device: "Pixel 9",
@@ -97,12 +97,18 @@
 
   // ---------- Hub · shared catalogue ----------
 
-  // `ios` and `android` are [icon, tint, hint]; a flag of null is always there.
+  // `ios` and `android` are [icon, tint, hint]; one without a flag is always there.
   const SHORTCUTS = {
+    assistants: {
+      label: "Assistentes de IA",
+      tag: "Novo",
+      act: "go:assistants",
+      ios: ["bubble.left.and.bubble.right", "var(--violet)", "pergunte ao seu semestre"],
+      android: ["Filled.Assistant", "var(--p-violet)", "pergunte ao seu semestre"],
+    },
     commute: {
       flag: "commute",
       label: "Meu trajeto",
-      beta: true,
       act: "go:commute",
       ios: ["bus", "var(--coral)", "quando o seu passa"],
       android: ["Filled.DirectionsBus", "var(--p-coral)", "quando o seu passa"],
@@ -110,7 +116,6 @@
     enrollment: {
       flag: "enrollment",
       label: "Matrícula",
-      beta: true,
       act: "go:enrollment",
       ios: ["checklist", "var(--teal-readable)", "montar proposta"],
       android: ["Filled.EditNote", "var(--p-teal)", "montar proposta"],
@@ -165,7 +170,6 @@
     library: {
       flag: "library",
       label: "Biblioteca",
-      beta: true,
       act: "go:library",
       ios: ["building.columns", "var(--me-library)", "Acervo e exemplares"],
       android: ["Filled.LocalLibrary", "var(--p-teal)", "acervo e disponibilidade"],
@@ -175,13 +179,16 @@
       label: "Retrospectiva",
       act: "retrospective.open",
       ios: ["sparkles.rectangle.stack", "var(--dr2)", "Seu semestre em números"],
+      android: ["Filled.AutoAwesomeMotion", "var(--p-magenta)", "Seu semestre em números"],
     },
   };
   const FIRST_TILES =
-    "commute enrollment calendar countdown progress certificate history paradoxo".split(" ");
+    "assistants commute enrollment calendar countdown progress certificate history paradoxo".split(
+      " ",
+    );
   const TILES = {
     ios: [...FIRST_TILES, "materials", "library", "retrospective"],
-    android: [...FIRST_TILES, "library", "materials"],
+    android: [...FIRST_TILES, "library", "materials", "retrospective"],
   };
 
   const shortcuts = (app) =>
@@ -276,8 +283,8 @@
       <footer><span>Início · ${start}</span><span>Fim · ${end}</span></footer></section>`;
   }
 
-  const iosTile = ({ id, icon, tint, label, hint, beta, act }) =>
-    `<button class="me-tile press" data-key="${id}" data-act="${act}" style="--tint:${tint}"><header><i>${sf(icon, 20)}</i>${when(beta, '<em class="me-beta">Beta</em>')}</header><strong>${label}</strong>${when(hint, `<small>${hint}</small>`)}</button>`;
+  const iosTile = ({ id, icon, tint, label, hint, tag, act }) =>
+    `<button class="me-tile press" data-key="${id}" data-act="${act}" style="--tint:${tint}"><header><i>${sf(icon, 20)}</i>${when(tag, `<em class="me-tag">${tag}</em>`)}</header><strong>${label}</strong>${when(hint, `<small>${hint}</small>`)}</button>`;
 
   const iosSettingsRow = ({ label, hint, act, ios: [icon, tint] }, info) =>
     `<button data-act="${act}"><i style="background:${tint}">${sf(icon, 15)}</i><span><strong>${esc(label)}</strong><small>${hint(info)}</small></span>${sf("chevron.right", 11, { weight: "semibold" })}</button>`;
@@ -345,8 +352,8 @@
     <div class="me-meter"><i style="width:${percent}%"></i></div>
     <footer>${md("Outlined.Flag", 15)}<span>Início · <b>${start}</b></span><span>Fim · <b>${end}</b></span>${md("Filled.SportsScore", 15)}</footer></section>`;
 
-  const androidTile = ({ id, icon, tint, label, hint, beta, act }) =>
-    `<button class="me-tile press" data-key="${id}" data-act="${act}" style="--tint:${tint}"><header><i>${md(icon, 21)}</i>${when(beta, '<em class="me-beta">Beta</em>')}</header><strong>${label}</strong>${when(hint, `<small>${hint}</small>`)}</button>`;
+  const androidTile = ({ id, icon, tint, label, hint, tag, act }) =>
+    `<button class="me-tile press" data-key="${id}" data-act="${act}" style="--tint:${tint}"><header><i>${md(icon, 21)}</i>${when(tag, `<em class="me-tag">${tag}</em>`)}</header><strong>${label}</strong>${when(hint, `<small>${hint}</small>`)}</button>`;
 
   const androidSettingsRow = ({ label, hint, act, android: [icon, tint] }, info) =>
     `<button data-act="${act}" class="${tint === "var(--outline)" ? "neutral" : ""}" style="--tint:${tint}"><i>${md(icon, 21)}</i><span><strong>${esc(label)}</strong><small>${hint(info)}</small></span>${md("Filled.ChevronRight", 20)}</button>`;
@@ -770,7 +777,7 @@
   const CAMERA_PROMPT = {
     title: "“UNES” gostaria de acessar a câmera",
     message:
-      "A câmera tira sua foto de perfil e digitaliza folhas de material de estudo para envio em PDF.",
+      "A câmera tira sua foto de perfil, digitaliza folhas de material de estudo para envio em PDF e lê o QR code da página de entrada dos assistentes de IA.",
     action: "me.allowCamera",
     denied: "me.denyCamera",
   };
@@ -999,8 +1006,7 @@
           {
             id: "me.retrospective",
             label: "Retrospective open",
-            only: "ios",
-            note: "The tile shows for the week the retrospective is open. Android has no retrospective.",
+            note: "The tile shows only for the week the retrospective is open.",
             run: hubEnd((app) => {
               app.flags.retrospective = true;
             }),

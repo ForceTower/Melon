@@ -1,0 +1,1255 @@
+/* The Wear OS app and its surfaces; see wear.js. */
+
+/* MelonWearTheme.dark. Palette, status and brand colors come from tokens.css in its dark theme. */
+.wr {
+  --wr-size: 227px;
+  --wr-primary: #f4a23c;
+  --wr-on-primary: #2a1a04;
+  --wr-primary-container: #463021;
+  --wr-on-primary-container: #fad5a7;
+  --wr-container: #1e1824;
+  --wr-container-high: #2a2232;
+  --wr-ink: #f5efe6;
+  --wr-ink2: #d6cec2;
+  --wr-muted: #a99d90;
+  --wr-outline: rgb(245 239 230 / 18%);
+  --wr-unread: #3e2d28;
+  --wr-progress-track: rgb(245 239 230 / 14%);
+  --wr-hero-scrim-start: rgb(10 6 16 / 30%);
+  --wr-hero-scrim-end: rgb(10 6 16 / 74%);
+  --wr-on-hero-muted: rgb(255 255 255 / 86%);
+  --wr-hero-track: rgb(255 255 255 / 24%);
+  /* The system's own font: tiles, watch faces and settings can't take the app's. */
+  --wr-system: "Roboto Flex", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #000;
+  color: var(--wr-ink);
+  timeline-scope: --wr-scroll;
+  animation: wr-open 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wr.small {
+  --wr-size: 192px;
+}
+.device[data-device="wear"] .display:has(.wr.small) {
+  width: 192px;
+  height: 192px;
+}
+@keyframes wr-open {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+/* ---------- WearTypography ---------- */
+/* Compose keeps the first line's ascent and the last line's descent whatever the line height, so a
+   single line is always 1.366em tall. The parents are grids or flex boxes: margins don't collapse. */
+.wr-t {
+  margin-block: calc((1.366em - 1lh) / 2);
+}
+/* Room for descenders in clipped text. */
+.wr-t:is(.clamp-1, .clamp-2, .clamp-3) {
+  margin-bottom: calc((1.366em - 1lh) / 2 - 0.16em);
+  padding-bottom: 0.16em;
+  overflow-wrap: anywhere;
+}
+.wr-t.title-l {
+  font: 800 20px/23px var(--font);
+  letter-spacing: -0.4px;
+}
+.wr-t.title-m {
+  font: 800 17px/19px var(--font);
+  letter-spacing: -0.34px;
+}
+.wr-t.title-s {
+  font: 800 12px/16px var(--font);
+}
+.wr-t.label-l {
+  font: 800 14px/18px var(--font);
+}
+.wr-t.label-m {
+  font: 700 14px/16px var(--font);
+  letter-spacing: -0.14px;
+}
+.wr-t.label-s {
+  font: 800 10px/13px var(--font);
+  letter-spacing: 1px;
+}
+.wr-t.body-l {
+  font: 500 14px/20px var(--font);
+}
+.wr-t.body-m {
+  font: 600 13px/17px var(--font);
+}
+.wr-t.body-s {
+  font: 600 12px/15px var(--font);
+}
+.wr-t.body-xs {
+  font: 600 11px/14px var(--font);
+}
+.wr-t.numeral-m {
+  font: 800 30px/32px var(--font);
+  letter-spacing: -1.2px;
+}
+.wr-t.numeral-s {
+  font: 800 22px/24px var(--font);
+  letter-spacing: -0.66px;
+}
+.wr-t.numeral-xs {
+  font: 800 17px/20px var(--font);
+  letter-spacing: -0.34px;
+}
+.wr-t:is(.numeral-m, .numeral-s, .numeral-xs) {
+  font-variant-numeric: tabular-nums;
+}
+/* One line, cut at a word and without an ellipsis. */
+.wr-eyebrow {
+  max-height: 1lh;
+  overflow: hidden;
+}
+.wr .muted {
+  color: var(--wr-muted);
+}
+.wr .ink2 {
+  color: var(--wr-ink2);
+}
+
+/* ---------- The round frame ---------- */
+.wr-curved {
+  position: absolute;
+  inset: 0 0 auto;
+  width: var(--wr-size);
+  height: var(--wr-size);
+  pointer-events: none;
+}
+.wr-curved text {
+  fill: var(--wr-ink2);
+  font: 600 15px var(--font);
+  letter-spacing: 0.4px;
+}
+.wr-indicator {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.wr-indicator path {
+  fill: none;
+  stroke: rgb(245 239 230 / 20%);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.wr-indicator .thumb {
+  stroke: var(--wr-ink2);
+}
+.wr-center {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  height: 100%;
+}
+.device[data-device="wear"] .page > .wr > .wr-scroll.scroll {
+  padding: 0;
+  scroll-timeline: --wr-scroll block;
+}
+.wr-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: var(--wr-size);
+  padding: calc(var(--wr-size) * 0.1) calc(var(--wr-size) * 0.052);
+}
+.wr-list.with-edge {
+  padding-bottom: 3px;
+}
+.wr-item {
+  display: grid;
+  flex: none;
+  min-width: 0;
+}
+.wr .here {
+  scroll-initial-target: nearest;
+}
+
+/* The edge button hugs the bottom of the screen and grows as the list reaches its end. */
+.wr-edge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--wr-size) * 0.604);
+  height: 56px;
+  margin: auto auto 0;
+  border-radius: 20px 20px 50% 50% / 20px 20px 36px 36px;
+  background: var(--wr-primary);
+  color: var(--wr-on-primary);
+}
+/* 16 dp from the last item, 4 of them the list's own spacing. */
+.wr-list.with-edge > .wr-item:nth-last-child(2) {
+  margin-bottom: 12px;
+}
+
+/* TransformingLazyColumn: items shrink and fade as they cross the top and bottom edges. */
+@supports (animation-timeline: view()) {
+  .wr-item {
+    view-timeline: --wr-item block;
+  }
+  .wr-item:not(.still) {
+    animation:
+      wr-enter linear backwards,
+      wr-leave linear forwards;
+    animation-timeline: --wr-item, --wr-item;
+    animation-range:
+      cover 0% cover 72px,
+      cover calc(100% - 72px) cover 100%;
+  }
+  .wr-item:not(.still) > * > * {
+    animation:
+      wr-appear linear backwards,
+      wr-disappear linear forwards;
+    animation-timeline: --wr-item, --wr-item;
+    animation-range:
+      cover 0% cover 72px,
+      cover calc(100% - 72px) cover 100%;
+  }
+  .wr-edge {
+    transform-origin: top;
+    animation: wr-grow linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+  .wr-indicator,
+  .wr-indicator path {
+    animation: wr-indicate linear both;
+    animation-timeline: --wr-scroll;
+  }
+  .wr-indicator .above {
+    animation-name: wr-track-above;
+  }
+  .wr-indicator .thumb {
+    animation-name: wr-thumb;
+  }
+  .wr-indicator .below {
+    animation-name: wr-track-below;
+  }
+  /* Scrolling is not motion: these keep following it while the prototype is paused. */
+  .device[data-device="wear"]
+    .wr
+    :is(.wr-item, .wr-item > * > *, .wr-edge, .wr-indicator, .wr-indicator path) {
+    animation-duration: auto !important;
+  }
+}
+@keyframes wr-enter {
+  from {
+    opacity: 0.55;
+    scale: 0.63;
+    transform-origin: top;
+  }
+  to {
+    transform-origin: top;
+  }
+}
+@keyframes wr-leave {
+  from {
+    transform-origin: bottom;
+  }
+  to {
+    opacity: 0.55;
+    scale: 0.63;
+    transform-origin: bottom;
+  }
+}
+@keyframes wr-appear {
+  from {
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.82;
+  }
+}
+@keyframes wr-disappear {
+  30% {
+    opacity: 0.82;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes wr-grow {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+/* Only a list that scrolls has a timeline, so only then does the indicator show. */
+@keyframes wr-indicate {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wr-thumb {
+  from {
+    stroke-dasharray: calc(var(--share) * 100px) 200px;
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dasharray: calc(var(--share) * 100px) 200px;
+    stroke-dashoffset: calc((var(--share) - 1) * 100px);
+  }
+}
+@keyframes wr-track-above {
+  from {
+    stroke-dasharray: 0 200px;
+  }
+  to {
+    stroke-dasharray: calc((1 - var(--share)) * 100px - 14px) 200px;
+  }
+}
+@keyframes wr-track-below {
+  from {
+    stroke-dasharray: calc((1 - var(--share)) * 100px - 14px) 200px;
+  }
+  to {
+    stroke-dasharray: 0 200px;
+  }
+}
+
+/* ---------- Headers and notices ---------- */
+.wr-header {
+  display: grid;
+  justify-items: center;
+  padding: 16px 14px 12px;
+  text-align: center;
+}
+.wr-header > .title-m {
+  padding-top: 2px;
+}
+.wr-header > .body-xs {
+  padding-top: 3px;
+}
+.wr-code {
+  display: grid;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tint) 22%, transparent);
+  color: var(--tint);
+}
+.wr-code > .wr-t.label-s {
+  letter-spacing: 0.6px;
+}
+.wr-code + .title-m {
+  padding-top: 5px;
+}
+.wr-header > .body-s {
+  padding-top: 3px;
+}
+.wr-section {
+  display: grid;
+  align-content: center;
+  min-height: 32px;
+  padding: 10px 14px 6px;
+  color: var(--wr-muted);
+}
+.wr-notice {
+  display: grid;
+  justify-items: center;
+  padding-inline: 12px;
+  text-align: center;
+}
+.wr-center > .wr-notice {
+  padding-inline: 24px;
+}
+.wr-notice > i {
+  margin-bottom: 8px;
+  color: var(--wr-primary);
+}
+.wr-notice > .label-l {
+  padding-bottom: 4px;
+}
+
+/* ---------- Buttons and cards ---------- */
+.wr-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 14px;
+  border-radius: 26px;
+  background: var(--wr-container);
+}
+.wr-card {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px;
+  border-radius: 26px;
+  background: var(--wr-container);
+}
+.wr :is(.wr-button, .wr-card).outlined {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--wr-outline);
+}
+.wr-button.disabled {
+  box-shadow: inset 0 0 0 1px rgb(245 239 230 / 12%);
+}
+.wr-button.hot {
+  background: var(--wr-primary-container);
+}
+.wr-card.wr-line {
+  display: flex;
+  align-items: center;
+}
+.wr :is(button.wr-button, button.wr-card, .wr-edge, .wr-tile-card, .wr-tile-button) {
+  transition: filter 0.15s;
+}
+.wr :is(button.wr-button, button.wr-card, .wr-edge, .wr-tile-card, .wr-tile-button):active {
+  filter: brightness(1.18);
+}
+.wr-labels {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.wr-labels > .body-s {
+  padding-top: 2px;
+  color: var(--wr-muted);
+}
+.wr-labels.quiet {
+  color: var(--wr-muted);
+}
+.wr-button.hot .body-s {
+  color: var(--wr-on-primary-container);
+}
+.wr-stripe {
+  flex: none;
+  width: 4px;
+  height: 28px;
+  margin-right: 9px;
+  border-radius: 2px;
+}
+.wr-stripe.done {
+  filter: opacity(0.55);
+}
+.wr-check {
+  color: var(--wr-muted);
+}
+.wr-disc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 9px;
+  border-radius: 50%;
+}
+.wr-chip {
+  display: grid;
+  flex: none;
+  margin-left: 6px;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: var(--wr-primary);
+  color: var(--wr-on-primary);
+}
+.wr-chip > .wr-t.label-s {
+  letter-spacing: 0;
+}
+.wr-count {
+  display: grid;
+  flex: none;
+  place-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  padding-inline: 5px;
+  border-radius: 10px;
+  background: var(--wr-primary);
+  color: var(--wr-on-primary);
+}
+/* The track keeps a dot at its end, as Material's determinate bars do. */
+.wr-progress {
+  position: relative;
+  height: 8px;
+  margin-inline: 1.5px;
+  border-radius: 4px;
+  background: var(--track);
+}
+.wr-progress::before {
+  content: "";
+  position: absolute;
+  inset: 2px 4px 2px auto;
+  width: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.wr-progress > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 8px;
+  width: calc(var(--value) * 100%);
+  border-radius: 4px;
+  background: var(--ink);
+  /* Nothing at zero, then never thinner than a dot. */
+  opacity: calc(var(--value) * 1000);
+}
+
+/* ---------- Hoje ---------- */
+.wr-hero {
+  --wide: calc(var(--wr-size) * 0.896);
+  background:
+    linear-gradient(to bottom right, var(--wr-hero-scrim-start), var(--wr-hero-scrim-end)),
+    radial-gradient(circle calc(var(--wide) * 0.7) at 100% 0, var(--coral), transparent),
+    radial-gradient(circle calc(var(--wide) * 0.75) at 0 0, var(--magenta), transparent),
+    var(--plum);
+  color: var(--on-hero);
+}
+.wr-hero > header {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 2px;
+}
+.wr-hero > header > i {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--live);
+}
+.wr-hero > header > time {
+  display: grid;
+  margin-left: auto;
+}
+.wr-hero > .body-s {
+  padding-top: 4px;
+  color: var(--wr-on-hero-muted);
+}
+.wr-hero > .wr-progress {
+  margin-top: 9px;
+}
+
+/* ---------- Semana ---------- */
+.wr-day > div {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.wr-day > div > span {
+  display: flex;
+  align-items: center;
+}
+.wr-day em {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+}
+.wr-day em > i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.wr-day .body-s {
+  padding-top: 2px;
+}
+.wr-day:not(.hot) .body-s,
+.wr-day.disabled .label-l {
+  color: var(--wr-muted);
+}
+
+/* ---------- Disciplina ---------- */
+.wr-average {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.wr-average > div {
+  display: grid;
+}
+.wr-average > .ring {
+  color: var(--tint);
+}
+.wr-grades > .wr-grade + .wr-grade {
+  margin-top: 8px;
+  padding-top: 9px;
+  background: linear-gradient(var(--wr-outline), var(--wr-outline)) top / 100% 1px no-repeat;
+}
+.wr-grade {
+  display: flex;
+  align-items: center;
+}
+.wr-grade > i {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tint) 22%, transparent);
+  color: var(--tint);
+}
+.wr-grade.none > i {
+  background: color-mix(in srgb, var(--tint) 10%, transparent);
+  color: var(--wr-muted);
+}
+.wr-grade > i > .wr-t.label-s {
+  letter-spacing: 0;
+}
+.wr-grade > div {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.wr-grade > .numeral-xs {
+  padding-left: 6px;
+}
+.wr-grade.none > .numeral-xs {
+  color: var(--wr-muted);
+}
+.wr-grade.bad > .numeral-xs {
+  color: var(--status-bad);
+}
+.wr-grade.ok > .numeral-xs {
+  color: var(--status-ok);
+}
+.wr-absences > p {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+}
+.wr-absences > p > span:first-child {
+  display: grid;
+}
+.wr-absences > p > .body-s {
+  padding-bottom: 2px;
+}
+.wr-absences > p > .body-s:last-child {
+  margin-left: auto;
+}
+.wr-absences > .wr-progress {
+  margin-top: 8px;
+}
+
+/* ---------- Mensagens ---------- */
+.wr-letter.unread {
+  background: var(--wr-unread);
+}
+.wr-letter > header {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 2px;
+}
+.wr-letter > header > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 7px;
+  border-radius: 50%;
+}
+.wr-letter > header > .body-m {
+  flex: 1;
+  min-width: 0;
+}
+.wr-letter.unread > header > .body-m {
+  font-weight: 800;
+}
+.wr-letter > header > time {
+  display: grid;
+  flex: none;
+  margin-left: 6px;
+  color: var(--wr-muted);
+}
+.wr-letter > .body-s {
+  color: var(--wr-muted);
+  font-weight: 500;
+}
+.wr-letter.unread > .body-s {
+  color: var(--wr-ink2);
+  font-weight: 600;
+}
+.wr-subject {
+  padding-inline: 6px;
+}
+.wr-paragraph {
+  padding: 2px 6px;
+  color: var(--wr-ink2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.wr-save {
+  gap: 6px;
+}
+.wr-save > .icon {
+  color: var(--wr-primary);
+}
+
+/* ---------- Hand-off and confirmations ---------- */
+.wr-dialog {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: 100%;
+  padding-top: calc(var(--wr-size) * 0.176);
+  background: #000;
+  animation: wr-open 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wr-dialog .wr-message text {
+  fill: var(--wr-ink);
+  font-weight: 700;
+  font-size: 14px;
+}
+.wr-burst {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--wr-size) * 0.52);
+  aspect-ratio: 1;
+}
+.wr-burst > i {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--wr-on-primary);
+  color: var(--wr-primary);
+  animation: wr-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.wr-dialog.failed .wr-burst > i {
+  border-radius: 38%;
+  background: color-mix(in srgb, var(--destructive) 26%, #000);
+  color: var(--status-bad);
+}
+.wr-dialog.opened .wr-burst {
+  width: calc(var(--wr-size) * 0.6);
+}
+.wr-dialog.opened .wr-burst > i {
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  background: var(--wr-primary-container);
+}
+.wr-burst > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.wr-burst > svg circle {
+  fill: none;
+  stroke: var(--wr-on-primary);
+  stroke-width: 3.7;
+}
+.wr-burst > svg circle.value {
+  stroke: var(--wr-primary);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: wr-sweep 2.7s linear;
+}
+@keyframes wr-sweep {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes wr-pop {
+  from {
+    scale: 0.5;
+  }
+}
+
+/* ---------- Tiles ---------- */
+.wr-t:is(
+  .sys-title,
+  .sys-label,
+  .sys-label-m,
+  .sys-label-s,
+  .sys-body-m,
+  .sys-body-s,
+  .sys-body-xs,
+  .sys-numeral
+) {
+  margin-block: 0;
+  padding-bottom: 0;
+  font: 500 13px/16px var(--wr-system);
+}
+.wr-t.sys-title {
+  margin-top: 3px;
+  color: var(--wr-ink2);
+  text-align: center;
+}
+.wr-t.sys-numeral {
+  color: var(--wr-primary);
+  font-size: 30px;
+  line-height: 34px;
+}
+.wr-t.sys-label-m {
+  font-size: 15px;
+  line-height: 18px;
+}
+.wr-t.sys-label {
+  font-size: 15px;
+  line-height: 18px;
+}
+.wr-t.sys-body-m {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 18px;
+}
+.wr-t.sys-body-s {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+}
+.wr-t.sys-body-xs {
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 14px;
+}
+.wr-tile {
+  align-items: center;
+}
+.wr-app {
+  margin-top: calc(var(--wr-size) * 0.036);
+}
+.wr-tile-card {
+  position: absolute;
+  inset: 24% 9.4% 32.3%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 26px;
+  background: var(--wr-container);
+  text-align: center;
+}
+.wr-tile-button {
+  position: absolute;
+  inset: 70.8% 10.4% 1.5%;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: calc(var(--wr-size) * 0.047);
+  background: var(--wr-primary);
+  color: var(--wr-on-primary);
+  /* A card's top corners, and the screen's own curve below. */
+  clip-path: circle(calc(var(--wr-size) * 0.485) at 50% calc(var(--wr-size) * -0.208));
+  border-radius: 26px 26px 0 0;
+}
+.wr-tile-count {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+}
+.wr-tile-count > .sys-label-s {
+  padding-bottom: 5px;
+  color: var(--wr-ink2);
+}
+.wr-tile-card.wr-tile-day {
+  align-items: stretch;
+  padding: 4px 12px;
+  text-align: left;
+}
+.wr-tile-row {
+  display: flex;
+  align-items: center;
+  height: 19px;
+}
+.wr-tile-row > .wr-t:first-child {
+  flex: none;
+  width: 40px;
+}
+.wr-tile-row > i {
+  flex: none;
+  width: 3px;
+  height: 11px;
+  margin-right: 6px;
+  border-radius: 1.5px;
+}
+.wr-tile-row.outlined {
+  color: var(--wr-muted);
+}
+.wr-tile-row.outlined > i {
+  opacity: 0.55;
+}
+.wr-tile-row.hot > .wr-t:first-child {
+  color: var(--wr-primary);
+}
+.wr-tile-card.wr-tile-letter {
+  align-items: stretch;
+  padding: 8px 14px;
+  text-align: left;
+}
+.wr-tile-letter > header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1px;
+}
+.wr-tile-letter > header > i {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--wr-primary);
+}
+.wr-tile-letter > header > .sys-label-s {
+  flex: 1;
+}
+.wr-tile-letter > header > time {
+  display: grid;
+  flex: none;
+  margin-left: 6px;
+  color: var(--wr-muted);
+}
+.wr-tile-letter > .others {
+  margin-top: 2px;
+  color: var(--wr-primary);
+}
+
+/* ---------- The watch face ---------- */
+.wr-face {
+  align-items: center;
+  font-family: var(--wr-system);
+}
+.wr-face > p {
+  color: #c4c7ce;
+  font-size: 12px;
+  line-height: 14px;
+}
+.wr-clock {
+  margin-top: 1px;
+  font-weight: 300;
+  font-size: 54px;
+  line-height: 54px;
+  letter-spacing: -1.5px;
+}
+.wr-face > div {
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+}
+.wr-slot {
+  display: flex;
+  align-items: center;
+  color: #c9d6f2;
+}
+.wr-slot.long {
+  gap: 7px;
+  width: 136px;
+  height: 36px;
+  margin-top: 26px;
+}
+.wr-slot.long > span {
+  min-width: 0;
+}
+.wr-slot b {
+  font-weight: 500;
+}
+.wr-slot.long b {
+  color: #fff;
+  font-size: 13px;
+  line-height: 16px;
+}
+.wr-slot.long small {
+  font-size: 11px;
+  line-height: 14px;
+}
+.wr-slot.round {
+  position: relative;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+}
+button.wr-slot.round {
+  border-radius: 50%;
+  background: #1b1e25;
+}
+.wr-slot.round b {
+  color: #fff;
+  font-size: 14px;
+  line-height: 16px;
+}
+.wr-slot.round b.long-text {
+  font-size: 12px;
+  letter-spacing: -0.2px;
+}
+.wr-slot.round small {
+  font-size: 10px;
+  line-height: 11px;
+}
+.wr-slot > svg:not(.icon) {
+  position: absolute;
+  inset: 0;
+}
+.wr-slot circle {
+  fill: none;
+  stroke: rgb(201 214 242 / 22%);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 75 100;
+  transform: rotate(135deg);
+  transform-origin: center;
+}
+.wr-slot circle.value {
+  stroke: #c9d6f2;
+  stroke-dasharray: calc(var(--value) * 75px) 100px;
+}
+.wr-dial {
+  position: absolute;
+  inset: 0;
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.wr-face.dial .wr-slot {
+  position: absolute;
+}
+.wr-face.dial .top {
+  top: 30px;
+  left: calc(50% - 24px);
+}
+.wr-face.dial .left {
+  top: calc(50% - 24px);
+  left: 26px;
+}
+.wr-face.dial .right {
+  top: calc(50% - 24px);
+  right: 26px;
+}
+/* The system puts the ongoing activity's icon over the bottom of any face. */
+.wr-ongoing {
+  position: absolute;
+  bottom: 7px;
+  left: calc(50% - 14px);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #30343d;
+  color: #fff;
+}
+
+/* ---------- System lists ---------- */
+.wr-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  overflow: hidden;
+  border-radius: 50%;
+  /* ic_launcher_background */
+  background: radial-gradient(circle calc(var(--s) * 1.29) at 50% 20%, #241338, #0b0714 80%);
+}
+.wr-icon > svg {
+  width: 100%;
+  height: 100%;
+}
+.wr-system {
+  font-family: var(--wr-system);
+}
+.wr-system .wr-list {
+  padding-block: calc(var(--wr-size) * 0.17);
+}
+.wr-system .wr-time text {
+  font-family: var(--wr-system);
+}
+.wr-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 26px;
+  background: #202227;
+}
+.wr-row > i:not(.wr-icon) {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #3a3e48;
+}
+.wr-row > span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.wr-row strong {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+}
+.wr-row small {
+  color: #c4c7ce;
+  font-size: 12px;
+  line-height: 15px;
+}
+.wr-row > b {
+  color: #c9d6f2;
+}
+.wr-launcher .wr-row {
+  background: none;
+}
+.wr-row.ghost > i {
+  width: 36px;
+  height: 36px;
+  background: #26282e;
+}
+.wr-row.ghost > span {
+  flex: 0 1 84px;
+  height: 10px;
+  border-radius: 5px;
+  background: #26282e;
+}
+.wr-row[role="switch"] {
+  padding-left: 16px;
+}
+.wr-row[role="switch"] > em {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 20px;
+  border-radius: 10px;
+  background: #494d57;
+}
+.wr-row[role="switch"] > em::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: 12px;
+  border-radius: 50%;
+  background: #c4c7ce;
+  transition: translate 0.2s;
+}
+.wr-row[aria-checked="true"] > em {
+  background: #c9d6f2;
+}
+.wr-row[aria-checked="true"] > em::before {
+  background: #1b2436;
+  translate: 12px 0;
+}
+.wr-picker-app {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding-bottom: 6px;
+}
+.wr-picker-app strong {
+  font-weight: 500;
+  font-size: 15px;
+}
+.wr-pick {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: 2px 20px 14px;
+  text-align: center;
+}
+.wr-pick > svg {
+  width: 116px;
+  height: 116px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #3a3e48;
+}
+.wr-pick > strong {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+}
+.wr-pick > small {
+  color: #c4c7ce;
+  font-size: 12px;
+  line-height: 15px;
+}
+.wr-note {
+  display: grid;
+  width: 100%;
+  padding: 12px 16px 14px;
+  border-radius: 26px;
+  background: #202227;
+}
+.wr-note > header {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 4px;
+  color: #c4c7ce;
+  font-size: 12px;
+}
+.wr-note > header > i {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #3a3e48;
+}
+.wr-note > header svg {
+  width: 11px;
+  height: 11px;
+}
+.wr-note > header svg > * {
+  fill: #fff;
+}
+.wr-note > strong {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 19px;
+}
+.wr-note > p {
+  color: #c4c7ce;
+  font-size: 13px;
+  line-height: 17px;
+}
+.wr-quiet {
+  color: #c4c7ce;
+  font-size: 14px;
+}
+.wr-permission {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  padding-inline: 26px;
+  background: #000;
+  text-align: center;
+}
+.wr-permission > i {
+  color: #c9d6f2;
+}
+.wr-permission > p {
+  padding: 0 4px 4px;
+  font-size: 13px;
+  line-height: 16px;
+}
+.wr-permission > button {
+  width: 100%;
+  height: 38px;
+  border-radius: 19px;
+  background: #30343d;
+  font-weight: 500;
+  font-size: 14px;
+  text-align: center;
+}
+.wr-permission > button:last-child {
+  width: 82%;
+}
